@@ -1,0 +1,27 @@
+diff --git a/node_modules/onchange/dist/index.js b/node_modules/onchange/dist/index.js
+index 0ec59f5..2be29be 100644
+--- a/node_modules/onchange/dist/index.js
++++ b/node_modules/onchange/dist/index.js
+@@ -4,7 +4,7 @@ var __importDefault = (this && this.__importDefault) || function (mod) {
+ };
+ Object.defineProperty(exports, "__esModule", { value: true });
+ const tree_kill_1 = __importDefault(require("tree-kill"));
+-const path_1 = require("path");
++const path_1 = require("pathe");
+ const cross_spawn_1 = require("cross-spawn");
+ const chokidar_1 = __importDefault(require("chokidar"));
+ const deque_1 = require("@blakeembrey/deque");
+@@ -153,10 +153,11 @@ function onchange(options) {
+      */
+     function enqueue(event, file) {
+         const fileExt = path_1.extname(file);
++        const normalizedFile = path_1.normalize(file)
+         const state = {
+             event,
+-            changed: file,
+-            file,
++            changed: normalizedFile,
++            file: normalizedFile,
+             fileExt,
+             fileBase: path_1.basename(file),
+             fileBaseNoExt: path_1.basename(file, fileExt),

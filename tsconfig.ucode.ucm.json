@@ -1,0 +1,12 @@
+{
+  "extends": "./tsconfigs/tsconfig.base.ucode.json",
+  "compilerOptions": {
+    "composite": true,
+    "incremental": true,
+    "noEmitOnError": false,
+    "declaration": true,
+    "isolatedDeclarations": true
+  },
+  "exclude": [],
+  "include": ["./packages/**/usr/share/ucode/**/*.ts"]
+}

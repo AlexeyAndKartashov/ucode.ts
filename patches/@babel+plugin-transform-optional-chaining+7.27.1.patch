@@ -1,0 +1,47 @@
+diff --git a/node_modules/@babel/plugin-transform-optional-chaining/lib/index.js b/node_modules/@babel/plugin-transform-optional-chaining/lib/index.js
+index d8ee7dd..b544df0 100644
+--- a/node_modules/@babel/plugin-transform-optional-chaining/lib/index.js
++++ b/node_modules/@babel/plugin-transform-optional-chaining/lib/index.js
+@@ -69,9 +69,11 @@ function needsMemoize(path) {
+     optionalPath = childPath;
+   }
+ }
+-const NULLISH_CHECK = core.template.expression(`%%check%% === null || %%ref%% === void 0`);
++// const NULLISH_CHECK = core.template.expression(`%%check%% === null || %%ref%% === void 0`);
++const NULLISH_CHECK = core.template.expression(`%%check%% === null`);
+ const NULLISH_CHECK_NO_DDA = core.template.expression(`%%check%% == null`);
+-const NULLISH_CHECK_NEG = core.template.expression(`%%check%% !== null && %%ref%% !== void 0`);
++// const NULLISH_CHECK_NEG = core.template.expression(`%%check%% !== null && %%ref%% !== void 0`);
++const NULLISH_CHECK_NEG = core.template.expression(`%%check%% !== null`);
+ const NULLISH_CHECK_NO_DDA_NEG = core.template.expression(`%%check%% != null`);
+ function transformOptionalChain(path, {
+   pureGetters,
+@@ -126,7 +128,8 @@ function transformOptionalChain(path, {
+       if (!tmpVar || isCall) {
+         tmpVar = scope.generateUidIdentifierBasedOnNode(chain);
+         scope.push({
+-          id: core.types.cloneNode(tmpVar)
++          id: core.types.cloneNode(tmpVar),
++          kind: 'let'
+         });
+       }
+       ref = tmpVar;
+@@ -180,7 +183,7 @@ function transformOptionalChain(path, {
+   const tpl = ifNullishFalse ? noDocumentAll ? NULLISH_CHECK_NO_DDA_NEG : NULLISH_CHECK_NEG : noDocumentAll ? NULLISH_CHECK_NO_DDA : NULLISH_CHECK;
+   const logicalOp = ifNullishFalse ? "&&" : "||";
+   const check = checks.map(tpl).reduce((expr, check) => core.types.logicalExpression(logicalOp, expr, check));
+-  replacementPath.replaceWith(ifNullishBoolean || ifNullishVoid && isEvaluationValueIgnored ? core.types.logicalExpression(logicalOp, check, result) : core.types.conditionalExpression(check, ifNullish, result));
++  replacementPath.replaceWith(ifNullishBoolean || /*ifNullishVoid &&*/ isEvaluationValueIgnored ? core.types.logicalExpression(logicalOp, check, result) : core.types.conditionalExpression(check, ifNullish, result));
+ }
+ function transform(path, assumptions) {
+   const {
+@@ -211,7 +214,8 @@ function transform(path, assumptions) {
+         return core.types.callExpression(core.types.memberExpression(replacement, core.types.identifier("bind")), [core.types.cloneNode(baseRef != null ? baseRef : object)]);
+       };
+     }
+-    transformOptionalChain(path, assumptions, path, willPathCastToBoolean(maybeWrapped) ? core.types.booleanLiteral(false) : scope.buildUndefinedNode(), wrapLast);
++    // transformOptionalChain(path, assumptions, path, willPathCastToBoolean(maybeWrapped) ? core.types.booleanLiteral(false) : scope.buildUndefinedNode(), wrapLast);
++    transformOptionalChain(path, assumptions, path, willPathCastToBoolean(maybeWrapped) ? core.types.booleanLiteral(false) : { type: "NullLiteral" }, wrapLast);
+   }
+ }
+ 

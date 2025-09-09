@@ -1,0 +1,3 @@
+interface RPCD {
+  qweqwe: number
+}

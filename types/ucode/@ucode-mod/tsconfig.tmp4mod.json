@@ -1,0 +1,10 @@
+{
+  "compilerOptions": {
+    "typeRoots": ["../../shared/@types", "../../ucode/@types", "./"],
+    "paths": {
+      "~tsutils": ["../../shared/@types/~tsutils/*"],
+      "tsutils": ["../../ucode/@types/tsutils/*"]
+    },
+    "lib": []
+  }
+}

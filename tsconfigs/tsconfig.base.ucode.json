@@ -1,0 +1,40 @@
+{
+  "extends": ["@tsconfig/node22", "./tsconfig.base.json"],
+  "compilerOptions": {
+    // "composite": true,
+
+    // typechecking inherited
+    "alwaysStrict": true,
+
+    // modules
+    "baseUrl": ".",
+    "isolatedModules": true,
+    "resolvePackageJsonExports": true,
+    "noUncheckedSideEffectImports": true,
+    "allowImportingTsExtensions": true,
+    // Требуется только при компиляции в JS
+    "rewriteRelativeImportExtensions": true,
+
+    // emit
+    // "noEmit": true,
+    // "emitDeclarationOnly": true,
+    "noEmitOnError": false,
+    "target": "es2020",
+    "downlevelIteration": false,
+
+    "paths": {
+      // for auto-import only
+      "~tsutils": ["../types/shared/@types/~tsutils/*"],
+      "tsutils": ["../types/ucode/@types/tsutils/*"]
+    },
+    "typeRoots": [
+      "../types/shared/@types",
+      "../types/ucode/@types",
+      "../node_modules/@ucode-mod",
+      "../types/ucode/@ucode-mod",
+      "../node_modules/@ubus",
+      "../types/shared/@ubus"
+    ],
+    "lib": []
+  }
+}

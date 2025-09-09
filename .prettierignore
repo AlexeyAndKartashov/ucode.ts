@@ -1,0 +1,9 @@
+.vscode
+.idea
+node_modules
+dist
+package-lock.json
+packages/**/usr/share/**/*.js
+packages/**/usr/share/**/*.uc
+packages/**/usr/share/**/*.d.ts
+types/ucode/@ucode-mod/_

@@ -1,0 +1,13 @@
+diff --git a/node_modules/@babel/traverse/lib/scope/index.js b/node_modules/@babel/traverse/lib/scope/index.js
+index 67ace27..8b1f87c 100644
+--- a/node_modules/@babel/traverse/lib/scope/index.js
++++ b/node_modules/@babel/traverse/lib/scope/index.js
+@@ -396,7 +396,7 @@ class Scope {
+   generateUidBasedOnNode(node, defaultName) {
+     const parts = [];
+     gatherNodeParts(node, parts);
+-    let id = parts.join("$");
++    let id = parts.join("__");
+     id = id.replace(/^_/, "") || defaultName || "ref";
+     return this.generateUid(id.slice(0, 20));
+   }

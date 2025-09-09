@@ -1,0 +1,25 @@
+{
+  "extends": ["@tsconfig/node22", "./tsconfig.base.json"],
+  "compilerOptions": {
+    "composite": true,
+
+    // typechecking inherited
+
+    // modules
+    "isolatedModules": true,
+    "allowSyntheticDefaultImports": true,
+    "allowImportingTsExtensions": true,
+    // "moduleDetection": "force",
+
+    // emit
+    "noEmit": true,
+
+    // "baseUrl": ".",
+    "paths": {
+      // for auto-import only
+      "~tsutils": ["../types/shared/@types/~tsutils/*"],
+      "tsutils": ["../types/node/@types/tsutils/*"]
+    },
+    "typeRoots": ["../node_modules/@types", "../types/shared/@types", "../types/node/@types"]
+  }
+}

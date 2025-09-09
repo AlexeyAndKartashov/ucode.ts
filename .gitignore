@@ -1,0 +1,12 @@
+.DS_Store
+.idea
+.vscode
+node_modules
+.wireit
+*.tsbuildinfo
+
+./dist
+types/ucode/@ucode-mod/_
+packages/**/usr/share/**/*.js
+packages/**/usr/share/**/*.uc
+packages/**/usr/share/**/*.d.ts

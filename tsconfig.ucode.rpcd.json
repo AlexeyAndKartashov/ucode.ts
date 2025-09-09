@@ -1,0 +1,11 @@
+{
+  "extends": "./tsconfigs/tsconfig.base.ucode.json",
+  "compilerOptions": {
+    "composite": false,
+    "incremental": true,
+    "declaration": false,
+    "isolatedDeclarations": false
+  },
+  "exclude": [],
+  "include": ["./types/ucode/rpcd", "./packages/**/usr/share/rpcd/ucode/**/*.ts"]
+}

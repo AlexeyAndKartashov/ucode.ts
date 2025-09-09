@@ -1,0 +1,8 @@
+{
+  "name": "@ucode-mode/socket",
+  "dependencies": {
+    "@ucode-mod/core": "*"
+  },
+  "main": "",
+  "types": "index.d.ts"
+}

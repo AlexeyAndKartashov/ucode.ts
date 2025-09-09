@@ -1,0 +1,8 @@
+{
+  "name": "@ucode-mode/uclient",
+  "dependencies": {
+    "@ucode-mod/core": "*"
+  },
+  "main": "",
+  "types": "index.d.ts"
+}
