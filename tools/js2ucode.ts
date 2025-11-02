@@ -4,7 +4,7 @@ import { readFile, writeFile } from 'node:fs/promises'
 import * as babel from '@babel/core'
 import * as prettier from 'prettier'
 import { basename, extname, join, relative, resolve } from 'pathe'
-import type { Maybe } from '~tsutils'
+import type { Maybe } from 'tsutils'
 import yparser from 'yargs-parser'
 import { keys, pick } from 'remeda'
 import getStdin from 'get-stdin'
@@ -205,21 +205,24 @@ async function main() {
   let isFirstLoggedItem = true
   let hasFiles = false
 
+  const { outDir } = opts
+  const outFileExtension = opts.outFileExtension && !opts.outFileExtension.startsWith('.') ? `.${opts.outFileExtension}` : '.uc'
+
   for await (const sourceFile of files) {
     hasFiles = true
     let targetFile: Maybe<string> = null
 
-    if (opts.outDir || opts.outFileExtension) {
+    if (outDir || !useStdin) {
       const sourceDirname = relative(cwd, dirname(sourceFile))
       const sourceExtname = extname(sourceFile)
       const sourceBasename = basename(sourceFile, sourceExtname)
 
-      let { outFileExtension } = opts
-      outFileExtension = outFileExtension && !outFileExtension.startsWith('.') ? `.${outFileExtension}` : '.uc'
-
-      const targetDirname = opts.outDir ? join(opts.outDir, sourceDirname) : sourceDirname
+      const targetDirname = outDir ? join(outDir, sourceDirname) : sourceDirname
       const targetBasename = sourceBasename
-      const targetExtname = outFileExtension ? outFileExtension : sourceExtname
+      // prettier-ignore
+      const targetExtname = outFileExtension
+        ? extname(sourceBasename) !== outFileExtension ? outFileExtension : ''
+        : sourceExtname
 
       targetFile = resolve(join(targetDirname, targetBasename + targetExtname))
     }
@@ -368,11 +371,19 @@ async function main() {
 
 const BABEL_OPTS: babel.TransformOptions = {
   cloneInputAst: false,
+  parserOpts: {
+    allowReturnOutsideFunction: true,
+  },
   assumptions: {
     noNewArrows: true,
+    iterableIsArray: true,
+    objectRestNoSymbols: true,
+    ignoreFunctionLength: true,
+    // ignoreToPrimitiveHint: true,
   },
   plugins: [
     '@babel/plugin-transform-destructuring',
+    '@babel/plugin-transform-parameters',
     '@babel/plugin-transform-strict-mode',
     '@babel/plugin-transform-shorthand-properties',
     // '@babel/plugin-transform-optional-chaining',
@@ -382,14 +393,6 @@ const BABEL_OPTS: babel.TransformOptions = {
     'babel-plugin-transform-remove-undefined',
     '@babel/plugin-transform-literals',
     ['@babel/plugin-transform-for-of', { assumeArray: true }],
-    {
-      visitor: {
-        ThrowStatement(path) {
-          // `throw ...` => `die(...)`
-          path.replaceWith(babel.types.callExpression(babel.types.identifier('die'), [path.node.argument]))
-        },
-      },
-    },
     // '@babel/plugin-transform-template-literals',
     // https://babeljs.io/docs/babel-plugin-transform-block-scoped-functions
     // '@babel/plugin-transform-block-scoped-functions', // ?
@@ -397,6 +400,405 @@ const BABEL_OPTS: babel.TransformOptions = {
     // '@babel/plugin-transform-computed-properties', // ?
     // '@babel/plugin-transform-reserved-words', // ?
     // '@babel/plugin-transform-regexp-modifiers', // ?
+    () => {
+      /**
+       * from:
+       * ```js
+       * import { _new } from 'uclient'
+       * import { _new as newInstance } from 'uclient'
+       * import { create } from 'uclient'
+       * import { create as getInstance } from 'uclient'
+       * import * as client from 'uclient'
+       * import * as struct from 'struct'
+       *
+       * client.create()
+       *
+       * function test() {
+       *   function test2() {
+       *     const client = {
+       *       create() {}
+       *     }
+       *
+       *     client.create(234)
+       *     struct.create()
+       *   }
+       *
+       *   {
+       *     client._new(123)
+       *   }
+       * }
+       * ```
+       *
+       * to:
+       * ```js
+       * import { new as _new } from 'uclient'
+       * import { new as newInstance } from 'uclient'
+       * import { new as create } from 'uclient'
+       * import { new as getInstance } from 'uclient'
+       * import * as client from 'uclient'
+       * import * as struct from 'struct'
+       *
+       * client['new']()
+       *
+       * function test() {
+       *   function test2() {
+       *     const client = {
+       *       create: function () {}
+       *     }
+       *
+       *     client.create(234)
+       *     struct['new']()
+       *   }
+       *   {
+       *     client['new'](123)
+       *   }
+       * }
+       * ```
+       */
+
+      const ImportReplacements: {
+        [moduleName: string]: {
+          [from: string]: string
+        }
+      } = {
+        uclient: {
+          _new: 'new',
+          create: 'new',
+        },
+        struct: {
+          _new: 'new',
+          create: 'new',
+        },
+      }
+
+      type TModuleName = string
+
+      const moduleNameByNamespace: {
+        [namespace: string]: TModuleName
+      } = {}
+
+      return {
+        name: 'transform-ucode-fix-imports-new',
+        visitor: {
+          ImportDeclaration(path) {
+            const moduleName = path.node.source.value
+            const replacements = ImportReplacements[moduleName]
+            if (!replacements) return
+
+            let hasChanges = false
+
+            const specifiers = path.node.specifiers.map((node) => {
+              if (node.type === 'ImportSpecifier' && node.imported.type === 'Identifier') {
+                const newImportedName = replacements[node.imported.name]
+                if (!newImportedName) return node
+
+                hasChanges = true
+
+                return {
+                  ...node,
+                  imported: {
+                    ...node.imported,
+                    name: newImportedName,
+                  },
+                  local: node.local ?? babel.types.identifier(node.imported.name),
+                }
+              } else if (node.type === 'ImportNamespaceSpecifier' && node.local.type == 'Identifier') {
+                moduleNameByNamespace[node.local.name] = moduleName
+              }
+
+              return node
+            })
+
+            if (hasChanges) {
+              path.replaceWith(babel.types.importDeclaration(specifiers, path.node.source))
+              path.scope.crawl()
+            }
+          },
+          ExpressionStatement(path) {
+            if (path.node.expression.type !== 'CallExpression' || path.node.expression.callee.type !== 'MemberExpression') return
+
+            const { callee } = path.node.expression
+
+            if (callee.object.type !== 'Identifier' || callee.property.type !== 'Identifier') return
+
+            const calleeObject = callee.object.name
+            const calleeProperty = callee.property.name
+
+            if (!calleeObject || !calleeProperty || !moduleNameByNamespace[calleeObject]) return
+
+            const moduleName = moduleNameByNamespace[calleeObject]
+            const replaceTo = ImportReplacements[moduleName]?.[calleeProperty]
+
+            if (!replaceTo) return
+
+            const binding = path.scope.getBinding(calleeObject)
+            const program = path.scope.getProgramParent()
+
+            if (binding?.scope !== program) return
+
+            path.replaceWith(
+              babel.types.expressionStatement({
+                ...path.node.expression,
+                callee: {
+                  ...path.node.expression.callee,
+                  property: {
+                    type: 'Identifier',
+                    name: replaceTo,
+                  },
+                },
+              }),
+            )
+            path.scope.crawl()
+          },
+        },
+      } as babel.PluginItem
+    },
+    () => {
+      /**
+       * ```js
+       * // import something from 'something.js';
+       * import something from 'something.uc';
+       *
+       * // import something from 'something.uc.js';
+       * import something from 'something.uc';
+       *
+       * // import something from 'something.ucode.js';
+       * import something from 'something.ucode';
+       * ```
+       */
+
+      const ucodeJsExtRE = /\.uc(ode)?\.js$/
+      const jsExtRE = /\.js$/
+
+      return {
+        name: 'transform-ucode-module-js-fix',
+        visitor: {
+          ImportDeclaration(path) {
+            const sourceValue = path.node.source.value
+
+            if (!sourceValue.endsWith('.js')) return
+
+            path.node.source.value = path.node.source.value.replace(ucodeJsExtRE, '.uc$1').replace(jsExtRE, '.uc')
+          },
+        },
+      } as babel.PluginItem
+    },
+    () => {
+      /**
+       * ```js
+       * // import { open } from 'fs';
+       * // export { open }
+       *
+       * import { open } from 'fs';
+       * const fs_open_ = open;
+       * export { fs_open_ as open };
+       *
+       *
+       * // import { open } from 'fs';
+       * // export default open
+       *
+       * import { open } from 'fs';
+       * const fs_open_ = open;
+       * export default fs_open_;
+       *
+       *
+       * // export { default } from 'moduleName'
+       *
+       * import moduleName_ from "moduleName";
+       * const moduleName__ = moduleName_;
+       * export { moduleName__ as default };
+       *
+       *
+       * // export { default as defaultMethod, methodOne, methodTwo as methodThree } from 'moduleName'
+       *
+       * import moduleName_, { methodOne as moduleName_methodOne_, methodTwo as moduleName_methodTwo_ } from "moduleName";
+       * const moduleName__ = moduleName_,
+       *   moduleName_methodOne__ = moduleName_methodOne_,
+       *   moduleName_methodTwo__ = moduleName_methodTwo_;
+       * export { moduleName__ as defaultMethod, moduleName_methodOne__ as methodOne, moduleName_methodTwo__ as methodThree };
+       *
+       *
+       * // export { defaultMethod as default, methodTwo, methodThree as methodFour } from 'moduleName'
+       *
+       * import { defaultMethod as moduleName_defaultMethod_, methodTwo as moduleName_methodTwo_2, methodThree as moduleName_methodThree_ } from "moduleName";
+       * const moduleName_defaultMethod__ = moduleName_defaultMethod_,
+       *   moduleName_methodTwo__2 = moduleName_methodTwo_2,
+       *   moduleName_methodThree__ = moduleName_methodThree_;
+       * export { moduleName_defaultMethod__ as default, moduleName_methodTwo__2 as methodTwo, moduleName_methodThree__ as methodFour };
+       * ```
+       */
+
+      type TImportSpecifierLocalName = string
+      type TImportSourceValue = string
+      const importedSpecifiers = new Map<TImportSpecifierLocalName, TImportSourceValue>()
+
+      return {
+        name: 'transform-ucode-module-reexports',
+        visitor: {
+          ImportDeclaration(path) {
+            path.node.specifiers.forEach((spec) => {
+              importedSpecifiers.set(spec.local.name, path.node.source.value)
+            })
+          },
+          ExportDefaultDeclaration(path) {
+            // console.log(inspect(path.node))
+
+            if (path.node.declaration.type !== 'Identifier') return
+
+            const { name } = path.node.declaration
+
+            const importSourceName = importedSpecifiers.get(name)
+            if (!importSourceName) return
+
+            const middleVarName = path.scope.generateUidIdentifier(`${importSourceName}_${name}`)
+
+            const defNode = babel.types.variableDeclaration('const', [
+              babel.types.variableDeclarator(middleVarName, babel.types.identifier(name)),
+            ])
+            path.insertBefore(defNode)
+
+            path.node.declaration.name = middleVarName.name
+          },
+          ExportNamedDeclaration(path) {
+            // console.log(inspect(path.node))
+            if (path.node.source) {
+              const newImportSpecifiers: Array<babel.types.ImportSpecifier | babel.types.ImportDefaultSpecifier> = []
+              const exportSourceName = path.node.source.value
+
+              const definitions: Array<[middleVarName: babel.types.Identifier, exportedVarName: babel.types.Identifier]> = []
+
+              path.node.specifiers.forEach((spec) => {
+                switch (spec.type) {
+                  case 'ExportSpecifier': {
+                    const exportLocalName = spec.local.name
+                    const isExportedNameStringLiteral = spec.exported.type === 'StringLiteral'
+                    const isDefaultExport = exportLocalName === 'default'
+
+                    let importedSpecifierName: string
+
+                    if (isDefaultExport) {
+                      const importedDefaultIdentifier = path.scope.generateUidIdentifier(`${exportSourceName}`)
+
+                      importedSpecifierName = importedDefaultIdentifier.name
+                      newImportSpecifiers.push(babel.types.importDefaultSpecifier(importedDefaultIdentifier))
+                    } else {
+                      const importedIdentifier = path.scope.generateUidIdentifier(`${exportSourceName}_${exportLocalName}`)
+
+                      importedSpecifierName = importedIdentifier.name
+                      newImportSpecifiers.push(
+                        babel.types.importSpecifier(
+                          importedIdentifier,
+                          // prettier-ignore
+                          isExportedNameStringLiteral
+                            ? babel.types.stringLiteral(spec.local.name)
+                            : babel.types.identifier(spec.local.name),
+                        ),
+                      )
+                    }
+
+                    const middleVarName = path.scope.generateUidIdentifier(`${importedSpecifierName}`)
+
+                    definitions.push([middleVarName, babel.types.identifier(importedSpecifierName)])
+                    spec.local.name = middleVarName.name
+
+                    break
+                  }
+                }
+              })
+
+              if (newImportSpecifiers) {
+                const programPath = path.findParent((p) => p.isProgram()) as babel.NodePath<babel.types.Program> | null
+                const importDeclaration = babel.types.importDeclaration(newImportSpecifiers, babel.types.stringLiteral(exportSourceName))
+
+                programPath && programPath.unshiftContainer('body', importDeclaration)
+                path.node.source = null
+              }
+
+              if (definitions.length) {
+                const defNode = babel.types.variableDeclaration(
+                  'const',
+                  definitions.map(([middleVarName, exportedVarName]) => babel.types.variableDeclarator(middleVarName, exportedVarName)),
+                )
+                path.insertBefore(defNode)
+              }
+            } else {
+              const definitions: Array<[middleVarName: babel.types.Identifier, exportedVarName: babel.types.Identifier]> = []
+
+              path.node.specifiers.forEach((spec) => {
+                switch (spec.type) {
+                  case 'ExportSpecifier': {
+                    const { name } = spec.local
+
+                    const importSourceName = importedSpecifiers.get(name)
+                    if (!importSourceName) return
+
+                    const middleVarName = path.scope.generateUidIdentifier(`${importSourceName}_${name}`)
+
+                    definitions.push([middleVarName, babel.types.identifier(name)])
+                    spec.local.name = middleVarName.name
+
+                    break
+                  }
+                }
+              })
+
+              if (definitions.length) {
+                const defNode = babel.types.variableDeclaration(
+                  'const',
+                  definitions.map(([middleVarName, exportedVarName]) => babel.types.variableDeclarator(middleVarName, exportedVarName)),
+                )
+                path.insertBefore(defNode)
+              }
+            }
+          },
+        },
+      } as babel.PluginItem
+    },
+    {
+      name: 'transform-ucode-throw-to-die',
+      visitor: {
+        ThrowStatement(path) {
+          // `throw ...` => `die(...)`
+          path.replaceWith(babel.types.callExpression(babel.types.identifier('die'), [path.node.argument]))
+        },
+      },
+    },
+    {
+      name: 'transform-ucode-undefined-to-null',
+      visitor: {
+        Identifier(path) {
+          // `undefined` => `null`
+          if (path.node.name === 'undefined' && !path.scope.getBinding('undefined')) {
+            path.replaceWith(babel.types.nullLiteral())
+          }
+        },
+        UnaryExpression(path) {
+          // `void 0` => `null`
+          if (path.node.operator === 'void' && babel.types.isNumericLiteral(path.node.argument) && path.node.argument.value === 0) {
+            path.replaceWith(babel.types.nullLiteral())
+          }
+        },
+      },
+    },
+    {
+      name: 'transform-ucode-member-expressions-numbers',
+      visitor: {
+        ObjectProperty({ node }) {
+          if (babel.types.isNumericLiteral(node.key)) {
+            node.key = babel.types.stringLiteral(`${node.key.value}`)
+          }
+        },
+      },
+    },
+    // {
+    //   // todo
+    //   name: 'transform-ucode-var-to-let',
+    //   visitor: {
+    //     Var(path) {
+
+    //     },
+    //   },
+    // } as babel.PluginItem,
   ],
 }
 
@@ -434,10 +836,11 @@ async function format(input: string): Promise<string> {
 }
 
 async function processFileContent(content: string): Promise<string> {
-  const transpiled = await transpile(content)
-  const formatted = await format(transpiled)
+  let result: string = content
+  result = await format(result)
+  result = await transpile(result)
 
-  return formatted
+  return result
 }
 
 function getCacheExtraData(): IEntryCacheExtraData {

@@ -1,0 +1,8 @@
+{
+  "name": "@ubus-types/acme-common",
+  "dependencies": {
+    "@ucode-types/ucode-mod-ubus": "*"
+  },
+  "main": "",
+  "types": "index.d.ts"
+}

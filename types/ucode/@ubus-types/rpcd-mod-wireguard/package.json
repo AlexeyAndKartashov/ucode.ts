@@ -1,0 +1,8 @@
+{
+  "name": "@ubus-types/rpcd-mod-wireguard",
+  "dependencies": {
+    "@ucode-types/ucode-mod-ubus": "*"
+  },
+  "main": "",
+  "types": "index.d.ts"
+}

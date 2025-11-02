@@ -1,11 +1,24 @@
 {
   "extends": "./tsconfigs/tsconfig.base.ucode.json",
   "compilerOptions": {
-    "composite": false,
+    "composite": true,
     "incremental": true,
-    "declaration": false,
+    "declaration": true,
     "isolatedDeclarations": false
   },
   "exclude": [],
-  "include": ["./types/ucode/rpcd", "./packages/**/usr/share/rpcd/ucode/**/*.ts"]
+  "include": [
+    // see tsconfig.base.ucode.json
+    "./node_modules/@ucode-globals/ucode/index.d.ts",
+    "./types/ucode/@ucode-globals/ucode/index.d.ts",
+    "./node_modules/@ucode-types/**/index.d.ts",
+    "./types/ucode/@ucode-types/**/index.d.ts",
+    "./node_modules/@ubus-types/**/index.d.ts",
+    "./types/ucode/@ubus-types/**/index.d.ts",
+
+    // rpcd files
+    "./node_modules/@ucode-globals/rpcd/index.d.ts",
+    "./types/ucode/@ucode-globals/rpcd/index.d.ts",
+    "./packages/**/usr/share/rpcd/ucode/**/*.ts"
+  ]
 }

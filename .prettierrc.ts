@@ -1,7 +1,7 @@
-import { parsers as prettierParsers } from 'prettier/plugins/babel'
+// import { parsers as prettierParsers } from 'prettier/plugins/babel'
 import type { Config } from 'prettier'
 import type { ShOptions } from 'sh-syntax'
-import * as babel from '@babel/core'
+// import * as babel from '@babel/core'
 
 const options: Config = {
   semi: false,

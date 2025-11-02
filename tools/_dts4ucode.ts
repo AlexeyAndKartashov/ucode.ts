@@ -2,7 +2,7 @@
 
 import { readFile, writeFile } from 'node:fs/promises'
 import { basename, isAbsolute, join, relative, resolve } from 'pathe'
-import type { Maybe } from '~tsutils'
+import type { Maybe } from 'tsutils'
 import yparser from 'yargs-parser'
 import { keys, pick } from 'remeda'
 import { dirname } from 'node:path'

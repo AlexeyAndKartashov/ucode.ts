@@ -7,8 +7,8 @@ index 62d05a0..c4b4f80 100644
          return left;
        }
 -      return _core.types.callExpression(_core.types.memberExpression(left, _core.types.identifier("concat")), [right]);
-+      return _core.types.callExpression(_core.types.identifier("concat"), [left, right]);
 +      // return _core.types.callExpression(_core.types.memberExpression(left, _core.types.identifier("concat")), [right]);
++      return _core.types.callExpression(_core.types.identifier("concat"), [left, right]);
      });
    }
    return {

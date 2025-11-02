@@ -1,0 +1,9 @@
+{
+  "name": "@ubus-types/blockd",
+  "dependencies": {
+    "ucode-tsutils": "*",
+    "@ucode-types/ucode-mod-ubus": "*"
+  },
+  "main": "",
+  "types": "index.d.ts"
+}

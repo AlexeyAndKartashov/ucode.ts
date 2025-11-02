@@ -1,0 +1,10 @@
+{
+  "name": "@ucode-types/ucode-mod-debug",
+  "dependencies": {
+    "ucode-tsutils": "*",
+    "@ucode-types/ucode": "*",
+    "@ucode-types/ucode-mod-fs": "*"
+  },
+  "main": "",
+  "types": "index.d.ts"
+}

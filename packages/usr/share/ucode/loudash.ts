@@ -1,70 +1,117 @@
-import { isnan } from 'math'
-import type { MaybeArray } from '~tsutils'
-import type { TShape } from 'tsutils'
+import type {
+  AssertNever,
+  GuardedType,
+  KeyofUnion,
+  LiteralUnion,
+  Maybe,
+  MaybeArray,
+  ObjectEntries,
+  ObjectFromEntries,
+  OmitUnion,
+  PickUnion,
+  TStrictEmptyObject,
+  TUnknownObject,
+} from 'ucode-tsutils'
 
 /**
  * ==========
  * Lang utils
  * ==========
  */
+/***/
 
-function isString(arg: unknown): arg is string {
+export function isString(arg: unknown): arg is string {
   return type(arg) === 'string'
 }
 
-function isFunction(arg: unknown): arg is Function {
+export function isBoolean(arg: unknown): arg is boolean {
+  return type(arg) === 'bool'
+}
+
+export function isFunction(arg: unknown): arg is Function {
   return type(arg) === 'function'
 }
 
-function isArray(arg: unknown): arg is unknown[] {
+export function isArray(arg: unknown): arg is unknown[] {
   return type(arg) === 'array'
 }
 
-function isObject(arg: unknown): arg is TShape {
+export function isObject(arg: unknown): arg is object {
   return type(arg) === 'object'
 }
-function isError(arg: unknown): arg is Error {
-  return isObject(arg) && arg['type'] === 'Error' && isString(arg['message'])
+
+export function isPlainObject(arg: unknown): arg is TUnknownObject {
+  return type(arg) === 'object'
 }
 
-function isNumber(arg: unknown): arg is number {
+export function isNumber(arg: unknown): arg is number {
   return type(arg) === 'int' || type(arg) === 'double'
 }
 
-function isInteger(arg: unknown): arg is number {
+export function isInteger(arg: unknown): arg is number {
   return type(arg) === 'int'
 }
 
-function isNaN(arg: number): boolean {
-  return isnan(arg)
-  // return isNumber(arg) && arg !== arg; // `${arg}` === 'NaN';
+export function isNaN(arg: number): boolean {
+  // return isnan(arg)
+  return isNumber(arg) && arg !== arg // `${arg}` === 'NaN';
 }
 
-function isFinite(arg: number): boolean {
-  // Infinity === 1e309
+export function isFinite(arg: number): boolean {
   return isNumber(arg) && arg !== Infinity && arg !== -Infinity
 }
 
-function isNullable(arg: unknown): arg is null | undefined {
+export function isNullable(arg: unknown): arg is null | undefined {
   return type(arg) === null
 }
 
-function isNonNullable<T>(arg?: T | null | undefined): arg is T {
+export function isNonNullable<T>(arg?: T | null | undefined): arg is NonNullable<T> {
   return type(arg) !== null
 }
 
-function parseInt(x: number, base?: number): number {
-  return int(x, base)
+export function parseInt(x: string | number, base?: number | null): number {
+  return int(x, base ?? 10)
 }
 
-function deepClone<T>(arg: T): T {
+type BoolYes = 'y' | 'Yes' | 'On'
+type BoolNo = 'n' | 'No' | 'Off'
+type BoolYesNo = BoolYes | BoolNo | Lowercase<BoolYes | BoolNo> | Uppercase<BoolYes | BoolNo>
+
+export function parseBoolean(arg: Maybe<boolean | number | LiteralUnion<BoolYesNo>>): boolean {
+  if (isString(arg)) {
+    const str = lc(trim(arg))
+    switch (str) {
+      case 'y':
+      case 'yes':
+      case 'on':
+        return true
+      case 'n':
+      case 'no':
+      case 'off':
+        return false
+      default:
+        !!parseInt(str)
+    }
+  }
+
+  return !!arg
+}
+// export function parseBoolean(arg: Maybe<string | number | boolean>): boolean {
+//   if (isString(arg)) {
+//     return !!parseInt(trim(arg))
+//   }
+
+//   return !!arg
+// }
+
+export function deepClone<T>(arg: T): T {
   let clone: any
 
-  if (isObject(arg)) {
+  if (isPlainObject(arg)) {
     clone = {}
-    for (let key in keys(arg)) {
-      clone[key] = deepClone(arg[key])
-    }
+    forEachObject(arg, (key, value) => {
+      clone[key] = deepClone(value)
+    })
   } else if (isArray(arg)) {
     clone = []
     for (let item in arg) {
@@ -74,14 +121,119 @@ function deepClone<T>(arg: T): T {
     clone = arg
   }
 
-  return clone
+  return clone as T
+}
+
+export function isEqual(val1: unknown, val2: unknown): boolean {
+  if (type(val1) != type(val2)) {
+    return false
+  }
+
+  if (isArray(val1) && isArray(val2)) {
+    if (length(val1) != length(val2)) {
+      return false
+    }
+
+    return every(val1, (val, idx) => isEqual(val, val2[idx]))
+    // for (let i = 0; i < length(val1); i++) {
+    //   if (!isEqual(val1[i], val2[i])) {
+    //     return false
+    //   }
+    // }
+    // return true
+  } else if (isPlainObject(val1) && isPlainObject(val2)) {
+    return (
+      every(keys(val1), (key) => isEqual(val1[key], val2[key])) && every(keys(val2), (key) => key in val1 /* isNonNullable(val1[key]) */)
+    )
+
+    // for (let key in val1) {
+    //   if (!isEqual(val1[key], val2[key])) {
+    //     return false
+    //   }
+    // }
+    // for (let key in val2) {
+    //   if (val1[key] == null) {
+    //     return false
+    //   }
+    // }
+    // return true
+  } else {
+    return val1 == val2
+  }
+}
+
+export function identity<T>(arg: T): T {
+  return arg
+}
+
+/**
+ * Creates a export function that returns the result of invoking the provided functions with the this binding of the
+ * created function, where each successive invocation is supplied the return value of the previous.
+ *
+ * @see https://github.com/DefinitelyTyped/DefinitelyTyped/blob/fe9f2bfc7c6569a075c68ed4cb1a1e0a3d900d00/types/lodash/common/util.d.ts#L169C1-L204C86
+ */
+export function flow<A extends any[], R1, R2, R3, R4, R5, R6, R7>(
+  f1: (...args: A) => R1,
+  f2: (a: R1) => R2,
+  f3: (a: R2) => R3,
+  f4: (a: R3) => R4,
+  f5: (a: R4) => R5,
+  f6: (a: R5) => R6,
+  f7: (a: R6) => R7,
+): (...args: A) => R7
+export function flow<A extends any[], R1, R2, R3, R4, R5, R6, R7>(
+  f1: (...args: A) => R1,
+  f2: (a: R1) => R2,
+  f3: (a: R2) => R3,
+  f4: (a: R3) => R4,
+  f5: (a: R4) => R5,
+  f6: (a: R5) => R6,
+  f7: (a: R6) => R7,
+  ...func: Array<(a: any) => any>
+): (...args: A) => any
+export function flow<A extends any[], R1, R2, R3, R4, R5, R6>(
+  f1: (...args: A) => R1,
+  f2: (a: R1) => R2,
+  f3: (a: R2) => R3,
+  f4: (a: R3) => R4,
+  f5: (a: R4) => R5,
+  f6: (a: R5) => R6,
+): (...args: A) => R6
+export function flow<A extends any[], R1, R2, R3, R4, R5>(
+  f1: (...args: A) => R1,
+  f2: (a: R1) => R2,
+  f3: (a: R2) => R3,
+  f4: (a: R3) => R4,
+  f5: (a: R4) => R5,
+): (...args: A) => R5
+export function flow<A extends any[], R1, R2, R3, R4>(
+  f1: (...args: A) => R1,
+  f2: (a: R1) => R2,
+  f3: (a: R2) => R3,
+  f4: (a: R3) => R4,
+): (...args: A) => R4
+export function flow<A extends any[], R1, R2, R3>(f1: (...args: A) => R1, f2: (a: R1) => R2, f3: (a: R2) => R3): (...args: A) => R3
+export function flow<A extends any[], R1, R2>(f1: (...args: A) => R1, f2: (a: R1) => R2): (...args: A) => R2
+export function flow<A extends any[], R1>(f1: (...args: A) => R1): (...args: A) => R1
+export function flow(...funcs: Array<(...args: any[]) => any>): (...args: any[]) => any {
+  return function (...args) {
+    if (length(funcs) < 2) return null
+
+    let result = call(funcs[0]!, null, null, ...args)
+
+    for (let i = 1, len = length(funcs); i < len; i++) {
+      result = call(funcs[i]!, null, null, result)
+    }
+
+    return result
+  }
 }
 
 // /**
 //  * @param {?(string|Object|Array)} arg
 //  * @returns {?Object|Array}
 //  */
-// function parseJSON(arg) {
+// export function parseJSON(arg) {
 //   if (!isString(arg) || isNullable(arg)) {
 //     return arg;
 //   }
@@ -123,7 +275,6 @@ function deepClone<T>(arg: T): T {
 //
 //   return null;
 // }
-
 /**
  * ===========
  * Array utils
@@ -133,22 +284,22 @@ function deepClone<T>(arg: T): T {
 /**
  * Iterate through array
  */
-function forEach<T>(array: T[], iteratee: (item: T, index: number, array: T[]) => void): void {
-  for (let idx = 0; idx < length(array); idx++) {
-    const item = array[idx]
+export function forEach<T>(array: ReadonlyArray<T>, iteratee: (item: T, index: number, array: ReadonlyArray<T>) => void): void {
+  for (let idx = 0, len = length(array); idx < len; idx++) {
+    const item = array[idx]!
 
-    iteratee(item!, idx++, array)
+    iteratee(item, idx, array)
   }
 }
 
 /**
  * Return true if **any** element of array is truthy
  */
-function some<T>(array: T[], iteratee: (item: T, index: number, array: T[]) => boolean): boolean {
-  for (let idx = 0; idx < length(array); idx++) {
-    const item = array[idx]
+export function some<T>(array: ReadonlyArray<T>, iteratee: (item: T, index: number, array: ReadonlyArray<T>) => boolean): boolean {
+  for (let idx = 0, len = length(array); idx < len; idx++) {
+    const item = array[idx]!
 
-    if (iteratee(item!, idx++, array)) {
+    if (iteratee(item, idx, array)) {
       return true
     }
   }
@@ -159,11 +310,20 @@ function some<T>(array: T[], iteratee: (item: T, index: number, array: T[]) => b
 /**
  * Return true if **all** elements of array is truthy
  */
-function every<T>(array: T[], iteratee: (item: T, index: number, array: T[]) => boolean): boolean {
-  for (let idx = 0; idx < length(array); idx++) {
-    const item = array[idx]
+export function every<T, U extends T, Guard extends (value: T, index: number, array: T[]) => value is U>(
+  array: ReadonlyArray<T>,
+  predicate: Guard,
+): array is GuardedType<Guard>[]
+export function every<T>(array: ReadonlyArray<T>, iteratee: (item: T, index: number, array: ReadonlyArray<T>) => boolean): boolean
+export function every<U>(
+  array: ReadonlyArray<unknown>,
+  predicate: (value: unknown, index: number, array: ReadonlyArray<unknown>) => value is U,
+): array is U[]
+export function every<T>(array: ReadonlyArray<T>, iteratee: (item: T, index: number, array: ReadonlyArray<T>) => boolean): boolean {
+  for (let idx = 0, len = length(array); idx < len; idx++) {
+    const item = array[idx]!
 
-    if (!iteratee(item!, idx++, array)) {
+    if (!iteratee(item, idx, array)) {
       return false
     }
   }
@@ -174,15 +334,22 @@ function every<T>(array: T[], iteratee: (item: T, index: number, array: T[]) => 
 /**
  * Check exists item in array or substring in string
  */
-function includes<T>(arg: T[], item: T): boolean
-function includes(arg: string, item: string): boolean
-function includes<T>(arg: T[] | string, item: T | string): boolean {
-  return index(arg, item) >= 0
+export function includes(arg: string, item: string): boolean
+export function includes<T>(arg: ReadonlyArray<T>, item: T): boolean
+export function includes<T>(arg: ReadonlyArray<T> | string, item: T | string): boolean {
+  if (isString(arg) && isString(item)) {
+    return index(arg, item) >= 0
+  }
+  if (isArray(arg)) {
+    return index(arg, item) >= 0
+  }
+
+  return false
 }
 
-function concat(...args: Array<string | number>): string
-function concat<T>(...args: Array<MaybeArray<T>>): T[]
-function concat<T>(...args: Array<MaybeArray<T> | string | number>): T[] | string {
+export function concat(...args: ReadonlyArray<string | number>): string
+export function concat<T>(...args: ReadonlyArray<MaybeArray<T>>): T[]
+export function concat<T>(...args: ReadonlyArray<MaybeArray<T> | string | number>): T[] | string {
   if (some(args, (arg) => isArray(arg))) {
     let result: T[] = []
 
@@ -193,17 +360,17 @@ function concat<T>(...args: Array<MaybeArray<T> | string | number>): T[] | strin
     return result
   }
 
-  return reduce(args, (result, arg) => result + arg, '')
+  return reduce(args, (result, arg) => `${result}${arg}`, '')
 }
 
-function flatten<T>(array: Array<MaybeArray<T>>, depth: number = 1): T[] {
+export function flatten<T>(array: ReadonlyArray<MaybeArray<T>>, depth?: number): T[] {
+  depth ??= 1
+
   const result: T[] = []
 
   forEach(array, (item) => {
     if (isArray(item) && depth > 0) {
-      const flattened = flatten(item, depth - 1)
-
-      forEach(flattened, (itemFlattened) => push(result, itemFlattened))
+      push(result, ...flatten(item, depth - 1))
     } else {
       push(result, item)
     }
@@ -212,25 +379,29 @@ function flatten<T>(array: Array<MaybeArray<T>>, depth: number = 1): T[] {
   return result
 }
 
-function intersect<T>(...arrays: T[][]): T[] {
+export function flattenDeep<T>(array: ReadonlyArray<MaybeArray<T>>): T[] {
+  return flatten(array, Infinity)
+}
+
+export function intersect<T>(...arrays: T[][]): T[] {
   if (!length(arrays)) return []
 
   let result = arrays[0] ?? []
 
-  for (let i = 1; i < length(arrays); i++) {
+  for (let i = 1, len = length(arrays); i < len; i++) {
     result = filter(result, (item) => includes(arrays[i] ?? [], item))
   }
 
   return uniq(result)
 }
 
-function difference<T>(array: T[], ...others: T[][]): T[] {
+export function difference<T>(array: T[], ...others: T[][]): T[] {
   return filter(array, (item) => {
     return !some(others, (other) => includes(other, item))
   })
 }
 
-function without<T>(array: T[], ...items: T[]): T[] {
+export function without<T>(array: T[], ...items: T[]): T[] {
   return filter(array, (item) => !includes(items, item))
 }
 
@@ -241,12 +412,12 @@ function without<T>(array: T[], ...items: T[]): T[] {
  * chunk(nums, 3); // [[1, 2, 3], [4, 5, 6], [7, 8]]
  * ```
  */
-function chunk<T>(array: T[], size: number): T[][] {
+export function chunk<T>(array: T[], size: number): T[][] {
   const result: T[][] = []
 
   if (size <= 0) return result
 
-  for (let i = 0; i < length(array); i += size) {
+  for (let i = 0, len = length(array); i < len; i += size) {
     push(result, slice(array, i, i + size))
   }
 
@@ -255,9 +426,9 @@ function chunk<T>(array: T[], size: number): T[][] {
 
 type MemoListIterator<T, TResult, TList> = (prev: TResult, curr: T, index: number, array: TList) => TResult
 
-function reduce<T>(array: T[], iteratee: MemoListIterator<T, T, T[]>, accumulator?: null | undefined): T | undefined
-function reduce<T, TResult>(array: T[], iteratee: MemoListIterator<T, TResult, T[]>, accumulator: TResult): TResult
-function reduce<T, TResult>(
+export function reduce<T>(array: T[], iteratee: MemoListIterator<T, T, T[]>, accumulator?: null | undefined): T | undefined
+export function reduce<T, TResult>(array: T[], iteratee: MemoListIterator<T, TResult, T[]>, accumulator: TResult): TResult
+export function reduce<T, TResult>(
   array: T[],
   iteratee: MemoListIterator<T, T | TResult, T[]>,
   accumulator?: TResult | null | undefined,
@@ -265,7 +436,7 @@ function reduce<T, TResult>(
   let idx = 0
   let acc = isNullable(accumulator) ? (idx++, array[0]) : accumulator
 
-  for (; idx < length(array); idx++) {
+  for (let len = length(array); idx < len; idx++) {
     const item = array[idx]!
 
     acc = iteratee(acc!, item, idx, array)
@@ -274,86 +445,10 @@ function reduce<T, TResult>(
   return acc
 }
 
-/**
- * ============
- * Object utils
- * ============
- */
-/***/
-
-function forEachObject<T extends TShape>(object: T, iteratee: (key: keyof T, value: T[keyof T], object: T) => void): void {
-  forEach(keys(object), (key: keyof T) => {
-    iteratee(key, object[key], object)
-  })
-}
-
-function filterObject<T extends TShape>(object: T, iteratee: (key: keyof T, value: T[keyof T], object: T) => boolean): T {
-  const filtered: TShape = {}
-
-  forEachObject(object, (key, value) => {
-    if (iteratee(key, value, object)) {
-      filtered[key] = value
-    }
-  })
-
-  return filtered as T
-}
-
-function mapObject<T extends TShape, U>(object: T, iteratee: (key: keyof T, value: T[keyof T], object: T) => U): TShape<U> {
-  const result: TShape<U> = {}
-
-  forEachObject(object, (key) => {
-    result[key] = iteratee(key, object[key], object)
-  })
-
-  return result
-}
-
-function entries<T extends TShape, K extends keyof T>(object: T): Array<[K, T[K]]> {
-  const result: Array<[K, T[K]]> = []
-
-  forEachObject(object, (key, value) => {
-    push(result, [key, value])
-  })
-
-  return result
-}
-
-function fromEntries<K extends PropertyKey, V>(entries: Array<[K, V]>): Record<K, V> {
-  const result = {} as Record<K, V>
-
-  forEach(entries, (entry) => {
-    result[entry[0]] = entry[1]
-  })
-
-  return result
-}
-
-function pick<T extends TShape, K extends keyof T>(object: T, ...keys: K[]): Pick<T, K> {
-  const result = {} as Pick<T, K>
-
-  forEach(keys, (key) => {
-    if (exists(object, key)) {
-      result[key] = object[key]
-    }
-  })
-
-  return result
-}
-
-function omit<T extends TShape, K extends keyof T>(object: T, ...omitKeys: K[]): Omit<T, K> {
-  const result: TShape = {}
-
-  forEachObject(object, (key) => {
-    if (!includes(omitKeys, key)) {
-      result[key] = object[key]
-    }
-  })
-
-  return result as Omit<T, K>
-}
-
-function groupBy<T extends TShape<unknown>>(array: T[], iteratee: (item: T, idx: number, array: T[]) => keyof T): Record<keyof T, T[]> {
+export function groupBy<T extends TUnknownObject>(
+  array: T[],
+  iteratee: (item: T, idx: number, array: T[]) => keyof T,
+): Record<keyof T, T[]> {
   const result = {} as Record<keyof T, T[]>
 
   forEach(array, (item, idx, arr) => {
@@ -369,84 +464,184 @@ function groupBy<T extends TShape<unknown>>(array: T[], iteratee: (item: T, idx:
   return result
 }
 
+export function toArray<T>(arg: MaybeArray<T>): T[] {
+  return flatten([arg])
+}
+
 /**
- * @example
- * ```
- * defaults({ 'a': 1 }, { 'b': 2 }, { 'a': 3 });
- * // => { 'a': 1, 'b': 2 }
- * ```
- * @todo return type
+ * ============
+ * Object utils
+ * ============
  */
-function defaults<T extends TShape, U extends TShape>(target: T, ...sources: U[]): T & Omit<U, keyof T>
-function defaults<T extends TShape>(target: T): T
-function defaults<T extends TShape, U extends TShape>(target: T, ...sources: U[]): (T & Omit<U, keyof T>) | T {
+/***/
+
+export function forEachObject<T extends TUnknownObject>(object: T, iteratee: (key: keyof T, value: T[keyof T], object: T) => void): void {
+  forEach(keys(object), (key) => {
+    iteratee(key, object[key], object)
+  })
+}
+
+export function filterObject<T extends TUnknownObject>(object: T, iteratee: (key: keyof T, value: T[keyof T], object: T) => boolean): T {
+  const filtered = {} as T
+
+  forEachObject(object, (key, value) => {
+    if (iteratee(key, value, object)) {
+      filtered[key] = value
+    }
+  })
+
+  return filtered
+}
+
+export function mapObject<T extends TUnknownObject, M>(
+  object: T,
+  iteratee: (key: keyof T, value: T[keyof T], object: T) => M,
+): Record<keyof T, M> {
+  const result = {} as Record<keyof T, M>
+
+  forEachObject(object, (key) => {
+    result[key] = iteratee(key, object[key], object)
+  })
+
+  return result
+}
+
+export function entries<T extends TUnknownObject>(object: T): ObjectEntries<T> {
+  const result = [] as unknown as ObjectEntries<T>
+
+  forEachObject(object, (key, value) => {
+    push(result, [key, value])
+  })
+
+  return result
+}
+
+export function fromEntries<T extends TUnknownObject, Entries extends ObjectEntries<T>>(entries: Entries): ObjectFromEntries<Entries> {
+  const result = {} as ObjectFromEntries<Entries>
+
+  forEach(entries, (entry) => {
+    // @ts-expect-error
+    result[entry[0]] = entry[1]
+  })
+
+  return result
+}
+
+export function pick<T extends TUnknownObject, K extends KeyofUnion<T>>(object: T, keys: K[]): PickUnion<T, K> {
+  const result = {} as PickUnion<T, K>
+
+  forEach(keys, (key) => {
+    if (key in object) {
+      // @ts-expect-error
+      result[key] = object[key]
+    }
+  })
+
+  return result
+}
+
+export function omit<T extends TUnknownObject, K extends KeyofUnion<T>>(object: T, omitKeys: K[]): OmitUnion<T, K> {
+  const result = {} as OmitUnion<T, K>
+
+  forEachObject(object, (key) => {
+    if (!includes(omitKeys, key)) {
+      // @ts-expect-error
+      result[key] = object[key]
+    }
+  })
+
+  return result
+}
+
+// /**
+//  * @example
+//  * ```
+//  * defaults({ 'a': 1 }, { 'b': 2 }, { 'a': '3' });
+//  * // => { 'a': 1, 'b': 2 }
+//  * ```
+//  * @todo wrong return type
+//  */
+// export function defaults<T extends object, U extends object>(target: T, ...sources: U[]): T & OmitUnion<U, keyof T>
+// export function defaults<T extends object>(target: T): T
+// export function defaults<T extends object, U extends object>(target: T, ...sources: U[]): (T & Omit<U, keyof T>) | T {
+//   forEach(sources, (source) => {
+//     if (!isPlainObject(source)) {
+//       return
+//     }
+
+//     forEachObject(source, (key, value) => {
+//       if (!(key in target)) {
+//         // @ts-expect-error
+//         target[key] = value
+//       }
+//     })
+//   })
+
+//   return target
+// }
+
+// /**
+//  * @example
+//  * ```
+//  * defaultsDeep({a: {b: 2}}, {a: {b: 1, c: 3}});
+//  * // => {a: {b: 2, c: 3}}
+//  * ```
+//  * @todo wrong return type
+//  */
+// export function defaultsDeep<T extends object, U extends object>(target: T, ...sources: U[]): T & U
+// export function defaultsDeep<T extends object>(target: T): T
+// export function defaultsDeep<T extends object, U extends object>(target: T, ...sources: U[]): (T & U) | T {
+//   if (!length(sources)) {
+//     return target
+//   }
+
+//   forEach(sources, (source) => {
+//     if (!isPlainObject(source)) {
+//       return
+//     }
+
+//     forEachObject(source, (key, value) => {
+//       if (
+//         isPlainObject(value) &&
+//         // @ts-expect-error
+//         isPlainObject(target[key])
+//       ) {
+//         defaultsDeep(target[key], value)
+//       } else if (!(key in target)) {
+//         // @ts-expect-error
+//         target[key] = value
+//       }
+//     })
+//   })
+
+//   return target
+// }
+
+/**
+ * @todo wrong return types
+ */
+export function merge<T extends TUnknownObject, U extends TUnknownObject>(target: T, ...sources: U[]): T & U
+export function merge<T extends TUnknownObject>(target: T): T
+export function merge<T extends TUnknownObject, U extends TUnknownObject>(target: T, ...sources: U[]): (T & U) | T {
   if (!length(sources)) {
     return target
   }
 
-  for (let source in sources) {
-    if (!isObject(source)) {
-      continue
+  forEach(sources, (source) => {
+    if (!isPlainObject(source)) {
+      return
     }
 
-    for (let key in keys(source)) {
-      if (isNullable(target[key])) {
-        target[key] = source[key]
-      }
-    }
-  }
+    forEachObject(source, (key, value) => {
+      // prettier-ignore
+      const targetValue = isPlainObject(value) && isPlainObject(target[key])
+        ? merge({ ...target[key] }, value)
+        : value
 
-  return target
-}
-
-const qwe = defaults({ asd: 123 }, {})
-
-/**
- * @example
- * ```
- * defaultsDeep({a: {b: 2}}, {a: {b: 1, c: 3}});
- * // => {a: {b: 2, c: 3}}
- * ```
- * @todo return type
- */
-function defaultsDeep<T extends TShape, U extends TShape>(target: T, ...sources: U[]): T & U
-function defaultsDeep<T extends TShape>(target: T): T
-function defaultsDeep<T extends TShape, U extends TShape>(target: T, ...sources: U[]): (T & U) | T {
-  if (!length(sources)) return target
-
-  for (let source in sources) {
-    if (!isObject(source)) {
-      continue
-    }
-
-    for (let key in keys(source)) {
-      if (isObject(source[key]) && isObject(target[key])) {
-        defaultsDeep(target[key], source[key])
-      } else if (isNullable(target[key])) {
-        target[key] = source[key]
-      }
-    }
-  }
-
-  return target
-}
-
-function merge<T extends TShape, U extends TShape>(target: T, ...sources: U[]): T & U
-function merge<T extends TShape>(target: T): T
-function merge<T extends TShape, U extends TShape>(target: T, ...sources: U[]): (T & U) | T {
-  if (!length(sources)) return target
-
-  for (let source in sources) {
-    if (!isObject(source)) continue
-
-    for (let key in keys(source)) {
-      if (isObject(source[key]) && isObject(target[key])) {
-        target[key] = merge({ ...target[key] }, source[key])
-      } else {
-        target[key] = source[key]
-      }
-    }
-  }
+      // @ts-expect-error
+      target[key] = targetValue
+    })
+  })
 
   return target
 }
@@ -458,18 +653,47 @@ function merge<T extends TShape, U extends TShape>(target: T, ...sources: U[]): 
  */
 /***/
 
-function startsWith(string: string, searchString: string): boolean {
-  // if (!isString(string) || !isString(string)) {
-  //   return null;
-  // }
+export function toString(arg: any): string {
+  return `${arg}`
+}
+
+export function startsWith(string: string, searchString: string): boolean {
   return index(string, searchString) === 0
 }
 
-function endsWith(string: string, searchString: string): boolean {
-  // if (!isString(string) || !isString(string)) {
-  //   return null;
-  // }
+export function endsWith(string: string, searchString: string): boolean {
   return rindex(string, searchString) + length(searchString) === length(string)
+}
+
+export function repeat(str: string, count: number): string {
+  assert(count > 0, '`count` should be > 0')
+
+  let res = ''
+  while (count--) {
+    res += str
+  }
+  return res
+}
+
+export function indent(str: string, spaces: number): string {
+  assert(spaces >= 0, '`spaces` should be >= 0')
+
+  if (!spaces) {
+    return str
+  }
+
+  const lines = split(str, '\n')
+
+  return join(
+    '\n',
+    map(lines, (line) => `${repeat(' ', spaces)}${line}`),
+  )
+
+  // return flow(
+  //   () => split(str, '\n'),
+  //   (_) => map(_, (line) => `${repeat(' ', spaces)}${line}`),
+  //   (_) => join('\n', _),
+  // )()
 }
 
 /**
@@ -479,211 +703,55 @@ function endsWith(string: string, searchString: string): boolean {
  */
 /***/
 
+type TEmptyValue = null | undefined | ''
+
 /**
  * `true` if:
  * - `null`
  * - trimmed string is empty
- * - array is empty or every item is empty (recursively)
- * - object is empty or every value is empty (recursively)
+ * //- array is empty or every item is empty (recursively)
+ * //- object is empty or every value is empty (recursively)
  */
-function isEmpty(arg: unknown): boolean {
+export function isEmpty(arg: unknown): arg is TEmptyValue /*| [] | TEmptyValue[] | Record<PropertyKey, TEmptyValue> */ {
   if (isNullable(arg)) return true
 
   if (isString(arg)) {
     return !length(trim(arg))
   }
 
-  if (isArray(arg)) {
-    return !length(filter(arg, isEmpty))
-  }
+  // if (isArray(arg)) {
+  //   return !length(filter(arg, isEmpty))
+  // }
 
-  if (isObject(arg)) {
-    return !length(filterObject(arg, (_key, value) => isEmpty(value)))
-  }
+  // if (isObject(arg)) {
+  //   return !length(filterObject(arg, (_, value) => isEmpty(value)))
+  // }
 
   return false
 }
 
-/**
- * ==============
- * Function utils
- * ==============
- */
-/***/
+export function isNonEmpty<T>(arg?: T | null | undefined): arg is NonNullable<T> {
+  return !isEmpty(arg)
+}
+
+export function guardNever<T, U extends TStrictEmptyObject | AssertNever<T>[]>(arg: never | U): U {
+  return arg
+}
 
 /**
- * Creates a function that returns the result of invoking the provided functions with the this binding of the
- * created function, where each successive invocation is supplied the return value of the previous.
+ * Checks if `n` is between start and up to, but not including, end.
+ * If end is not specified, it's set to start with start then set to `0`.
+ * If start is greater than end the params are swapped to support negative ranges.
  *
- * @see https://github.com/DefinitelyTyped/DefinitelyTyped/blob/fe9f2bfc7c6569a075c68ed4cb1a1e0a3d900d00/types/lodash/common/util.d.ts#L169C1-L204C86
+ * @returns {boolean} `true` if `num` is within `min` (inclusive) and max (exclusive)
  */
-function flow<A extends any[], R1, R2, R3, R4, R5, R6, R7>(
-  f1: (...args: A) => R1,
-  f2: (a: R1) => R2,
-  f3: (a: R2) => R3,
-  f4: (a: R3) => R4,
-  f5: (a: R4) => R5,
-  f6: (a: R5) => R6,
-  f7: (a: R6) => R7,
-): (...args: A) => R7
-function flow<A extends any[], R1, R2, R3, R4, R5, R6, R7>(
-  f1: (...args: A) => R1,
-  f2: (a: R1) => R2,
-  f3: (a: R2) => R3,
-  f4: (a: R3) => R4,
-  f5: (a: R4) => R5,
-  f6: (a: R5) => R6,
-  f7: (a: R6) => R7,
-  ...func: Array<MaybeArray<(a: any) => any>>
-): (...args: A) => any
-function flow<A extends any[], R1, R2, R3, R4, R5, R6>(
-  f1: (...args: A) => R1,
-  f2: (a: R1) => R2,
-  f3: (a: R2) => R3,
-  f4: (a: R3) => R4,
-  f5: (a: R4) => R5,
-  f6: (a: R5) => R6,
-): (...args: A) => R6
-function flow<A extends any[], R1, R2, R3, R4, R5>(
-  f1: (...args: A) => R1,
-  f2: (a: R1) => R2,
-  f3: (a: R2) => R3,
-  f4: (a: R3) => R4,
-  f5: (a: R4) => R5,
-): (...args: A) => R5
-function flow<A extends any[], R1, R2, R3, R4>(
-  f1: (...args: A) => R1,
-  f2: (a: R1) => R2,
-  f3: (a: R2) => R3,
-  f4: (a: R3) => R4,
-): (...args: A) => R4
-function flow<A extends any[], R1, R2, R3>(f1: (...args: A) => R1, f2: (a: R1) => R2, f3: (a: R2) => R3): (...args: A) => R3
-function flow<A extends any[], R1, R2>(f1: (...args: A) => R1, f2: (a: R1) => R2): (...args: A) => R2
-function flow(...funcs: Array<MaybeArray<(...args: any[]) => any>>): (...args: any[]) => any {
-  return function (...args) {
-    if (length(funcs) === 0) return null
-
-    // @ts-expect-error
-    let result = call(funcs[0], null, ...args)
-
-    for (let i = 1; i < length(funcs); i++) {
-      // @ts-expect-error
-      result = call(funcs[i], null, null, result)
-    }
-
-    return result
+export function inRange(num: number, min: number, max?: number): boolean {
+  if (isNullable(max)) {
+    max = min
+    min = 0
+  } else if (min > max) {
+    ;[min, max] = [max, min]
   }
-}
 
-/**
- * @description Placeholder variable
- */
-type __ = object & {
-  __brand?: 'placeholder'
-}
-
-const _: __ = {}
-
-/**
- * @see https://github.com/DefinitelyTyped/DefinitelyTyped/blob/fe9f2bfc7c6569a075c68ed4cb1a1e0a3d900d00/types/lodash/common/function.d.ts#L649C1-L670C25
- */
-// type Function0<R> = () => R
-type Function1<T1, R> = (t1: T1) => R
-type Function2<T1, T2, R> = (t1: T1, t2: T2) => R
-type Function3<T1, T2, T3, R> = (t1: T1, t2: T2, t3: T3) => R
-type Function4<T1, T2, T3, T4, R> = (t1: T1, t2: T2, t3: T3, t4: T4) => R
-function partial<T1, T2, R>(func: Function2<T1, T2, R>, plc1: __, arg2: T2): Function1<T1, R>
-function partial<T1, T2, R>(func: Function2<T1, T2, R>, arg1: T1, plc2: __): Function1<T1, R>
-function partial<T1, T2, T3, R>(func: Function3<T1, T2, T3, R>, plc1: __, arg2: T2): Function2<T1, T3, R>
-function partial<T1, T2, T3, R>(func: Function3<T1, T2, T3, R>, plc1: __, plc2: __, arg3: T3): Function2<T1, T2, R>
-function partial<T1, T2, T3, R>(func: Function3<T1, T2, T3, R>, arg1: T1, plc2: __, arg3: T3): Function1<T2, R>
-function partial<T1, T2, T3, R>(func: Function3<T1, T2, T3, R>, plc1: __, arg2: T2, arg3: T3): Function1<T1, R>
-function partial<T1, T2, T3, T4, R>(func: Function4<T1, T2, T3, T4, R>, plc1: __, arg2: T2): Function3<T1, T3, T4, R>
-function partial<T1, T2, T3, T4, R>(func: Function4<T1, T2, T3, T4, R>, plc1: __, plc2: __, arg3: T3): Function3<T1, T2, T4, R>
-function partial<T1, T2, T3, T4, R>(func: Function4<T1, T2, T3, T4, R>, arg1: T1, plc2: __, arg3: T3): Function2<T2, T4, R>
-function partial<T1, T2, T3, T4, R>(func: Function4<T1, T2, T3, T4, R>, plc1: __, arg2: T2, arg3: T3): Function2<T1, T4, R>
-function partial<T1, T2, T3, T4, R>(func: Function4<T1, T2, T3, T4, R>, plc1: __, plc2: __, plc3: __, arg4: T4): Function3<T1, T2, T3, R>
-function partial<T1, T2, T3, T4, R>(func: Function4<T1, T2, T3, T4, R>, arg1: T1, plc2: __, plc3: __, arg4: T4): Function2<T2, T3, R>
-function partial<T1, T2, T3, T4, R>(func: Function4<T1, T2, T3, T4, R>, plc1: __, arg2: T2, plc3: __, arg4: T4): Function2<T1, T3, R>
-function partial<T1, T2, T3, T4, R>(func: Function4<T1, T2, T3, T4, R>, arg1: T1, arg2: T2, plc3: __, arg4: T4): Function1<T3, R>
-function partial<T1, T2, T3, T4, R>(func: Function4<T1, T2, T3, T4, R>, plc1: __, plc2: __, arg3: T3, arg4: T4): Function2<T1, T2, R>
-function partial<T1, T2, T3, T4, R>(func: Function4<T1, T2, T3, T4, R>, arg1: T1, plc2: __, arg3: T3, arg4: T4): Function1<T2, R>
-function partial<T1, T2, T3, T4, R>(func: Function4<T1, T2, T3, T4, R>, plc1: __, arg2: T2, arg3: T3, arg4: T4): Function1<T1, R>
-function partial<TS extends any[], R>(func: (...ts: TS) => R): (...ts: TS) => R
-function partial<TS extends any[], T1, R>(func: (t1: T1, ...ts: TS) => R, arg1: T1): (...ts: TS) => R
-function partial<TS extends any[], T1, T2, R>(func: (t1: T1, t2: T2, ...ts: TS) => R, t1: T1, t2: T2): (...ts: TS) => R
-function partial<TS extends any[], T1, T2, T3, R>(func: (t1: T1, t2: T2, t3: T3, ...ts: TS) => R, t1: T1, t2: T2, t3: T3): (...ts: TS) => R
-function partial<TS extends any[], T1, T2, T3, T4, R>(
-  func: (t1: T1, t2: T2, t3: T3, t4: T4, ...ts: TS) => R,
-  t1: T1,
-  t2: T2,
-  t3: T3,
-  t4: T4,
-): (...ts: TS) => R
-function partial(func: Function, ...args: any[]) {
-  return function (...invokeArgs: any[]) {
-    let invokeArgIndex = 0
-    const finalArgs: any[] = []
-
-    for (let i = 0; i < length(args); i++) {
-      const arg = args[i]
-      if (arg === _) {
-        push(finalArgs, invokeArgIndex < length(invokeArgs) ? invokeArgs[invokeArgIndex++] : null)
-      } else {
-        push(finalArgs, arg)
-      }
-    }
-
-    // while (invokeArgIndex < length(invokeArgs)) {
-    //   push(finalArgs, invokeArgs[invokeArgIndex++]);
-    // }
-
-    // @ts-expect-error
-    return call(func, null, null, ...finalArgs)
-  }
-}
-
-export {
-  isString,
-  isFunction,
-  isArray,
-  isObject,
-  isNullable,
-  isNonNullable,
-  isError,
-  isNumber,
-  isInteger,
-  isNaN,
-  isFinite,
-  parseInt,
-  deepClone,
-  // parseJSON,
-  includes,
-  concat,
-  flatten,
-  intersect,
-  difference,
-  without,
-  chunk,
-  forEach,
-  some,
-  every,
-  reduce,
-  forEachObject,
-  filterObject,
-  mapObject,
-  entries,
-  fromEntries,
-  pick,
-  omit,
-  groupBy,
-  defaults,
-  defaultsDeep,
-  merge,
-  startsWith,
-  endsWith,
-  isEmpty,
-  flow,
-  _,
-  partial,
+  return num >= min && num < max
 }

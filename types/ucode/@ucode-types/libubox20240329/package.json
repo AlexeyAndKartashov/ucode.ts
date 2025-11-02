@@ -1,0 +1,8 @@
+{
+  "name": "@ucode-types/libubox20240329",
+  "main": "",
+  "types": "index.d.ts",
+  "dependencies": {
+    "ucode-tsutils": "*"
+  }
+}

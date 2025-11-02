@@ -1,8 +1,0 @@
-{
-  "name": "@ucode-mode/log",
-  "dependencies": {
-    "@ucode-mod/core": "*"
-  },
-  "main": "",
-  "types": "index.d.ts"
-}

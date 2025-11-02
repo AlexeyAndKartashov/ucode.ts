@@ -1,0 +1,6 @@
+{
+  "name": "@ucode-types/ucode-mod-bpf",
+  "dependencies": {
+    "@ucode-types/ucode": "*"
+  }
+}

@@ -8,9 +8,9 @@ import fileEntryCache, {
 import fs from 'node:fs'
 import packageJson from '../../package.json' with { type: 'json' }
 import { createHash } from './createHash.ts'
-import type { Maybe, TShape } from '~tsutils'
+import type { Maybe, TUnknownObject } from 'tsutils'
 
-export type IEntryCacheExtraData = TShape
+export type IEntryCacheExtraData = TUnknownObject
 
 export class FilesCache {
   #useChecksum: boolean

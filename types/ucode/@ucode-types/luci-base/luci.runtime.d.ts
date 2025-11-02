@@ -1,0 +1,94 @@
+/**
+ * https://git.openwrt.org/?p=project/luci.git;a=blob;f=modules/luci-base/ucode/runtime.uc;h=09e53b885a0f72483b0ceb330069a6022bce2f35;hb=HEAD
+ */
+
+declare module 'luci.runtime' {
+  import type { TUnknownObject, MaybeArray, Json, FixOptionals, Maybe } from 'ucode-tsutils'
+  import type { TLuciHttp } from 'luci.http'
+  import type { translate, ntranslate } from 'luci.core'
+  import type { IUbusConnection } from 'ubus'
+  import type { IUciCursor } from 'uci'
+  import type { ISessionAclDump } from '@ubus-types/rpcd'
+  import { striptags, entityencode } from 'html'
+
+  type TLuaModule = unknown
+
+  type TLuciMenu = Json // todo
+  type TLuciAcl = Json // todo
+
+  interface ILuciRuntimeEnv {
+    http: TLuciHttp
+    ubus: IUbusConnection
+    uci: IUciCursor
+    ctx: TUnknownObject
+    version: {
+      luciname: string
+      luciversion: string
+      distname?: string
+      distversion?: string
+      disturl?: string
+      distrevision?: string
+    }
+    config: {
+      main: Record<string, MaybeArray<string>>
+      apply: Record<string, MaybeArray<string>>
+    }
+
+    dispatcher: {
+      rollback_pending():
+        | false
+        | {
+            remaining: number
+            session: string
+            token: number
+          }
+      is_authenticated(): Maybe<{
+        sid: string
+        data: TUnknownObject
+        acls: ISessionAclDump
+      }>
+      load_luabridge(optional?: Maybe<boolean>): TLuaModule
+      lookup(...segments: string[]): Maybe<{
+        node: TLuciMenu
+        url: string
+      }>
+      menu_json(acl?: Maybe<TLuciAcl>): TLuciMenu
+      build_url(...path: string[]): string
+      randomid(num_bytes: number): string
+      error404(msg?: Maybe<string>): false
+      error500(msg: string, ex: Error): never
+      lang: string
+    }
+
+    striptags: typeof striptags
+    entityencode: typeof entityencode
+    _(...args: Parameters<typeof translate>): string
+    N_(...args: Parameters<typeof ntranslate>): string
+  }
+
+  interface ILuciRuntime {
+    env: ILuciRuntimeEnv & {
+      media: string
+      media_error?: string
+      theme: string
+      resource: string
+      pkgs_update_time: number
+      include: ILuciRuntime['render_any']
+    }
+    // todo
+    [k: string]: unknown
+    // init_lua
+    // is_ucode_template
+    // is_lua_template
+    // render_ucode
+    // render_lua
+    // trycompile
+    render_any(path: string, scope: TUnknownObject): void
+    // render
+    // call
+  }
+
+  const runtime: (env: FixOptionals<ILuciRuntimeEnv>) => ILuciRuntime
+
+  export default runtime
+}

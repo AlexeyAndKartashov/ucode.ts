@@ -1,0 +1,15 @@
+{
+  "name": "@ucode-types/luci-base",
+  "dependencies": {
+    "ucode-tsutils": "*",
+    "@ucode-types/ucode": "*",
+    "@ucode-types/liblucihttp-ucode": "*",
+    "@ucode-types/ucode-mod-fs": "*",
+    "@ucode-types/ucode-mod-ubus": "*",
+    "@ucode-types/ucode-mod-uci": "*",
+    "@ucode-types/ucode-mod-html": "*",
+    "@ubus-types/rpcd": "*"
+  },
+  "main": "",
+  "types": "index.d.ts"
+}

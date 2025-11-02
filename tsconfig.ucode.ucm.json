@@ -3,10 +3,20 @@
   "compilerOptions": {
     "composite": true,
     "incremental": true,
-    "noEmitOnError": false,
     "declaration": true,
     "isolatedDeclarations": true
   },
   "exclude": [],
-  "include": ["./packages/**/usr/share/ucode/**/*.ts"]
+  "include": [
+    // see tsconfig.base.ucode.json
+    "./node_modules/@ucode-globals/ucode/index.d.ts",
+    "./types/ucode/@ucode-globals/ucode/index.d.ts",
+    "./node_modules/@ucode-types/**/index.d.ts",
+    "./types/ucode/@ucode-types/**/index.d.ts",
+    "./node_modules/@ubus-types/**/index.d.ts",
+    "./types/ucode/@ubus-types/**/index.d.ts",
+
+    // ucode's modules files
+    "./packages/**/usr/share/ucode/**/*.ts"
+  ]
 }

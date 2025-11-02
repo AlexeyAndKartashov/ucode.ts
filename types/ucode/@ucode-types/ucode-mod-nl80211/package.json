@@ -1,0 +1,8 @@
+{
+  "name": "@ucode-types/ucode-mod-nl80211",
+  "dependencies": {
+    "@ucode-types/ucode": "*"
+  },
+  "main": "",
+  "types": "index.d.ts"
+}

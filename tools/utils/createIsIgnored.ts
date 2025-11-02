@@ -1,4 +1,4 @@
-import type { Maybe, MaybeArray } from '~tsutils'
+import type { Maybe, MaybeArray } from 'tsutils'
 import { isNodeErrorInstance } from './isNodeErrorInstance.ts'
 import { isNonNullable } from './isNonNullable.ts'
 import { readFile } from 'node:fs/promises'

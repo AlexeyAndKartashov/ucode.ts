@@ -7,8 +7,10 @@
     "node": ">=22.18"
   },
   "scripts": {
+    "@todo: eslint, shellcheck, dockerfilelinter?": "exit 0",
     "/** utils **/": "",
     "typesync": "typesync",
+    "_preinstall": "npx only-allow pnpm",
     "postinstall": "patch-package",
     "/** cleanup **/": "",
     "cleanup": "(node --run cleanup:cache 2>./node_modules/.bin/dev-null || true) && (node --run cleanup:ignored 2>./node_modules/.bin/dev-null || true)",
@@ -23,8 +25,8 @@
     "build:tsc": "(node --run build:ucm || true) && tsc --build --pretty",
     "build:ucm": "(node --run build:ucm:tsc >./node_modules/.bin/dev-null 2>&1 || true) && node --run build:ucm:dts",
     "build:ucm:tsc": "tsc -p tsconfig.ucode.ucm.json",
-    "build:ucm:dts": "node ./tools/dts4ucm.ts \"packages/**/usr/share/ucode/**/*.d.ts\" --base-dir \"packages/**/usr/share/ucode\" --out-dir \"types/ucode/@ucode-mod/_\" --with-index --cache --verbose",
-    "build:ucode": "node ./tools/js2ucode.ts \"packages/**/usr/share/**/*.js\" --out-file-extension uc --list-files-target --cache --verbose",
+    "build:ucm:dts": "node ./tools/dts4ucm.ts \"packages/**/usr/share/ucode/**/*.d.ts\" --base-dir \"packages/**/usr/share/ucode\" --out-dir \"types/ucode/@ucode-types/_\" --with-index --cache --verbose",
+    "build:ucode": "node ./tools/js2ucode.ts \"packages/**/usr/share/**/*.js\" --list-files-target --cache --verbose",
     "/** formatter **/": "",
     "format": "node --run format:prettier --",
     "format:prettier": "prettier --write --cache --config .prettierrc.ts --ignore-path .prettierignore --ignore-unknown --no-error-on-unmatched-pattern",
@@ -51,6 +53,7 @@
     "@babel/plugin-transform-numeric-separator": "^7.27.1",
     "@babel/plugin-transform-optional-catch-binding": "^7.27.1",
     "@babel/plugin-transform-optional-chaining": "^7.27.1",
+    "@babel/plugin-transform-parameters": "^7.27.7",
     "@babel/plugin-transform-shorthand-properties": "^7.27.1",
     "@babel/plugin-transform-strict-mode": "^7.27.1",
     "@babel/plugin-transform-template-literals": "^7.27.1",
@@ -77,7 +80,7 @@
     "remeda": "^2.31.1",
     "sdbm": "^2.0.0",
     "ts-essentials": "^10.1.1",
-    "typescript": "^5.9.2",
+    "typescript": "^5.9.3",
     "typesync": "^0.14.3",
     "url-or-path": "^2.6.1",
     "yargs-parser": "^22.0.0"

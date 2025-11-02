@@ -1,5 +1,5 @@
 import { isArray, isEmpty, reduce, isNullable, startsWith } from 'loudash'
-import type { Maybe } from '~tsutils'
+import type { Maybe } from 'ucode-tsutils'
 
 // exit(UBUS_STATUS_PERMISSION_DENIED);
 

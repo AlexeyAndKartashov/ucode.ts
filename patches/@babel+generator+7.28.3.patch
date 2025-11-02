@@ -1,0 +1,23 @@
+diff --git a/node_modules/@babel/generator/lib/generators/modules.js b/node_modules/@babel/generator/lib/generators/modules.js
+index 8b536d9..02522ee 100644
+--- a/node_modules/@babel/generator/lib/generators/modules.js
++++ b/node_modules/@babel/generator/lib/generators/modules.js
+@@ -132,7 +132,8 @@ function ExportNamedDeclaration(node) {
+   if (node.declaration) {
+     const declar = node.declaration;
+     this.print(declar);
+-    // if (!isStatement(declar)) this.semicolon();
++    if (!isStatement(declar) || declar.type === 'FunctionDeclaration') this.semicolon();
+   } else {
+     if (node.exportKind === "type") {
+       this.word("type");
+@@ -190,7 +191,8 @@ function ExportDefaultDeclaration(node) {
+   this.tokenContext |= _index.TokenContext.exportDefault;
+   const declar = node.declaration;
+   this.print(declar);
+-  if (!isStatement(declar)) this.semicolon();
++  // if (!isStatement(declar)) this.semicolon();
++  this.semicolon();
+ }
+ function ImportDeclaration(node) {
+   var _node$attributes3, _node$assertions3;

@@ -1,8 +1,0 @@
-{
-  "name": "@ucode-mode/struct",
-  "dependencies": {
-    "@ucode-mod/core": "*"
-  },
-  "main": "",
-  "types": "index.d.ts"
-}

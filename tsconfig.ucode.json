@@ -6,16 +6,24 @@
     "declaration": false,
     "isolatedDeclarations": false
   },
-  "include": ["./packages/**/usr/share/**/*.ts"],
+  "include": [
+    // see tsconfig.base.ucode.json
+    "./node_modules/@ucode-globals/ucode/index.d.ts",
+    "./types/ucode/@ucode-globals/ucode/index.d.ts",
+    "./node_modules/@ucode-types/**/index.d.ts",
+    "./types/ucode/@ucode-types/**/index.d.ts",
+    "./node_modules/@ubus-types/**/index.d.ts",
+    "./types/ucode/@ubus-types/**/index.d.ts",
+
+    // app files
+    "./packages/**/usr/share/**/*.ts"
+  ],
   "exclude": [
     // "**/node_modules/**", // not working
-    // modules
+    // ucode's modules files
     "./packages/**/usr/share/ucode/**/*.ts",
-    // rpcd
+    // rpcd files
     "./packages/**/usr/share/rpcd/ucode/**/*.ts"
   ],
-  "references": [
-    { "path": "./tsconfig.ucode.ucm.json" },
-    { "path": "./tsconfig.ucode.rpcd.json" },
-  ]
+  "references": [{ "path": "./tsconfig.ucode.ucm.json" }, { "path": "./tsconfig.ucode.rpcd.json" }]
 }

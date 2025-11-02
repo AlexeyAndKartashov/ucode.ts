@@ -1,0 +1,10 @@
+{
+  "name": "@ubus-types/procd",
+  "dependencies": {
+    "ucode-tsutils": "*",
+    "ucode-types-libubox": "*",
+    "@ucode-types/ucode-mod-ubus": "*"
+  },
+  "main": "",
+  "types": "index.d.ts"
+}

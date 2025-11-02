@@ -2,11 +2,11 @@
 .idea
 .vscode
 node_modules
-.wireit
 *.tsbuildinfo
 
-./dist
-types/ucode/@ucode-mod/_
+types/ucode/@ucode-types/_
 packages/**/usr/share/**/*.js
 packages/**/usr/share/**/*.uc
-packages/**/usr/share/**/*.d.ts
+packages/**/usr/share/**/ucode/**/*.d.ts
+!packages/**/usr/share/**/ucode/**/globals.d.ts
+!packages/**/usr/share/**/ucode/**/*.types.d.ts

@@ -3,7 +3,8 @@
   "compilerOptions": {
     "composite": true,
 
-    // typechecking inherited
+    // typechecking
+    "skipLibCheck": true,
 
     // modules
     "isolatedModules": true,
@@ -13,13 +14,13 @@
 
     // emit
     "noEmit": true,
+    "erasableSyntaxOnly": true,
 
     // "baseUrl": ".",
     "paths": {
       // for auto-import only
-      "~tsutils": ["../types/shared/@types/~tsutils/*"],
-      "tsutils": ["../types/node/@types/tsutils/*"]
+      "tsutils": ["../types/@types/tsutils/*"]
     },
-    "typeRoots": ["../node_modules/@types", "../types/shared/@types", "../types/node/@types"]
+    "typeRoots": ["../node_modules/@types", "../types/@types"]
   }
 }

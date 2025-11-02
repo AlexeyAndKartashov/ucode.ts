@@ -1,0 +1,10 @@
+{
+  "name": "@ubus-types/rpcd-mod-luci",
+  "dependencies": {
+    "ucode-tsutils": "*",
+    "@ucode-types/ucode-mod-ubus": "*",
+    "@ubus-types/rpcd-mod-iwinfo": "*"
+  },
+  "main": "",
+  "types": "index.d.ts"
+}

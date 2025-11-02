@@ -1,1 +1,0 @@
-declare const UBUS_STATUS_PERMISSION_DENIED: number

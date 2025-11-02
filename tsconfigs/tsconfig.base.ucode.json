@@ -5,6 +5,8 @@
 
     // typechecking inherited
     "alwaysStrict": true,
+    "skipLibCheck": false,
+    "exactOptionalPropertyTypes": false,
 
     // modules
     "baseUrl": ".",
@@ -19,22 +21,29 @@
     // "noEmit": true,
     // "emitDeclarationOnly": true,
     "noEmitOnError": false,
-    "target": "es2020",
+    "target": "es2022",
     "downlevelIteration": false,
+    "removeComments": true,
+    "noEmitHelpers": true,
 
+    "lib": [],
     "paths": {
-      // for auto-import only
-      "~tsutils": ["../types/shared/@types/~tsutils/*"],
-      "tsutils": ["../types/ucode/@types/tsutils/*"]
+      "ucode-tsutils": ["../types/ucode/@types/ucode-tsutils/*"],
+      "ucode-type-libubox": ["../types/ucode/@types/ucode-type-libubox/*"],
+      "ucode-type-ubus": ["../types/ucode/@types/ucode-type-ubus/*"],
+      "@ubus-types/*": ["../types/ucode/@ubus-types/*/index.d.ts"]
+      // "*": ["../types/ucode/@types/*/index.d.ts", "../types/ucode/@ucode-types/*/index.d.ts"]
     },
     "typeRoots": [
-      "../types/shared/@types",
-      "../types/ucode/@types",
-      "../node_modules/@ucode-mod",
-      "../types/ucode/@ucode-mod",
-      "../node_modules/@ubus",
-      "../types/shared/@ubus"
-    ],
-    "lib": []
+      "../types/ucode/@types"
+
+      // for some reasons [module augmentation](https://www.typescriptlang.org/docs/handbook/declaration-merging.html#module-augmentation)
+      // not working for `IUbus` interface (and `UbusMethod` type) when its declared in `typesRoot`.
+      // thats why we need to include those `.d.ts` directly in every ucode's tsconfig
+      // "../node_modules/@ucode-types",
+      // "../types/ucode/@ucode-types",
+      // "../node_modules/@ubus-types",
+      // "../types/ucode/@ubus-types"
+    ]
   }
 }

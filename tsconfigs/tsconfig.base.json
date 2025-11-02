@@ -1,5 +1,6 @@
 {
   "compilerOptions": {
+    "noErrorTruncation": true,
     "forceConsistentCasingInFileNames": true,
 
     // typechecking
@@ -19,7 +20,6 @@
     "noUnusedParameters": true,
 
     // modules
-    "skipLibCheck": true,
     "noUncheckedSideEffectImports": true
   }
 }
