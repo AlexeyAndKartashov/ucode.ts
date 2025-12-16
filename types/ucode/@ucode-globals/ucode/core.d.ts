@@ -1145,10 +1145,29 @@ declare global {
    */
   function require(name: string): Maybe<Record<string, unknown>>
 
-  type TIp4Addr = `${number}.${number}.${number}.${number}`
-  type TIp4AddrArr = [number, number, number, number]
-  type TIp6Addr = string
-  type TIp6AddrArr = [
+  // examples
+
+  type IpExample = Ip4Example | Ip6Example
+  type Ip4Example = '127.0.0.1' | '192.168.1.1'
+  type Ip6Example = '::1' | 'fe80::fc54:ff:fe82:abbd'
+
+  type IpZeroExample = Ip4ZeroExample | Ip6ZeroExample
+  type Ip4ZeroExample = '0.0.0.0'
+  type Ip6ZeroExample = '::'
+
+  // raw types for functions argument with examples
+
+  type IpLike = LiteralUnion<Ip4Example | Ip6Example>
+  type Ip4Like = LiteralUnion<Ip4Example | Ip4ZeroExample>
+  type Ip6Like = LiteralUnion<Ip6Example | Ip6ZeroExample>
+
+  type IpZeroLike = LiteralUnion<Ip4ZeroExample | Ip6ZeroExample>
+  type Ip4ZeroLike = LiteralUnion<Ip4ZeroExample>
+  type Ip6ZeroLike = LiteralUnion<Ip6ZeroExample>
+
+  type IpArrLike = Ip4ArrLike | Ip6ArrLike
+  type Ip4ArrLike = [number, number, number, number]
+  type Ip6ArrLike = [
     number,
     number,
     number,
@@ -1167,7 +1186,31 @@ declare global {
     number,
   ]
 
-  type IpAddrArr = TIp4AddrArr | TIp6AddrArr
+  type IpZeroArrLike = Ip4ZeroArrLike | Ip6ZeroArrLike
+  type Ip4ZeroArrLike = [0, 0, 0, 0]
+  type Ip6ZeroArrLike = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+
+  // base ip's types
+
+  type Ip = Ip4 | Ip6
+  type IpZero = Ip4Zero | Ip6Zero
+
+  type Ip4 = Brand<`${number}.${number}.${number}.${number}`, 'Ip4' | 'Ip4Zero'>
+  type Ip4Zero = Brand<`0.0.0.0`, 'Ip4Zero'>
+
+  type Ip6 = Brand<`${string}:${string}`, 'Ip6' | 'Ip6Zero'>
+  type Ip6Zero = Brand<`::`, 'Ip6Zero'>
+
+  // base ip's array types
+
+  type IpArr = Ip4Arr | Ip6Arr
+  type IpZeroArr = Ip4ZeroArr | Ip6ZeroArr
+
+  type Ip4Arr = Brand<Ip4ArrLike, 'Ip4Arr' | 'Ip4ZeroArr'>
+  type Ip4ZeroArr = Brand<Ip4ZeroArrLike, 'Ip4ZeroArr'>
+
+  type Ip6Arr = Brand<Ip6ArrLike, 'Ip6Arr' | 'Ip6ZeroArr'>
+  type Ip6ZeroArr = Brand<Ip6ZeroArrLike, 'Ip6ZeroArr'>
 
   /**
    * Convert the given IP address string to an array of byte values.
@@ -1193,8 +1236,14 @@ declare global {
    * iptoarr("foo")                      // null (invalid address)
    * iptoarr(123)                        // null (not a string)
    */
-  function iptoarr(address: TIp4Addr): Maybe<TIp4AddrArr>
-  function iptoarr(address: TIp6Addr): Maybe<TIp6AddrArr>
+  function iptoarr(address: Ip4Zero): Ip4ZeroArr
+  function iptoarr(address: Ip4): Ip4Arr
+  function iptoarr(address: Ip6Zero): Ip6ZeroArr
+  function iptoarr(address: Ip6): Ip6Arr
+  function iptoarr(address: IpZero): IpZeroArr
+  function iptoarr(address: Ip): IpArr
+  function iptoarr(address?: Maybe<IpLike>): Maybe<IpArr>
+  function iptoarr(address?: null): null
 
   /**
    * Convert the given input array of byte values to an IP address string.
@@ -1221,8 +1270,15 @@ declare global {
    * arrtoip([ 1, "2", -5, 300 ])  // null (invalid values)
    * arrtoip("123")                // null (not an array)
    */
-  function arrtoip(arr: TIp4AddrArr): Maybe<TIp4Addr>
-  function arrtoip(arr: TIp6AddrArr): Maybe<TIp6Addr>
+  function arrtoip(arr: Ip4ZeroArr): Ip4Zero
+  function arrtoip(arr: Ip4Arr): Ip4
+  function arrtoip(arr: Ip6ZeroArr): Ip6Zero
+  function arrtoip(arr: Ip6Arr): Ip6
+  function arrtoip(arr: IpZeroArr): IpZero
+  function arrtoip(arr: IpArr): Ip
+  function arrtoip(arr: IpArrLike): Maybe<Ip>
+  function arrtoip(arr?: Maybe<IpArrLike>): Maybe<Ip>
+  function arrtoip(arr?: null): null
 
   /**
    * Match the given string against the regular expression pattern specified as

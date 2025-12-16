@@ -69,6 +69,10 @@ export function isNonNullable<T>(arg?: T | null | undefined): arg is NonNullable
   return type(arg) !== null
 }
 
+export function guardNever<T, U extends TStrictEmptyObject | AssertNever<T>[]>(arg: never | U): U {
+  return arg
+}
+
 export function parseInt(x: string | number, base?: number | null): number {
   return int(x, base ?? 10)
 }
@@ -734,10 +738,6 @@ export function isNonEmpty<T>(arg?: T | null | undefined): arg is NonNullable<T>
   return !isEmpty(arg)
 }
 
-export function guardNever<T, U extends TStrictEmptyObject | AssertNever<T>[]>(arg: never | U): U {
-  return arg
-}
-
 /**
  * Checks if `n` is between start and up to, but not including, end.
  * If end is not specified, it's set to start with start then set to `0`.
@@ -754,4 +754,34 @@ export function inRange(num: number, min: number, max?: number): boolean {
   }
 
   return num >= min && num < max
+}
+
+type TRenderable = string | number
+
+export function joinNonEmpty(data: MaybeArray<Maybe<TRenderable | undefined>>, sep: string): string {
+  return join(sep, filter(toArray(data), isNonEmpty))
+}
+
+export function joinWithEmpty(data: MaybeArray<Maybe<TRenderable | undefined>>, sep: string): string {
+  return join(
+    sep,
+    map(toArray(data), (_) => (isNullable(_) ? '' : _)),
+  )
+}
+
+export function mapJoinNonEmpty<T>(
+  data: MaybeArray<T>,
+  iteratee: (item: T, idx: number) => Maybe<TRenderable | undefined>,
+  sep: string,
+): string {
+  const mapped = map(toArray(data), (item, idx) => iteratee(item, idx))
+  const filtered = filter(mapped, isNonEmpty)
+  return join(sep, filtered)
+
+  // return join(sep, filter(map(flatten([data]), iteratee), isNonEmpty))
+  // return flow(
+  //   () => map(toArray(data), (item, idx) => iteratee(item, idx)),
+  //   (_) => filter(_, isNonEmpty),
+  //   (_) => join(sep, _),
+  // )()
 }

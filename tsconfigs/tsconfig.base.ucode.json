@@ -31,7 +31,8 @@
       "ucode-tsutils": ["../types/ucode/@types/ucode-tsutils/*"],
       "ucode-type-libubox": ["../types/ucode/@types/ucode-type-libubox/*"],
       "ucode-type-ubus": ["../types/ucode/@types/ucode-type-ubus/*"],
-      "@ubus-types/*": ["../types/ucode/@ubus-types/*/index.d.ts"]
+      "@ubus-types/*": ["../types/ucode/@ubus-types/*/index.d.ts"],
+      "@wizard-types/*": ["../packages/usr/share/wizard/types/*"]
       // "*": ["../types/ucode/@types/*/index.d.ts", "../types/ucode/@ucode-types/*/index.d.ts"]
     },
     "typeRoots": [

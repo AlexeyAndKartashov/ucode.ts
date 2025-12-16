@@ -1047,7 +1047,8 @@ declare module 'socket' {
 
   export type TSocketAddressRaw =
     | string
-    | IpAddrArr
+    | IpArr
+    | IpArrLike
     | Prettify<
         | ({
             family?: typeof AddressFamily.AF_UNSPEC
