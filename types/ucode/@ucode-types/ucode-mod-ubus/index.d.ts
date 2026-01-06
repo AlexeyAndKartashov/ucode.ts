@@ -650,7 +650,9 @@ declare module 'ubus' {
             : Args
       )
     >,
-    Prettify<Res>
+    IsUnknown<Res> extends true
+      ? TUnknownObject
+      : Prettify<Res>
   >
 
   type UbusMethodWithAuthTest = Expects<

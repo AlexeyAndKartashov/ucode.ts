@@ -1,3 +1,4 @@
+import type { IsNever } from './is'
 import type { Expects, IsEqual } from './tests'
 
 export type MaybeArray<T> = T | readonly T[]
@@ -25,3 +26,15 @@ type JoinTest = Expects<
   IsEqual<JoinArray<['qwe', 'asd'], ' '>, 'qwe asd'>,
   IsEqual<JoinArray<['qwe', 'asd'] | ['qwe', number, 'asd'], ', '>, `qwe, asd` | `qwe, ${number}, asd`>
 >
+
+// // prettier-ignore
+// export type IsMaybeNestedArray<T> =
+//   IsNever<
+//     T extends ReadonlyArray<infer Item>
+//       ? Item extends ReadonlyArray<infer ItemNested>
+//         ? ItemNested
+//         : never
+//       : never
+//   > extends true
+//     ? false
+//     : true

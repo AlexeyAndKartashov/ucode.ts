@@ -1,5 +1,5 @@
 import type { TUnknownObject, TStrictEmptyObject, IsPlainObject, Prettify } from './object'
-import type { IsNever } from './is-never'
+import type { IsNever } from './is'
 import type { LiteralUnion } from './shared'
 import type { Expects, IsEqual } from './tests'
 

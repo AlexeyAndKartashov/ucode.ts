@@ -537,65 +537,65 @@ export function isIp6PortArr(arg: unknown): arg is Ip6PortArr {
 }
 
 /**
- * Cidr mask
+ * Ip prefix
  */
 
 // 'like'-types
 
-export type CidrMaskZeroExample = 0
-export type Cidr4MaskExample = 8 | 32
-export type Cidr6MaskExample = 64 | 128
+export type IpPrefixZeroExample = 0
+export type Ip4Prefix4Example = 8 | 32
+export type Ip6PrefixExample = 64 | 128
 
-export type CidrMaskLike = LiteralUnion<CidrMaskZeroExample | Cidr4MaskExample | Cidr6MaskExample, number>
-export type CidrMaskZeroLike = LiteralUnion<CidrMaskZeroExample, number>
-export type Cidr4MaskLike = LiteralUnion<Cidr4MaskExample, number>
-export type Cidr6MaskLike = LiteralUnion<Cidr6MaskExample, number>
+export type IpPrefixLike = LiteralUnion<IpPrefixZeroExample | Ip4Prefix4Example | Ip6PrefixExample, number>
+export type IpPrefixZeroLike = LiteralUnion<IpPrefixZeroExample, number>
+export type Ip4PrefixLike = LiteralUnion<Ip4Prefix4Example, number>
+export type Ip6PrefixLike = LiteralUnion<Ip6PrefixExample, number>
 
 // 'like'-guards
 
-export function isCidrMaskLike(arg: CidrMaskLike): arg is CidrMaskLike
-export function isCidrMaskLike(arg: unknown): arg is CidrMaskLike
-export function isCidrMaskLike(arg: unknown): arg is CidrMaskLike {
+export function isIpPrefixLike(arg: IpPrefixLike): arg is IpPrefixLike
+export function isIpPrefixLike(arg: unknown): arg is IpPrefixLike
+export function isIpPrefixLike(arg: unknown): arg is IpPrefixLike {
   return isNumber(arg)
 }
 
 // types
 
-export type CidrMask = Brand<number, 'CidrMaskZero' | 'Cidr4Mask' | 'Cidr6Mask'>
-export type CidrMaskZero = Brand<number, 'CidrMaskZero'>
-export type Cidr4Mask = Brand<number, 'Cidr4Mask' | 'CidrMaskZero'>
-export type Cidr6Mask = Brand<number, 'Cidr6Mask' | 'CidrMaskZero'>
+export type IpPrefix = Brand<number, 'IpPrefixZero' | 'Ip4Prefix' | 'Ip6Prefix'>
+export type IpPrefixZero = Brand<number, 'IpPrefixZero'>
+export type Ip4Prefix = Brand<number, 'Ip4Prefix' | 'IpPrefixZero'>
+export type Ip6Prefix = Brand<number, 'Ip6Prefix' | 'IpPrefixZero'>
 
 // guards
 
-export function isCidrMask(arg: CidrMaskLike): arg is CidrMask
-export function isCidrMask(arg: unknown): arg is CidrMask
-export function isCidrMask(arg: unknown): arg is CidrMask {
-  if (!isCidrMaskLike(arg)) return false
+export function isIpPrefix(arg: IpPrefixLike): arg is IpPrefix
+export function isIpPrefix(arg: unknown): arg is IpPrefix
+export function isIpPrefix(arg: unknown): arg is IpPrefix {
+  if (!isIpPrefixLike(arg)) return false
 
   return arg >= 0 && arg <= 128
 }
 
-export function isCidrMaskZero(arg: CidrMaskZeroLike): arg is CidrMaskZero
-export function isCidrMaskZero(arg: unknown): arg is CidrMaskZero
-export function isCidrMaskZero(arg: unknown): arg is CidrMaskZero {
-  if (!isCidrMaskLike(arg)) return false
+export function isIpPrefixZero(arg: IpPrefixZeroLike): arg is IpPrefixZero
+export function isIpPrefixZero(arg: unknown): arg is IpPrefixZero
+export function isIpPrefixZero(arg: unknown): arg is IpPrefixZero {
+  if (!isIpPrefixLike(arg)) return false
 
   return arg === 0
 }
 
-export function isCidr4Mask(arg: Cidr4MaskLike): arg is Cidr4Mask
-export function isCidr4Mask(arg: unknown): arg is Cidr4Mask
-export function isCidr4Mask(arg: unknown): arg is Cidr4Mask {
-  if (!isCidrMaskLike(arg)) return false
+export function isIp4Prefix(arg: Ip4PrefixLike): arg is Ip4Prefix
+export function isIp4Prefix(arg: unknown): arg is Ip4Prefix
+export function isIp4Prefix(arg: unknown): arg is Ip4Prefix {
+  if (!isIpPrefixLike(arg)) return false
 
   return arg >= 0 && arg <= 32
 }
 
-export function isCidr6Mask(arg: Cidr6MaskLike): arg is Cidr6Mask
-export function isCidr6Mask(arg: unknown): arg is Cidr6Mask
-export function isCidr6Mask(arg: unknown): arg is Cidr6Mask {
-  if (!isCidrMaskLike(arg)) return false
+export function isIp6Prefix(arg: Ip6PrefixLike): arg is Ip6Prefix
+export function isIp6Prefix(arg: unknown): arg is Ip6Prefix
+export function isIp6Prefix(arg: unknown): arg is Ip6Prefix {
+  if (!isIpPrefixLike(arg)) return false
 
   return arg >= 0 && arg <= 128
 }
@@ -607,12 +607,12 @@ export function isCidr6Mask(arg: unknown): arg is Cidr6Mask {
 // 'like'-types
 
 export type CidrExample = Cidr4Example | Cidr6Example
-export type Cidr4Example = `${Ip4Example}/${Cidr4MaskExample}`
-export type Cidr6Example = `${Ip6Example}/${Cidr6MaskExample}`
+export type Cidr4Example = `${Ip4Example}/${Ip4Prefix4Example}`
+export type Cidr6Example = `${Ip6Example}/${Ip6PrefixExample}`
 
 export type CidrZeroExample = Cidr4ZeroExample | Cidr6ZeroExample
-export type Cidr4ZeroExample = `${Ip4ZeroExample}/${CidrMaskZeroExample}`
-export type Cidr6ZeroExample = `${Ip6ZeroExample}/${CidrMaskZeroExample}`
+export type Cidr4ZeroExample = `${Ip4ZeroExample}/${IpPrefixZeroExample}`
+export type Cidr6ZeroExample = `${Ip6ZeroExample}/${IpPrefixZeroExample}`
 
 export type CidrLike = LiteralUnion<CidrExample>
 export type Cidr4Like = LiteralUnion<Cidr4Example>
@@ -647,15 +647,15 @@ export function isCidr6Like(arg: unknown): arg is Cidr6Like {
 }
 
 export function isCidrArrLike(arg: unknown): arg is CidrArrLike {
-  return isArray(arg) && length(arg) === 2 && isCidrMaskLike(arg[1]) && isIpLike(arg[0])
+  return isArray(arg) && length(arg) === 2 && isIpPrefixLike(arg[1]) && isIpLike(arg[0])
 }
 
 export function isCidr4ArrLike(arg: unknown): arg is Cidr4ArrLike {
-  return isArray(arg) && length(arg) === 2 && isCidrMaskLike(arg[1]) && isIp4Like(arg[0])
+  return isArray(arg) && length(arg) === 2 && isIpPrefixLike(arg[1]) && isIp4Like(arg[0])
 }
 
 export function isCidr6ArrLike(arg: unknown): arg is Cidr6ArrLike {
-  return isArray(arg) && length(arg) === 2 && isCidrMaskLike(arg[1]) && isIp6Like(arg[0])
+  return isArray(arg) && length(arg) === 2 && isIpPrefixLike(arg[1]) && isIp6Like(arg[0])
 }
 
 // types
@@ -663,20 +663,20 @@ export function isCidr6ArrLike(arg: unknown): arg is Cidr6ArrLike {
 export type Cidr = Cidr4 | Cidr6 | Cidr4Zero | Cidr6Zero
 export type CidrZero = Cidr4Zero | Cidr6Zero
 
-export type Cidr4 = Brand<`${Ip4}/${Cidr4Mask}`, 'Cidr4' | 'Cidr4Zero'>
-export type Cidr4Zero = Brand<`${Ip4Zero}/${CidrMaskZero}`, 'Cidr4Zero'>
+export type Cidr4 = Brand<`${Ip4}/${Ip4Prefix}`, 'Cidr4' | 'Cidr4Zero'>
+export type Cidr4Zero = Brand<`${Ip4Zero}/${IpPrefixZero}`, 'Cidr4Zero'>
 
-export type Cidr6 = Brand<`${Ip6}/${Cidr6Mask}`, 'Cidr6' | 'Cidr6Zero'>
-export type Cidr6Zero = Brand<`${Ip6Zero}/${CidrMaskZero}`, 'Cidr6Zero'>
+export type Cidr6 = Brand<`${Ip6}/${Ip6Prefix}`, 'Cidr6' | 'Cidr6Zero'>
+export type Cidr6Zero = Brand<`${Ip6Zero}/${IpPrefixZero}`, 'Cidr6Zero'>
 
 export type CidrArr = Cidr4Arr | Cidr6Arr
 export type CidrZeroArr = Cidr4ZeroArr | Cidr6ZeroArr
 
-export type Cidr4Arr = Brand<[Ip4Arr, Cidr4Mask], 'Cidr4Arr' | 'Cidr4ZeroArr'>
-export type Cidr4ZeroArr = Brand<[Ip4ZeroArr, CidrMaskZero], 'Cidr4ZeroArr'>
+export type Cidr4Arr = Brand<[Ip4Arr, Ip4Prefix], 'Cidr4Arr' | 'Cidr4ZeroArr'>
+export type Cidr4ZeroArr = Brand<[Ip4ZeroArr, IpPrefixZero], 'Cidr4ZeroArr'>
 
-export type Cidr6Arr = Brand<[Ip6Arr, Cidr6Mask], 'Cidr6Arr' | 'Cidr6ZeroArr'>
-export type Cidr6ZeroArr = Brand<[Ip6ZeroArr, CidrMaskZero], 'Cidr6ZeroArr'>
+export type Cidr6Arr = Brand<[Ip6Arr, Ip6Prefix], 'Cidr6Arr' | 'Cidr6ZeroArr'>
+export type Cidr6ZeroArr = Brand<[Ip6ZeroArr, IpPrefixZero], 'Cidr6ZeroArr'>
 
 // converters
 
@@ -701,13 +701,13 @@ export function cidr2arr(arg: Maybe<CidrLike | CidrZeroLike>): Maybe<CidrArr> {
   const ipArr = isIpLike(ipLike) ? iptoarr(ipLike) : null
   if (isNullable(ipArr)) return null
 
-  const mask = isCidrMaskLike(maskLike) ? parseInt(maskLike) : null
+  const mask = isIpPrefixLike(maskLike) ? parseInt(maskLike) : null
 
   // prettier-ignore
   const isMaskValid = mask
     ? isIp4ArrLike(ipArr)
-      ? isCidr4Mask(mask)
-      : isCidr6Mask(mask)
+      ? isIp4Prefix(mask)
+      : isIp6Prefix(mask)
     : false
 
   if (!isMaskValid) return null
@@ -735,8 +735,8 @@ export function arr2cidr(arg: Maybe<CidrArrLike>): Maybe<Cidr> {
 
   // prettier-ignore
   const isMaskValid = isIp4ArrLike(ipArr)
-    ? isCidr4Mask(mask)
-    : isCidr6Mask(mask)
+    ? isIp4Prefix(mask)
+    : isIp6Prefix(mask)
 
   if (!isMaskValid) return null
 
@@ -771,7 +771,7 @@ export function isCidrZero(arg: unknown): arg is CidrZero {
   if (!isCidrLike(arg)) return false
 
   const arr = cidr2arr(arg)
-  return arr ? isCidrMaskZero(arr[1]) && isIpZeroArrLike(arr[0]) : false
+  return arr ? isIpPrefixZero(arr[1]) && isIpZeroArrLike(arr[0]) : false
 }
 
 export function isCidr4Zero(arg: Cidr4ZeroLike): arg is Cidr4Zero
@@ -780,7 +780,7 @@ export function isCidr4Zero(arg: unknown): arg is Cidr4Zero {
   if (!isCidr4Like(arg)) return false
 
   const arr = cidr2arr(arg)
-  return arr ? isCidrMaskZero(arr[1]) && isIp4ZeroArrLike(arr[0]) : false
+  return arr ? isIpPrefixZero(arr[1]) && isIp4ZeroArrLike(arr[0]) : false
 }
 
 export function isCidr6Zero(arg: Cidr6ZeroLike): arg is Cidr6Zero
@@ -789,7 +789,7 @@ export function isCidr6Zero(arg: unknown): arg is Cidr6Zero {
   if (!isCidr6Like(arg)) return false
 
   const arr = cidr2arr(arg)
-  return arr ? isCidrMaskZero(arr[1]) && isIp6ZeroArrLike(arr[0]) : false
+  return arr ? isIpPrefixZero(arr[1]) && isIp6ZeroArrLike(arr[0]) : false
 }
 
 // CidrArr
@@ -797,31 +797,31 @@ export function isCidr6Zero(arg: unknown): arg is Cidr6Zero {
 export function isCidrArr(arg: unknown): arg is CidrArr {
   if (!isCidrArrLike(arg)) return false
 
-  return isCidrMask(arg[1]) && isIpArr(arg[0])
+  return isIpPrefix(arg[1]) && isIpArr(arg[0])
 }
 
 export function isCidr4Arr(arg: unknown): arg is Cidr4Arr {
   if (!isCidr4ArrLike(arg)) return false
 
-  return isCidr4Mask(arg[1]) && isIp4Arr(arg[0])
+  return isIp4Prefix(arg[1]) && isIp4Arr(arg[0])
 }
 
 export function isCidr6Arr(arg: unknown): arg is Cidr6Arr {
   if (!isCidr6ArrLike(arg)) return false
 
-  return isCidr6Mask(arg[1]) && isIp6Arr(arg[0])
+  return isIp6Prefix(arg[1]) && isIp6Arr(arg[0])
 }
 
 export function isCidrZeroArr(arg: unknown): arg is CidrZeroArr {
-  return isCidrArr(arg) && isCidrMaskZero(arg[1]) && isIpZeroArrLike(arg[0])
+  return isCidrArr(arg) && isIpPrefixZero(arg[1]) && isIpZeroArrLike(arg[0])
 }
 
 export function isCidr4ZeroArr(arg: unknown): arg is Cidr4ZeroArr {
-  return isCidr4Arr(arg) && isCidrMaskZero(arg[1]) && isIp4ZeroArrLike(arg[0])
+  return isCidr4Arr(arg) && isIpPrefixZero(arg[1]) && isIp4ZeroArrLike(arg[0])
 }
 
 export function isCidr6ZeroArr(arg: unknown): arg is Cidr6ZeroArr {
-  return isCidr6Arr(arg) && isCidrMaskZero(arg[1]) && isIp4ZeroArrLike(arg[0])
+  return isCidr6Arr(arg) && isIpPrefixZero(arg[1]) && isIp4ZeroArrLike(arg[0])
 }
 
 /**

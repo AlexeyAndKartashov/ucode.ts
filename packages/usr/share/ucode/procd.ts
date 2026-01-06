@@ -17,9 +17,9 @@ import {
   isNullable,
   isString,
   parseInt,
-  mapObject,
   flow,
   parseBoolean,
+  entries,
 } from 'loudash'
 import * as ubus from 'ubus'
 import * as uci from 'uci'
@@ -407,19 +407,16 @@ export function procdService<T extends TServiceConfigCustom>({ instances: rawIns
   const [isError, res] = flatryUci(() => {
     const cursor = uci.cursor()
 
-    return values(
-      mapObject(
-        {
-          respawn_threshold: 3600,
-          respawn_timeout: 5,
-          respawn_retry: 5,
-        },
-        (key, def) => {
-          const val = cursor?.get_first('system', 'service', key)
-
-          return isString(val) ? parseInt(val) : def
-        },
-      ),
+    return map(
+      entries({
+        respawn_threshold: 3600,
+        respawn_timeout: 5,
+        respawn_retry: 5,
+      }),
+      ([key, def]) => {
+        const val = cursor.get_first('system', 'service', key)
+        return isString(val) ? parseInt(val) : def
+      },
     ) as TServiceRespawnConfig
   })
 

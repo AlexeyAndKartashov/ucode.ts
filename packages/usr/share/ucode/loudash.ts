@@ -1,16 +1,19 @@
 import type {
   AssertNever,
   GuardedType,
+  IntersectUnions,
   KeyofUnion,
   LiteralUnion,
   Maybe,
   MaybeArray,
   ObjectEntries,
   ObjectFromEntries,
+  ObjectsUnion2ObjectValuesUnion,
   OmitUnion,
   PickUnion,
   TStrictEmptyObject,
   TUnknownObject,
+  UnwrapArray,
 } from 'ucode-tsutils'
 
 /**
@@ -77,8 +80,8 @@ export function parseInt(x: string | number, base?: number | null): number {
   return int(x, base ?? 10)
 }
 
-type BoolYes = 'y' | 'Yes' | 'On'
-type BoolNo = 'n' | 'No' | 'Off'
+type BoolYes = 'y' | 'Yes' | 'On' | 'true' | 'True'
+type BoolNo = 'n' | 'No' | 'Off' | 'false' | 'False'
 type BoolYesNo = BoolYes | BoolNo | Lowercase<BoolYes | BoolNo> | Uppercase<BoolYes | BoolNo>
 
 export function parseBoolean(arg: Maybe<boolean | number | LiteralUnion<BoolYesNo>>): boolean {
@@ -88,10 +91,12 @@ export function parseBoolean(arg: Maybe<boolean | number | LiteralUnion<BoolYesN
       case 'y':
       case 'yes':
       case 'on':
+      case 'true':
         return true
       case 'n':
       case 'no':
       case 'off':
+      case 'false':
         return false
       default:
         !!parseInt(str)
@@ -387,6 +392,21 @@ export function flattenDeep<T>(array: ReadonlyArray<MaybeArray<T>>): T[] {
   return flatten(array, Infinity)
 }
 
+export function flatMap<T, U>(array: ReadonlyArray<T>, iteratee: (item: T, index: number, array: ReadonlyArray<T>) => U): UnwrapArray<U>[] {
+  const result = [] as UnwrapArray<U>[]
+
+  for (let idx = 0, len = length(array); idx < len; idx++) {
+    const res = iteratee(array[idx]!, idx, array)
+
+    isArray(res) ? push(result, ...res) : push(result, res)
+  }
+
+  return result
+}
+
+export function intersect<T, U>(a: T[], a2: U[]): IntersectUnions<T, U>[]
+export function intersect<T, U, S>(a: T[], a2: U[], a3: S[]): IntersectUnions<T, U, S>[]
+export function intersect<T, U, S, I>(a: T[], a2: U[], a3: S[], a4: I[]): IntersectUnions<T, U, S, I>[]
 export function intersect<T>(...arrays: T[][]): T[] {
   if (!length(arrays)) return []
 
@@ -469,7 +489,8 @@ export function groupBy<T extends TUnknownObject>(
 }
 
 export function toArray<T>(arg: MaybeArray<T>): T[] {
-  return flatten([arg])
+  return isArray(arg) ? arg : [arg]
+  // return flatten([arg])
 }
 
 /**
@@ -479,39 +500,50 @@ export function toArray<T>(arg: MaybeArray<T>): T[] {
  */
 /***/
 
-export function forEachObject<T extends TUnknownObject>(object: T, iteratee: (key: keyof T, value: T[keyof T], object: T) => void): void {
-  forEach(keys(object), (key) => {
-    iteratee(key, object[key], object)
-  })
-}
-
-export function filterObject<T extends TUnknownObject>(object: T, iteratee: (key: keyof T, value: T[keyof T], object: T) => boolean): T {
-  const filtered = {} as T
-
-  forEachObject(object, (key, value) => {
-    if (iteratee(key, value, object)) {
-      filtered[key] = value
-    }
-  })
-
-  return filtered
-}
-
-export function mapObject<T extends TUnknownObject, M>(
+export function forEachObject<T extends TUnknownObject, O extends ObjectsUnion2ObjectValuesUnion<T>>(
   object: T,
-  iteratee: (key: keyof T, value: T[keyof T], object: T) => M,
-): Record<keyof T, M> {
-  const result = {} as Record<keyof T, M>
+  iteratee: (key: keyof O, value: O[keyof O], object: O) => void,
+): void {
+  const obj = object as unknown as O
 
-  forEachObject(object, (key) => {
-    result[key] = iteratee(key, object[key], object)
+  forEach(keys(obj), (key) => {
+    iteratee(key, obj[key], obj)
   })
-
-  return result
 }
+
+// export function filterObject<T extends TUnknownObject>(object: T, iteratee: (key: keyof T, value: T[keyof T], object: T) => boolean): T {
+//   const filtered = {} as T
+
+//   forEachObject(object, (key, value) => {
+//     if (iteratee(key, value, object)) {
+//       filtered[key] = value
+//     }
+//   })
+
+//   return filtered
+// }
+
+// export function mapObject<T extends TUnknownObject, O extends ObjectsUnion2ObjectValuesUnion<T>, M>(
+//   object: T,
+//   iteratee: (key: keyof O, value: O[keyof O], object: O) => M,
+// ): Record<keyof O, M> {
+//   const obj = object as unknown as O
+//   const result = {} as Record<keyof T, M>
+
+//   forEach(keys(obj), (key) => {
+//     result[key] = iteratee(key, obj[key], obj)
+//     // iteratee(key, obj[key], obj)
+//   })
+
+//   // forEachObject(object, (key) => {
+//   //   result[key] = iteratee(key, object[key], object)
+//   // })
+
+//   return result
+// }
 
 export function entries<T extends TUnknownObject>(object: T): ObjectEntries<T> {
-  const result = [] as unknown as ObjectEntries<T>
+  const result = [] as ObjectEntries<T>
 
   forEachObject(object, (key, value) => {
     push(result, [key, value])
@@ -520,8 +552,8 @@ export function entries<T extends TUnknownObject>(object: T): ObjectEntries<T> {
   return result
 }
 
-export function fromEntries<T extends TUnknownObject, Entries extends ObjectEntries<T>>(entries: Entries): ObjectFromEntries<Entries> {
-  const result = {} as ObjectFromEntries<Entries>
+export function fromEntries<E extends ObjectEntries<TUnknownObject>>(entries: E): ObjectFromEntries<E> {
+  const result = {} as ObjectFromEntries<E>
 
   forEach(entries, (entry) => {
     // @ts-expect-error
@@ -758,23 +790,23 @@ export function inRange(num: number, min: number, max?: number): boolean {
 
 type TRenderable = string | number
 
-export function joinNonEmpty(data: MaybeArray<Maybe<TRenderable | undefined>>, sep: string): string {
-  return join(sep, filter(toArray(data), isNonEmpty))
+export function joinNonEmpty(data: ReadonlyArray<Maybe<TRenderable | undefined>>, sep: string): string {
+  return join(sep, filter(data, isNonEmpty))
 }
 
-export function joinWithEmpty(data: MaybeArray<Maybe<TRenderable | undefined>>, sep: string): string {
+export function joinWithEmpty(data: ReadonlyArray<Maybe<TRenderable | undefined>>, sep: string): string {
   return join(
     sep,
-    map(toArray(data), (_) => (isNullable(_) ? '' : _)),
+    map(data, (_) => (isNullable(_) ? '' : _)),
   )
 }
 
 export function mapJoinNonEmpty<T>(
-  data: MaybeArray<T>,
+  data: ReadonlyArray<T>,
   iteratee: (item: T, idx: number) => Maybe<TRenderable | undefined>,
   sep: string,
 ): string {
-  const mapped = map(toArray(data), (item, idx) => iteratee(item, idx))
+  const mapped = map(data, (item, idx) => iteratee(item, idx))
   const filtered = filter(mapped, isNonEmpty)
   return join(sep, filtered)
 

@@ -26,7 +26,7 @@ index c611f6e..8aac469 100644
 -      target[key] = source[key];
 -    }
 +  const target = {};
-+  for (const key in source) {
++  for (let key in source) {
 +    if (index(excluded, key) !== -1) continue;
 +    target[key] = source[key];
    }

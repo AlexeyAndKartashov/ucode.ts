@@ -1,5 +1,5 @@
 import type { UbusMethodWithAuth } from 'ubus'
-import type { TUnknownObject, Prettify } from 'ucode-tsutils'
+import type { TUnknownObject, Prettify, IsPlainObject } from 'ucode-tsutils'
 
 /**
  * https://git.openwrt.org/?p=project/rpcd.git;a=blob;f=file.c;h=f14b274f0adb3cc60f81ccf2fc169e3f40d749fc;hb=HEAD#l1036
@@ -60,14 +60,11 @@ declare global {
         path: string
       }>
 
-      exec: UbusMethodWithAuth<
-        {
-          command: string
-          params?: string[]
-          env?: Record<string, string>
-        },
-        unknown
-      >
+      exec: UbusMethodWithAuth<{
+        command: string
+        params?: string[]
+        env?: Record<string, string>
+      }>
     }
   }
 }

@@ -15,6 +15,20 @@ import { findCacheFileByName, findCacheFileByPath } from './utils/findCacheFile.
 import { fsExists } from './utils/fsExists.ts'
 import { mkdirp } from './utils/mkdirp.ts'
 
+/**
+ * Бандлинг:
+ * @todo
+ *
+ * ```sh
+ *  npx esbuild packages/usr/share/wizard/generators/nginx.uc.ts --bundle --minify --packages=external --format=esm  --outfile=packages/usr/share/wizard/generators/nginx.bundle.uc \
+ * && ./tools/js2ucode.ts packages/usr/share/wizard/generators/nginx.bundle.uc --write
+ * ```
+ * ```sh
+ *  npx esbuild packages/usr/share/wizard/generators/nginx.uc.ts --bundle --minify-whitespace --minify-syntax --packages=external --format=esm \
+ *  --outfile=packages/usr/share/wizard/generators/nginx.bundle.uc && ./tools/js2ucode.ts packages/usr/share/wizard/generators/nginx.bundle.uc --write
+ * ```
+ */
+
 interface IOptions {
   verbose: boolean
 
@@ -393,7 +407,7 @@ const BABEL_OPTS: babel.TransformOptions = {
     'babel-plugin-transform-remove-undefined',
     '@babel/plugin-transform-literals',
     ['@babel/plugin-transform-for-of', { assumeArray: true }],
-    // '@babel/plugin-transform-template-literals',
+    // '@babel/plugin-transform-template-literals', // needs imported `loudash` in transpiled files
     // https://babeljs.io/docs/babel-plugin-transform-block-scoped-functions
     // '@babel/plugin-transform-block-scoped-functions', // ?
     // https://github.com/babel/babel/blob/main/packages/babel-plugin-transform-computed-properties/src/index.ts
@@ -755,6 +769,26 @@ const BABEL_OPTS: babel.TransformOptions = {
       } as babel.PluginItem
     },
     {
+      name: 'transform-ucode-rename-dollar-in-variable-name',
+      visitor: {
+        Program(path) {
+          const allBindings = path.scope.getAllBindings()
+
+          for (const oldName in allBindings) {
+            if (oldName.includes('$')) {
+              let newName = oldName.replace(/\$/g, '_')
+
+              if (path.scope.hasBinding(newName) || path.scope.hasGlobal(newName)) {
+                newName = path.scope.generateUid(newName)
+              }
+
+              path.scope.rename(oldName, newName)
+            }
+          }
+        },
+      },
+    },
+    {
       name: 'transform-ucode-throw-to-die',
       visitor: {
         ThrowStatement(path) {
@@ -790,15 +824,43 @@ const BABEL_OPTS: babel.TransformOptions = {
         },
       },
     },
-    // {
-    //   // todo
-    //   name: 'transform-ucode-var-to-let',
-    //   visitor: {
-    //     Var(path) {
+    {
+      name: 'transform-ucode-var-to-let',
+      visitor: {
+        VariableDeclaration(path) {
+          if (path.node.kind === 'var') {
+            path.node.kind = 'let'
+          }
 
-    //     },
-    //   },
-    // } as babel.PluginItem,
+          if (path.node.kind === 'let') {
+            const parent = path.parent
+            const parentType = parent.type
+
+            const isLoopHeader =
+              (parentType === 'ForStatement' && path.key === 'init') ||
+              (parentType === 'ForInStatement' && path.key === 'left') ||
+              (parentType === 'ForOfStatement' && path.key === 'left')
+
+            if (isLoopHeader) return
+
+            const declarations = path.get('declarations')
+
+            const canBeConst = declarations.every((decl) => {
+              const id = decl.get('id')
+              if (id.isIdentifier()) {
+                const binding = path.scope.getBinding(id.node.name)
+                return binding && binding.constant
+              }
+              return false
+            })
+
+            if (canBeConst) {
+              path.node.kind = 'const'
+            }
+          }
+        },
+      },
+    } as babel.PluginItem,
   ],
 }
 

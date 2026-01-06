@@ -19,9 +19,9 @@ import type {
  */
 
 declare global {
-  const ARGV: string[]
+  const ARGV: ReadonlyArray<string>
   const SCRIPT_NAME: string
-  const REQUIRE_SEARCH_PATH: string[]
+  const REQUIRE_SEARCH_PATH: ReadonlyArray<string>
   const modules: Record<string, Record<string, unknown>>
 
   const global: {
@@ -138,7 +138,7 @@ declare global {
    * length(true)                               // null
    * length(10.0)                               // null
    */
-  function length(x: string | object | unknown[]): number
+  function length(x: string | object | ReadonlyArray<unknown>): number
 
   /**
    * Finds the given value passed as the second argument within the array or
@@ -167,7 +167,7 @@ declare global {
    * index(123, 2)                             // null
    */
   function index(x: string, needle: string): number
-  function index<T>(x: T[], needle: T): number
+  function index<T>(x: ReadonlyArray<T>, needle: T): number
 
   /**
    * Finds the given value passed as the second argument within the array or
@@ -196,7 +196,7 @@ declare global {
    * rindex(123, 2)                             // null
    */
   function rindex(x: string, needle: string): number
-  function rindex<T>(x: T[], needle: T): number
+  function rindex<T>(x: ReadonlyArray<T>, needle: T): number
 
   /**
    * Pushes the given argument(s) to the given array.
@@ -218,7 +218,7 @@ declare global {
    * push(x, 4, 5, 6);    // 6
    * print(x, "\n");      // [ 1, 2, 3, 4, 5, 6 ]
    */
-  function push<T, U>(arr: T[], ...values: U[]): U
+  function push<T, U>(arr: ReadonlyArray<T>, ...values: U[]): U
 
   /**
    * Pops the last item from the given array and returns it.
@@ -237,7 +237,7 @@ declare global {
    * pop(x);          // 3
    * print(x, "\n");  // [ 1, 2 ]
    */
-  function pop<T>(arr: T[]): Maybe<T>
+  function pop<T>(arr: ReadonlyArray<T>): Maybe<T>
 
   /**
    * Pops the first item from the given array and returns it.
@@ -256,7 +256,7 @@ declare global {
    * shift(x);        // 1
    * print(x, "\n");  // [ 2, 3 ]
    */
-  function shift<T>(arr: T[]): Maybe<T>
+  function shift<T>(arr: ReadonlyArray<T>): Maybe<T>
 
   /**
    * Add the given values to the beginning of the array passed via first argument.
@@ -278,7 +278,7 @@ declare global {
    * unshift(x, 1, 2);  // 2
    * print(x, "\n");    // [ 1, 2, 3, 4, 5 ]
    */
-  function unshift<T, U>(arr: T[], ...values: U[]): U
+  function unshift<T, U>(arr: ReadonlyArray<T>, ...values: U[]): U
 
   /**
    * Converts each given numeric value to a byte and return the resulting string.
@@ -412,8 +412,8 @@ declare global {
    * });
    * // a = [1, 2.2]
    */
-  function filter<T, S extends T>(array: T[], predicate: (value: T, index: number, array: T[]) => value is S): S[]
-  function filter<T>(array: T[], predicate: (value: T, index: number, array: T[]) => boolean): T[]
+  function filter<T, S extends T>(array: ReadonlyArray<T>, predicate: (value: T, index: number, array: T[]) => value is S): S[]
+  function filter<T>(array: ReadonlyArray<T>, predicate: (value: T, index: number, array: T[]) => boolean): T[]
 
   /**
    * Converts the given hexadecimal string into a number.
@@ -476,7 +476,7 @@ declare global {
    *
    * @returns {?string}
    */
-  function join(sep: string, arr: unknown[]): string
+  function join(sep: string, arr: ReadonlyArray<unknown>): string
 
   /**
    * Enumerates all object key names.
@@ -491,7 +491,7 @@ declare global {
    *
    * @returns {?Array}
    */
-  function keys<T extends TUnknownObject, K extends KeyofUnion<T>>(obj: T): K[]
+  function keys<T extends TUnknownObject>(obj: T): KeyofUnion<T>[]
 
   /**
    * Convert the given string to lowercase and return the resulting string.
@@ -569,7 +569,7 @@ declare global {
    * a = map(["22", "1010", "0001", "0101"], (x) => int(x, 2))
    * // a = [NaN, 10, 1, 5]
    */
-  function map<T extends unknown, U>(arr: T[], callbackfn: (value: T, index: number, array: T[]) => U): U[]
+  function map<T, U>(arr: ReadonlyArray<T>, callbackfn: (value: T, index: number, array: T[]) => U): U[]
 
   /**
    * Without further arguments, this function returns the byte value of the first
@@ -659,7 +659,7 @@ declare global {
    * reverse("Abc");       // "cbA"
    */
   function reverse(str: string): string
-  function reverse<T extends unknown>(arr: T[]): T[]
+  function reverse<T>(arr: ReadonlyArray<T>): T[]
 
   /**
    * Sort the given array according to the given sort function.
@@ -690,7 +690,7 @@ declare global {
    *    return length(a) - length(b);
    * }) // ["Bean", "Apple", "Orange"]
    */
-  function sort<T>(arr: T[], comparatorfn?: Maybe<(a: T, b: T) => number>): T[]
+  function sort<T>(arr: ReadonlyArray<T>, comparatorfn?: Maybe<(a: T, b: T) => number>): T[]
   function sort<Obj extends TUnknownObject, KeysA extends keyof Obj, KeysB extends keyof Obj>(
     obj: Obj,
     comparatorfn?: Maybe<(keyA: KeysA, keyB: KeysB, valueA: Obj[KeysA], ValueB: Obj[KeysB]) => number>,
@@ -725,7 +725,7 @@ declare global {
    * splice(x, 1, 2, "a", "b", "c");  // [ 1, "a", "b", "c", 4 ]
    * print(x, "\n");                  // [ 1, "a", "b", "c", 4 ]
    */
-  function splice<T, U>(arr: T[], offset: number, len?: Maybe<number>, ...elements: U[]): (T | U)[]
+  function splice<T, U>(arr: ReadonlyArray<T>, offset: number, len?: Maybe<number>, ...elements: U[]): (T | U)[]
 
   /**
    * Performs a shallow copy of a portion of the source array, as specified by
@@ -756,7 +756,7 @@ declare global {
    * slice([1, 2, 3], 2, 1)    // []
    * slice("invalid", 1, 2)    // null
    */
-  function slice<T>(arr: T[], offset?: Maybe<number>, end?: Maybe<number>): T[]
+  function slice<T>(arr: ReadonlyArray<T>, offset?: Maybe<number>, end?: Maybe<number>): T[]
 
   /**
    * Split the given string using the separator passed as the second argument
@@ -1154,6 +1154,8 @@ declare global {
   type IpZeroExample = Ip4ZeroExample | Ip6ZeroExample
   type Ip4ZeroExample = '0.0.0.0'
   type Ip6ZeroExample = '::'
+
+  type Ip4MaskExample = '255.255.255.0'
 
   // raw types for functions argument with examples
 
@@ -1607,7 +1609,7 @@ declare global {
    * proto(arr, { foo: true });  // Sets the given object as the prototype of the array
    */
   function proto<T, P extends TUnknownObject>(val: T, proto?: Maybe<undefined>): Maybe<P>
-  function proto<T extends TUnknownObject | unknown[], P extends TUnknownObject>(val: T, proto: P): T & P // todo wrong types? Merge?
+  function proto<T extends TUnknownObject | ReadonlyArray<unknown>, P extends TUnknownObject>(val: T, proto: P): T & P // todo wrong types? Merge?
 
   /**
    * Pause execution for the given amount of milliseconds.
@@ -1741,7 +1743,9 @@ declare global {
    * min("def", "abc", "ghi");              // Returns "abc"
    * min(true, false);                      // Returns false
    */
-  function min<T extends unknown[], I extends T[number]>(...val: T): I
+  function min<T extends number>(...val: T[]): T
+  function min<T extends string>(...val: T[]): T
+  function min<T extends boolean>(...val: T[]): T
 
   /**
    * Return the largest value among all parameters passed to the function.
@@ -1760,7 +1764,9 @@ declare global {
    * max("def", "abc", "ghi");              // Returns "ghi"
    * max(true, false);                      // Returns true
    */
-  function max<T extends unknown[], I extends T[number]>(...val: T): I
+  function max<T extends number>(...val: T[]): T
+  function max<T extends string>(...val: T[]): T
+  function max<T extends boolean>(...val: T[]): T
 
   /**
    * Decodes the given base64 encoded string and returns the decoded result.
@@ -1818,7 +1824,7 @@ declare global {
    * uniq([1, true, "foo", 2, true, "bar", "foo"]);       // Returns [1, true, "foo", 2, "bar"]
    * uniq("test");                                        // Returns null
    */
-  function uniq<T>(array: T[]): T[]
+  function uniq<T>(array: ReadonlyArray<T>): T[]
 
   /**
    * A time spec is a plain object describing a point in time, it is returned by

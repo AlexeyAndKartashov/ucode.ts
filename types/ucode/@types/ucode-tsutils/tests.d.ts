@@ -1,18 +1,18 @@
 // import {} from 'tsd'
-import type { IsNever } from './is-never'
+import type { IsNever } from './is'
 
 declare global {
   interface TESTS_ENABLED {
-    // asd: never
+    asd: never
   }
 }
 
-type WITH_TESTS = IsNever<keyof TESTS_ENABLED> extends true ? false : true
+type IS_TESTS_ENABLED = IsNever<keyof TESTS_ENABLED> extends true ? false : true
 
 // export type TEqual<X, Y> = (<T>() => T extends X ? 1 : 2) extends <T>() => T extends Y ? 1 : 2 ? true : false
 // prettier-ignore
 export type IsEqual<X, Y, TExpected extends boolean = true> =
-  WITH_TESTS extends true
+  IS_TESTS_ENABLED extends true
     ? (<T>() => T extends X ? 1 : 2) extends <T>() => T extends Y ? 1 : 2
       // is equal
       ? TExpected extends true ? true : false
@@ -22,14 +22,14 @@ export type IsEqual<X, Y, TExpected extends boolean = true> =
 
 // prettier-ignore
 export type IsNotEqual<X, Y> =
-  WITH_TESTS extends true
+  IS_TESTS_ENABLED extends true
     ? IsEqual<X, Y, false>
     : true
 
 // export type TExtends<X, Y> = X extends Y ? true : false
 // prettier-ignore
 export type IsExtends<X, Y, TExpected extends boolean = true> =
-  WITH_TESTS extends true
+  IS_TESTS_ENABLED extends true
     ? X extends Y
       // is extends
       ? TExpected extends true ? true : false
@@ -39,7 +39,7 @@ export type IsExtends<X, Y, TExpected extends boolean = true> =
 
 // prettier-ignore
 export type IsNotExtends<X, Y> =
-  WITH_TESTS extends true
+  IS_TESTS_ENABLED extends true
     ? IsExtends<X, Y, false>
     : true
 
