@@ -1,0 +1,7 @@
+{
+  "files": [],
+  "references": [
+    { "path": "./tsconfig.pkg.json" },
+    { "path": "./tsconfig.spec.json" },
+  ]
+}

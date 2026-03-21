@@ -1,0 +1,18 @@
+/**
+ * Config for packages with `.js` and `.d.ts` emit
+ */
+{
+  "$schema": "https://json.schemastore.org/tsconfig.json",
+
+  "compilerOptions": {
+    // modules
+    "isolatedModules": true,
+    "isolatedDeclarations": true,
+
+    // emit
+    "noEmit": false,
+    "sourceMap": true,
+    "declaration": true,
+    "declarationMap": true,
+  }
+}

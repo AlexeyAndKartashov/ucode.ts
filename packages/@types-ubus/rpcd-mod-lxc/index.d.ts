@@ -1,0 +1,15 @@
+/**
+ * `rpcd-mod-lxc`
+ *
+ * https://github.com/openwrt/packages/blob/openwrt-24.10/utils/rpcd-mod-lxc/Makefile#L10
+ */
+
+/// <reference types="@types-owrt/owrt" />
+/// <reference types="@types-ubus/ubus" />
+
+interface ISystemPackages {
+  'rpcd-mod-lxc': never
+}
+
+type __IUbusMethodsLxc = import('./lxc').IUbusMethodsLxc
+interface IUbusMethods extends __IUbusMethodsLxc {}

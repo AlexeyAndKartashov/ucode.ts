@@ -1,0 +1,31 @@
+{
+  "name": "@ucode-ts/dts4ucm",
+  "version": "1.0.0",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist",
+    "!**/*.map"
+  ],
+  "scripts": {
+    "cleanup": "tsc-clean",
+    "check": "tsc --build",
+    "build": "tsc --build"
+  },
+  "devDependencies": {
+    "tsconfig": "workspace:*",
+    "tsc-clean": "workspace:*",
+    "typescript": "catalog:"
+  },
+  "dependencies": {
+    "magic-string": "catalog:"
+  }
+}

@@ -1,8 +1,0 @@
-{
-  "name": "@ucode-globals/rpcd",
-  "main": "",
-  "types": "index.d.ts",
-  "dependencies": {
-    "ucode-mod-ubus": "*"
-  }
-}

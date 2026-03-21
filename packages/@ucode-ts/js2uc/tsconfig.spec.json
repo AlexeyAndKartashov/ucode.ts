@@ -1,0 +1,6 @@
+{
+  "extends": "tsconfig/node/pkg-dts.spec.json",
+  "references": [
+    { "path": "./tsconfig.pkg.json" },
+  ]
+}

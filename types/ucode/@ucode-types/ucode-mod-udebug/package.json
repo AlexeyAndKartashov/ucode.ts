@@ -1,9 +1,0 @@
-{
-  "name": "@ucode-types/ucode-mod-udebug",
-  "dependencies": {
-    "ucode-tsutils": "*",
-    "@ucode-types/ucode": "*"
-  },
-  "main": "",
-  "types": "index.d.ts"
-}

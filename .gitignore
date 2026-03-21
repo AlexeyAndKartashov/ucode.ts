@@ -2,7 +2,11 @@
 .idea
 .vscode
 node_modules
+
+.turbo
 *.tsbuildinfo
+dist
+dts
 
 types/ucode/@ucode-types/_
 packages/**/usr/share/**/*.js

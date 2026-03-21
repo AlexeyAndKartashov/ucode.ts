@@ -1,0 +1,38 @@
+{
+  "name": "rolldown-plugin-js2uc",
+  "version": "1.0.0",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist",
+    "!**/*.map"
+  ],
+  "scripts": {
+    "cleanup": "tsc-clean",
+    "check": "tsc --build",
+    "build": "tsc --build"
+  },
+  "devDependencies": {
+    "@types/babel__helper-plugin-utils": "catalog:",
+    "tsc-clean": "workspace:*",
+    "tsconfig": "workspace:*",
+    "typescript": "catalog:"
+  },
+  "dependencies": {
+    "@aak-core/_": "workspace:*",
+    "@aak-utils/rolldown": "workspace:*",
+    "@babel/helper-plugin-utils": "catalog:",
+    "@babel/types": "catalog:",
+    "@ucode-ts/js2uc": "workspace:*",
+    "magic-string": "catalog:",
+    "unplugin-utils": "catalog:"
+  }
+}

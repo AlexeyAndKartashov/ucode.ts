@@ -1,0 +1,40 @@
+{
+  "name": "rolldown-plugin-js2uc-test",
+  "version": "1.0.0",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist",
+    "!dist/**/*.map"
+  ],
+  "scripts": {
+    "cleanup": "rolldown-clean-dir && tsc-clean",
+    "check": "exit 0",
+    "_check": "tsc --build",
+    "build": "rolldown -c rolldown.config.ts"
+  },
+  "devDependencies": {
+    "@aak-core/rolldown": "workspace:*",
+    "@ucode-ts/rolldown": "workspace:*",
+    "tsconfig": "workspace:*",
+    "rolldown": "catalog:",
+    "rolldown-clean-dir": "workspace:*",
+    "rolldown-external-internal": "workspace:*",
+    "rolldown-plugin-paths": "workspace:*",
+    "rollup-plugin-shebang-bin": "catalog:",
+    "tsc-clean": "workspace:*",
+    "typescript": "catalog:"
+  },
+  "dependencies": {
+    "pathe": "catalog:",
+    "rolldown-plugin-js2uc": "workspace:*"
+  }
+}

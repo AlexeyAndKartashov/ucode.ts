@@ -29,6 +29,13 @@ import { mkdirp } from './utils/mkdirp.ts'
  * ```
  */
 
+/**
+ * todo:
+ * `p-map`, `{ concurrency: os.cpus().length }`
+ *
+ * `const reservedPaths = new Set();` - избежать коллизии внутри одного запуска
+ */
+
 interface IOptions {
   verbose: boolean
 

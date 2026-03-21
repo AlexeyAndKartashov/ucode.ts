@@ -1,0 +1,15 @@
+{
+  "private": true,
+  "dependencies": {
+    "dep-a": "*",
+    "dep-b": "*"
+  },
+  "devDependencies": {
+    "devDep-a": "*",
+    "devDep-b": "*"
+  },
+  "peerDependencies": {
+    "peerDep-a": "*",
+    "peerDep-b": "*"
+  }
+}

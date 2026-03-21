@@ -1,8 +1,0 @@
-{
-  "name": "@ubus-types/ubusd",
-  "dependencies": {
-    "@ucode-types/ucode-mod-ubus": "*"
-  },
-  "main": "",
-  "types": "index.d.ts"
-}

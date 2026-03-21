@@ -1,0 +1,50 @@
+{
+  "name": "@aak-core/rolldown",
+  "version": "1.0.0",
+  "type": "module",
+  "description": "",
+  "license": "MIT",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "repository": {
+    "type": "git",
+    "_url": "https://github.com/tsconfig/bases.git",
+    "directory": "packages/@aak-core/rolldown"
+  },
+  "keywords": [
+    "rolldown",
+    "config",
+    "typescript"
+  ],
+  "files": [
+    "dist",
+    "!**/*.map"
+  ],
+  "sideEffects": false,
+  "scripts": {
+    "cleanup": "rm -rf ./dist && tsc --build --clean",
+    "check": "tsc --build",
+    "build": "tsc --build"
+  },
+  "dependencies": {
+    "@aak-core/types": "workspace:*",
+    "@aak-core/_": "workspace:*",
+    "remeda": "catalog:",
+    "rolldown-plugin-dts": "catalog:",
+    "rollup-plugin-shebang-bin": "catalog:"
+  },
+  "peerDependencies": {
+    "rolldown": "catalog:"
+  },
+  "devDependencies": {
+    "tsconfig": "workspace:*",
+    "typescript": "catalog:"
+  }
+}

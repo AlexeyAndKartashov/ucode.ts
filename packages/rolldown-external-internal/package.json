@@ -1,0 +1,42 @@
+{
+  "name": "rolldown-external-internal",
+  "version": "0.0.1",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist",
+    "!**/*.map"
+  ],
+  "scripts": {
+    "cleanup": "tsc-clean",
+    "check": "tsc --build && vitest run",
+    "build": "tsc --build"
+  },
+  "devDependencies": {
+    "tsconfig": "workspace:*",
+    "tsc-clean": "workspace:*",
+    "typescript": "catalog:",
+    "vitest": "catalog:"
+  },
+  "dependencies": {
+    "@aak-core/types": "workspace:*",
+    "@aak-utils/pkg": "workspace:*",
+    "minimatch": "catalog:"
+  },
+  "peerDependencies": {
+    "rolldown": "catalog:"
+  },
+  "peerDependenciesMeta": {
+    "rolldown": {
+      "optional": true
+    }
+  }
+}

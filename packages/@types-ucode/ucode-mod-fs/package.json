@@ -1,0 +1,30 @@
+{
+  "name": "@types-ucode/ucode-mod-fs",
+  "version": "1.0.0",
+  "type": "commonjs",
+  "main": "",
+  "types": "index.d.ts",
+  "files": [
+    "*.d.ts"
+  ],
+  "publishConfig": {
+    "access": "public"
+  },
+  "scripts": {
+    "cleanup": "tsc --build --clean",
+    "check": "tsc --build",
+    "build": "exit 0"
+  },
+  "devDependencies": {
+    "tsconfig": "workspace:*",
+    "typescript": "catalog:"
+  },
+  "peerDependencies": {
+    "typescript": "catalog:"
+  },
+  "dependencies": {
+    "@types-owrt/owrt": "workspace:*",
+    "@types-ucode/ucode": "workspace:*",
+    "@ucode-ts/types": "workspace:*"
+  }
+}

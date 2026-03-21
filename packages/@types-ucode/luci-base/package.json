@@ -1,0 +1,37 @@
+{
+  "name": "@types-ucode/luci-base",
+  "version": "1.0.0",
+  "type": "commonjs",
+  "main": "",
+  "types": "index.d.ts",
+  "files": [
+    "*.d.ts"
+  ],
+  "publishConfig": {
+    "access": "public"
+  },
+  "scripts": {
+    "cleanup": "tsc --build --clean",
+    "check": "tsc --build",
+    "build": "exit 0"
+  },
+  "devDependencies": {
+    "tsconfig": "workspace:*",
+    "typescript": "catalog:"
+  },
+  "peerDependencies": {
+    "typescript": "catalog:"
+  },
+  "dependencies": {
+    "@types-owrt/owrt": "workspace:*",
+    "@types-ucode/ucode": "workspace:*",
+    "@types-ucode/liblucihttp-ucode": "workspace:*",
+    "@types-ucode/ucode-mod-fs": "workspace:*",
+    "@types-ucode/ucode-mod-ubus": "workspace:*",
+    "@types-ucode/ucode-mod-uci": "workspace:*",
+    "@types-ucode/ucode-mod-html": "workspace:*",
+    "@types-ubus/luci-base": "workspace:*",
+    "@types-ubus/rpcd": "workspace:*",
+    "@ucode-ts/types": "workspace:*"
+  }
+}

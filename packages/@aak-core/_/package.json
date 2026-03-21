@@ -1,0 +1,36 @@
+{
+  "name": "@aak-core/_",
+  "version": "1.0.0",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist",
+    "!**/*.map"
+  ],
+  "sideEffects": false,
+  "publishConfig": {
+    "access": "public"
+  },
+  "scripts": {
+    "cleanup": "rm -rf ./dist && tsc --build --clean",
+    "check": "tsc --build",
+    "build": "tsc --build"
+  },
+  "devDependencies": {
+    "tsconfig": "workspace:*",
+    "typescript": "catalog:"
+  },
+  "dependencies": {
+    "@aak-core/types": "workspace:*",
+    "fast-equals": "catalog:",
+    "safe-stable-stringify": "catalog:"
+  }
+}

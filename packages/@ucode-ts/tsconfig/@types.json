@@ -1,0 +1,23 @@
+{
+  "extends": [
+    "./base/ucode.json",
+    "./base/@types.json",
+  ],
+  "compilerOptions": {
+    "typeRoots": [
+      "${configDir}/../../@types-ubus",
+      "${configDir}/../../@types-ucode",
+    ],
+    "paths": {
+      "@types-ubus/*": ["${configDir}/../../@types-ubus/*"],
+      "@types-ucode/*": ["${configDir}/../../@types-ucode/*"],
+    },
+  },
+  "include": [
+    "${configDir}/*.d.ts",
+    "${configDir}/types",
+  ],
+  "exclude": [
+    "${configDir}/node_modules"
+  ],
+}

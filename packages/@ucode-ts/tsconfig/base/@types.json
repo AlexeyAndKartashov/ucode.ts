@@ -1,0 +1,20 @@
+/**
+ * Config for declarations files for ucode's environment
+ */
+{
+  "$schema": "https://json.schemastore.org/tsconfig.json",
+
+  "compilerOptions": {
+    "skipLibCheck": false,
+    "isolatedModules": true,
+    "noUnusedLocals": false,
+    "exactOptionalPropertyTypes": true,
+
+    "noEmit": true,
+    "declaration": false,
+    "declarationMap": false,
+
+    "module": "es2022",
+    "moduleResolution": "bundler",
+  },
+}

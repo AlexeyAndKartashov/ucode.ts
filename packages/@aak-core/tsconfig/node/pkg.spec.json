@@ -1,0 +1,16 @@
+{
+  "extends": "./base/node.json",
+
+  "compilerOptions": {
+    "rootDir": "${configDir}/src",
+    "outDir": "${configDir}/dist",
+  },
+  "include": [
+    "${configDir}/src/**/*.test.ts",
+    "${configDir}/src/**/*.spec.ts",
+    "${configDir}/src/**/__spec__",
+    "${configDir}/src/**/__tests__",
+    "${configDir}/src/**/__mocks__",
+    "${configDir}/src/**/__helpers__",
+  ],
+}

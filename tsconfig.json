@@ -1,12 +1,6 @@
 {
-  "compilerOptions": {
-    "composite": true
-  },
   "files": [],
   "references": [
-    { "path": "./tsconfig.node.json" },
-    { "path": "./tsconfig.ucode.json" }
-    // { "path": "./tsconfig.ucode.ucm.json" },
-    // { "path": "./tsconfig.ucode.rpcd.json" }
-  ]
+    { "path": "./tsconfig.tooling.json" }
+  ],
 }

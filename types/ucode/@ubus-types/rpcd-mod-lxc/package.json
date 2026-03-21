@@ -1,8 +1,0 @@
-{
-  "name": "@ubus-types/rpcd-mod-lxc",
-  "dependencies": {
-    "@ucode-types/ucode-mod-ubus": "*"
-  },
-  "main": "",
-  "types": "index.d.ts"
-}

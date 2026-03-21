@@ -1,0 +1,7 @@
+{
+  "extends": [
+    "@aak-core/tsconfig/node/node24.json",
+    "@aak-core/tsconfig/check/types.json",
+    "@aak-core/tsconfig/check/linting.json",
+  ]
+}

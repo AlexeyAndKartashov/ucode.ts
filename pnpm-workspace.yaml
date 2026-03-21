@@ -1,0 +1,87 @@
+packages:
+  - tsconfig
+  - packages/**
+  - feed/**
+  - '!**/__fixtures__/**'
+
+catalog:
+  '@babel/core': ^7.28.6
+  '@babel/generator': ^7.28.6
+  '@babel/helper-plugin-utils': ^7.28.6
+  '@babel/helpers': ^7.28.6
+  '@babel/plugin-transform-destructuring': ^7.28.5
+  '@babel/plugin-transform-for-of': ^7.27.1
+  '@babel/plugin-transform-literals': ^7.27.1
+  '@babel/plugin-transform-member-expression-literals': ^7.27.1
+  '@babel/plugin-transform-optional-catch-binding': ^7.28.6
+  '@babel/plugin-transform-parameters': ^7.27.7
+  '@babel/plugin-transform-regexp-modifiers': ^7.28.6
+  '@babel/plugin-transform-shorthand-properties': ^7.27.1
+  '@babel/plugin-transform-strict-mode': ^7.27.1
+  '@babel/types': ^7.29.0
+  '@changesets/cli': ^2.29.8
+  '@jridgewell/remapping': ^2.3.5
+  '@manypkg/get-packages': ^3.1.0
+  '@sindresorhus/merge-streams': ^4.0.0
+  '@types/babel__core': ~7.20.5
+  '@types/babel__generator': ~7.27.0
+  '@types/babel__helper-plugin-utils': ~7.10.3
+  '@types/convert-source-map': ^2.0.3
+  '@types/node': ^25.0.10
+  '@types/write-file-atomic': ^4.0.3
+  '@types/yargs': ^17.0.35
+  convert-source-map: ^2.0.0
+  escape-string-regexp: ^5.0.0
+  fast-equals: ^6.0.0
+  fast-glob: ^3.3.3
+  fast-json-stable-stringify: ^2.1.0
+  file-entry-cache: ^11.1.2
+  find-cache-directory: ^6.0.0
+  ignore: ^7.0.5
+  json-schema-to-typescript: ^15.0.4
+  magic-string: ^0.30.21
+  memfs: ^4.56.10
+  minimatch: ^10.2.2
+  p-map: ^7.0.4
+  package-up: ^5.0.0
+  pathe: ^2.0.3
+  pkg-types: ^2.3.0
+  read-pkg: ^10.1.0
+  remeda: ^2.33.6
+  rolldown: 1.0.0-rc.10
+  rolldown-plugin-dts: ^0.22.5
+  rollup-plugin-shebang-bin: ^0.1.0
+  safe-stable-stringify: ^2.5.0
+  sdbm: ^3.0.0
+  sh-syntax: ^0.5.8
+  tsconfig: ^7.0.0
+  type-fest: ^5.4.4
+  typescript: ^5.9.3
+  unplugin-utils: ^0.3.1
+  vitest: ^4.0.18
+  write-file-atomic: ^7.0.0
+  yargs: ^18.0.0
+
+catalogMode: strict
+
+configDependencies:
+  '@pnpm/plugin-types-fixer': 0.1.0+sha512-bLww63gRHi7siYTqFJb5qNdcXadU0jv20Et6z5AryMZ7FlLolbEJOrXLpg8+amQZNHHNW1dfFUBGVw/9ezQbFg==
+
+failIfNoMatch: true
+
+ignorePatchFailures: true
+
+includeWorkspaceRoot: true
+
+patchedDependencies:
+  '@babel/helpers': patches/@babel__helpers.patch
+  '@babel/plugin-transform-destructuring': patches/@babel__plugin-transform-destructuring.patch
+  '@babel/plugin-transform-parameters': patches/@babel__plugin-transform-parameters.patch
+  json-schema-to-typescript: patches/json-schema-to-typescript.patch
+  rollup-plugin-shebang-bin: patches/rollup-plugin-shebang-bin.patch
+
+preferWorkspacePackages: true
+
+shellEmulator: true
+
+useNodeVersion: 24.13.1

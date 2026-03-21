@@ -1,0 +1,51 @@
+{
+  "name": "@ucode-ts/js2uc",
+  "version": "1.0.0",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist",
+    "!**/*.map"
+  ],
+  "scripts": {
+    "cleanup": "rolldown-clean-dir && tsc-clean",
+    "check": "tsc --build && vitest run",
+    "build": "rolldown -c rolldown.config.ts"
+  },
+  "devDependencies": {
+    "@aak-core/_": "workspace:*",
+    "@aak-core/rolldown": "workspace:*",
+    "@babel/core": "catalog:",
+    "@babel/helper-plugin-utils": "catalog:",
+    "@babel/plugin-transform-destructuring": "catalog:",
+    "@babel/plugin-transform-for-of": "catalog:",
+    "@babel/plugin-transform-literals": "catalog:",
+    "@babel/plugin-transform-member-expression-literals": "catalog:",
+    "@babel/plugin-transform-optional-catch-binding": "catalog:",
+    "@babel/plugin-transform-parameters": "catalog:",
+    "@babel/plugin-transform-regexp-modifiers": "catalog:",
+    "@babel/plugin-transform-shorthand-properties": "catalog:",
+    "@babel/plugin-transform-strict-mode": "catalog:",
+    "@types/babel__core": "catalog:",
+    "@types/babel__generator": "catalog:",
+    "@types/babel__helper-plugin-utils": "catalog:",
+    "remeda": "catalog:",
+    "rolldown": "catalog:",
+    "rolldown-clean-dir": "workspace:*",
+    "tsc-clean": "workspace:*",
+    "tsconfig": "workspace:*",
+    "typescript": "catalog:",
+    "vitest": "catalog:"
+  },
+  "dependencies": {
+    "@ucode-ts/dts4ucm": "workspace:*"
+  }
+}

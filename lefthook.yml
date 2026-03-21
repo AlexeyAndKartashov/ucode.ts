@@ -45,6 +45,17 @@ assert_lefthook_installed: true
 pre-commit:
   parallel: true
   jobs:
+    - name: typesync
+      run: pnpm run typesync
+      glob:
+        - "**/package.json"
+        - "pnpm-lock.yaml"
+        - "pnpm-lock.*.yaml"
+      stage_fixed: true
+      skip:
+        - merge
+        - rebase
+        - merge-commit
     - name: format
       run: node --run format -- "{staged_files}"
       stage_fixed: true

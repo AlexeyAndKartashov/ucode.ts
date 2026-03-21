@@ -1,4 +1,4 @@
-import { stat } from 'fs/promises'
+import { stat } from 'node:fs/promises'
 import { isNodeErrorInstance } from './isNodeErrorInstance.ts'
 
 export async function fsExists(path: string): Promise<boolean> {

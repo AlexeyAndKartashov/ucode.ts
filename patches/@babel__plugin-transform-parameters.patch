@@ -1,0 +1,26 @@
+diff --git a/lib/index.js b/lib/index.js
+index 141b982d9b1a9edd787ee4c5fce03be73b439c82..0a1e00aa5397bd9b95cc84156b17dd12b8bd99bb 100644
+--- a/lib/index.js
++++ b/lib/index.js
+@@ -22,16 +22,18 @@ var _default = exports.default = (0, _helperPluginUtils.declare)((api, options)
+     name: "transform-parameters",
+     visitor: {
+       Function(path) {
+-        if (path.isArrowFunctionExpression() && path.get("params").some(param => param.isRestElement() || param.isAssignmentPattern())) {
++        // if (path.isArrowFunctionExpression() && path.get("params").some(param => param.isRestElement() || param.isAssignmentPattern())) {
++        if (path.isArrowFunctionExpression() && path.get("params").some(param => /* param.isRestElement() || */ param.isAssignmentPattern())) {
+           path.arrowFunctionToExpression({
+             allowInsertArrowWithRest: false,
+             noNewArrows
+           });
+           if (!path.isFunctionExpression()) return;
+         }
+-        const convertedRest = (0, _rest.default)(path);
++        // const convertedRest = (0, _rest.default)(path);
+         const convertedParams = (0, _params.default)(path, ignoreFunctionLength);
+-        if (convertedRest || convertedParams) {
++        // if (convertedRest || convertedParams) {
++        if (/* convertedRest || */ convertedParams) {
+           path.scope.crawl();
+         }
+       }

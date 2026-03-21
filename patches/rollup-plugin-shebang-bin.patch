@@ -1,0 +1,98 @@
+diff --git a/lib/index.cjs b/lib/index.cjs
+index c63b20c4cc21afa412fff43e7cf68309a37b2559..f6962bc64f171962a8cdd097b4b1fa9d3bf5d827 100644
+--- a/lib/index.cjs
++++ b/lib/index.cjs
+@@ -47,10 +47,6 @@ function shebang({
+     renderChunk(code, { isEntry, facadeModuleId, fileName }, { file, dir, sourcemap }) {
+       if (!isEntry || !facadeModuleId || !filter(facadeModuleId)) return
+ 
+-      if (executable) {
+-        scripts.add(file || node_path.join(dir || process.cwd(), fileName));
+-      }
+-
+       if (preserve) {
+         const preserved = shebangs.get(facadeModuleId);
+         if (preserved) return prepend(preserved)
+@@ -64,7 +60,7 @@ function shebang({
+         }
+ 
+         const magicString = new MagicString(code);
+-        magicString.prepend(`${prefix}${code}`);
++        magicString.prepend(prefix)
+ 
+         return {
+           code: magicString.toString(),
+@@ -73,10 +69,20 @@ function shebang({
+       }
+     },
+ 
+-    async writeBundle() {
+-      await Promise.all(
+-        [...scripts].map(file => promises.chmod(file, mode))
+-      );
++    async writeBundle(options, bundle) {
++      if (!executable) return;
++
++      const chmodTasks = [];
++      const baseDir = options.dir || process.cwd();
++
++      for (const [fileName, asset] of Object.entries(bundle)) {
++        if (asset.type === 'chunk' && asset.isEntry && asset.facadeModuleId && filter(asset.facadeModuleId)) {
++          const fullPath = join(baseDir, asset.fileName);
++          chmodTasks.push(chmod(fullPath, mode));
++        }
++      }
++
++      await Promise.all(chmodTasks);
+     }
+   }
+ }
+diff --git a/lib/index.js b/lib/index.js
+index f34d9ca5afc6d3e4ff214dc9fcf3f0e3cbf789f9..79844a9edd9fb4972d9b9052a6ca98f7d8f4559b 100644
+--- a/lib/index.js
++++ b/lib/index.js
+@@ -45,10 +45,6 @@ export default function shebang({
+     renderChunk(code, { isEntry, facadeModuleId, fileName }, { file, dir, sourcemap }) {
+       if (!isEntry || !facadeModuleId || !filter(facadeModuleId)) return
+ 
+-      if (executable) {
+-        scripts.add(file || join(dir || process.cwd(), fileName))
+-      }
+-
+       if (preserve) {
+         const preserved = shebangs.get(facadeModuleId)
+         if (preserved) return prepend(preserved)
+@@ -62,7 +58,7 @@ export default function shebang({
+         }
+ 
+         const magicString = new MagicString(code)
+-        magicString.prepend(`${prefix}${code}`)
++        magicString.prepend(prefix)
+ 
+         return {
+           code: magicString.toString(),
+@@ -71,10 +67,20 @@ export default function shebang({
+       }
+     },
+ 
+-    async writeBundle() {
+-      await Promise.all(
+-        [...scripts].map(file => chmod(file, mode))
+-      )
++    async writeBundle(options, bundle) {
++      if (!executable) return;
++
++      const chmodTasks = [];
++      const baseDir = options.dir || process.cwd();
++
++      for (const [fileName, asset] of Object.entries(bundle)) {
++        if (asset.type === 'chunk' && asset.isEntry && asset.facadeModuleId && filter(asset.facadeModuleId)) {
++          const fullPath = join(baseDir, asset.fileName);
++          chmodTasks.push(chmod(fullPath, mode));
++        }
++      }
++
++      await Promise.all(chmodTasks);
+     }
+   }
+ }

@@ -1,0 +1,7 @@
+{
+  "extends": "tsconfig/node/@types.json",
+  "compilerOptions": {
+    "lib": [],
+    "typeRoots": [],
+  },
+}

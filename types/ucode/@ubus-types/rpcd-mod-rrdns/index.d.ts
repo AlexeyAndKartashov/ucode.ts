@@ -1,9 +1,0 @@
-/**
- * `rpcd-mod-rrdns`
- *
- * https://git.openwrt.org/?p=project/luci.git;a=blob;f=libs/rpcd-mod-rrdns/Makefile;h=37f0e04466a8a8da35033f701afd5bde9e782c49;hb=HEAD#l9
- */
-
-//// <reference path="network.rrdns.d.ts" />
-
-export type * from './network.rrdns.d.ts'

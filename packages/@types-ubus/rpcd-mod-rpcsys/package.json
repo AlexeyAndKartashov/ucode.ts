@@ -1,0 +1,34 @@
+{
+  "name": "@types-ubus/rpcd-mod-rpcsys",
+  "version": "1.0.0",
+  "type": "commonjs",
+  "main": "",
+  "types": "index.d.ts",
+  "exports": {
+    ".": "./index.d.ts",
+    "./rpc-sys": "./rpc-sys.d.ts",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "*.d.ts"
+  ],
+  "publishConfig": {
+    "access": "public"
+  },
+  "scripts": {
+    "cleanup": "tsc --build --clean",
+    "check": "tsc --build",
+    "build": "exit 0"
+  },
+  "devDependencies": {
+    "tsconfig": "workspace:*",
+    "typescript": "catalog:"
+  },
+  "peerDependencies": {
+    "typescript": "catalog:"
+  },
+  "dependencies": {
+    "@types-owrt/owrt": "workspace:*",
+    "@types-ubus/ubus": "workspace:*"
+  }
+}

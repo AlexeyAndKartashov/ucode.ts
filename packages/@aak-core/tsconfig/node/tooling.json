@@ -1,0 +1,9 @@
+{
+  "extends": "./base/node.json",
+
+  "include": [
+    "${configDir}/*.ts",
+    "${configDir}/tools",
+    "${configDir}/scripts",
+  ],
+}

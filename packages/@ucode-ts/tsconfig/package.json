@@ -1,0 +1,24 @@
+{
+  "name": "@ucode-ts/tsconfig",
+  "version": "1.0.0",
+  "type": "commonjs",
+  "description": "",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "_url": "https://github.com/tsconfig/bases.git",
+    "directory": "packages/@ucode-ts/tsconfig"
+  },
+  "keywords": [
+    "openwrt",
+    "ucode",
+    "typescript",
+    "tsconfig"
+  ],
+  "files": [
+    "**/*.json"
+  ],
+  "peerDependencies": {
+    "typescript": "catalog:"
+  }
+}

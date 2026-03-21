@@ -1,0 +1,45 @@
+{
+  "name": "searchfiles",
+  "private": true,
+  "version": "0.0.1",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "import": "./dist/index.js",
+      "types": "./dist/index.d.ts"
+    }
+  },
+  "files": [
+    "dist"
+  ],
+  "bin": {
+    "searchfiles": "./dist/cli.js"
+  },
+  "scripts": {
+    "_cleanup": "node --run cleanup:rolldown & node --run cleanup:tsc",
+    "cleanup:rolldown": "rolldown-clean-dir",
+    "cleanup:tsc": "tsc -b --clean",
+    "_build": "node --run build:rolldown & node --run build:tsc",
+    "build:rolldown": "rolldown -c rolldown.config.ts",
+    "build:tsc": "tsc -b"
+  },
+  "devDependencies": {
+    "@aak-core/types": "workspace:*",
+    "@types/yargs": "catalog:",
+    "tsconfig": "workspace:*",
+    "memfs": "catalog:",
+    "typescript": "catalog:",
+    "vitest": "catalog:"
+  },
+  "dependencies": {
+    "fast-glob": "catalog:",
+    "ignore": "catalog:",
+    "p-map": "catalog:",
+    "pathe": "catalog:",
+    "remeda": "catalog:",
+    "rolldown-clean-dir": "workspace:*",
+    "yargs": "catalog:"
+  }
+}

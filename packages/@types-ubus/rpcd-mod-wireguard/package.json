@@ -1,0 +1,35 @@
+{
+  "name": "@types-ubus/rpcd-mod-wireguard",
+  "version": "1.0.0",
+  "type": "commonjs",
+  "main": "",
+  "types": "index.d.ts",
+  "exports": {
+    ".": "./index.d.ts",
+    "./wireguard": "./wireguard.d.ts",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "*.d.ts"
+  ],
+  "publishConfig": {
+    "access": "public"
+  },
+  "scripts": {
+    "cleanup": "tsc --build --clean",
+    "check": "tsc --build",
+    "build": "exit 0"
+  },
+  "devDependencies": {
+    "tsconfig": "workspace:*",
+    "typescript": "catalog:"
+  },
+  "peerDependencies": {
+    "typescript": "catalog:"
+  },
+  "dependencies": {
+    "@aak-core/types": "workspace:*",
+    "@types-owrt/owrt": "workspace:*",
+    "@types-ubus/ubus": "workspace:*"
+  }
+}

@@ -1,0 +1,39 @@
+{
+  "name": "@types-ubus/procd",
+  "version": "1.0.0",
+  "type": "commonjs",
+  "main": "",
+  "types": "index.d.ts",
+  "exports": {
+    ".": "./index.d.ts",
+    "./container": "./container.d.ts",
+    "./hotplug": "./hotplug.d.ts",
+    "./service": "./service.d.ts",
+    "./system": "./system.d.ts",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "*.d.ts"
+  ],
+  "publishConfig": {
+    "access": "public"
+  },
+  "scripts": {
+    "cleanup": "tsc --build --clean",
+    "check": "tsc --build",
+    "build": "exit 0"
+  },
+  "devDependencies": {
+    "tsconfig": "workspace:*",
+    "typescript": "catalog:"
+  },
+  "peerDependencies": {
+    "typescript": "catalog:"
+  },
+  "dependencies": {
+    "@aak-core/types": "workspace:*",
+    "@types-owrt/owrt": "workspace:*",
+    "@types-owrt/libubox20240329": "workspace:*",
+    "@types-ubus/ubus": "workspace:*"
+  }
+}

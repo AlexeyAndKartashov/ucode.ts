@@ -1,0 +1,63 @@
+{
+  "name": "rolldown-clean-dir",
+  "version": "1.0.0",
+  "license": "MIT",
+  "repository": "alexeyandkartashov/rolldown-clean-dir",
+  "author": {
+    "name": "Alexey Kartashov",
+    "email": "alexey.and.kartashov@gmail.com",
+    "url": "https://github.com/alexeyandkartashov"
+  },
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "bin": {
+    "rolldown-clean-dir": "./dist/cli.js"
+  },
+  "sideEffects": false,
+  "engines": {
+    "node": ">=16.0.0"
+  },
+  "files": [
+    "dist",
+    "!**/*.map"
+  ],
+  "keywords": [
+    "rolldown",
+    "clean",
+    "cli",
+    "tooling"
+  ],
+  "scripts": {
+    "cleanup": "rm -rf ./dist && tsc-clean",
+    "check": "tsc --build",
+    "build": "rolldown -c rolldown.config.ts"
+  },
+  "dependencies": {
+    "yargs": "catalog:"
+  },
+  "devDependencies": {
+    "@aak-utils/cli-yargs": "workspace:*",
+    "@aak-core/_": "workspace:*",
+    "@aak-core/rolldown": "workspace:*",
+    "@aak-utils/node": "workspace:*",
+    "@aak-utils/path": "workspace:*",
+    "@types/yargs": "catalog:",
+    "p-map": "catalog:",
+    "rolldown": "catalog:",
+    "rolldown-find-config": "workspace:*",
+    "tsc-clean": "workspace:*",
+    "tsconfig": "workspace:*",
+    "typescript": "catalog:"
+  },
+  "peerDependencies": {
+    "rolldown": "catalog:"
+  }
+}

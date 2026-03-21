@@ -1,0 +1,37 @@
+{
+  "name": "@aak-utils/sourcemap",
+  "version": "1.0.0",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist",
+    "!**/*.map"
+  ],
+  "sideEffects": false,
+  "scripts": {
+    "cleanup": "tsc-clean",
+    "check": "tsc --build",
+    "build": "tsc --build"
+  },
+  "devDependencies": {
+    "@types/convert-source-map": "catalog:",
+    "tsc-clean": "workspace:*",
+    "tsconfig": "workspace:*",
+    "typescript": "catalog:"
+  },
+  "dependencies": {
+    "@aak-core/_": "workspace:*",
+    "@aak-core/types": "workspace:*",
+    "@jridgewell/remapping": "catalog:",
+    "convert-source-map": "catalog:",
+    "magic-string": "catalog:"
+  }
+}

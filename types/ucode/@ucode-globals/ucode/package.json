@@ -1,9 +1,0 @@
-{
-  "name": "@ucode-globals/ucode",
-  "dependencies": {
-    "ucode-tsutils": "*",
-    "@ucode-types/ucode": "*"
-  },
-  "main": "",
-  "types": "index.d.ts"
-}

@@ -1,9 +1,0 @@
-{
-  "name": "@ubus-types/rpcd-mod-iwinfo",
-  "dependencies": {
-    "ucode-tsutils": "*",
-    "@ucode-types/ucode-mod-ubus": "*"
-  },
-  "main": "",
-  "types": "index.d.ts"
-}

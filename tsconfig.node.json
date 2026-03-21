@@ -1,8 +1,0 @@
-{
-  "extends": "./tsconfigs/tsconfig.base.node.json",
-  "compilerOptions": {
-    // emit
-    "noEmit": true
-  },
-  "include": ["./tools/**/*.ts", "./scripts/**/*.ts"]
-}

@@ -1,8 +1,0 @@
-{
-  "name": "@ucode-types/ucode-mod-lua",
-  "dependencies": {
-    "@ucode-types/ucode": "*"
-  },
-  "main": "",
-  "types": "index.d.ts"
-}
