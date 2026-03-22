@@ -1,5 +1,5 @@
-import type { IsNever } from './is';
-import type { Expects, IsEqual } from './tests';
+import type { IsNever } from './is'
+import type { Expects, IsEqual } from './tests'
 
 export type * from '@aak-core/types/object'
 
@@ -35,7 +35,11 @@ type ObjectPathsTest = Expects<
   IsEqual<ObjectPaths<{ asd: { nested1: never; nested2: unknown } }>, ['asd', 'nested2']>,
   IsEqual<ObjectPaths<{ asd: Array<{ zxc: unknown }> }>, ['asd', number, 'zxc']>,
   IsEqual<
-    ObjectPaths<{ asd: Array<{ zxc: unknown }>; zxc: { nested1: never; nested2: unknown; nested3: { nested31: unknown } }; sdf: never }>,
+    ObjectPaths<{
+      asd: Array<{ zxc: unknown }>
+      zxc: { nested1: never; nested2: unknown; nested3: { nested31: unknown } }
+      sdf: never
+    }>,
     ['asd', number, 'zxc'] | ['zxc', 'nested2'] | ['zxc', 'nested3', 'nested31']
   >
 >

@@ -1,6 +1,5 @@
 export function setsIntersection<T>(a: Set<T>, b: Set<T>): Set<T> {
-  if (typeof a.intersection === 'function')
-    return a.intersection(b)
+  if (typeof a.intersection === 'function') return a.intersection(b)
 
   const iterable = a.size < b.size ? a : b
   const compared = a.size < b.size ? b : a
@@ -15,8 +14,7 @@ export function setsIntersection<T>(a: Set<T>, b: Set<T>): Set<T> {
 }
 
 export function setsDifference<T>(a: Set<T>, b: Set<T>): Set<T> {
-  if (typeof a.difference === 'function')
-    return a.difference(b)
+  if (typeof a.difference === 'function') return a.difference(b)
 
   const result = new Set<T>()
 

@@ -15,6 +15,6 @@
     "declarationMap": false,
 
     "module": "es2022",
-    "moduleResolution": "bundler",
+    "moduleResolution": "bundler"
   }
 }

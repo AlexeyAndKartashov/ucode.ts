@@ -5,7 +5,10 @@ import convert from 'convert-source-map'
 type SourceMap = TUnknownObject
 type SourceMapFileName = Maybe<string>
 
-type SourceMapWriter<Filename extends SourceMapFileName, SM extends SourceMap> = ((sourcemapFileName: Filename, sourcemap: SM) => MaybePromise<void>)
+type SourceMapWriter<Filename extends SourceMapFileName, SM extends SourceMap> = (
+  sourcemapFileName: Filename,
+  sourcemap: SM,
+) => MaybePromise<void>
 
 type Splitted = {
   content: string

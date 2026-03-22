@@ -14,17 +14,16 @@ export interface IgnoreRule {
   patterns: MaybeArray<string>
 }
 
-export async function createIsIgnored(data: {
-  patterns?: MaybeArray<Maybe<string>>
-  files?: MaybeArray<Maybe<File>>
-} = {}): Promise<(file: File) => boolean> {
+export async function createIsIgnored(
+  data: {
+    patterns?: MaybeArray<Maybe<string>>
+    files?: MaybeArray<Maybe<File>>
+  } = {},
+): Promise<(file: File) => boolean> {
   const patterns = [data.patterns].flat().filter(isNonNullable)
   const files = [data.files].flat().filter(isNonNullable)
 
-  const rules: IgnoreRule[] = [
-    { patterns },
-    ...(await Promise.all(files.map(readIgnoreFile))).filter(isNonNullable)
-  ]
+  const rules: IgnoreRule[] = [{ patterns }, ...(await Promise.all(files.map(readIgnoreFile))).filter(isNonNullable)]
 
   const isIgnoredFns = rules.map(createIsIgnoredFn)
 
@@ -32,9 +31,7 @@ export async function createIsIgnored(data: {
     isIgnoredFns.reduce((result, isIgnored) => {
       const { ignored, unignored } = isIgnored(file)
 
-      return unignored
-        ? false
-        : ignored || result
+      return unignored ? false : ignored || result
     }, false)
 }
 
@@ -43,11 +40,14 @@ export function createIsIgnoredFn(rule: IgnoreRule): IsIgnoredFn {
   const ignore = createIgnore({ allowRelativePaths: true }).add(ignorePatterns)
   const cwd = ignoreFile ? dirname(ignoreFile) : null
 
-  return (file: File) => ignore.checkIgnore(formatPath(file, {
-    cwd,
-    type: 'relative',
-    compat: 'portable',
-  }))
+  return (file: File) =>
+    ignore.checkIgnore(
+      formatPath(file, {
+        cwd,
+        type: 'relative',
+        compat: 'portable',
+      }),
+    )
 }
 
 export async function readIgnoreFile(file: File): Promise<Maybe<IgnoreRule>> {

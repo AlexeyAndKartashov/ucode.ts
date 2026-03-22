@@ -1,13 +1,8 @@
 {
-  "extends": [
-    "./base/ucode.json",
-    "./base/lib.json",
-  ],
+  "extends": ["./base/ucode.json", "./base/lib.json"],
   "compilerOptions": {
     "rootDir": "${configDir}/src",
-    "outDir": "${configDir}/dts",
+    "outDir": "${configDir}/dts"
   },
-  "include": [
-    "${configDir}/src",
-  ],
+  "include": ["${configDir}/src"]
 }

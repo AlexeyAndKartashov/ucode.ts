@@ -1,6 +1,3 @@
 {
-  "extends": [
-    "@aak-core/tsconfig/check/types.json",
-    "@aak-core/tsconfig/check/linting.json",
-  ]
+  "extends": ["@aak-core/tsconfig/check/types.json", "@aak-core/tsconfig/check/linting.json"]
 }

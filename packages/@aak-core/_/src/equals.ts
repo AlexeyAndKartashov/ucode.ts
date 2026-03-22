@@ -10,5 +10,5 @@ export {
   strictShallowEqual as isStrictShallowEqual,
   strictCircularDeepEqual as isStrictCircularDeepEqual,
   strictCircularShallowEqual as isStrictCircularShallowEqual,
-  createCustomEqual
+  createCustomEqual,
 } from 'fast-equals'

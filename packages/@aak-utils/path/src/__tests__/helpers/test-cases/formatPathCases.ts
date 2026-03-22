@@ -1,7 +1,7 @@
-import { describe, expect, it } from "vitest"
+import { describe, expect, it } from 'vitest'
 import path from 'node:path'
 import pathe from 'pathe'
-import { formatPath } from "../../../formatPath.ts"
+import { formatPath } from '../../../formatPath.ts'
 
 export function formatPathCases() {
   describe('type: "asis"', () => {
@@ -23,7 +23,7 @@ export function formatPathCases() {
     it('should respect custom cwd option', () => {
       const result = formatPath('main.ts', {
         type: 'absolute',
-        cwd: '/other/path'
+        cwd: '/other/path',
       })
       expect.soft(result).toBe('/other/path/main.ts')
     })
@@ -31,7 +31,9 @@ export function formatPathCases() {
 
   describe('type: "relative"', () => {
     it('should calculate relative path from CWD', () => {
-      const result = formatPath(pathe.join(process.cwd(), 'src/index.ts'), { type: 'relative' })
+      const result = formatPath(pathe.join(process.cwd(), 'src/index.ts'), {
+        type: 'relative',
+      })
       expect.soft(result).toBe('src/index.ts')
     })
 
@@ -53,7 +55,10 @@ export function formatPathCases() {
     })
 
     it('should preserve directory mark with system separator', () => {
-      const result = formatPath('folder/', { compat: 'system', saveDirectoryMark: true })
+      const result = formatPath('folder/', {
+        compat: 'system',
+        saveDirectoryMark: true,
+      })
       expect.soft(result.endsWith(path.sep)).toBe(true)
     })
   })
@@ -67,7 +72,10 @@ export function formatPathCases() {
 
     it('should not affect normal POSIX absolute paths', () => {
       const input = '/usr/local/bin/'
-      const result = formatPath(input, { compat: 'posix', saveDirectoryMark: true })
+      const result = formatPath(input, {
+        compat: 'posix',
+        saveDirectoryMark: true,
+      })
       expect.soft(result).toBe('/usr/local/bin/')
     })
   })
@@ -102,7 +110,10 @@ export function formatPathCases() {
     it('should resolve different drives on Windows (if mocked)', () => {
       if (path.sep === path.win32.sep) {
         const input = 'D:/Data'
-        const result = formatPath(input, { cwd: 'C:/Projects', type: 'relative' })
+        const result = formatPath(input, {
+          cwd: 'C:/Projects',
+          type: 'relative',
+        })
         expect.soft(result).toBe('D:/Data')
       }
     })
@@ -117,7 +128,10 @@ export function formatPathCases() {
   describe('URL / Protocol handling', () => {
     it('should handle file:// protocol on POSIX', () => {
       const input = 'file:///root/project/src/index.ts'
-      const result = formatPath(input, { type: 'relative', cwd: '/root/project' })
+      const result = formatPath(input, {
+        type: 'relative',
+        cwd: '/root/project',
+      })
 
       expect.soft(result).toBe('src/index.ts')
     })
@@ -158,7 +172,10 @@ export function formatPathCases() {
   describe('URL Instance handling', () => {
     it('should handle URL instance for POSIX paths', () => {
       const input = new URL('file:///root/project/src/index.ts')
-      const result = formatPath(input, { type: 'relative', cwd: '/root/project' })
+      const result = formatPath(input, {
+        type: 'relative',
+        cwd: '/root/project',
+      })
 
       expect.soft(result).toBe('src/index.ts')
     })
@@ -188,7 +205,7 @@ export function formatPathCases() {
       const result = formatPath(input, {
         type: 'relative',
         cwd: '/home/user/app',
-        compat: 'portable'
+        compat: 'portable',
       })
 
       expect.soft(result).toBe('src/utils.ts')
@@ -208,7 +225,10 @@ export function formatPathCases() {
   describe('URL Instance handling', () => {
     it('should handle URL instance for POSIX paths', () => {
       const input = new URL('file:///root/project/src/index.ts')
-      const result = formatPath(input, { type: 'relative', cwd: '/root/project' })
+      const result = formatPath(input, {
+        type: 'relative',
+        cwd: '/root/project',
+      })
 
       expect.soft(result).toBe('src/index.ts')
     })
@@ -239,7 +259,7 @@ export function formatPathCases() {
       const result = formatPath(input, {
         type: 'relative',
         cwd: '/home/user/app',
-        compat: 'portable'
+        compat: 'portable',
       })
 
       expect.soft(result).toBe('src/utils.ts')
@@ -252,7 +272,7 @@ export function formatPathCases() {
       const result = formatPath(input, {
         type: 'relative',
         cwd: '/home/user/app',
-        compat: 'portable'
+        compat: 'portable',
       })
 
       expect.soft(result).toBe('src/utils.ts')

@@ -42,7 +42,10 @@ export interface IUbusMethodsContaner {
   }
 }
 
-export type TUbusMethodContainerConsole = DeclareHandler<{
-  name: string
-  instance?: string
-}, null>
+export type TUbusMethodContainerConsole = DeclareHandler<
+  {
+    name: string
+    instance?: string
+  },
+  null
+>

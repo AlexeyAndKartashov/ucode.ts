@@ -1,7 +1,13 @@
-import type { MaybeArray, TUnknownObject } from "@aak-core/types"
-import { isNonNullable } from "@aak-core/_"
+import type { MaybeArray, TUnknownObject } from '@aak-core/types'
+import { isNonNullable } from '@aak-core/_'
 import remapping from '@jridgewell/remapping'
-import type { SourceMap as SourceMapRemapping, DecodedSourceMap, EncodedSourceMap, Options as OptionsRemapping, SourceMapInput } from "@jridgewell/remapping"
+import type {
+  SourceMap as SourceMapRemapping,
+  DecodedSourceMap,
+  EncodedSourceMap,
+  Options as OptionsRemapping,
+  SourceMapInput,
+} from '@jridgewell/remapping'
 import type { SourceMap as SourceMapMagicString } from 'magic-string'
 
 export type SourceMap = Omit<SourceMapRemapping, 'mappings'> & {
@@ -10,17 +16,16 @@ export type SourceMap = Omit<SourceMapRemapping, 'mappings'> & {
 
 export type Options = Omit<OptionsRemapping, 'decodedMappings'>
 
-export function mergeSourceMaps(sourceMaps: MaybeArray<SourceMapInput | DecodedSourceMap | SourceMapMagicString | TUnknownObject | null | undefined>, options?: Options): SourceMap {
+export function mergeSourceMaps(
+  sourceMaps: MaybeArray<SourceMapInput | DecodedSourceMap | SourceMapMagicString | TUnknownObject | null | undefined>,
+  options?: Options,
+): SourceMap {
   const maps = [sourceMaps].flat().filter(isNonNullable) as SourceMapInput[]
 
-  const finalMap = remapping(
-    maps,
-    () => null,
-    options
-  ) as SourceMap
+  const finalMap = remapping(maps, () => null, options) as SourceMap
 
   let earliestMap = maps[maps.length - 1]
-  earliestMap = typeof earliestMap === 'string' ? JSON.parse(earliestMap) as DecodedSourceMap : earliestMap
+  earliestMap = typeof earliestMap === 'string' ? (JSON.parse(earliestMap) as DecodedSourceMap) : earliestMap
 
   if (earliestMap?.file) {
     finalMap.file = earliestMap.file

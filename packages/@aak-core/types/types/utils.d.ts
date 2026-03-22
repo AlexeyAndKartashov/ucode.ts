@@ -9,7 +9,9 @@ export type MaybePromise<T> = T | Promise<T>
 export type Satisfies<T extends U, U> = T
 
 declare const __brand: unique symbol
-export type Brand<T extends TPrimitive | object, B extends string> = T & { readonly [__brand]: B }
+export type Brand<T extends TPrimitive | object, B extends string> = T & {
+  readonly [__brand]: B
+}
 
 // https://github.com/microsoft/TypeScript/issues/29729#issuecomment-700527227
 // export type LiteralUnion<T extends U, U = string> = T | (U & Record<never, never>)

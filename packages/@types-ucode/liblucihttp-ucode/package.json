@@ -8,7 +8,7 @@
   ],
   "repository": {
     "type": "git",
-    "url": "",
+    "url": "git+https://github.com/alexeyandkartashov/openwrt-typescript.git",
     "directory": "packages/@types-ucode/liblucihttp-ucode"
   },
   "license": "MIT",

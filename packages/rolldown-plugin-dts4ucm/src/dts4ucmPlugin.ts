@@ -47,7 +47,7 @@ export function dts4ucmPlugin(options?: Dts4UcmPluginOptions): Plugin {
           let sourcemapFile = dtsFile.sourcemapFileName ? bundle[dtsFile.sourcemapFileName] : null
           sourcemapFile = sourcemapFile?.type === 'asset' ? sourcemapFile : null
 
-          switch(outputOptions.sourcemap) {
+          switch (outputOptions.sourcemap) {
             case true: {
               code = joinContentAndSourcemap({
                 content: code,

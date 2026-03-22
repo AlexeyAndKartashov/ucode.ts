@@ -49,6 +49,7 @@ catalog:
   pathe: ^2.0.3
   pkg-types: ^2.3.0
   prettier: ^3.8.1
+  prettier-plugin-sh: ^0.18.0
   read-pkg: ^10.1.0
   remeda: ^2.33.6
   rolldown: 1.0.0-rc.10

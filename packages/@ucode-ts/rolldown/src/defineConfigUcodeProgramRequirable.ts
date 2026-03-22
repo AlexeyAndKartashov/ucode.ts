@@ -9,24 +9,28 @@ export type RolldownOptionsUcodeProgramRequirableBase = {
   output?: MaybeArray<Omit<OutputOptions, 'format'>>
 }
 
-export type RolldownOptionsUcodeProgramRequirable = RolldownOptionsUcodeBase & RolldownOptionsUcodeProgramRequirableBase & Omit<RolldownOptions, KeyofUnion<RolldownOptionsUcodeBase | RolldownOptionsUcodeProgramRequirableBase>>
+export type RolldownOptionsUcodeProgramRequirable = RolldownOptionsUcodeBase &
+  RolldownOptionsUcodeProgramRequirableBase &
+  Omit<RolldownOptions, KeyofUnion<RolldownOptionsUcodeBase | RolldownOptionsUcodeProgramRequirableBase>>
 
 /**
  * ProgramRequirable - cjs without dts
  */
 export function defineConfigUcodeProgramRequirable(options: RolldownOptionsUcodeProgramRequirable): RolldownOptions
 export function defineConfigUcodeProgramRequirable(options: RolldownOptionsUcodeProgramRequirable[]): RolldownOptions[]
-export function defineConfigUcodeProgramRequirable(options: MaybeArray<RolldownOptionsUcodeProgramRequirable>): MaybeArray<RolldownOptions> {
-  const configs = [options].flat().map(opts => {
+export function defineConfigUcodeProgramRequirable(
+  options: MaybeArray<RolldownOptionsUcodeProgramRequirable>,
+): MaybeArray<RolldownOptions> {
+  const configs = [options].flat().map((opts) => {
     return defineConfigUcode({
       ...omit(opts, guardObjectKeys<RolldownOptionsUcodeProgramRequirableBase>(['output'])),
 
-      output: getOutputAsNonEmptyArray(opts.output).map(output => ({
+      output: getOutputAsNonEmptyArray(opts.output).map((output) => ({
         ...output,
         format: 'cjs',
       })),
     })
   })
 
-  return Array.isArray(options) ? configs : configs[0] ?? {}
+  return Array.isArray(options) ? configs : (configs[0] ?? {})
 }

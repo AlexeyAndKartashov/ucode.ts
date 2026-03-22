@@ -16,13 +16,16 @@ export interface IUbusMethodsFile {
       }
     >
 
-    write: DeclareHandlerWithAuth<{
-      path: string
-      data: string
-      append?: boolean
-      mode?: number
-      base64?: boolean
-    }, null>
+    write: DeclareHandlerWithAuth<
+      {
+        path: string
+        data: string
+        append?: boolean
+        mode?: number
+        base64?: boolean
+      },
+      null
+    >
 
     list: DeclareHandlerWithAuth<
       {
@@ -54,15 +57,21 @@ export interface IUbusMethodsFile {
       { md5: string }
     >
 
-    remove: DeclareHandlerWithAuth<{
-      path: string
-    }, null>
+    remove: DeclareHandlerWithAuth<
+      {
+        path: string
+      },
+      null
+    >
 
-    exec: DeclareHandlerWithAuth<{
-      command: string
-      params?: string[]
-      env?: Record<string, string>
-    }, null>
+    exec: DeclareHandlerWithAuth<
+      {
+        command: string
+        params?: string[]
+        env?: Record<string, string>
+      },
+      null
+    >
   }
 }
 

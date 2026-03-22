@@ -37,11 +37,7 @@ export interface IUbusMethodsNetwork {
       }
     >
 
-    add_dynamic: DeclareHandler<
-      & { name: string }
-      & TIFaceDynamicConfig,
-      null
-    >
+    add_dynamic: DeclareHandler<{ name: string } & TIFaceDynamicConfig, null>
 
     /**
      * `int target_netns_fd = ubus_request_get_caller_fd(req);`

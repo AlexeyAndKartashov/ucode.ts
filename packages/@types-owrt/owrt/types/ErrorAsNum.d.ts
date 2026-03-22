@@ -1,15 +1,12 @@
-import type { Maybe } from "@aak-core/types";
+import type { Maybe } from '@aak-core/types'
 
 export type ErrorAsNumArg = Maybe<boolean | undefined>
 
 export type ErrorReturnType = Maybe<string>
 
 export type ErrorAsNumReturnType<ErrAsNum extends ErrorAsNumArg> = Maybe<
-  [ErrAsNum] extends [true]
-    ? number
-    : [ErrAsNum] extends [false]
-      ? string
-      : [ErrAsNum] extends [boolean]
-        ? number | string
-        : string
+  [ErrAsNum] extends [true] ? number
+  : [ErrAsNum] extends [false] ? string
+  : [ErrAsNum] extends [boolean] ? number | string
+  : string
 >

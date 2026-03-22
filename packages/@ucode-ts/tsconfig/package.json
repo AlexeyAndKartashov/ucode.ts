@@ -10,9 +10,8 @@
   ],
   "repository": {
     "type": "git",
-    "url": "",
-    "directory": "packages/@ucode-ts/tsconfig",
-    "_url": "https://github.com/tsconfig/bases.git"
+    "url": "git+https://github.com/alexeyandkartashov/openwrt-typescript.git",
+    "directory": "packages/@ucode-ts/tsconfig"
   },
   "license": "MIT",
   "sideEffects": false,

@@ -14,21 +14,17 @@ const argv = await pipe(
       type: 'string',
       description: 'Path to `tsconfig` file',
       defaultDescription: 'nearest `tsconfig.json`',
-      default: () => ts.findConfigFile(
-        process.cwd(),
-        ts.sys.fileExists,
-        'tsconfig.json'
-      ) ?? null
+      default: () => ts.findConfigFile(process.cwd(), ts.sys.fileExists, 'tsconfig.json') ?? null,
     })
     .option('dry', {
       type: 'boolean',
       description: 'Show what would be deleted without actually deleting',
-      default: false
+      default: false,
     })
     .option('verbose', {
       type: 'boolean',
       description: 'Print deleted files and directories',
-      default: false
+      default: false,
     }),
   useYargsConcurrency,
   useYargsPrintPath,
@@ -56,7 +52,9 @@ if (!configPath) {
 
   let hasErrors = false
   let idx = 0
-  for await (const { entry, error } of tscCleanIterable(configPath, { concurrency })) {
+  for await (const { entry, error } of tscCleanIterable(configPath, {
+    concurrency,
+  })) {
     logEntry(entry, !idx++)
     if (error) {
       hasErrors = true
@@ -70,7 +68,7 @@ if (!configPath) {
 }
 
 function logEntry(entry: string, isFirst: boolean) {
-  const { print0, verbose  } = argv
+  const { print0, verbose } = argv
 
   if (verbose) {
     const formatted = yargsPrintPathFormat(entry, argv)

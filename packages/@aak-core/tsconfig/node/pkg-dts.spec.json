@@ -2,6 +2,6 @@
   "extends": "./pkg.spec.json",
 
   "compilerOptions": {
-    "outDir": "${configDir}/dts",
-  },
+    "outDir": "${configDir}/dts"
+  }
 }

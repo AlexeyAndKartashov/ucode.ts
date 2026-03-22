@@ -4,12 +4,17 @@ import convert from 'convert-source-map'
 
 const { fromJSON, mapFileCommentRegex, generateMapFileComment } = convert
 
-export function renameFileWithSourcemap(file: OutputChunk | OutputAsset, newFileName: string, options: Pick<NormalizedOutputOptions, 'sourcemap'>, bundle: OutputBundle): void {
+export function renameFileWithSourcemap(
+  file: OutputChunk | OutputAsset,
+  newFileName: string,
+  options: Pick<NormalizedOutputOptions, 'sourcemap'>,
+  bundle: OutputBundle,
+): void {
   const { fileName } = file
   if (newFileName === fileName) return
 
   if (bundle[newFileName]) {
-    throw new Error(`Conflict: Cannot rename "${fileName}" to "${newFileName}" because the target filename already exists in the bundle.`);
+    throw new Error(`Conflict: Cannot rename "${fileName}" to "${newFileName}" because the target filename already exists in the bundle.`)
   }
 
   file.fileName = newFileName
@@ -22,7 +27,9 @@ export function renameFileWithSourcemap(file: OutputChunk | OutputAsset, newFile
   const newSourcemapFileName = getMapFilename(newFileName)
 
   if (bundle[newSourcemapFileName]) {
-    throw new Error(`Conflict: Cannot rename "${sourcemapFile.fileName}" to "${newSourcemapFileName}" because the target filename already exists in the bundle.`);
+    throw new Error(
+      `Conflict: Cannot rename "${sourcemapFile.fileName}" to "${newSourcemapFileName}" because the target filename already exists in the bundle.`,
+    )
   }
 
   const converter = fromJSON(sourcemapFile.source.toString())

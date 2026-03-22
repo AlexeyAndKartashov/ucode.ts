@@ -29,19 +29,13 @@ type InferLoaderReturnedSourceMap<L extends SourceMapLoader> = Awaited<ReturnTyp
 export function splitContentAndSourcemap<
   Loader extends SourceMapLoader,
   SourceMapInfered extends InferLoaderReturnedSourceMap<Loader>,
-  Res extends Result<Exclude<SourceMapInfered | SourceMap, string>>
->(
-  content: string,
-  sourceMapLoader?: SourceMap | Loader
-): IsLoaderAsync<Loader> extends false ? Res : Promise<Res>
+  Res extends Result<Exclude<SourceMapInfered | SourceMap, string>>,
+>(content: string, sourceMapLoader?: SourceMap | Loader): IsLoaderAsync<Loader> extends false ? Res : Promise<Res>
 export function splitContentAndSourcemap<
   Loader extends SourceMapLoader,
   SourceMapInfered extends InferLoaderReturnedSourceMap<Loader>,
-  Res extends Result<Exclude<SourceMapInfered | SourceMap, string>>
->(
-  content: string,
-  sourceMapLoader?: SourceMap | Loader
-): MaybePromise<Res> {
+  Res extends Result<Exclude<SourceMapInfered | SourceMap, string>>,
+>(content: string, sourceMapLoader?: SourceMap | Loader): MaybePromise<Res> {
   let sourceMapFileName: string | null = null
   let converter: SourceMapConverter | null = null
 
@@ -80,7 +74,7 @@ export function splitContentAndSourcemap<
                   ? loadedSourcemap
                   : JSON.stringify(loadedSourcemap)
             }
-          }
+          },
         )
 
         // prettier-ignore
@@ -92,7 +86,7 @@ export function splitContentAndSourcemap<
   }
 
   function onSourceMapLoaded(converter: Maybe<SourceMapConverter>): Res {
-    const sourceMap = converter ? converter.toObject() : null;
+    const sourceMap = converter ? converter.toObject() : null
     let contentWithoutSourcemapComment = content
     contentWithoutSourcemapComment = convert.removeComments(contentWithoutSourcemapComment)
     contentWithoutSourcemapComment = convert.removeMapFileComments(contentWithoutSourcemapComment)

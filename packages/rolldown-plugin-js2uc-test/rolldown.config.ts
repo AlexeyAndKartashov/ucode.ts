@@ -1,7 +1,12 @@
 import { defineConfig } from 'rolldown'
 // import shebang from 'rollup-plugin-shebang-bin'
 import { internal } from 'rolldown-external-internal'
-import { defineConfigUcodeProgram, defineConfigUcodeLibRequirable, defineConfigUcodeLibModule, defineConfigUcodeProgramRequirable } from '@ucode-ts/rolldown'
+import {
+  defineConfigUcodeProgram,
+  defineConfigUcodeLibRequirable,
+  defineConfigUcodeLibModule,
+  defineConfigUcodeProgramRequirable,
+} from '@ucode-ts/rolldown'
 import { paths } from 'rolldown-plugin-paths'
 
 import fs from 'fs/promises'
@@ -10,10 +15,7 @@ await fs.mkdir('dist', { recursive: true })
 export default defineConfig([
   defineConfigUcodeProgram({
     input: './src/wizard.ts',
-    external: internal([
-      '[:relatives:]',
-      '!./generators/nginx.uc.ts',
-    ]),
+    external: internal(['[:relatives:]', '!./generators/nginx.uc.ts']),
     // treeshake: {
     //   // // Это отключает генерацию #region аннотаций
     //   moduleSideEffects: false,

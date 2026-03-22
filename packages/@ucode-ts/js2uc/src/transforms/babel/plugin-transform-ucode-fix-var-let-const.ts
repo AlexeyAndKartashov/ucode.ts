@@ -1,4 +1,4 @@
-import { declare } from "@babel/helper-plugin-utils"
+import { declare } from '@babel/helper-plugin-utils'
 
 export const pluginTransformUcodeFixVarLetConst: ReturnType<typeof declare> = declare((api) => {
   api.assertVersion(7)
@@ -27,7 +27,7 @@ export const pluginTransformUcodeFixVarLetConst: ReturnType<typeof declare> = de
               if (path.node.kind === 'let') {
                 if (isLoopHeader) return
 
-                const declarations = path.get('declarations');
+                const declarations = path.get('declarations')
                 const canBeConst = declarations.every((decl) => {
                   const id = decl.get('id')
                   if (id.isIdentifier()) {
@@ -36,13 +36,13 @@ export const pluginTransformUcodeFixVarLetConst: ReturnType<typeof declare> = de
                   }
 
                   return false
-                });
+                })
 
                 if (canBeConst) {
                   path.node.kind = 'const'
                 }
               }
-            }
+            },
           })
         },
       },

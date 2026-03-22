@@ -1,5 +1,5 @@
 import { types } from '@babel/core'
-import { declare } from "@babel/helper-plugin-utils"
+import { declare } from '@babel/helper-plugin-utils'
 
 /**
  * `undefined` => `null`

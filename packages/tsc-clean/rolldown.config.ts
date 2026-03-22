@@ -10,9 +10,5 @@ export default defineConfigCliApp({
     index: 'src/index.ts',
   },
   dts: true,
-  external: [
-    ...prodDeps,
-    ...peerDeps,
-    /^yargs/,
-  ],
+  external: [...prodDeps, ...peerDeps, /^yargs/],
 })

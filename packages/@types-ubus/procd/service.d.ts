@@ -36,27 +36,39 @@ export interface IUbusMethodsService {
       { [serviceName: ISystem['services']]: TUbusServiceDump }
     >
 
-    delete: DeclareHandler<{
-      name: ISystem['services']
-      instance?: ISystem['serviceInstances']
-    }, null>
+    delete: DeclareHandler<
+      {
+        name: ISystem['services']
+        instance?: ISystem['serviceInstances']
+      },
+      null
+    >
 
-    signal: DeclareHandler<{
-      name: ISystem['services']
-      instance?: ISystem['serviceInstances']
-      /** @default 1 (SIGHUP) */
-      signal?: TSignalCode
-    }, null>
+    signal: DeclareHandler<
+      {
+        name: ISystem['services']
+        instance?: ISystem['serviceInstances']
+        /** @default 1 (SIGHUP) */
+        signal?: TSignalCode
+      },
+      null
+    >
 
     /** `vlist_update(&s->instances)` */
-    update_start: DeclareHandler<{
-      [name: ISystem['services']]: string
-    }, null>
+    update_start: DeclareHandler<
+      {
+        [name: ISystem['services']]: string
+      },
+      null
+    >
 
     /** `vlist_flush(&s->instances)` */
-    update_complete: DeclareHandler<{
-      [name: ISystem['services']]: string
-    }, null>
+    update_complete: DeclareHandler<
+      {
+        [name: ISystem['services']]: string
+      },
+      null
+    >
 
     /**
      * It's possible to extends events list (with data) by extends global `IUbusProcdServiceEvents` interface
@@ -91,17 +103,23 @@ export interface IUbusMethodsService {
     >
 
     /** todo: unexists in 24.10 */
-    set_data: DeclareHandler<{
-      name: ISystem['services']
-      instance?: ISystem['serviceInstances']
-      data: IUbusProcdServiceData
-    }, null>
+    set_data: DeclareHandler<
+      {
+        name: ISystem['services']
+        instance?: ISystem['serviceInstances']
+        data: IUbusProcdServiceData
+      },
+      null
+    >
 
     /** start or stop service instances */
-    state: DeclareHandler<{
-      name: ISystem['services']
-      spawn: boolean
-    }, null>
+    state: DeclareHandler<
+      {
+        name: ISystem['services']
+        spawn: boolean
+      },
+      null
+    >
 
     watchdog: DeclareHandler<
       {

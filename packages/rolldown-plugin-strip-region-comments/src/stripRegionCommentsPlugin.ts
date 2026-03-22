@@ -8,10 +8,7 @@ export type StripRegionCommentsPluginOptions = {
 }
 
 export function stripRegionCommentsPlugin(opts?: StripRegionCommentsPluginOptions): Plugin {
-  const {
-    include = null,
-    exclude = null,
-  } = opts ?? {}
+  const { include = null, exclude = null } = opts ?? {}
   const filter = createFilter(include, exclude)
 
   return {
@@ -20,7 +17,9 @@ export function stripRegionCommentsPlugin(opts?: StripRegionCommentsPluginOption
     async renderChunk(code, chunk, outputOptions) {
       if (!filter(chunk.fileName)) return null
 
-      return stripRegionComments(code, { sourcemap: !!outputOptions.sourcemap })
+      return stripRegionComments(code, {
+        sourcemap: !!outputOptions.sourcemap,
+      })
     },
   }
 }

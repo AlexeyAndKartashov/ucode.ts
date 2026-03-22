@@ -13,14 +13,15 @@ export type RolldownOptionsUcodeLibRequirableBase = {
   dts4ucm?: Dts4UcmPluginOptions
 }
 
-export type RolldownOptionsUcodeLibRequirable = RolldownOptionsUcodeBase & RolldownOptionsUcodeLibRequirableBase & Omit<RolldownOptions, KeyofUnion<RolldownOptionsUcodeBase | RolldownOptionsUcodeLibRequirableBase>>
+export type RolldownOptionsUcodeLibRequirable = RolldownOptionsUcodeBase &
+  RolldownOptionsUcodeLibRequirableBase &
+  Omit<RolldownOptions, KeyofUnion<RolldownOptionsUcodeBase | RolldownOptionsUcodeLibRequirableBase>>
 
 /**
  * LibRequirable - cjs with dts
  */
 export function defineConfigUcodeLibRequirable(options: MaybeArray<RolldownOptionsUcodeLibRequirable>): RolldownOptions[] {
-  return [options].flat().flatMap(opts => {
-
+  return [options].flat().flatMap((opts) => {
     // https://github.com/sxzz/rolldown-plugin-dts#single-build-for-esm
     // https://github.com/sxzz/rolldown-plugin-dts#emitdtsonly
 
@@ -41,15 +42,12 @@ export function defineConfigUcodeLibRequirable(options: MaybeArray<RolldownOptio
       return defineConfigUcode({
         ...omit(opts, guardObjectKeys<RolldownOptionsUcodeLibRequirableBase>(['output', 'dts', 'dts4ucm'])),
 
-        output: getOutputAsNonEmptyArray(opts.output).map(output => ({
+        output: getOutputAsNonEmptyArray(opts.output).map((output) => ({
           ...output,
           format: isCjs ? 'cjs' : 'esm',
         })),
 
-        plugins: [
-          ...dtsPlugins,
-          ...[opts.plugins].flat(),
-        ],
+        plugins: [...dtsPlugins, ...[opts.plugins].flat()],
       })
     })
   })

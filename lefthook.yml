@@ -48,7 +48,7 @@ pre-commit:
     - name: package.json sync
       run: node --run packages-json-sync -- --no-error-on-warnings
       glob:
-        - "**/package.json"
+        - '**/package.json'
       stage_fixed: true
       skip:
         - merge

@@ -2,7 +2,7 @@ declare const NaN: number
 /** `Infinity === 1e309` */
 declare const Infinity: number
 
-declare type PropertyKey = string | number | symbol;
+declare type PropertyKey = string | number | symbol
 
 interface Object {
   // readonly __typename?: unique symbol
@@ -123,7 +123,7 @@ interface IArguments {
 }
 
 // for `await import()`
-declare var Promise: null;
+declare var Promise: null
 interface Promise<T> {}
 interface PromiseConstructor {}
 

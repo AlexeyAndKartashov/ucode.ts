@@ -1,9 +1,6 @@
 {
   "extends": "tsconfig/node/@types.json",
   "compilerOptions": {
-    "typeRoots": [
-      "node_modules/@types",
-      "../../@types-ubus",
-    ],
-  },
+    "typeRoots": ["node_modules/@types", "../../@types-ubus"]
+  }
 }

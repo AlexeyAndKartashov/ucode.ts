@@ -1,5 +1,5 @@
 import { types } from '@babel/core'
-import { declare } from "@babel/helper-plugin-utils"
+import { declare } from '@babel/helper-plugin-utils'
 
 export const pluginTransformUcodeFixExportFunction = declare((api) => {
   api.assertVersion(7)
@@ -9,7 +9,7 @@ export const pluginTransformUcodeFixExportFunction = declare((api) => {
     visitor: {
       ExportNamedDeclaration(path) {
         if (types.isFunctionDeclaration(path.node.declaration)) {
-          path.insertAfter(types.emptyStatement());
+          path.insertAfter(types.emptyStatement())
         }
       },
 
@@ -21,13 +21,7 @@ export const pluginTransformUcodeFixExportFunction = declare((api) => {
           // generating name if function is anonymous
           const id = node.id || path.scope.generateUidIdentifier('defaultExportFunction')
 
-          const funcDeclaration = types.functionDeclaration(
-            id,
-            node.params,
-            node.body,
-            node.generator,
-            node.async
-          )
+          const funcDeclaration = types.functionDeclaration(id, node.params, node.body, node.generator, node.async)
 
           path.insertBefore(funcDeclaration)
 

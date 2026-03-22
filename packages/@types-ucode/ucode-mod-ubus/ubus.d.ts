@@ -35,11 +35,19 @@ declare module 'ubus' {
     MatchStringByWildcard,
   } from '@ucode-ts/types'
   import type { ErrorAsNumArg, ErrorAsNumReturnType } from '@types-owrt/owrt/types'
-  import type { IsUbusHandlerEmptyArgsAllowed, TEmptyArgs, TUbusHandler, TUnknownArgs, TUnknownRes, UbusEventData, UbusHandler, UbusHandlerArgs, UbusHandlerRes, } from '@types-ubus/ubus/types'
+  import type {
+    IsUbusHandlerEmptyArgsAllowed,
+    TEmptyArgs,
+    TUbusHandler,
+    TUnknownArgs,
+    TUnknownRes,
+    UbusEventData,
+    UbusHandler,
+    UbusHandlerArgs,
+    UbusHandlerRes,
+  } from '@types-ubus/ubus/types'
 
-  type MaybeOnError<T> = GetUcodeFeature<'mayBeOnError'> extends true
-    ? Maybe<T>
-    : T
+  type MaybeOnError<T> = GetUcodeFeature<'mayBeOnError'> extends true ? Maybe<T> : T
 
   // get all objects names
   export type TUbusObjects = keyof IUbusMethods | keyof IUbusNotifications

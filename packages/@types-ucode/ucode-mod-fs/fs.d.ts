@@ -61,9 +61,7 @@ declare module 'fs' {
    */
   export function error(): ErrorReturnType
 
-  type MaybeOnError<T> = GetUcodeFeature<'mayBeOnError'> extends true
-    ? Maybe<T>
-    : T
+  type MaybeOnError<T> = GetUcodeFeature<'mayBeOnError'> extends true ? Maybe<T> : T
 
   interface IWithError {
     error: typeof error

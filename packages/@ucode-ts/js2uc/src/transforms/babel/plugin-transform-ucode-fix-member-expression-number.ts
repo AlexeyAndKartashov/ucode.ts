@@ -1,5 +1,5 @@
 import { types } from '@babel/core'
-import { declare } from "@babel/helper-plugin-utils"
+import { declare } from '@babel/helper-plugin-utils'
 
 export const pluginTransformUcodeFixMemberExpressionNumber = declare((api) => {
   api.assertVersion(7)

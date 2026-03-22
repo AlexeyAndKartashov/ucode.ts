@@ -382,9 +382,7 @@ declare module 'resolv' {
    */
   export function query(names: string | string[], options?: Maybe<FixOptionals<IQueryOptions>>): MaybeOnError<TResolvResponse>
 
-  type MaybeOnError<T> = GetUcodeFeature<'mayBeOnError'> extends true
-    ? Maybe<T>
-    : T
+  type MaybeOnError<T> = GetUcodeFeature<'mayBeOnError'> extends true ? Maybe<T> : T
 
   /**
    * Get the last error message from DNS operations.

@@ -11,6 +11,6 @@
     "verbatimModuleSyntax": true,
     "alwaysStrict": true,
 
-    "noErrorTruncation": true,
+    "noErrorTruncation": true
   }
 }

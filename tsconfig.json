@@ -1,6 +1,4 @@
 {
   "files": [],
-  "references": [
-    { "path": "./tsconfig.tooling.json" }
-  ],
+  "references": [{ "path": "./tsconfig.tooling.json" }]
 }

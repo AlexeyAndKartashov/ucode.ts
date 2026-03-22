@@ -1,4 +1,4 @@
-import { declare } from "@babel/helper-plugin-utils"
+import { declare } from '@babel/helper-plugin-utils'
 import { getUcmNameFromFilePath } from '@ucode-ts/dts4ucm'
 
 export const pluginTransformUcodeAdvancedRequirePathToModuleName: ReturnType<typeof declare> = declare((api) => {
@@ -13,15 +13,17 @@ export const pluginTransformUcodeAdvancedRequirePathToModuleName: ReturnType<typ
 
         const arg = path.get('arguments.0')
 
-        if (!arg || !arg.isStringLiteral()) return;
+        if (!arg || !arg.isStringLiteral()) return
 
         const original = arg.node.value
 
         if (original.startsWith('/') || original.startsWith('..')) {
-          throw path.buildCodeFrameError([
-            `Ucode 'require()' does not support absolute or parent-relative ('../') paths.`,
-            `Use paths relative to current directory ('./') or ucm-names ('module.name').`,
-          ].join(' '));
+          throw path.buildCodeFrameError(
+            [
+              `Ucode 'require()' does not support absolute or parent-relative ('../') paths.`,
+              `Use paths relative to current directory ('./') or ucm-names ('module.name').`,
+            ].join(' '),
+          )
         }
 
         arg.node.value = getUcmNameFromFilePath(original)

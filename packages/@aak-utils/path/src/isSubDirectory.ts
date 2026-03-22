@@ -1,4 +1,4 @@
-import { isAbsolute, relative } from "pathe"
+import { isAbsolute, relative } from 'pathe'
 
 export function isSubDirectory(parent: string, child: string): boolean {
   const relativePath = relative(parent, child)

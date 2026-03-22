@@ -18,5 +18,5 @@ export default defineConfig({
     // preserveModules: true,
   },
   treeshake: true,
-  tsconfig: true
+  tsconfig: true,
 })

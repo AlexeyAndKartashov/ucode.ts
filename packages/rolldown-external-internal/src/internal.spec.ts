@@ -1,6 +1,14 @@
-import { describe, expect, it } from "vitest";
-import { internal, PATTERN_RELATIVES, PATTERN_DEPENDENCIES, PATTERN_DEV_DEPENDENCIES, PATTERN_PEER_DEPENDENCIES, PATTERN_AUTO, internalExpandAutoPattern } from "./internal.ts";
-import { join } from "node:path";
+import { describe, expect, it } from 'vitest'
+import {
+  internal,
+  PATTERN_RELATIVES,
+  PATTERN_DEPENDENCIES,
+  PATTERN_DEV_DEPENDENCIES,
+  PATTERN_PEER_DEPENDENCIES,
+  PATTERN_AUTO,
+  internalExpandAutoPattern,
+} from './internal.ts'
+import { join } from 'node:path'
 
 describe('internal', () => {
   it('should match all as external with no pattern', () => {
@@ -162,7 +170,9 @@ describe('internal', () => {
     })
 
     it(`should match by '${PATTERN_DEV_DEPENDENCIES}'`, () => {
-      const isExternalRE = internal(['[:devDependencies:]'], { packageJsonCwd })
+      const isExternalRE = internal(['[:devDependencies:]'], {
+        packageJsonCwd,
+      })
 
       expect.soft(isExternalRE?.test('dep-a')).toBe(true)
       expect.soft(isExternalRE?.test('dep-b')).toBe(true)
@@ -176,7 +186,9 @@ describe('internal', () => {
     })
 
     it(`should match by '!${PATTERN_DEV_DEPENDENCIES}'`, () => {
-      const isExternalRE = internal(['![:devDependencies:]'], { packageJsonCwd })
+      const isExternalRE = internal(['![:devDependencies:]'], {
+        packageJsonCwd,
+      })
 
       expect.soft(isExternalRE?.test('dep-a')).toBe(false)
       expect.soft(isExternalRE?.test('dep-b')).toBe(false)
@@ -190,7 +202,9 @@ describe('internal', () => {
     })
 
     it(`should match by '${PATTERN_PEER_DEPENDENCIES}'`, () => {
-      const isExternalRE = internal(['[:peerDependencies:]'], { packageJsonCwd })
+      const isExternalRE = internal(['[:peerDependencies:]'], {
+        packageJsonCwd,
+      })
 
       expect.soft(isExternalRE?.test('dep-a')).toBe(true)
       expect.soft(isExternalRE?.test('dep-b')).toBe(true)
@@ -204,7 +218,9 @@ describe('internal', () => {
     })
 
     it(`should match by '!${PATTERN_PEER_DEPENDENCIES}'`, () => {
-      const isExternalRE = internal(['![:peerDependencies:]'], { packageJsonCwd })
+      const isExternalRE = internal(['![:peerDependencies:]'], {
+        packageJsonCwd,
+      })
 
       expect.soft(isExternalRE?.test('dep-a')).toBe(false)
       expect.soft(isExternalRE?.test('dep-b')).toBe(false)
@@ -222,7 +238,9 @@ describe('internal', () => {
     const packageJsonCwd = join(import.meta.dirname, '__fixtures__')
 
     const isExternalByAutoPatternRE = internal('[:auto:]', { packageJsonCwd })
-    const isExternalByAutoExpandedRE = internal(internalExpandAutoPattern(), { packageJsonCwd })
+    const isExternalByAutoExpandedRE = internal(internalExpandAutoPattern(), {
+      packageJsonCwd,
+    })
 
     ;[
       'a.js',
@@ -241,7 +259,7 @@ describe('internal', () => {
       'peerDep-a',
       'peerDep-b',
       'peerDep-c',
-    ].forEach(mod => {
+    ].forEach((mod) => {
       expect.soft(isExternalByAutoPatternRE?.test(mod)).toBe(isExternalByAutoExpandedRE?.test(mod))
     })
   })

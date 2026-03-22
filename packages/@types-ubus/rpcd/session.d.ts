@@ -27,9 +27,12 @@ export interface IUbusMethodsSession {
           { access: boolean }
         >
 
-    set: DeclareHandlerWithAuth<{
-      values: TUnknownObject
-    }, null>
+    set: DeclareHandlerWithAuth<
+      {
+        values: TUnknownObject
+      },
+      null
+    >
 
     get: DeclareHandlerWithAuth<{ keys?: string[] }, { values: TUnknownObject }>
 

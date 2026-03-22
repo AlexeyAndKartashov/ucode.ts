@@ -3,31 +3,29 @@ import { babelTransform } from './__helpers__/babelTransform.ts'
 import { pluginTansformUcodeAdvancedImportStripScriptsExtname } from './plugin-transform-ucode-advanced-import-strip-scripts-extname.ts'
 
 describe('plugin-transform-ucode-advanced-import-strip-scripts-extname', () => {
-  const plugins = [
-    pluginTansformUcodeAdvancedImportStripScriptsExtname
-  ]
+  const plugins = [pluginTansformUcodeAdvancedImportStripScriptsExtname]
   const transform = async (str: string) => await babelTransform(str, { plugins })
 
   it('should not change default extentions', async () => {
-    await expect.soft(transform(`
+    await expect.soft(
+      transform(`
       import a from 'a';
       import b from 'b.uc';
       import c from 'c.ucode';
-    `))
-    .resolves
-    .toMatchInlineSnapshot(`
+    `),
+    ).resolves.toMatchInlineSnapshot(`
       "import a from 'a';
       import b from 'b.uc';
       import c from 'c.ucode';"
     `)
 
-    await expect.soft(transform(`
+    await expect.soft(
+      transform(`
       import a from './a';
       import b from './b.uc';
       import c from './c.ucode';
-    `))
-    .resolves
-    .toMatchInlineSnapshot(`
+    `),
+    ).resolves.toMatchInlineSnapshot(`
       "import a from './a';
       import b from './b.uc';
       import c from './c.ucode';"
@@ -35,7 +33,8 @@ describe('plugin-transform-ucode-advanced-import-strip-scripts-extname', () => {
   })
 
   it('should remove ".[mc]?[jt]s" extentions from imports', async () => {
-    await expect.soft(transform(`
+    await expect.soft(
+      transform(`
       import js from 'a.js';
       import ucjs from 'a.uc.js';
       import ucodejs from 'a.ucode.js';
@@ -54,9 +53,8 @@ describe('plugin-transform-ucode-advanced-import-strip-scripts-extname', () => {
       import cts from 'a.cts';
       import uccts from 'a.uc.cts';
       import ucodects from 'a.ucode.cts';
-    `))
-    .resolves
-    .toMatchInlineSnapshot(`
+    `),
+    ).resolves.toMatchInlineSnapshot(`
       "import js from 'a';
       import ucjs from 'a.uc';
       import ucodejs from 'a.ucode';
@@ -80,7 +78,8 @@ describe('plugin-transform-ucode-advanced-import-strip-scripts-extname', () => {
 
   it('should remove ".[mc]?[jt]s" extentions from "loadfile()"', async () => {
     it.each
-    await expect.soft(transform(`
+    await expect.soft(
+      transform(`
       const js = loadfile('a.js');
       const ucjs = loadfile('a.uc.js');
       const ucodejs = loadfile('a.ucode.js');
@@ -99,9 +98,8 @@ describe('plugin-transform-ucode-advanced-import-strip-scripts-extname', () => {
       const cts = loadfile('a.cts');
       const uccts = loadfile('a.uc.cts');
       const ucodects = loadfile('a.ucode.cts');
-    `))
-    .resolves
-    .toMatchInlineSnapshot(`
+    `),
+    ).resolves.toMatchInlineSnapshot(`
       "const js = loadfile('a');
       const ucjs = loadfile('a.uc');
       const ucodejs = loadfile('a.ucode');
@@ -124,7 +122,8 @@ describe('plugin-transform-ucode-advanced-import-strip-scripts-extname', () => {
   })
 
   it('should remove ".[mc]?[jt]s" extentions from "require()"', async () => {
-    await expect.soft(transform(`
+    await expect.soft(
+      transform(`
       const js = require('a.js');
       const ucjs = require('a.uc.js');
       const ucodejs = require('a.ucode.js');
@@ -143,9 +142,8 @@ describe('plugin-transform-ucode-advanced-import-strip-scripts-extname', () => {
       const cts = require('a.cts');
       const uccts = require('a.uc.cts');
       const ucodects = require('a.ucode.cts');
-    `))
-    .resolves
-    .toMatchInlineSnapshot(`
+    `),
+    ).resolves.toMatchInlineSnapshot(`
       "const js = require('a');
       const ucjs = require('a.uc');
       const ucodejs = require('a.ucode');

@@ -3,9 +3,7 @@ import { babelTransform } from './__helpers__/babelTransform.ts'
 import { pluginTransformUcodeAdvancedStripImportAwait } from './plugin-transform-ucode-advanced-strip-import-await.ts'
 
 describe('plugin-transform-ucode-advanced-strip-import-await', () => {
-  const plugins = [
-    pluginTransformUcodeAdvancedStripImportAwait
-  ]
+  const plugins = [pluginTransformUcodeAdvancedStripImportAwait]
   const transform = async (str: string) => await babelTransform(str, { plugins })
 
   it(`should transform 'await import()'`, async () => {

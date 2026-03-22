@@ -1,10 +1,7 @@
 {
-  "extends": [
-    "./pkg.json",
-    "./base/pkg-dts.json",
-  ],
+  "extends": ["./pkg.json", "./base/pkg-dts.json"],
 
   "compilerOptions": {
-    "outDir": "${configDir}/dts",
-  },
+    "outDir": "${configDir}/dts"
+  }
 }

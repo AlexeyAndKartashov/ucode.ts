@@ -11,15 +11,14 @@
  *
  * {@link https://github.com/freifunk-berlin/falter-packages/blob/1f502de3f1405746748508fbe7e3266c71955ff0/packages/tunspace/tunspace.uc example}
  */
-declare module '_rtnl_' { // todo
+declare module '_rtnl_' {
+  // todo
   import type { Maybe, MaybeArray, Satisfies } from '@ucode-ts/types'
   import type { ErrorReturnType } from '@types-owrt/owrt/types'
 
   export function error(): ErrorReturnType
 
-  type MaybeOnError<T> = GetUcodeFeature<'mayBeOnError'> extends true
-    ? Maybe<T>
-    : T
+  type MaybeOnError<T> = GetUcodeFeature<'mayBeOnError'> extends true ? Maybe<T> : T
 
   //   rtm_families[] = {
   // 	{ RTM_FAM(RTM_GETLINK), &link_msg },

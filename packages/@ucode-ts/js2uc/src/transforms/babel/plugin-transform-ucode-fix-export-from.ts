@@ -1,4 +1,4 @@
-import { declare } from "@babel/helper-plugin-utils"
+import { declare } from '@babel/helper-plugin-utils'
 import { types, type PluginObj, type PluginPass } from '@babel/core'
 
 type TImportSpecifierLocalName = string
@@ -17,7 +17,6 @@ export const pluginTransformUcodeFixExportFrom = declare<{}, PluginObj<PluginSta
       this.importedSpecifiers = new Map<string, string>()
     },
     visitor: {
-
       ImportDeclaration(path, state) {
         path.node.specifiers.forEach((spec) => {
           state.importedSpecifiers!.set(spec.local.name, path.node.source.value)
@@ -39,11 +38,7 @@ export const pluginTransformUcodeFixExportFrom = declare<{}, PluginObj<PluginSta
         // middle variable needed for ucode
         const middleVar = path.scope.generateUidIdentifier(`${source}_${name}`)
 
-        path.insertBefore(
-          types.variableDeclaration('const', [
-            types.variableDeclarator(middleVar, types.identifier(name))
-          ])
-        )
+        path.insertBefore(types.variableDeclaration('const', [types.variableDeclarator(middleVar, types.identifier(name))]))
 
         path.node.declaration = middleVar
       },

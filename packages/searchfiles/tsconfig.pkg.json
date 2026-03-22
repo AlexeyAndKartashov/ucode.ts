@@ -1,3 +1,3 @@
 {
-  "extends": "tsconfig/node/pkg-dts.json",
+  "extends": "tsconfig/node/pkg-dts.json"
 }

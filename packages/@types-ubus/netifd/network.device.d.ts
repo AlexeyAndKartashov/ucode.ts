@@ -20,17 +20,23 @@ export interface IUbusMethodsNetworkDevice {
           Record<string, TDeviceStatusDump>
         >
 
-    set_alias: DeclareHandler<{
-      alias: string[]
-      device?: string
-    }, null>
+    set_alias: DeclareHandler<
+      {
+        alias: string[]
+        device?: string
+      },
+      null
+    >
 
-    set_state: DeclareHandler<{
-      name: string
-      defer?: boolean
-      auth_status?: boolean
-      auth_vlans?: string[]
-    }, null>
+    set_state: DeclareHandler<
+      {
+        name: string
+        defer?: boolean
+        auth_status?: boolean
+        auth_vlans?: string[]
+      },
+      null
+    >
 
     stp_init: DeclareHandler<null, null>
   }
@@ -40,14 +46,17 @@ export interface IUbusNotificationsNetworkDevice {
   /** https://git.openwrt.org/?p=project/netifd.git;a=blob;f=ubus.c;h=64bd87465dd71c7428ad410e2a37a660dd6d45fc;hb=HEAD#l424 */
   'network.device': {
     /** https://git.openwrt.org/?p=project/netifd.git;a=blob;f=bridge.c;h=64bd87465dd71c7428ad410e2a37a660dd6d45fc;hb=HEAD#l356 */
-    stp_init: DeclareHandler<{
-      name: ISystem['interfaces']
-      proto?: string
-      forward_delay: number
-      hello_time: number
-      max_age: number
-      ageing_time?: number
-    }, null>
+    stp_init: DeclareHandler<
+      {
+        name: ISystem['interfaces']
+        proto?: string
+        forward_delay: number
+        hello_time: number
+        max_age: number
+        ageing_time?: number
+      },
+      null
+    >
 
     /** https://git.openwrt.org/?p=project/netifd.git;a=blob;f=device.c;h=64bd87465dd71c7428ad410e2a37a660dd6d45fc;hb=HEAD#l682 */
     add: DeclareHandler<TUbusDeviceNotificationsArgs, null>

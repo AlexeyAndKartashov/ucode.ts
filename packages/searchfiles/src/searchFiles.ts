@@ -18,17 +18,11 @@ export async function* fsSearch(opts: FsSearchOptions, globOpts?: FastGlobOption
   const seen = new Set()
   const cwd = process.cwd()
 
-  const {
-    patterns: rawPatterns,
-    ignore = [],
-    ignoreFiles = [],
-    printAbsolute = false,
-    concurrency = os.cpus().length
-  } = opts
+  const { patterns: rawPatterns, ignore = [], ignoreFiles = [], printAbsolute = false, concurrency = os.cpus().length } = opts
 
   const patterns: string[] = []
 
-  rawPatterns.forEach(pattern => {
+  rawPatterns.forEach((pattern) => {
     if (pattern[0] === '!') {
       ignore.unshift(pattern.slice(1))
     } else {
@@ -36,7 +30,10 @@ export async function* fsSearch(opts: FsSearchOptions, globOpts?: FastGlobOption
     }
   })
 
-  const isIgnored = await createIsIgnored({ patterns: ignore, files: ignoreFiles })
+  const isIgnored = await createIsIgnored({
+    patterns: ignore,
+    files: ignoreFiles,
+  })
 
   const globOptions: FastGlobOptions = {
     cwd,
@@ -48,8 +45,9 @@ export async function* fsSearch(opts: FsSearchOptions, globOpts?: FastGlobOption
     ...globOpts,
   }
 
-  for await (
-    const files of pMapIterable(patterns, async pattern => {
+  for await (const files of pMapIterable(
+    patterns,
+    async (pattern) => {
       let result: string[] = []
       const absolutePath = resolve(pattern)
 
@@ -80,21 +78,24 @@ export async function* fsSearch(opts: FsSearchOptions, globOpts?: FastGlobOption
         result = await fastGlob(normalize(pattern), globOptions)
       }
 
-      return result
-        // .map((file) => resolve(file))
-        .filter((filePath) => {
-          if (seen.has(filePath)) {
-            return false
-          }
+      return (
+        result
+          // .map((file) => resolve(file))
+          .filter((filePath) => {
+            if (seen.has(filePath)) {
+              return false
+            }
 
-          seen.add(filePath)
+            seen.add(filePath)
 
-          return !isIgnored(filePath)
-        })
-        .sort((a, b) => a.localeCompare(b))
-    }, { concurrency })
-  ) {
-    yield* (printAbsolute ? files.map((file) => resolve(file)) : files)
+            return !isIgnored(filePath)
+          })
+          .sort((a, b) => a.localeCompare(b))
+      )
+    },
+    { concurrency },
+  )) {
+    yield* printAbsolute ? files.map((file) => resolve(file)) : files
   }
 
   // for (const pattern of patterns) {

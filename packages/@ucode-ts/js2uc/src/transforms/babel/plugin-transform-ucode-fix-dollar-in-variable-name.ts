@@ -1,4 +1,4 @@
-import { declare } from "@babel/helper-plugin-utils"
+import { declare } from '@babel/helper-plugin-utils'
 
 export const pluginTransformUcodeFixDollarInVariableName: ReturnType<typeof declare> = declare<{}>((api) => {
   api.assertVersion(7)

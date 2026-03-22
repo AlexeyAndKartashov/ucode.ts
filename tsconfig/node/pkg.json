@@ -1,6 +1,3 @@
 {
-  "extends": [
-    "./_base.json",
-    "@aak-core/tsconfig/node/pkg.json",
-  ],
+  "extends": ["./_base.json", "@aak-core/tsconfig/node/pkg.json"]
 }

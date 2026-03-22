@@ -87,14 +87,20 @@ export interface IUbusMethodsSystem {
       }
     >
 
-    signal: DeclareHandler<{
-      pid: number
-      signum: TSignalCode
-    }, null>
+    signal: DeclareHandler<
+      {
+        pid: number
+        signum: TSignalCode
+      },
+      null
+    >
 
-    validate_firmware_image: DeclareHandler<{
-      path: string
-    }, null>
+    validate_firmware_image: DeclareHandler<
+      {
+        path: string
+      },
+      null
+    >
 
     sysupgrade: DeclareHandler<
       {

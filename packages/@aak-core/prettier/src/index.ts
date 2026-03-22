@@ -1,6 +1,5 @@
 import type { Config } from 'prettier'
 import type { ShOptions } from 'sh-syntax'
-import * as prettierPluginOxc from "@prettier/plugin-oxc"
 
 export type { Config, ShOptions }
 
@@ -19,10 +18,7 @@ const baseOptions: Config = {
       options: { parser: 'json' },
     },
   ],
-  plugins: [
-    'prettier-plugin-sh',
-    prettierPluginOxc,
-  ],
+  plugins: [import.meta.resolve('prettier-plugin-sh'), import.meta.resolve('@prettier/plugin-oxc')],
 }
 
 const shOptions: ShOptions = {}

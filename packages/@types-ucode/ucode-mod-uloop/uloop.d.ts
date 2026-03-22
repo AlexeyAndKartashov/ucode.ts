@@ -109,9 +109,7 @@ declare module 'uloop' {
    */
   export function init(): MaybeOnError<true>
 
-  type MaybeOnError<T> = GetUcodeFeature<'mayBeOnError'> extends true
-    ? Maybe<T>
-    : T
+  type MaybeOnError<T> = GetUcodeFeature<'mayBeOnError'> extends true ? Maybe<T> : T
 
   /**
    * Runs the uloop event loop.

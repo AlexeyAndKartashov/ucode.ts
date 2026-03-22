@@ -1,5 +1,5 @@
-import type { KebabCasedProperties } from "type-fest";
-import type { Argv } from "yargs";
+import type { KebabCasedProperties } from 'type-fest'
+import type { Argv } from 'yargs'
 
 export interface UseYargsGobIgnoreOpts {
   ignore?: string[]

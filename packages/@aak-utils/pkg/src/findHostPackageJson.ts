@@ -22,14 +22,17 @@ const STACK_ROW_SCRIPT_RE = /^\s*at [^(]*?\(?(.+?)(?::\d+){0,2}?\)?$/
 
 function findHostPackageJsonImpl(packageUpImpl: typeof packageUp, opts?: FindHostPackageJsonOptions): Promise<string | undefined>
 function findHostPackageJsonImpl(packageUpImpl: typeof packageUpSync, opts?: FindHostPackageJsonOptions): string | undefined
-function findHostPackageJsonImpl(packageUpImpl: typeof packageUp | typeof packageUpSync, opts?: FindHostPackageJsonOptions): MaybePromise<string | undefined> {
+function findHostPackageJsonImpl(
+  packageUpImpl: typeof packageUp | typeof packageUpSync,
+  opts?: FindHostPackageJsonOptions,
+): MaybePromise<string | undefined> {
   if (opts?.cwd) {
     return packageUpImpl({ cwd: opts.cwd })
   }
 
   let hostScriptUrlOrPath: string | null = null
   try {
-    const err = new Error
+    const err = new Error()
     Error.captureStackTrace(err, findHostPackageJson)
     throw err
   } catch (err) {
@@ -64,7 +67,9 @@ function findHostPackageJsonImpl(packageUpImpl: typeof packageUp | typeof packag
   function onHostPkgPathByCwd(hostPkgPath: string | undefined) {
     const selfPkgPath = packageUpImpl({ cwd: SELF_DIRNAME })
 
-    return isThenable(selfPkgPath) ? selfPkgPath.then(selfPkgPath => onSelfPkgPath(hostPkgPath, selfPkgPath)) : onSelfPkgPath(hostPkgPath, selfPkgPath)
+    return isThenable(selfPkgPath) ?
+        selfPkgPath.then((selfPkgPath) => onSelfPkgPath(hostPkgPath, selfPkgPath))
+      : onSelfPkgPath(hostPkgPath, selfPkgPath)
   }
 
   function onSelfPkgPath(hostPkgPath: string | undefined, selfPkgPath: string | undefined) {

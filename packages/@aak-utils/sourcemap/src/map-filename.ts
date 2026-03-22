@@ -1,7 +1,4 @@
-type NameWithoutMap<T extends string> =
-  T extends `${infer R}.map`
-    ? NameWithoutMap<R>
-    : T
+type NameWithoutMap<T extends string> = T extends `${infer R}.map` ? NameWithoutMap<R> : T
 
 export function stripMapExtension<const T extends string>(fileName: T): NameWithoutMap<T> {
   let result: string = fileName

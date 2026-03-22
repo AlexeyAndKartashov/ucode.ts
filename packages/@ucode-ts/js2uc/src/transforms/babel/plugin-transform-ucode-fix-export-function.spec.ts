@@ -3,9 +3,7 @@ import { babelTransform } from './__helpers__/babelTransform.ts'
 import { pluginTransformUcodeFixExportFunction } from './plugin-transform-ucode-fix-export-function.ts'
 
 describe('plugin-transform-ucode-fix-export-function', () => {
-  const plugins = [
-    pluginTransformUcodeFixExportFunction
-  ]
+  const plugins = [pluginTransformUcodeFixExportFunction]
   const transform = async (str: string) => await babelTransform(str, { plugins })
 
   const scRE = /;$/
@@ -15,21 +13,21 @@ describe('plugin-transform-ucode-fix-export-function', () => {
   })
 
   it('should fix "export default function () {}"', async () => {
-    await expect.soft(transform(`
+    await expect.soft(
+      transform(`
       export default function() {}
-    `))
-    .resolves
-    .toMatchInlineSnapshot(`
+    `),
+    ).resolves.toMatchInlineSnapshot(`
       "function _defaultExportFunction() {}
       ;
       export default _defaultExportFunction;"
     `)
 
-    await expect.soft(transform(`
+    await expect.soft(
+      transform(`
       export default function fn() {}
-    `))
-    .resolves
-    .toMatchInlineSnapshot(`
+    `),
+    ).resolves.toMatchInlineSnapshot(`
       "function fn() {}
       ;
       export default fn;"

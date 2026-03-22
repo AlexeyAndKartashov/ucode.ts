@@ -15,19 +15,21 @@ describe('babel transforms', () => {
     })
 
     it('should remove trailing comma in arrays, objects and function args', async () => {
-      await expect.soft(babelTransform(`return [
+      await expect
+        .soft(
+          babelTransform(`return [
         123,
         321,
-      ]`))
-      .resolves
-      .toBe(`return [123, 321];`)
+      ]`),
+        )
+        .resolves.toBe(`return [123, 321];`)
 
-      await expect.soft(babelTransform(`return {
+      await expect.soft(
+        babelTransform(`return {
         a: 1,
         b: 2,
-      }`))
-      .resolves
-      .toBe(`return {
+      }`),
+      ).resolves.toBe(`return {
   a: 1,
   b: 2
 };`)
@@ -61,55 +63,64 @@ describe('babel transforms', () => {
 
     describe('destructing', () => {
       it('should transform with arrays', async () => {
-        const plugins = [
-          pluginTransformDestructing
-        ]
+        const plugins = [pluginTransformDestructing]
 
         await expect.soft(babelTransform(`const [a, b] = [123, 321]`, { plugins })).resolves.toMatchInlineSnapshot(`
           "const a = 123,
             b = 321;"
         `)
 
-        await expect.soft(babelTransform(`
+        await expect.soft(
+          babelTransform(
+            `
           const arr = [123, 321]
           const [a, b] = arr
-        `, { plugins }))
-        .resolves
-        .toMatchInlineSnapshot(`
+        `,
+            { plugins },
+          ),
+        ).resolves.toMatchInlineSnapshot(`
           "const arr = [123, 321];
           const a = arr[0],
             b = arr[1];"
         `)
-
         ;[].slice()
 
-        await expect.soft(babelTransform(`
+        await expect.soft(
+          babelTransform(
+            `
           [a, b] = f();
-        `, { plugins }))
-        .resolves
-        .toMatchInlineSnapshot(`
+        `,
+            { plugins },
+          ),
+        ).resolves.toMatchInlineSnapshot(`
           "var _f = f();
           a = _f[0];
           b = _f[1];
           _f;"
         `)
 
-        await expect.soft(babelTransform(`
+        await expect.soft(
+          babelTransform(
+            `
           let [a, b, ...rest] = arr;
-        `, { plugins }))
-        .resolves
-        .toMatchInlineSnapshot(`
+        `,
+            { plugins },
+          ),
+        ).resolves.toMatchInlineSnapshot(`
           "let _arr = arr,
             a = _arr[0],
             b = _arr[1],
             rest = slice(_arr, 2);"
         `)
 
-        await expect.soft(babelTransform(`
+        await expect.soft(
+          babelTransform(
+            `
           let { x, y, ...rest } = obj;
-        `, { plugins }))
-        .resolves
-        .toMatchInlineSnapshot(`
+        `,
+            { plugins },
+          ),
+        ).resolves.toMatchInlineSnapshot(`
           "function _objectWithoutPropertiesLoose(source, excluded) { if (source == null) return {}; const target = {}; for (let key in source) { if (index(excluded, key) !== -1) { continue; } target[key] = source[key]; } return target; }
           let _obj = obj,
             x = _obj.x,
@@ -119,14 +130,17 @@ describe('babel transforms', () => {
       })
 
       it('parameters', async () => {
-        await expect.soft(babelTransform(`
+        await expect.soft(
+          babelTransform(
+            `
           const arr = [['one', 'two', { three: 'four' }, 'five']]
           forEach(arr, ([one, two, { three }, ...rest]) => print({ one, two, three }, rest))
-        `, {
-          plugins: [ pluginTransformParameters ]
-        }))
-        .resolves
-        .toMatchInlineSnapshot(`
+        `,
+            {
+              plugins: [pluginTransformParameters],
+            },
+          ),
+        ).resolves.toMatchInlineSnapshot(`
           "const arr = [['one', 'two', {
             three: 'four'
           }, 'five']];
@@ -142,18 +156,17 @@ describe('babel transforms', () => {
           });"
         `)
 
-        await expect.soft(babelTransform(`
+        await expect.soft(
+          babelTransform(
+            `
           const arr = [['one', 'two', { three: 'four' }, 'five']]
           forEach(arr, ([one, two, { three }, ...rest]) => print({ one, two, three }, rest, '\\n'))
-        `, {
-          plugins: [
-            pluginTransformParameters,
-            pluginTransformDestructing,
-            pluginTransformUcodeFixVarLetConst,
-          ]
-        }))
-        .resolves
-        .toMatchInlineSnapshot(`
+        `,
+            {
+              plugins: [pluginTransformParameters, pluginTransformDestructing, pluginTransformUcodeFixVarLetConst],
+            },
+          ),
+        ).resolves.toMatchInlineSnapshot(`
           "const arr = [['one', 'two', {
             three: 'four'
           }, 'five']];
@@ -172,7 +185,9 @@ describe('babel transforms', () => {
       })
 
       it('functions arguments rest/spread', async () => {
-        await expect.soft(babelTransform(`
+        await expect.soft(
+          babelTransform(
+            `
           export function flow(...funcs) {
             return function (...args) {
               if (length(funcs) < 2) return null
@@ -186,13 +201,12 @@ describe('babel transforms', () => {
               return result
             }
           }
-        `, {
-          plugins: [
-            pluginTransformParameters,
-          ]
-        }))
-        .resolves
-        .toMatchInlineSnapshot(`
+        `,
+            {
+              plugins: [pluginTransformParameters],
+            },
+          ),
+        ).resolves.toMatchInlineSnapshot(`
           "export function flow(...funcs) {
             return function (...args) {
               if (length(funcs) < 2) return null;

@@ -43,9 +43,7 @@ declare module 'socket' {
   import type { Maybe, FixOptionals, ValueOf, TUnknownObject, Satisfies, Enum2Object, Prettify, MaybeArray } from '@ucode-ts/types'
   import type { ErrorAsNumArg, ErrorAsNumReturnType } from '@types-owrt/owrt/types'
 
-  type MaybeOnError<T> = GetUcodeFeature<'mayBeOnError'> extends true
-    ? Maybe<T>
-    : T
+  type MaybeOnError<T> = GetUcodeFeature<'mayBeOnError'> extends true ? Maybe<T> : T
 
   /**
    * Address Families

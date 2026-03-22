@@ -3,19 +3,19 @@ import { babelTransform } from './__helpers__/babelTransform.ts'
 import { pluginTransformUcodeFixVarLetConst } from './plugin-transform-ucode-fix-var-let-const.ts'
 
 describe('plugin-transform-ucode-fix-var-let-const', () => {
-  const plugins = [
-    pluginTransformUcodeFixVarLetConst
-  ]
+  const plugins = [pluginTransformUcodeFixVarLetConst]
   const transform = async (str: string) => await babelTransform(str, { plugins })
 
   it('should works correctly with vars', async () => {
-    await expect.soft(transform(`
+    await expect.soft(
+      transform(`
       var v = 123
       var v2 = 123
       v2 = 321
       let l = 123
       const c = 123
-    `)).resolves.toMatchInlineSnapshot(`
+    `),
+    ).resolves.toMatchInlineSnapshot(`
       "const v = 123;
       let v2 = 123;
       v2 = 321;
@@ -25,7 +25,8 @@ describe('plugin-transform-ucode-fix-var-let-const', () => {
   })
 
   it('should works correctly with vars in loops', async () => {
-    await expect.soft(transform(`
+    await expect.soft(
+      transform(`
       for (var itemIn in []) {}
       for (var itemIn2 in []) {
         itemIn2 = ''
@@ -38,7 +39,8 @@ describe('plugin-transform-ucode-fix-var-let-const', () => {
       for (let item of []) {}
       for (const item in []) {}
       for (const item of []) {}
-    `)).resolves.toMatchInlineSnapshot(`
+    `),
+    ).resolves.toMatchInlineSnapshot(`
       "for (let itemIn in []) {}
       for (let itemIn2 in []) {
         itemIn2 = '';

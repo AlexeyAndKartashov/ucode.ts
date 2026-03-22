@@ -1,5 +1,5 @@
 import { types } from '@babel/core'
-import { declare } from "@babel/helper-plugin-utils"
+import { declare } from '@babel/helper-plugin-utils'
 
 export const pluginTransformUcodeAdvancedConsoleToPrintWarn = declare((api) => {
   api.assertVersion(7)
@@ -32,12 +32,7 @@ export const pluginTransformUcodeAdvancedConsoleToPrintWarn = declare((api) => {
 
               if (types.isSpreadElement(arg)) {
                 // `...arr` => `arr.join(' ')`
-                finalArgs.push(
-                  types.callExpression(
-                    types.identifier('join'),
-                    [types.stringLiteral(' '), arg.argument]
-                  )
-                )
+                finalArgs.push(types.callExpression(types.identifier('join'), [types.stringLiteral(' '), arg.argument]))
               } else {
                 finalArgs.push(arg)
               }
@@ -51,9 +46,7 @@ export const pluginTransformUcodeAdvancedConsoleToPrintWarn = declare((api) => {
             // '\n' to last arg
             finalArgs.push(types.stringLiteral('\n'))
 
-            path.replaceWith(
-              types.callExpression(types.identifier(targetFunc), finalArgs)
-            )
+            path.replaceWith(types.callExpression(types.identifier(targetFunc), finalArgs))
           }
         }
       },

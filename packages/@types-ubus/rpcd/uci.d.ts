@@ -68,10 +68,13 @@ export interface IUbusMethodsUci {
       null
     >
 
-    order: DeclareHandlerWithAuth<{
-      config: TUciConfigName
-      section: TUciSectionName[]
-    }, null>
+    order: DeclareHandlerWithAuth<
+      {
+        config: TUciConfigName
+        section: TUciSectionName[]
+      },
+      null
+    >
 
     changes:
       | DeclareHandlerWithAuth<
@@ -89,18 +92,27 @@ export interface IUbusMethodsUci {
           }
         >
 
-    revert: DeclareHandlerWithAuth<{
-      config: TUciConfigName
-    }, null>
+    revert: DeclareHandlerWithAuth<
+      {
+        config: TUciConfigName
+      },
+      null
+    >
 
-    commit: DeclareHandlerWithAuth<{
-      config: TUciConfigName
-    }, null>
+    commit: DeclareHandlerWithAuth<
+      {
+        config: TUciConfigName
+      },
+      null
+    >
 
-    apply: DeclareHandlerWithAuth<{
-      rollback?: boolean
-      timeout?: number
-    }, null>
+    apply: DeclareHandlerWithAuth<
+      {
+        rollback?: boolean
+        timeout?: number
+      },
+      null
+    >
 
     confirm: DeclareHandlerWithAuth<null, null>
 

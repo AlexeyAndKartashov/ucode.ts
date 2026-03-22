@@ -10,7 +10,10 @@ import pluginTransformMemberExpressionLiterals from '@babel/plugin-transform-mem
 import pluginTransformLiterals from '@babel/plugin-transform-literals'
 import pluginTransformForOf from '@babel/plugin-transform-for-of'
 import pluginTransformRegexpModifiers from '@babel/plugin-transform-regexp-modifiers'
-import { pluginTransformUcodeFixImportMemberNew, transformImportMemberNewReplacementsDefaults } from './babel/plugin-transform-ucode-fix-import-member-new.ts'
+import {
+  pluginTransformUcodeFixImportMemberNew,
+  transformImportMemberNewReplacementsDefaults,
+} from './babel/plugin-transform-ucode-fix-import-member-new.ts'
 import { pluginTransformUcodeFixExportFrom } from './babel/plugin-transform-ucode-fix-export-from.ts'
 import { pluginTransformUcodeFixExportFunction } from './babel/plugin-transform-ucode-fix-export-function.ts'
 import { pluginTransformUcodeFixDollarInVariableName } from './babel/plugin-transform-ucode-fix-dollar-in-variable-name.ts'
@@ -20,7 +23,10 @@ import { pluginTransformUcodeFixVarLetConst } from './babel/plugin-transform-uco
 import { pluginTransformUcodeFixNumberLiteral } from './babel/plugin-transform-ucode-fix-number-literal.ts'
 import { pluginTransformUcodeFixThrow2Die } from './babel/plugin-transform-ucode-fix-throw-to-die.ts'
 import { pluginTransformUcodeFixModuleExportsToReturn } from './babel/plugin-transform-ucode-fix-module-exports-to-return.ts'
-import { pluginTansformUcodeAdvancedImportStripScriptsExtname, stripSourceScriptExtensions } from './babel/plugin-transform-ucode-advanced-import-strip-scripts-extname.ts'
+import {
+  pluginTansformUcodeAdvancedImportStripScriptsExtname,
+  stripSourceScriptExtensions,
+} from './babel/plugin-transform-ucode-advanced-import-strip-scripts-extname.ts'
 import { pluginTransformUcodeAdvancedStripImportAwait } from './babel/plugin-transform-ucode-advanced-strip-import-await.ts'
 import { pluginTransformUcodeAdvancedConsoleToPrintWarn } from './babel/plugin-transform-ucode-advanced-console-to-print-warn.ts'
 import { pluginTransformUcodeAdvancedRequirePathToModuleName } from './babel/plugin-transform-ucode-advanced-require-path-to-module-name.ts'
@@ -81,11 +87,7 @@ export type BabelTransformOptions = {
 }
 
 export function getOptionsWithDefaults(opts?: BabelTransformOptions): Required<BabelTransformOptions> {
-  const {
-    useStrict = true,
-    stripSourceScriptExtensions = true,
-    importMemberNewReplacements = {}
-  } = opts ?? {}
+  const { useStrict = true, stripSourceScriptExtensions = true, importMemberNewReplacements = {} } = opts ?? {}
 
   return {
     useStrict,
@@ -95,11 +97,7 @@ export function getOptionsWithDefaults(opts?: BabelTransformOptions): Required<B
 }
 
 export function getBabelOptions(opts?: BabelTransformOptions, babelOpts?: TransformOptions): TransformOptions {
-  const {
-    useStrict,
-    stripSourceScriptExtensions,
-    importMemberNewReplacements,
-  } = getOptionsWithDefaults(opts ?? {})
+  const { useStrict, stripSourceScriptExtensions, importMemberNewReplacements } = getOptionsWithDefaults(opts ?? {})
 
   return mergeDeep(babelOpts ?? {}, {
     ...BABEL_PRESET_UCODE,
@@ -135,12 +133,20 @@ export function getBabelOptions(opts?: BabelTransformOptions, babelOpts?: Transf
   })
 }
 
-export async function babelTransform(source: string, opts?: BabelTransformOptions, babelOpts?: TransformOptions): Promise<Pick<BabelFileResult, 'code' | 'map'>> {
+export async function babelTransform(
+  source: string,
+  opts?: BabelTransformOptions,
+  babelOpts?: TransformOptions,
+): Promise<Pick<BabelFileResult, 'code' | 'map'>> {
   const { code, map } = (await transformAsync(source, getBabelOptions(opts, babelOpts))) ?? {}
   return { code, map }
 }
 
-export function babelTransformSync(source: string, opts?: BabelTransformOptions, babelOpts?: TransformOptions): Pick<BabelFileResult, 'code' | 'map'> {
+export function babelTransformSync(
+  source: string,
+  opts?: BabelTransformOptions,
+  babelOpts?: TransformOptions,
+): Pick<BabelFileResult, 'code' | 'map'> {
   const { code, map } = transformSync(source, getBabelOptions(opts, babelOpts)) ?? {}
   return { code, map }
 }

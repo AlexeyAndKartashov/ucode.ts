@@ -11,7 +11,7 @@
   ],
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/alexeyandkartashov/openwrt-typescript",
+    "url": "git+https://github.com/alexeyandkartashov/openwrt-typescript.git",
     "directory": "packages/tsc-clean"
   },
   "license": "MIT",

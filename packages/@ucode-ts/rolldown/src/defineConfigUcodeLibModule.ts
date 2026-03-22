@@ -13,7 +13,9 @@ export type RolldownOptionsUcodeLibModuleBase = {
   dts4ucm?: Dts4UcmPluginOptions
 }
 
-export type RolldownOptionsUcodeLibModule = RolldownOptionsUcodeBase & RolldownOptionsUcodeLibModuleBase & Omit<RolldownOptions, KeyofUnion<RolldownOptionsUcodeBase | RolldownOptionsUcodeLibModuleBase>>
+export type RolldownOptionsUcodeLibModule = RolldownOptionsUcodeBase &
+  RolldownOptionsUcodeLibModuleBase &
+  Omit<RolldownOptions, KeyofUnion<RolldownOptionsUcodeBase | RolldownOptionsUcodeLibModuleBase>>
 
 /**
  * LibModule - esm with dts
@@ -21,23 +23,18 @@ export type RolldownOptionsUcodeLibModule = RolldownOptionsUcodeBase & RolldownO
 export function defineConfigUcodeLibModule(options: RolldownOptionsUcodeLibModule): RolldownOptions
 export function defineConfigUcodeLibModule(options: RolldownOptionsUcodeLibModule[]): RolldownOptions[]
 export function defineConfigUcodeLibModule(options: MaybeArray<RolldownOptionsUcodeLibModule>): MaybeArray<RolldownOptions> {
-  const configs = [options].flat().map(opts => {
+  const configs = [options].flat().map((opts) => {
     return defineConfigUcode({
       ...omit(opts, guardObjectKeys<RolldownOptionsUcodeLibModuleBase>(['output', 'dts', 'dts4ucm'])),
 
-      output: getOutputAsNonEmptyArray(opts.output).map(output => ({
+      output: getOutputAsNonEmptyArray(opts.output).map((output) => ({
         ...output,
         format: 'esm',
       })),
 
-      plugins: [
-        dts(getDtsOptions(opts.dts)),
-        dts4ucm(opts.dts4ucm),
-
-      ...[opts.plugins],
-      ],
+      plugins: [dts(getDtsOptions(opts.dts)), dts4ucm(opts.dts4ucm), ...[opts.plugins]],
     })
   })
 
-  return Array.isArray(options) ? configs : configs[0] ?? {}
+  return Array.isArray(options) ? configs : (configs[0] ?? {})
 }

@@ -21,7 +21,9 @@ export class FilesCache {
     const useCheckSum = cacheStrategy === 'content'
 
     try {
-      this.#fileEntryCache = fileEntryCache.createFromFile(cacheFilepath, { useCheckSum })
+      this.#fileEntryCache = fileEntryCache.createFromFile(cacheFilepath, {
+        useCheckSum,
+      })
     } catch (err) {
       // https://github.com/prettier/prettier/issues/17092
       // If `createFromFile()` fails, it's probably because the format
@@ -29,7 +31,9 @@ export class FilesCache {
       if (fs.existsSync(cacheFilepath)) {
         fs.unlinkSync(cacheFilepath)
         // retry
-        this.#fileEntryCache = fileEntryCache.createFromFile(cacheFilepath, { useCheckSum })
+        this.#fileEntryCache = fileEntryCache.createFromFile(cacheFilepath, {
+          useCheckSum,
+        })
       } else {
         throw err
       }

@@ -21,9 +21,12 @@ export interface IUbusMethodsRc {
       }
     >
 
-    init: DeclareHandler<{
-      name: string
-      action: 'disable' | 'enable' | 'stop' | 'start' | 'restart' | 'reload'
-    }, null>
+    init: DeclareHandler<
+      {
+        name: string
+        action: 'disable' | 'enable' | 'stop' | 'start' | 'restart' | 'reload'
+      },
+      null
+    >
   }
 }

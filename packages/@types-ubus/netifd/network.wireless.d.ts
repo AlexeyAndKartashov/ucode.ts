@@ -40,11 +40,14 @@ export interface IUbusMethodsNetworkWireless {
     >
 
     notify:
-      | DeclareHandler<{
-          device: string
-          command: NOTIFY_CMD_UP
-          data: TStrictEmptyObject
-        }, null>
+      | DeclareHandler<
+          {
+            device: string
+            command: NOTIFY_CMD_UP
+            data: TStrictEmptyObject
+          },
+          null
+        >
       | DeclareHandler<
           {
             device: string
@@ -62,31 +65,40 @@ export interface IUbusMethodsNetworkWireless {
           ),
           null
         >
-      | DeclareHandler<{
-          device: string
-          command: NOTIFY_CMD_PROCESS_ADD
-          data: {
-            exe: string
-            pid: number
-            required?: boolean
-            keep?: boolean
-          }
-        }, null>
-      | DeclareHandler<{
-          device: string
-          command: NOTIFY_CMD_PROCESS_KILL_ALL
-          data: {
-            signal?: number
-            immediate?: boolean
-          }
-        }, null>
-      | DeclareHandler<{
-          device: string
-          command: NOTIFY_CMD_SET_RETRY
-          data: {
-            retry?: number
-          }
-        }, null>
+      | DeclareHandler<
+          {
+            device: string
+            command: NOTIFY_CMD_PROCESS_ADD
+            data: {
+              exe: string
+              pid: number
+              required?: boolean
+              keep?: boolean
+            }
+          },
+          null
+        >
+      | DeclareHandler<
+          {
+            device: string
+            command: NOTIFY_CMD_PROCESS_KILL_ALL
+            data: {
+              signal?: number
+              immediate?: boolean
+            }
+          },
+          null
+        >
+      | DeclareHandler<
+          {
+            device: string
+            command: NOTIFY_CMD_SET_RETRY
+            data: {
+              retry?: number
+            }
+          },
+          null
+        >
 
     get_validate: DeclareHandler<
       { device?: string },

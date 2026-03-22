@@ -1,4 +1,4 @@
-import type { Prettify } from "@aak-core/types"
+import type { Prettify } from '@aak-core/types'
 
 /**
  * An uci change record is a plain array containing the change operation name as

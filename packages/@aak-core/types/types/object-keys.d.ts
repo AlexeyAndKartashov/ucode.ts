@@ -58,7 +58,9 @@ type ExplicitKeysTest = Expects<
   IsEqual<ExplicitKeys<{ asd: 123 } | { zxc: 321 }>, 'asd' | 'zxc'>
 >
 
-export type FilterImplicitKeys<T extends object> = { [K in ExplicitKeys<T>]: T[K] }
+export type FilterImplicitKeys<T extends object> = {
+  [K in ExplicitKeys<T>]: T[K]
+}
 
 type FilterImplicitKeysTest = Expects<
   IsEqual<FilterImplicitKeys<{ [k: string]: unknown }>, {}>,
@@ -70,7 +72,9 @@ type FilterImplicitKeysTest = Expects<
  * Never
  */
 
-export type NonNeverKeys<O extends object> = keyof { [K in keyof O as IsNever<O[K]> extends true ? never : K]: never }
+export type NonNeverKeys<O extends object> = keyof {
+  [K in keyof O as IsNever<O[K]> extends true ? never : K]: never
+}
 
 type NonNeverKeysTest = Expects<
   IsEqual<NonNeverKeys<{ [k: string]: unknown }>, string | number>,

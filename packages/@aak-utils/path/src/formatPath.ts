@@ -1,8 +1,8 @@
-import path from "node:path"
-import pathe from "pathe"
-import { assertNever } from "@aak-core/_"
-import { isMarkedAsDirectory, markAsDirectory, removeDirectoryMark } from "./directory-mark.ts"
-import type { Maybe } from "@aak-core/types"
+import path from 'node:path'
+import pathe from 'pathe'
+import { assertNever } from '@aak-core/_'
+import { isMarkedAsDirectory, markAsDirectory, removeDirectoryMark } from './directory-mark.ts'
+import type { Maybe } from '@aak-core/types'
 
 export interface IFormatPathOpts {
   type?: Maybe<'asis' | 'relative' | 'absolute'>
@@ -21,9 +21,7 @@ export function formatPath(entry: string | URL, opts?: IFormatPathOpts): string 
   const saveDirectoryMark = opts?.saveDirectoryMark ?? true
   const cwd = opts?.cwd ?? CWD
 
-  const formatCwd = cwd !== CWD
-    ? pathe.resolve(pathe.normalize(CWD), cwd)
-    : cwd
+  const formatCwd = cwd !== CWD ? pathe.resolve(pathe.normalize(CWD), cwd) : cwd
 
   let retVal = normalizeFileUrl(entry)
 

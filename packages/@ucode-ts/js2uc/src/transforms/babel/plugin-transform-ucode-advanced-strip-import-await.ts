@@ -1,7 +1,7 @@
-import { declare } from "@babel/helper-plugin-utils";
+import { declare } from '@babel/helper-plugin-utils'
 
 export const pluginTransformUcodeAdvancedStripImportAwait: ReturnType<typeof declare> = declare((api) => {
-  api.assertVersion(7);
+  api.assertVersion(7)
 
   return {
     name: 'plugin-transform-ucode-advanced-strip-import-await',
@@ -16,19 +16,16 @@ export const pluginTransformUcodeAdvancedStripImportAwait: ReturnType<typeof dec
 
         throw path.buildCodeFrameError(
           `Ucode runtime does not support async/await or Promises. ` +
-          `The only allowed usage of 'await' is before a dynamic 'import()', ` +
-          `which is transformed into a synchronous module load.`
+            `The only allowed usage of 'await' is before a dynamic 'import()', ` +
+            `which is transformed into a synchronous module load.`,
         )
       },
 
       Function(path) {
         if (path.node.async) {
-          throw path.buildCodeFrameError(
-            `Async functions are not supported in ucode. ` +
-            `All operations in ucode are synchronous.`
-          )
+          throw path.buildCodeFrameError(`Async functions are not supported in ucode. ` + `All operations in ucode are synchronous.`)
         }
-      }
-    }
+      },
+    },
   }
 })

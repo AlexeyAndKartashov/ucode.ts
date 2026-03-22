@@ -19,10 +19,11 @@ export type SearchOptions = {
   cwd?: Maybe<string>
 }
 
-export async function* search(options: SearchOptions['pattern'] | SearchOptions, fastGlobOptions?: FastGlobOptions): AsyncGenerator<string, void, unknown> {
-  const opts = isPlainObject(options)
-    ? options
-    : { pattern: options }
+export async function* search(
+  options: SearchOptions['pattern'] | SearchOptions,
+  fastGlobOptions?: FastGlobOptions,
+): AsyncGenerator<string, void, unknown> {
+  const opts = isPlainObject(options) ? options : { pattern: options }
 
   const ignore = opts.ignore ?? []
   const ignoreFiles = opts.ignoreFile ?? []
@@ -32,7 +33,7 @@ export async function* search(options: SearchOptions['pattern'] | SearchOptions,
   const patterns: string[] = []
   const ignorePatterns: string[] = []
 
-  ;[opts.pattern].flat().forEach(pattern => {
+  ;[opts.pattern].flat().forEach((pattern) => {
     if (pattern.startsWith('!')) {
       ignorePatterns.push(pattern.slice(1))
     } else {
@@ -51,40 +52,47 @@ export async function* search(options: SearchOptions['pattern'] | SearchOptions,
     ...fastGlobOptions,
   }
 
-  const streams = await Promise.all(patterns.map(async pattern => {
-    const absolutePath = resolve(pattern)
+  const streams = await Promise.all(
+    patterns.map(async (pattern) => {
+      const absolutePath = resolve(pattern)
 
-    try {
-      const stat = await lstat(absolutePath)
-      if (stat.isSymbolicLink()) {
-        throw new Error(`Explicitly specified pattern "${pattern}" is a symbolic link.`)
-      } else if (stat.isFile()) {
-        return fasGlob.globStream(escapePathForGlob(normalize(pattern)), globOpts)
-      } else if (stat.isDirectory()) {
-        /*
+      try {
+        const stat = await lstat(absolutePath)
+        if (stat.isSymbolicLink()) {
+          throw new Error(`Explicitly specified pattern "${pattern}" is a symbolic link.`)
+        } else if (stat.isFile()) {
+          return fasGlob.globStream(escapePathForGlob(normalize(pattern)), globOpts)
+        } else if (stat.isDirectory()) {
+          /*
         1. Remove trailing `/`, `fast-glob` can't find files for `src//*.js` pattern
         2. Cleanup dirname, when glob `src/../*.js` pattern with `fast-glob`,
           it returns files like 'src/../index.js'
         */
-        const prefix = escapePathForGlob(formatPath(absolutePath, {
-          cwd,
-          type: 'relative',
-        }))
-        return fasGlob.globStream(`${prefix}/**/*`, globOpts)
+          const prefix = escapePathForGlob(
+            formatPath(absolutePath, {
+              cwd,
+              type: 'relative',
+            }),
+          )
+          return fasGlob.globStream(`${prefix}/**/*`, globOpts)
+        }
+      } catch (err) {
+        if (!isNodeError(err) || err.code !== 'ENOENT') {
+          throw err
+        }
       }
-    } catch (err) {
-      if (!isNodeError(err) || err.code !== 'ENOENT') {
-        throw err
-      }
-    }
 
-    return fasGlob.globStream(normalize(pattern), globOpts)
-  }))
+      return fasGlob.globStream(normalize(pattern), globOpts)
+    }),
+  )
 
-  const stream = mergeStreams(streams.map(s => Readable.from(s)))
+  const stream = mergeStreams(streams.map((s) => Readable.from(s)))
 
   const seen = new Set<string>()
-  const isIgnored = await createIsIgnored({ patterns: ignorePatterns, files: ignoreFiles })
+  const isIgnored = await createIsIgnored({
+    patterns: ignorePatterns,
+    files: ignoreFiles,
+  })
 
   for await (const entry of stream) {
     if (seen.has(entry)) continue
@@ -103,7 +111,8 @@ export async function* search(options: SearchOptions['pattern'] | SearchOptions,
  * @param {string} path
  */
 function escapePathForGlob(path: string): string {
-  return fasGlob.escapePath(
+  return fasGlob
+    .escapePath(
       path.replaceAll('\\', '\0'), // Workaround for fast-glob#262 (part 1)
     )
     .replaceAll(String.raw`\!`, '@(!)') // Workaround for fast-glob#261

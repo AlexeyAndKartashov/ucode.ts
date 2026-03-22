@@ -1,4 +1,4 @@
-import { declare } from "@babel/helper-plugin-utils"
+import { declare } from '@babel/helper-plugin-utils'
 // import { types } from '@babel/core'
 
 const extnameRE = /\.[mc]?[jt]s$/
@@ -14,16 +14,16 @@ export const pluginTansformUcodeAdvancedImportStripScriptsExtname: ReturnType<ty
         path.node.source.value = stripSourceScriptExtensions(path.node.source.value)
       },
       CallExpression(path) {
-        const callee = path.get('callee');
+        const callee = path.get('callee')
 
         if (callee.isIdentifier({ name: 'loadfile' }) || callee.isIdentifier({ name: 'require' })) {
-          const arg = path.get('arguments.0');
+          const arg = path.get('arguments.0')
           if (arg && arg.isStringLiteral()) {
             arg.node.value = stripSourceScriptExtensions(arg.node.value)
             // arg.replaceWith(types.stringLiteral(fixImportSource(arg.node.value)));
           }
         }
-      }
+      },
     },
   }
 })

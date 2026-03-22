@@ -4,11 +4,11 @@ import { pluginTransformUcodeFixImportMemberNew } from './plugin-transform-ucode
 
 describe('plugin-transform-ucode-fix-import-member-new', () => {
   it('should works correctly with defaults opts', async () => {
-    const plugins = [
-      pluginTransformUcodeFixImportMemberNew()
-    ]
+    const plugins = [pluginTransformUcodeFixImportMemberNew()]
 
-    await expect.soft(babelTransform(`
+    await expect.soft(
+      babelTransform(
+        `
       import { _new } from 'uclient'
       import { _new as newInstance } from 'uclient'
       import { create } from 'uclient'
@@ -30,9 +30,10 @@ describe('plugin-transform-ucode-fix-import-member-new', () => {
           client._new(123)
         }
       }
-    `, { plugins }))
-    .resolves
-    .toMatchInlineSnapshot(`
+    `,
+        { plugins },
+      ),
+    ).resolves.toMatchInlineSnapshot(`
       "import { new as _new } from 'uclient';
       import { new as newInstance } from 'uclient';
       import { new as create } from 'uclient';
@@ -60,13 +61,15 @@ describe('plugin-transform-ucode-fix-import-member-new', () => {
       pluginTransformUcodeFixImportMemberNew({
         replacements: {
           'custom-module': {
-            'getInstance': 'new'
+            getInstance: 'new',
           },
         },
-      })
+      }),
     ]
 
-    await expect.soft(babelTransform(`
+    await expect.soft(
+      babelTransform(
+        `
       import { getInstance } from 'custom-module'
       import { getInstance as newInstance } from 'custom-module'
       import * as client from 'custom-module'
@@ -84,9 +87,10 @@ describe('plugin-transform-ucode-fix-import-member-new', () => {
           client.getInstance(123)
         }
       }
-    `, { plugins }))
-    .resolves
-    .toMatchInlineSnapshot(`
+    `,
+        { plugins },
+      ),
+    ).resolves.toMatchInlineSnapshot(`
       "import { new as getInstance } from 'custom-module';
       import { new as newInstance } from 'custom-module';
       import * as client from 'custom-module';

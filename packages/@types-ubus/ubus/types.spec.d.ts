@@ -1,25 +1,48 @@
 import type { TUnknownObject, Expects, Maybe, TStrictEmptyObject, IsEqual, IsNotEqual } from '@aak-core/types'
-import type { DeclareHandler, DeclareHandlerWithAuth, IsUbusHandlerEmptyArgsAllowed, IsUbusHandlerHasRequiredArgs, TEmptyArgs, TEmptyRes, TUbusHandler, TUbusRpcSessionArgs, TUnknownArgs, TUnknownRes, UbusHandler, UbusHandlerArgs, UbusHandlerRes } from './types'
+import type {
+  DeclareHandler,
+  DeclareHandlerWithAuth,
+  IsUbusHandlerEmptyArgsAllowed,
+  IsUbusHandlerHasRequiredArgs,
+  TEmptyArgs,
+  TEmptyRes,
+  TUbusHandler,
+  TUbusRpcSessionArgs,
+  TUnknownArgs,
+  TUnknownRes,
+  UbusHandler,
+  UbusHandlerArgs,
+  UbusHandlerRes,
+} from './types'
 
-type TArgsTest = Expects<
-  IsNotEqual<TEmptyArgs, TUnknownArgs>,
-  IsNotEqual<TEmptyRes, TUnknownRes>
->
+type TArgsTest = Expects<IsNotEqual<TEmptyArgs, TUnknownArgs>, IsNotEqual<TEmptyRes, TUnknownRes>>
 
 type UbusDeclareTest = Expects<
   // IsEqual<DeclareHandler, { args: TUnknownArgs, res: TUnknownRes }>,
   // IsEqual<DeclareHandler, DeclareHandler<TUnknownArgs, TUnknownRes>>,
-  IsEqual<DeclareHandler<TUnknownArgs, TUnknownRes>, { args: TUnknownArgs, res: TUnknownRes }>,
-  IsEqual<DeclareHandler<null, null>, { args: null, res: null }>,
-  IsEqual<DeclareHandler<{}, {}>, { args: {}, res: {} }>,
-  IsEqual<DeclareHandler<TUnknownObject, TUnknownObject>, { args: TUnknownObject, res: TUnknownObject }>,
-  IsEqual<DeclareHandler<{ arg: string }, { code?: number }>, { args: { arg: string }, res: { code?: number } }>
+  IsEqual<DeclareHandler<TUnknownArgs, TUnknownRes>, { args: TUnknownArgs; res: TUnknownRes }>,
+  IsEqual<DeclareHandler<null, null>, { args: null; res: null }>,
+  IsEqual<DeclareHandler<{}, {}>, { args: {}; res: {} }>,
+  IsEqual<DeclareHandler<TUnknownObject, TUnknownObject>, { args: TUnknownObject; res: TUnknownObject }>,
+  IsEqual<DeclareHandler<{ arg: string }, { code?: number }>, { args: { arg: string }; res: { code?: number } }>
 >
 
 type DeclareHandlerWithAuthTest = Expects<
   // IsEqual<DeclareHandlerWithAuth, { args: TUbusRpcSessionArgs | (TUbusRpcSessionArgs & TUnknownObject); res: TUnknownRes }>,
-  IsEqual<DeclareHandlerWithAuth<TUnknownArgs, TUnknownRes>, { args: TUbusRpcSessionArgs | (TUbusRpcSessionArgs & TUnknownObject); res: TUnknownRes }>,
-  IsEqual<DeclareHandlerWithAuth<TEmptyArgs, TEmptyRes>, { args: TUbusRpcSessionArgs | (TUbusRpcSessionArgs & TEmptyArgs); res: TEmptyRes }>
+  IsEqual<
+    DeclareHandlerWithAuth<TUnknownArgs, TUnknownRes>,
+    {
+      args: TUbusRpcSessionArgs | (TUbusRpcSessionArgs & TUnknownObject)
+      res: TUnknownRes
+    }
+  >,
+  IsEqual<
+    DeclareHandlerWithAuth<TEmptyArgs, TEmptyRes>,
+    {
+      args: TUbusRpcSessionArgs | (TUbusRpcSessionArgs & TEmptyArgs)
+      res: TEmptyRes
+    }
+  >
 >
 
 interface IUbusMock {
@@ -54,51 +77,167 @@ interface IUbusMock {
 }
 
 type UbusHandlerTest = Expects<
-  IsEqual<UbusHandler<IUbusMock, 'object', 'empty'>, { object: 'object', name: 'empty', args: TUnknownArgs, res: TUnknownRes }>,
-  IsEqual<UbusHandler<IUbusMock, 'object', 'onlyArgs'>, { object: 'object', name: 'onlyArgs', args: TEmptyArgs | { arg?: number | null }, res: TUnknownRes }>,
-  IsEqual<UbusHandler<IUbusMock, 'object', 'onlyRes'>, { object: 'object', name: 'onlyRes', args: TUnknownArgs, res: { code?: number | null }}>,
+  IsEqual<UbusHandler<IUbusMock, 'object', 'empty'>, { object: 'object'; name: 'empty'; args: TUnknownArgs; res: TUnknownRes }>,
+  IsEqual<
+    UbusHandler<IUbusMock, 'object', 'onlyArgs'>,
+    {
+      object: 'object'
+      name: 'onlyArgs'
+      args: TEmptyArgs | { arg?: number | null }
+      res: TUnknownRes
+    }
+  >,
+  IsEqual<
+    UbusHandler<IUbusMock, 'object', 'onlyRes'>,
+    {
+      object: 'object'
+      name: 'onlyRes'
+      args: TUnknownArgs
+      res: { code?: number | null }
+    }
+  >,
   // IsEqual<UbusHandler<IUbusMock, 'object', 'method1'>, { object: 'object', name: 'method1', args: TEmptyArgs | TUnknownArgs, res: TUnknownRes }>,
-  IsEqual<UbusHandler<IUbusMock, 'object', 'method2'>, { object: 'object', name: 'method2', args: TEmptyArgs, res: TEmptyRes }>,
-  IsEqual<UbusHandler<IUbusMock, 'object', 'method3'>, { object: 'object', name: 'method3', args: TUnknownArgs, res: TUnknownObject }>,
-  IsEqual<UbusHandler<IUbusMock, 'object', 'method4'>, { object: 'object', name: 'method4', args: TEmptyArgs, res: TStrictEmptyObject }>,
-  IsEqual<UbusHandler<IUbusMock, 'object', 'method5'>, { object: 'object', name: 'method5', args: TEmptyArgs, res: TStrictEmptyObject }>,
-  IsEqual<UbusHandler<IUbusMock, 'object', 'method6'>, { object: 'object', name: 'method6', args: TEmptyArgs | { arg?: number | null }, res: { code?: number | null }}>,
-  IsEqual<UbusHandler<IUbusMock, 'object', 'method7'>, { object: 'object', name: 'method7', args: { arg?: number | null; arg2: boolean }, res: { code?: number | null; res: boolean }}>,
+  IsEqual<UbusHandler<IUbusMock, 'object', 'method2'>, { object: 'object'; name: 'method2'; args: TEmptyArgs; res: TEmptyRes }>,
+  IsEqual<
+    UbusHandler<IUbusMock, 'object', 'method3'>,
+    {
+      object: 'object'
+      name: 'method3'
+      args: TUnknownArgs
+      res: TUnknownObject
+    }
+  >,
+  IsEqual<
+    UbusHandler<IUbusMock, 'object', 'method4'>,
+    {
+      object: 'object'
+      name: 'method4'
+      args: TEmptyArgs
+      res: TStrictEmptyObject
+    }
+  >,
+  IsEqual<
+    UbusHandler<IUbusMock, 'object', 'method5'>,
+    {
+      object: 'object'
+      name: 'method5'
+      args: TEmptyArgs
+      res: TStrictEmptyObject
+    }
+  >,
+  IsEqual<
+    UbusHandler<IUbusMock, 'object', 'method6'>,
+    {
+      object: 'object'
+      name: 'method6'
+      args: TEmptyArgs | { arg?: number | null }
+      res: { code?: number | null }
+    }
+  >,
+  IsEqual<
+    UbusHandler<IUbusMock, 'object', 'method7'>,
+    {
+      object: 'object'
+      name: 'method7'
+      args: { arg?: number | null; arg2: boolean }
+      res: { code?: number | null; res: boolean }
+    }
+  >,
   IsEqual<
     UbusHandler<IUbusMock, 'object', 'method8'>,
-    { object: 'object', name: 'method8', args: TEmptyArgs | { arg?: number | null; arg2: boolean }, res: TEmptyRes | { code?: number | null; res: boolean } }
+    {
+      object: 'object'
+      name: 'method8'
+      args: TEmptyArgs | { arg?: number | null; arg2: boolean }
+      res: TEmptyRes | { code?: number | null; res: boolean }
+    }
   >,
   IsEqual<
     UbusHandler<IUbusMock, 'object', 'method9'>,
-    { object: 'object', name: 'method9', args: { arg?: number | null; arg2: boolean } | { arg?: string | null; arg2: number }, res: { code?: number | null; res: boolean } }
+    {
+      object: 'object'
+      name: 'method9'
+      args: { arg?: number | null; arg2: boolean } | { arg?: string | null; arg2: number }
+      res: { code?: number | null; res: boolean }
+    }
   >,
   IsEqual<
     UbusHandler<IUbusMock, 'object', 'method10'>,
-    { object: 'object', name: 'method10', args: TEmptyArgs | { arg?: number | null; arg2: boolean } | { arg?: string | null; arg2: number }, res: { code?: number | null; res: boolean } }
+    {
+      object: 'object'
+      name: 'method10'
+      args: TEmptyArgs | { arg?: number | null; arg2: boolean } | { arg?: string | null; arg2: number }
+      res: { code?: number | null; res: boolean }
+    }
   >,
   IsEqual<
     UbusHandler<IUbusMock, 'object', 'method11'>,
-    { object: 'object', name: 'method11', args: { arg?: number | null; arg2: boolean }, res: { code?: number | null; res: boolean } | { code: 'string'; res: number } }
+    {
+      object: 'object'
+      name: 'method11'
+      args: { arg?: number | null; arg2: boolean }
+      res: { code?: number | null; res: boolean } | { code: 'string'; res: number }
+    }
   >,
   IsEqual<
     UbusHandler<IUbusMock, 'object', 'method12'>,
-    | { object: 'object', name: 'method12', args: TEmptyArgs | { arg?: false | null; arg2?: boolean | null }, res: { code?: number | null; res: boolean } }
-    | { object: 'object', name: 'method12', args: { arg: true; arg2?: boolean | null }, res: { code: number; res: number } }
+    | {
+        object: 'object'
+        name: 'method12'
+        args: TEmptyArgs | { arg?: false | null; arg2?: boolean | null }
+        res: { code?: number | null; res: boolean }
+      }
+    | {
+        object: 'object'
+        name: 'method12'
+        args: { arg: true; arg2?: boolean | null }
+        res: { code: number; res: number }
+      }
   >,
   IsEqual<
     UbusHandler<IUbusMock, 'object', 'method13'>,
-    | { object: 'object', name: 'method13', args: { arg: false; arg2?: boolean | null }, res: { code?: number | null; res: boolean } }
-    | { object: 'object', name: 'method13', args: { arg: true; arg2?: boolean | null }, res: { code: number; res: number } }
+    | {
+        object: 'object'
+        name: 'method13'
+        args: { arg: false; arg2?: boolean | null }
+        res: { code?: number | null; res: boolean }
+      }
+    | {
+        object: 'object'
+        name: 'method13'
+        args: { arg: true; arg2?: boolean | null }
+        res: { code: number; res: number }
+      }
   >,
   IsEqual<
     UbusHandler<IUbusMock, 'object', 'method14'>,
-    | { object: 'object', name: 'method14', args: TEmptyArgs | { arg?: false | null; arg2?: boolean | null }, res: { code?: number | null; res: boolean } }
-    | { object: 'object', name: 'method14', args: TEmptyArgs | { arg: true; arg2?: boolean | null }, res: { code: number; res: number } }
+    | {
+        object: 'object'
+        name: 'method14'
+        args: TEmptyArgs | { arg?: false | null; arg2?: boolean | null }
+        res: { code?: number | null; res: boolean }
+      }
+    | {
+        object: 'object'
+        name: 'method14'
+        args: TEmptyArgs | { arg: true; arg2?: boolean | null }
+        res: { code: number; res: number }
+      }
   >,
   IsEqual<
     UbusHandler<IUbusMock, 'object', 'method15'>,
-    | { object: 'object', name: 'method15', args: TEmptyArgs | { arg?: false | null; arg2?: boolean | null }, res: Maybe<{ code?: number | null; res: boolean }> }
-    | { object: 'object', name: 'method15', args: TEmptyArgs | { arg: true; arg2?: boolean | null } | { arg?: string | null; arg2?: number | null }, res: { code: number; res: number } }
+    | {
+        object: 'object'
+        name: 'method15'
+        args: TEmptyArgs | { arg?: false | null; arg2?: boolean | null }
+        res: Maybe<{ code?: number | null; res: boolean }>
+      }
+    | {
+        object: 'object'
+        name: 'method15'
+        args: TEmptyArgs | { arg: true; arg2?: boolean | null } | { arg?: string | null; arg2?: number | null }
+        res: { code: number; res: number }
+      }
   >
 >
 
@@ -122,10 +261,22 @@ type UbusHandlerArgsTest = Expects<
   IsEqual<UbusHandlerArgsMocked<'method9'>, { arg?: number | null; arg2: boolean } | { arg?: string | null; arg2: number }>,
   IsEqual<UbusHandlerArgsMocked<'method10'>, TEmptyArgs | { arg?: number | null; arg2: boolean } | { arg?: string | null; arg2: number }>,
   IsEqual<UbusHandlerArgsMocked<'method11'>, { arg?: number | null; arg2: boolean }>,
-  IsEqual<UbusHandlerArgsMocked<'method12'>, TEmptyArgs | { arg?: false | null; arg2?: boolean | null } | { arg: true; arg2?: boolean | null }>,
+  IsEqual<
+    UbusHandlerArgsMocked<'method12'>,
+    TEmptyArgs | { arg?: false | null; arg2?: boolean | null } | { arg: true; arg2?: boolean | null }
+  >,
   IsEqual<UbusHandlerArgsMocked<'method13'>, { arg: false; arg2?: boolean | null } | { arg: true; arg2?: boolean | null }>,
-  IsEqual<UbusHandlerArgsMocked<'method14'>, TEmptyArgs | { arg?: false | null; arg2?: boolean | null } | { arg: true; arg2?: boolean | null }>,
-  IsEqual<UbusHandlerArgsMocked<'method15'>, TEmptyArgs | { arg?: false | null; arg2?: boolean | null } | { arg: true; arg2?: boolean | null } | { arg?: string | null; arg2?: number | null }>
+  IsEqual<
+    UbusHandlerArgsMocked<'method14'>,
+    TEmptyArgs | { arg?: false | null; arg2?: boolean | null } | { arg: true; arg2?: boolean | null }
+  >,
+  IsEqual<
+    UbusHandlerArgsMocked<'method15'>,
+    | TEmptyArgs
+    | { arg?: false | null; arg2?: boolean | null }
+    | { arg: true; arg2?: boolean | null }
+    | { arg?: string | null; arg2?: number | null }
+  >
 >
 
 // prettier-ignore
@@ -153,17 +304,29 @@ type UbusHandlerResTest = Expects<
   IsEqual<UbusHandlerResMocked<'method9', { arg2: true }>, { code?: number | null; res: boolean }>,
   IsEqual<UbusHandlerResMocked<'method10', null>, { code?: number | null; res: boolean }>,
   IsEqual<UbusHandlerResMocked<'method11', { arg2: true }>, { code?: number | null; res: boolean } | { code: 'string'; res: number }>,
-  IsEqual<UbusHandlerResMocked<'method12', UbusHandlerArgsMocked<'method12'>>, { code?: number | null; res: boolean } | { code: number; res: number }>,
+  IsEqual<
+    UbusHandlerResMocked<'method12', UbusHandlerArgsMocked<'method12'>>,
+    { code?: number | null; res: boolean } | { code: number; res: number }
+  >,
   IsEqual<UbusHandlerResMocked<'method12', { arg: false }>, { code?: number | null; res: boolean }>,
   IsEqual<UbusHandlerResMocked<'method12', { arg: true }>, { code: number; res: number }>,
-  IsEqual<UbusHandlerResMocked<'method13', UbusHandlerArgsMocked<'method13'>>, { code?: number | null; res: boolean } | { code: number; res: number }>,
+  IsEqual<
+    UbusHandlerResMocked<'method13', UbusHandlerArgsMocked<'method13'>>,
+    { code?: number | null; res: boolean } | { code: number; res: number }
+  >,
   IsEqual<UbusHandlerResMocked<'method13', { arg: false }>, { code?: number | null; res: boolean }>,
   IsEqual<UbusHandlerResMocked<'method13', { arg: true }>, { code: number; res: number }>,
-  IsEqual<UbusHandlerResMocked<'method14', UbusHandlerArgsMocked<'method14'>>, { code?: number | null; res: boolean } | { code: number; res: number }>,
+  IsEqual<
+    UbusHandlerResMocked<'method14', UbusHandlerArgsMocked<'method14'>>,
+    { code?: number | null; res: boolean } | { code: number; res: number }
+  >,
   IsEqual<UbusHandlerResMocked<'method14', null>, { code?: number | null; res: boolean } | { code: number; res: number }>,
   IsEqual<UbusHandlerResMocked<'method14', { arg: false }>, { code?: number | null; res: boolean }>,
   IsEqual<UbusHandlerResMocked<'method14', { arg: true }>, { code: number; res: number }>,
-  IsEqual<UbusHandlerResMocked<'method15', UbusHandlerArgsMocked<'method15'>>, TEmptyRes | { code?: number | null; res: boolean } | { code: number; res: number }>,
+  IsEqual<
+    UbusHandlerResMocked<'method15', UbusHandlerArgsMocked<'method15'>>,
+    TEmptyRes | { code?: number | null; res: boolean } | { code: number; res: number }
+  >,
   IsEqual<UbusHandlerResMocked<'method15', null>, TEmptyRes | { code?: number | null; res: boolean } | { code: number; res: number }>,
   IsEqual<UbusHandlerResMocked<'method15', { arg: false }>, TEmptyRes | { code?: number | null; res: boolean }>,
   IsEqual<UbusHandlerResMocked<'method15', { arg: true }>, { code: number; res: number }>

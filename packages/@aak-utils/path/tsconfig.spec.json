@@ -1,6 +1,4 @@
 {
   "extends": "tsconfig/node/pkg.spec.json",
-  "references": [
-    { "path": "./tsconfig.pkg.json" },
-  ],
+  "references": [{ "path": "./tsconfig.pkg.json" }]
 }

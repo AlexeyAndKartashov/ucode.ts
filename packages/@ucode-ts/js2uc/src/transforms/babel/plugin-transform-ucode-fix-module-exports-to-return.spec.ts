@@ -3,13 +3,12 @@ import { babelTransform } from './__helpers__/babelTransform.ts'
 import { pluginTransformUcodeFixModuleExportsToReturn } from './plugin-transform-ucode-fix-module-exports-to-return.ts'
 
 describe('plugin-transform-ucode-fix-module-exports-to-return', () => {
-  const plugins = [
-    pluginTransformUcodeFixModuleExportsToReturn
-  ]
+  const plugins = [pluginTransformUcodeFixModuleExportsToReturn]
   const transform = async (str: string) => await babelTransform(str, { plugins })
 
   it(`should transform 'exports'/'module.exports' to 'return'`, async () => {
-    await expect.soft(transform(`
+    await expect.soft(
+      transform(`
       module.exports = { asd: 123 }
       exports.qwe = []
       function fn() {
@@ -20,7 +19,8 @@ describe('plugin-transform-ucode-fix-module-exports-to-return', () => {
       module.exports = { zxc: 321 }
 
       const qwe = 321
-    `)).resolves.toMatchInlineSnapshot(`
+    `),
+    ).resolves.toMatchInlineSnapshot(`
       "function fn() {
         const module = {
           exports: {}

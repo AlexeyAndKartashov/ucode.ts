@@ -38,7 +38,13 @@ declare module 'udebug' {
   export function init(path?: Maybe<string>, flag_auto?: Maybe<boolean>): Maybe<true>
 
   export function create_ring(
-    meta: FixOptionals<{ name: string; flags?: string[]; size: number; entries: number; format?: number }>,
+    meta: FixOptionals<{
+      name: string
+      flags?: string[]
+      size: number
+      entries: number
+      format?: number
+    }>,
   ): Maybe<IUdebugWbuf>
 
   export function get_ring(match: { id: number; proc_name: string; ring_name: string; pid: number }): Maybe<IUdebugRbuf>

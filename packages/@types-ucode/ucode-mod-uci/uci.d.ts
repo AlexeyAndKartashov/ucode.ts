@@ -60,9 +60,7 @@ declare module 'uci' {
    */
   export function error(): ErrorReturnType
 
-  type MaybeOnError<T> = GetUcodeFeature<'mayBeOnError'> extends true
-    ? Maybe<T>
-    : T
+  type MaybeOnError<T> = GetUcodeFeature<'mayBeOnError'> extends true ? Maybe<T> : T
 
   /**
    * Instantiate uci cursor.

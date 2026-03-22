@@ -1,6 +1,16 @@
 /// <reference path="./globals.d.ts" />
 
-import type { TUnknownObject, Maybe, TStrictEmptyObject, IsUnknown, IsStrictEmptyObject, IsUnknownObject, IsRealObject, HasRequiredKeys, FixOptionals } from '@aak-core/types'
+import type {
+  TUnknownObject,
+  Maybe,
+  TStrictEmptyObject,
+  IsUnknown,
+  IsStrictEmptyObject,
+  IsUnknownObject,
+  IsRealObject,
+  HasRequiredKeys,
+  FixOptionals,
+} from '@aak-core/types'
 
 export type TEmptyArgs = Maybe<TStrictEmptyObject>
 export type TUnknownArgs = Maybe<TUnknownObject>
@@ -55,15 +65,15 @@ export type UbusHandler<
   ObjectName extends keyof IUbusContainer,
   HandlerName extends keyof IUbusContainer[ObjectName] = keyof IUbusContainer[ObjectName],
 > =
-  ObjectName extends any
-    ? HandlerName extends any
-      ? IUbusContainer[ObjectName][HandlerName] extends infer HandlerDecl
-        ? HandlerDecl extends IUbusHandlerDecl
-          ? TUbusHandler<ObjectName, HandlerName, NormalizeHandlerArgs<HandlerDecl['args']>, NormalizeHandlerRes<HandlerDecl['res']>>
-          : never
+  ObjectName extends any ?
+    HandlerName extends any ?
+      IUbusContainer[ObjectName][HandlerName] extends infer HandlerDecl ?
+        HandlerDecl extends IUbusHandlerDecl ?
+          TUbusHandler<ObjectName, HandlerName, NormalizeHandlerArgs<HandlerDecl['args']>, NormalizeHandlerRes<HandlerDecl['res']>>
         : never
       : never
     : never
+  : never
 
 // prettier-ignore
 export type NormalizeHandlerArgs<Args> = FixOptionals<
@@ -114,7 +124,6 @@ export type UbusHandlerRes<
       ? Handler['res']
       : never
     : never
-
 
 /**
  * Events

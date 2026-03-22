@@ -3,15 +3,13 @@
 import type { MaybeArray } from '@aak-core/types'
 import { isEqual, isNonNullable } from '@aak-core/_'
 import path from 'pathe'
-import { getPackages, type Package } from "@manypkg/get-packages"
+import { getPackages, type Package } from '@manypkg/get-packages'
 import { findWorkspaceDir, normalizePackage, type PackageJson, writePackageJSON } from 'pkg-types'
 
 const noErrorOnWarnings = process.argv.includes('--no-error-on-warnings')
 let hasWarnings = false
 
-const { packages, rootPackage } = await getPackages(
-  await findWorkspaceDir()
-)
+const { packages, rootPackage } = await getPackages(await findWorkspaceDir())
 
 const rootPkgJson = normalizePackage(rootPackage?.packageJson ?? {})
 
@@ -19,16 +17,17 @@ const PKG_DEFAULTS: Omit<PackageJson, 'repository'> & {
   repository: Exclude<PackageJson['repository'], string>
 } = {
   ...rootPkgJson,
-  repository: typeof rootPkgJson.repository === 'string'
-  ? {
-    type: rootPkgJson.repository.match(/^([a-z]+)\+/i)?.[1] || 'git',
-    url: rootPkgJson.repository,
-  }
-  : {
-    type: 'git',
-    url: rootPkgJson.repository?.url || '',
-    ...rootPkgJson.repository
-  }
+  repository:
+    typeof rootPkgJson.repository === 'string' ?
+      {
+        type: rootPkgJson.repository.match(/^([a-z]+)\+/i)?.[1] || 'git',
+        url: rootPkgJson.repository,
+      }
+    : {
+        type: 'git',
+        url: rootPkgJson.repository?.url || '',
+        ...rootPkgJson.repository,
+      },
 }
 
 // prettier-ignore
@@ -74,9 +73,7 @@ function setupPackage(data: PackageJson, relativePkgDir: string): PackageJson | 
     data.license = data.license || PKG_DEFAULTS['license']
     data.repository = {
       type: 'git',
-      url: '',
-      ...PKG_DEFAULTS.repository,
-      ...(typeof data.repository === 'string' ? { url: data.repository } : data.repository),
+      url: PKG_DEFAULTS.repository?.url ?? (typeof data.repository === 'string' ? data.repository : data.repository?.url) ?? '',
       directory: isRootPkg ? undefined : relativePkgDir,
     }
 
@@ -103,60 +100,35 @@ function setupPackage(data: PackageJson, relativePkgDir: string): PackageJson | 
     ]
 
     keywords.forEach(([matches, kws]) => {
-      const isMatched = [matches].flat().every(m => (typeof m === 'string' && data.name?.includes(m)) || (m instanceof RegExp && m.test(data?.name ?? '')))
+      const isMatched = [matches]
+        .flat()
+        .every((m) => (typeof m === 'string' && data.name?.includes(m)) || (m instanceof RegExp && m.test(data?.name ?? '')))
 
       if (isMatched) {
-        data.keywords = [
-          ...(data.keywords ?? []),
-          ...[kws].flat(),
-        ]
+        data.keywords = [...(data.keywords ?? []), ...[kws].flat()]
       }
     })
   }
 
   switch (true) {
     case data.name.startsWith('@ucode-ts/'): {
-      data.keywords = [
-        ...(data.keywords ?? []),
-        'openwrt',
-        'typescript',
-        'ucode',
-      ]
+      data.keywords = [...(data.keywords ?? []), 'openwrt', 'typescript', 'ucode']
       break
     }
     case data.name.startsWith('@types-owrt/'): {
-      data.keywords = [
-        ...(data.keywords ?? []),
-        'openwrt',
-        'typescript',
-      ]
+      data.keywords = [...(data.keywords ?? []), 'openwrt', 'typescript']
       break
     }
     case data.name.startsWith('@types-ubus/'): {
-      data.keywords = [
-        ...(data.keywords ?? []),
-        'openwrt',
-        'typescript',
-        'ubus',
-      ]
+      data.keywords = [...(data.keywords ?? []), 'openwrt', 'typescript', 'ubus']
       break
     }
     case data.name.startsWith('@types-ucode/'): {
-      data.keywords = [
-        ...(data.keywords ?? []),
-        'openwrt',
-        'typescript',
-        'ucode',
-      ]
+      data.keywords = [...(data.keywords ?? []), 'openwrt', 'typescript', 'ucode']
       break
     }
     case data.name.startsWith('@types-ucode-wizard/'): {
-      data.keywords = [
-        ...(data.keywords ?? []),
-        'openwrt',
-        'typescript',
-        'ucode',
-      ]
+      data.keywords = [...(data.keywords ?? []), 'openwrt', 'typescript', 'ucode']
       break
     }
   }
@@ -188,10 +160,7 @@ function setupPackage(data: PackageJson, relativePkgDir: string): PackageJson | 
 }
 
 async function updatePackage(pkg: Package) {
-  const updated = setupPackage(
-    structuredClone(pkg.packageJson),
-    path.normalize(pkg.relativeDir),
-  )
+  const updated = setupPackage(structuredClone(pkg.packageJson), path.normalize(pkg.relativeDir))
 
   await savePkg(pkg, updated)
 }
@@ -200,10 +169,7 @@ async function savePkg(pkg: Package, updated?: PackageJson | null | void | undef
   const normalized = normalizePackage(updated ?? pkg.packageJson)
 
   if (!isEqual(pkg.packageJson, normalized)) {
-    await writePackageJSON(
-      path.join(pkg.dir, 'package.json'),
-      normalized,
-    )
+    await writePackageJSON(path.join(pkg.dir, 'package.json'), normalized)
   }
 }
 

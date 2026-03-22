@@ -1,24 +1,20 @@
-import type { KebabCasedProperties } from "type-fest"
-import type { Argv } from "yargs"
+import type { KebabCasedProperties } from 'type-fest'
+import type { Argv } from 'yargs'
 
 export interface UseYargsPrint0Opts {
   print0?: boolean
 }
 
 export function useYargsPrint0<T>(yargs: Argv<T>): Argv<T & Required<KebabCasedProperties<UseYargsPrint0Opts>>> {
-  return yargs
-    .option('print0', {
-      type: 'boolean',
-      description: 'Use null delimiter (\\0) instead of newline (\\n)',
-      default: false,
-    })
+  return yargs.option('print0', {
+    type: 'boolean',
+    description: 'Use null delimiter (\\0) instead of newline (\\n)',
+    default: false,
+  })
 }
 
 export function yargsPrint0Log(str: string, opts?: UseYargsPrint0Opts & { isFirst?: boolean }): void {
-  const {
-    print0,
-    isFirst,
-  } = opts ?? {}
+  const { print0, isFirst } = opts ?? {}
 
   if (print0) {
     !isFirst && process.stdout.write('\\0')

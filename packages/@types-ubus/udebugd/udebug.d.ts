@@ -24,10 +24,13 @@ export interface IUbusMethodsUdebug {
       }
     >
 
-    set_config: DeclareHandler<{
-      override?: boolean
-      service: TUdebugConfig
-    }, null>
+    set_config: DeclareHandler<
+      {
+        override?: boolean
+        service: TUdebugConfig
+      },
+      null
+    >
 
     get_config: DeclareHandler<
       {

@@ -9,7 +9,7 @@
   ],
   "repository": {
     "type": "git",
-    "url": "alexeyandkartashov/rolldown-clean-dir",
+    "url": "git+https://github.com/alexeyandkartashov/openwrt-typescript.git",
     "directory": "packages/rolldown-clean-dir"
   },
   "license": "MIT",

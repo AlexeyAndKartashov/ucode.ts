@@ -1,5 +1,5 @@
 import { types } from '@babel/core'
-import { declare } from "@babel/helper-plugin-utils"
+import { declare } from '@babel/helper-plugin-utils'
 
 export const pluginTransformUcodeFixNumberLiteral = declare((api) => {
   api.assertVersion(7)
@@ -18,17 +18,14 @@ export const pluginTransformUcodeFixNumberLiteral = declare((api) => {
         const valueStr = path.node.value.toString()
         const bigIntValue = BigInt(valueStr)
 
-        if (
-          bigIntValue <= BigInt(Number.MAX_SAFE_INTEGER) &&
-          bigIntValue >= BigInt(Number.MIN_SAFE_INTEGER)
-        ) {
+        if (bigIntValue <= BigInt(Number.MAX_SAFE_INTEGER) && bigIntValue >= BigInt(Number.MIN_SAFE_INTEGER)) {
           path.replaceWith(types.numericLiteral(Number(bigIntValue)))
         } else {
           path.replaceWith(
             types.callExpression(
               types.identifier('int'), // `int('...')`
-              [types.stringLiteral(bigIntValue.toString(10))]
-            )
+              [types.stringLiteral(bigIntValue.toString(10))],
+            ),
           )
         }
       },

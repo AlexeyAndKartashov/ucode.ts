@@ -12,7 +12,9 @@ export type RolldownOptionsUcodeProgramBase = {
   shebang?: false | ShebangOptions
 }
 
-export type RolldownOptionsUcodeProgram = RolldownOptionsUcodeBase & RolldownOptionsUcodeProgramBase & Omit<RolldownOptions, KeyofUnion<RolldownOptionsUcodeBase | RolldownOptionsUcodeProgramBase>>
+export type RolldownOptionsUcodeProgram = RolldownOptionsUcodeBase &
+  RolldownOptionsUcodeProgramBase &
+  Omit<RolldownOptions, KeyofUnion<RolldownOptionsUcodeBase | RolldownOptionsUcodeProgramBase>>
 
 /**
  * Program - esm without dts
@@ -20,31 +22,32 @@ export type RolldownOptionsUcodeProgram = RolldownOptionsUcodeBase & RolldownOpt
 export function defineConfigUcodeProgram(options: RolldownOptionsUcodeProgram): RolldownOptions
 export function defineConfigUcodeProgram(options: RolldownOptionsUcodeProgram[]): RolldownOptions[]
 export function defineConfigUcodeProgram(options: MaybeArray<RolldownOptionsUcodeProgram>): MaybeArray<RolldownOptions> {
-  const configs = [options].flat().map(opts => {
+  const configs = [options].flat().map((opts) => {
     return defineConfigUcode({
       ...omit(opts, guardObjectKeys<RolldownOptionsUcodeProgramBase>(['output', 'shebang'])),
 
-      output: getOutputAsNonEmptyArray(opts.output).map(output => ({
+      output: getOutputAsNonEmptyArray(opts.output).map((output) => ({
         ...output,
         format: 'esm',
       })),
 
       plugins: [
-        (opts.shebang ?? true) && shebang({
-          shebang: '#!/usr/bin/env ucode',
-          preserve: false,
-          include: [opts.input]
-            .flat()
-            .filter(isNonNullable)
-            .flatMap(input => isPlainObject(input) ? Object.values(input) : input),
+        (opts.shebang ?? true) &&
+          shebang({
+            shebang: '#!/usr/bin/env ucode',
+            preserve: false,
+            include: [opts.input]
+              .flat()
+              .filter(isNonNullable)
+              .flatMap((input) => (isPlainObject(input) ? Object.values(input) : input)),
 
-          ...(typeof opts.shebang === 'boolean' ? {} : opts.shebang),
-        }),
+            ...(typeof opts.shebang === 'boolean' ? {} : opts.shebang),
+          }),
 
         ...[opts.plugins].flat(),
       ],
     })
   })
 
-  return Array.isArray(options) ? configs : configs[0] ?? {}
+  return Array.isArray(options) ? configs : (configs[0] ?? {})
 }

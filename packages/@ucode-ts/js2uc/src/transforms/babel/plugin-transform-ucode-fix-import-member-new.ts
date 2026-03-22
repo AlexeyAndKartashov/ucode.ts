@@ -1,5 +1,5 @@
-import { types } from "@babel/core"
-import { declare } from "@babel/helper-plugin-utils"
+import { types } from '@babel/core'
+import { declare } from '@babel/helper-plugin-utils'
 
 export interface PluginTransformUcodeFixImportsNewOptions {
   replacements?: {
@@ -20,92 +20,93 @@ export const transformImportMemberNewReplacementsDefaults: PluginTransformUcodeF
   },
 }
 
-export const pluginTransformUcodeFixImportMemberNew = (opts?: PluginTransformUcodeFixImportsNewOptions): ReturnType<typeof declare<PluginTransformUcodeFixImportsNewOptions>> => declare<PluginTransformUcodeFixImportsNewOptions>((api) => {
-  api.assertVersion(7)
+export const pluginTransformUcodeFixImportMemberNew = (
+  opts?: PluginTransformUcodeFixImportsNewOptions,
+): ReturnType<typeof declare<PluginTransformUcodeFixImportsNewOptions>> =>
+  declare<PluginTransformUcodeFixImportsNewOptions>((api) => {
+    api.assertVersion(7)
 
-  const {
-    replacements: importReplacements = transformImportMemberNewReplacementsDefaults
-  } = opts ?? {}
+    const { replacements: importReplacements = transformImportMemberNewReplacementsDefaults } = opts ?? {}
 
-  type TModuleName = string
+    type TModuleName = string
 
-  const moduleNameByNamespace: {
-    [namespace: string]: TModuleName
-  } = {}
+    const moduleNameByNamespace: {
+      [namespace: string]: TModuleName
+    } = {}
 
-  return {
-    name: 'transform-ucode-fix-import-member-new',
-    visitor: {
-      ImportDeclaration(path) {
-        const moduleName = path.node.source.value
-        const replacements = importReplacements[moduleName]
-        if (!replacements) return
+    return {
+      name: 'transform-ucode-fix-import-member-new',
+      visitor: {
+        ImportDeclaration(path) {
+          const moduleName = path.node.source.value
+          const replacements = importReplacements[moduleName]
+          if (!replacements) return
 
-        let hasChanges = false
+          let hasChanges = false
 
-        const specifiers = path.node.specifiers.map((node) => {
-          if (node.type === 'ImportSpecifier' && node.imported.type === 'Identifier') {
-            const newImportedName = replacements[node.imported.name]
-            if (!newImportedName) return node
+          const specifiers = path.node.specifiers.map((node) => {
+            if (node.type === 'ImportSpecifier' && node.imported.type === 'Identifier') {
+              const newImportedName = replacements[node.imported.name]
+              if (!newImportedName) return node
 
-            hasChanges = true
+              hasChanges = true
 
-            return {
-              ...node,
-              imported: {
-                ...node.imported,
-                name: newImportedName,
-              },
-              local: node.local ?? types.identifier(node.imported.name),
+              return {
+                ...node,
+                imported: {
+                  ...node.imported,
+                  name: newImportedName,
+                },
+                local: node.local ?? types.identifier(node.imported.name),
+              }
+            } else if (node.type === 'ImportNamespaceSpecifier' && node.local.type == 'Identifier') {
+              moduleNameByNamespace[node.local.name] = moduleName
             }
-          } else if (node.type === 'ImportNamespaceSpecifier' && node.local.type == 'Identifier') {
-            moduleNameByNamespace[node.local.name] = moduleName
+
+            return node
+          })
+
+          if (hasChanges) {
+            path.replaceWith(types.importDeclaration(specifiers, path.node.source))
+            path.scope.crawl()
           }
+        },
+        ExpressionStatement(path) {
+          if (path.node.expression.type !== 'CallExpression' || path.node.expression.callee.type !== 'MemberExpression') return
 
-          return node
-        })
+          const { callee } = path.node.expression
 
-        if (hasChanges) {
-          path.replaceWith(types.importDeclaration(specifiers, path.node.source))
-          path.scope.crawl()
-        }
-      },
-      ExpressionStatement(path) {
-        if (path.node.expression.type !== 'CallExpression' || path.node.expression.callee.type !== 'MemberExpression') return
+          if (callee.object.type !== 'Identifier' || callee.property.type !== 'Identifier') return
 
-        const { callee } = path.node.expression
+          const calleeObject = callee.object.name
+          const calleeProperty = callee.property.name
 
-        if (callee.object.type !== 'Identifier' || callee.property.type !== 'Identifier') return
+          if (!calleeObject || !calleeProperty || !moduleNameByNamespace[calleeObject]) return
 
-        const calleeObject = callee.object.name
-        const calleeProperty = callee.property.name
+          const moduleName = moduleNameByNamespace[calleeObject]
+          const replaceTo = importReplacements[moduleName]?.[calleeProperty]
 
-        if (!calleeObject || !calleeProperty || !moduleNameByNamespace[calleeObject]) return
+          if (!replaceTo) return
 
-        const moduleName = moduleNameByNamespace[calleeObject]
-        const replaceTo = importReplacements[moduleName]?.[calleeProperty]
+          const binding = path.scope.getBinding(calleeObject)
+          const program = path.scope.getProgramParent()
 
-        if (!replaceTo) return
+          if (binding?.scope !== program) return
 
-        const binding = path.scope.getBinding(calleeObject)
-        const program = path.scope.getProgramParent()
-
-        if (binding?.scope !== program) return
-
-        path.replaceWith(
-          types.expressionStatement({
-            ...path.node.expression,
-            callee: {
-              ...path.node.expression.callee,
-              property: {
-                type: 'Identifier',
-                name: replaceTo,
+          path.replaceWith(
+            types.expressionStatement({
+              ...path.node.expression,
+              callee: {
+                ...path.node.expression.callee,
+                property: {
+                  type: 'Identifier',
+                  name: replaceTo,
+                },
               },
-            },
-          }),
-        )
-        path.scope.crawl()
+            }),
+          )
+          path.scope.crawl()
+        },
       },
-    },
-  }
-})
+    }
+  })

@@ -242,10 +242,7 @@ type AssignDeepTest = Expects<
   IsEqual<AssignDeep<{ asd: string }, number>, number>,
   IsEqual<AssignDeep<string, { asd: string }>, { asd: string }>,
   IsEqual<
-    AssignDeep<
-      { qwe: number; asd: boolean; zxc: number[] },
-      { asd: string; zxc: string[]; qaz: unknown }
-    >,
+    AssignDeep<{ qwe: number; asd: boolean; zxc: number[] }, { asd: string; zxc: string[]; qaz: unknown }>,
     { qwe: number; asd: string; zxc: string[]; qaz: unknown }
   >,
   IsEqual<
@@ -314,10 +311,7 @@ type DefaultsDeepTest = Expects<
   IsEqual<DefaultsDeep<{ asd: string }, number>, { asd: string }>,
   IsEqual<DefaultsDeep<string, { asd: string }>, string>,
   IsEqual<
-    DefaultsDeep<
-      { qwe: number; asd: boolean; zxc: number[] },
-      { asd: string; zxc: string[]; qaz: unknown }
-    >,
+    DefaultsDeep<{ qwe: number; asd: boolean; zxc: number[] }, { asd: string; zxc: string[]; qaz: unknown }>,
     { qwe: number; asd: boolean; zxc: number[]; qaz: unknown }
   >,
   IsEqual<
@@ -361,8 +355,16 @@ export type PartialDeep<T> =
 
 type PartialDeepTest = Expects<
   IsEqual<
-    PartialDeep<{ asd: number; qwe: { zxc: [{ qaz: boolean }] }; fn: (arg: boolean) => boolean }>,
-    { asd?: null | number; qwe?: null | { zxc?: null | [{ qaz: boolean }] }; fn?: null | ((arg: boolean) => boolean) }
+    PartialDeep<{
+      asd: number
+      qwe: { zxc: [{ qaz: boolean }] }
+      fn: (arg: boolean) => boolean
+    }>,
+    {
+      asd?: null | number
+      qwe?: null | { zxc?: null | [{ qaz: boolean }] }
+      fn?: null | ((arg: boolean) => boolean)
+    }
   >,
   IsExtends<PartialDeep<Record<string, number>>, TUnknownObject>,
   IsExtends<TUnknownObject, PartialDeep<Record<string, number>>, false>,
@@ -382,8 +384,16 @@ export type RequiredDeep<T> =
 
 type RequiredDeepTest = Expects<
   IsEqual<
-    RequiredDeep<{ asd?: null | number; qwe?: null | { zxc?: null | [{ qaz: boolean }] }; fn?: null | ((arg: boolean) => boolean) }>,
-    { asd: number; qwe: { zxc: [{ qaz: boolean }] }; fn: (arg: boolean) => boolean }
+    RequiredDeep<{
+      asd?: null | number
+      qwe?: null | { zxc?: null | [{ qaz: boolean }] }
+      fn?: null | ((arg: boolean) => boolean)
+    }>,
+    {
+      asd: number
+      qwe: { zxc: [{ qaz: boolean }] }
+      fn: (arg: boolean) => boolean
+    }
   >,
   IsExtends<RequiredDeep<Record<string, number>>, TUnknownObject>,
   IsExtends<TUnknownObject, RequiredDeep<Record<string, number>>, false>,

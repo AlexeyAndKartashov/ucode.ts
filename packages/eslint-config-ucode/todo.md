@@ -10,7 +10,6 @@ https://explorer.eslint.org/
 ```js
 const qwe = 123
 if (typeof qwe === 'string') {
-
 }
 
 const o = {

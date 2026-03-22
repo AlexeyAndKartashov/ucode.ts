@@ -47,10 +47,15 @@ const streamGeoCtx: CtxSpec<TStreamGeoCtx> = {
   //     name,
   //     map(toArray(value), (val) => prepareSourceVarValue(val)),
   //   ),
-  values: (_, values) => mapJoinNonEmpty(toArray(values), arg => {
-    const [sourceVal, targetVal] = isArray(arg) ? arg : []
-    directive(sourceVal, targetVal)
-  }, '\n'),
+  values: (_, values) =>
+    mapJoinNonEmpty(
+      toArray(values),
+      (arg) => {
+        const [sourceVal, targetVal] = isArray(arg) ? arg : []
+        directive(sourceVal, targetVal)
+      },
+      '\n',
+    ),
 }
 
 /// `stream` ctx

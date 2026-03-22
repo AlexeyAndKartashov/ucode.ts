@@ -9,7 +9,9 @@ export type { PackageJson, NormalizedPackageJson }
 
 export async function resolveHostPackageJson(opts?: ResolveHostPackageJsonOptions): Promise<PackageJson | null>
 export async function resolveHostPackageJson(opts?: ResolveHostPackageJsonOptionsNormalize): Promise<NormalizedPackageJson | null>
-export async function resolveHostPackageJson(opts?: ResolveHostPackageJsonOptions | ResolveHostPackageJsonOptionsNormalize): Promise<PackageJson | NormalizedPackageJson | null> {
+export async function resolveHostPackageJson(
+  opts?: ResolveHostPackageJsonOptions | ResolveHostPackageJsonOptionsNormalize,
+): Promise<PackageJson | NormalizedPackageJson | null> {
   const packageJsonPath = await findHostPackageJson(opts)
   if (!packageJsonPath) return null
 
@@ -22,7 +24,9 @@ export async function resolveHostPackageJson(opts?: ResolveHostPackageJsonOption
 
 export function resolveHostPackageJsonSync(opts?: ResolveHostPackageJsonOptions): PackageJson | null
 export function resolveHostPackageJsonSync(opts?: ResolveHostPackageJsonOptionsNormalize): NormalizedPackageJson | null
-export function resolveHostPackageJsonSync(opts?: ResolveHostPackageJsonOptions | ResolveHostPackageJsonOptionsNormalize): PackageJson | NormalizedPackageJson | null {
+export function resolveHostPackageJsonSync(
+  opts?: ResolveHostPackageJsonOptions | ResolveHostPackageJsonOptionsNormalize,
+): PackageJson | NormalizedPackageJson | null {
   const packageJsonPath = findHostPackageJsonSync(opts)
   if (!packageJsonPath) return null
 

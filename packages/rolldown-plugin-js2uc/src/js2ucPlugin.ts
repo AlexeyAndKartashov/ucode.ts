@@ -1,6 +1,12 @@
 import { isNonNullable } from '@aak-core/_'
 import type { Plugin } from 'rolldown'
-import { js2uc, stripSourceScriptExtensions, type TransformOptions, type BabelTransformOptions as BabelTransformOptionsBase, getOptionsWithDefaults } from '@ucode-ts/js2uc'
+import {
+  js2uc,
+  stripSourceScriptExtensions,
+  type TransformOptions,
+  type BabelTransformOptions as BabelTransformOptionsBase,
+  getOptionsWithDefaults,
+} from '@ucode-ts/js2uc'
 import { createFilter } from 'unplugin-utils'
 import { renameFileWithSourcemap } from '@aak-utils/rolldown'
 import MagicString from 'magic-string'
@@ -103,7 +109,7 @@ export function js2ucPlugin(options?: Js2UcPluginOptions): Plugin {
  * That's why it's enough to delete all `module = __toESM('module')` - rolldown minification (including `dce-only`)
  * will remove all of this helpers (because they will cease to be used)
  */
-const babelPluginTransformRemoveRolldownToEsmCalls = declare(api => {
+const babelPluginTransformRemoveRolldownToEsmCalls = declare((api) => {
   api.assertVersion(7)
 
   const TO_ESM_TOKEN = '__toESM'
@@ -119,7 +125,7 @@ const babelPluginTransformRemoveRolldownToEsmCalls = declare(api => {
           const firstArg = right.arguments[0]
 
           if (types.isIdentifier(left) && types.isIdentifier(firstArg) && left.name === firstArg.name) {
-            path.remove();
+            path.remove()
           } else if (types.isExpression(firstArg)) {
             path.get('right').replaceWith(firstArg)
           }

@@ -3,9 +3,7 @@ import { babelTransform } from './__helpers__/babelTransform.ts'
 import { pluginTransformUcodeAdvancedRequirePathToModuleName } from './plugin-transform-ucode-advanced-require-path-to-module-name.ts'
 
 describe('plugin-transform-ucode-advanced-require-path-to-module-name', () => {
-  const plugins = [
-    pluginTransformUcodeAdvancedRequirePathToModuleName
-  ]
+  const plugins = [pluginTransformUcodeAdvancedRequirePathToModuleName]
   const transform = async (str: string) => await babelTransform(str, { plugins })
 
   it('should dont transform ucm-name', async () => {

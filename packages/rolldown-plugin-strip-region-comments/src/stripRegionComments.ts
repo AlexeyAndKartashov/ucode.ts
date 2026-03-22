@@ -3,7 +3,10 @@ import MagicString, { type SourceMap } from 'magic-string'
 export function stripRegionComments(magicString: MagicString): MagicString
 export function stripRegionComments(code: string): { code: string; map: null }
 export function stripRegionComments(code: string, opts?: { sourcemap: boolean; fileName?: string }): { code: string; map: SourceMap }
-export function stripRegionComments(code: MagicString | string, opts?: { sourcemap: boolean; fileName?: string }): MagicString | { code: string; map: SourceMap | null } {
+export function stripRegionComments(
+  code: MagicString | string,
+  opts?: { sourcemap: boolean; fileName?: string },
+): MagicString | { code: string; map: SourceMap | null } {
   if (code instanceof MagicString) {
     return strip(code)
   }
@@ -14,12 +17,15 @@ export function stripRegionComments(code: MagicString | string, opts?: { sourcem
 
   return {
     code: ms.toString(),
-    map: sourcemap ? ms.generateMap({
-      hires: true,
-      file: fileName,
-      source: fileName,
-      includeContent: true,
-    }) : null
+    map:
+      sourcemap ?
+        ms.generateMap({
+          hires: true,
+          file: fileName,
+          source: fileName,
+          includeContent: true,
+        })
+      : null,
   }
 }
 

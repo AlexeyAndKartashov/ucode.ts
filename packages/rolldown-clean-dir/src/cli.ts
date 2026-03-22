@@ -5,7 +5,7 @@ import { hideBin } from 'yargs/helpers'
 import { pipe } from 'remeda'
 import { findConfigSync } from 'rolldown-find-config'
 import { useYargsPrintPath, yargsPrintPathFormat, useYargsConcurrency, useYargsPrint0, yargsPrint0Log } from '@aak-utils/cli-yargs'
-import { collectEntries, rolldownCleanDirIterable } from "./rolldown-clean-dir.ts"
+import { collectEntries, rolldownCleanDirIterable } from './rolldown-clean-dir.ts'
 
 const argv = await pipe(
   yargs(hideBin(process.argv))
@@ -19,13 +19,13 @@ const argv = await pipe(
     .option('dry', {
       type: 'boolean',
       description: 'Show what would be deleted without actually deleting',
-      default: false
+      default: false,
     })
     .option('verbose', {
       alias: 'v',
       type: 'boolean',
       description: 'Print deleted files and directories',
-      default: false
+      default: false,
     }),
   useYargsConcurrency,
   useYargsPrintPath,
@@ -53,7 +53,9 @@ if (!configPath) {
 
   let hasErrors = false
   let idx = 0
-  for await (const { entry, error } of rolldownCleanDirIterable(configPath, { concurrency })) {
+  for await (const { entry, error } of rolldownCleanDirIterable(configPath, {
+    concurrency,
+  })) {
     logEntry(entry, !idx++)
     if (error) {
       hasErrors = true
@@ -67,7 +69,7 @@ if (!configPath) {
 }
 
 function logEntry(entry: string, isFirst: boolean) {
-  const { print0, verbose  } = argv
+  const { print0, verbose } = argv
 
   if (verbose) {
     const formatted = yargsPrintPathFormat(entry, argv)

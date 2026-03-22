@@ -26,7 +26,7 @@ export type RolldownOptionsUcode = RolldownOptionsUcodeBase & Omit<RolldownOptio
 export function defineConfigUcode(options: RolldownOptionsUcode): RolldownOptions
 export function defineConfigUcode(options: RolldownOptionsUcode[]): RolldownOptions[]
 export function defineConfigUcode(options: MaybeArray<RolldownOptionsUcode>): MaybeArray<RolldownOptions> {
-  const configs = [options].flat().map(opts => {
+  const configs = [options].flat().map((opts) => {
     return defineConfig({
       tsconfig: true,
       treeshake: true,
@@ -38,7 +38,7 @@ export function defineConfigUcode(options: MaybeArray<RolldownOptionsUcode>): Ma
 
       platform: 'node',
 
-      output: getOutputAsNonEmptyArray(opts.output).map(output => ({
+      output: getOutputAsNonEmptyArray(opts.output).map((output) => ({
         minify: 'dce-only',
         minifyInternalExports: false,
         sourcemap: 'hidden',
@@ -52,7 +52,7 @@ export function defineConfigUcode(options: MaybeArray<RolldownOptionsUcode>): Ma
           ...output.generatedCode,
           symbols: false,
         },
-        dir: output.dir || (isNullable(output.file) ? DEFAULT_OUTPUT_DIR : undefined)
+        dir: output.dir || (isNullable(output.file) ? DEFAULT_OUTPUT_DIR : undefined),
       })),
 
       plugins: [
@@ -60,10 +60,11 @@ export function defineConfigUcode(options: MaybeArray<RolldownOptionsUcode>): Ma
 
         ...[opts.plugins].flat(),
 
-        (opts.stripRegionComments ?? true) && stripRegionComments(typeof opts.stripRegionComments === 'boolean' ? {} : opts.stripRegionComments),
+        (opts.stripRegionComments ?? true) &&
+          stripRegionComments(typeof opts.stripRegionComments === 'boolean' ? {} : opts.stripRegionComments),
       ],
     })
   })
 
-  return Array.isArray(options) ? configs : configs[0] ?? {}
+  return Array.isArray(options) ? configs : (configs[0] ?? {})
 }

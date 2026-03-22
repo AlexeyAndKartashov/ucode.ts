@@ -25,6 +25,6 @@
     "noEmit": true,
     "sourceMap": false,
     "declaration": false,
-    "declarationMap": false,
+    "declarationMap": false
   }
 }

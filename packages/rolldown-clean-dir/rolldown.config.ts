@@ -6,8 +6,5 @@ export default defineConfigCliApp({
     index: 'src/index.ts',
   },
   dts: true,
-  external: [
-    /^rolldown\/?/,
-    /^yargs/,
-  ],
+  external: [/^rolldown\/?/, /^yargs/],
 })

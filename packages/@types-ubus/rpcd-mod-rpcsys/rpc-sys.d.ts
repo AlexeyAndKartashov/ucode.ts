@@ -17,10 +17,13 @@ export interface IUbusMethodsRpcSys {
       }
     >
 
-    password_set: DeclareHandler<{
-      user: string
-      password: string
-    }, null>
+    password_set: DeclareHandler<
+      {
+        user: string
+        password: string
+      },
+      null
+    >
 
     upgrade_test: DeclareHandler<
       null,
@@ -31,9 +34,12 @@ export interface IUbusMethodsRpcSys {
       }
     >
 
-    upgrade_start: DeclareHandler<{
-      keep?: boolean
-    }, null>
+    upgrade_start: DeclareHandler<
+      {
+        keep?: boolean
+      },
+      null
+    >
 
     upgrade_clean: DeclareHandler<null, null>
 

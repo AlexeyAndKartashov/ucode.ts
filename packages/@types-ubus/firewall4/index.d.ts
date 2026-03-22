@@ -22,7 +22,5 @@ interface IUbusProcdServiceData {
    * - [redirect](https://git.openwrt.org/?p=project/firewall4.git;a=blob;f=root/usr/share/ucode/fw4.uc;h=690deb0a5e4aab1b160b2107d7ff4dd675351477;hb=HEAD#l794)
    * - [nat](https://git.openwrt.org/?p=project/firewall4.git;a=blob;f=root/usr/share/ucode/fw4.uc;h=690deb0a5e4aab1b160b2107d7ff4dd675351477;hb=HEAD#l802)
    */
-  firewall: import('@aak-core/types').MaybeArray<
-    import('@aak-core/types').TUnknownObject
-  >
+  firewall: import('@aak-core/types').MaybeArray<import('@aak-core/types').TUnknownObject>
 }

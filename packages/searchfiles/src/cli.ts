@@ -1,12 +1,13 @@
 #!/usr/bin/env -S node --experimental-strip-types --disable-warning=ExperimentalWarning
 
-import yargs, { type Options } from "yargs";
-import { hideBin } from "yargs/helpers";
-import { fsSearch } from "./searchFiles.ts";
+import yargs, { type Options } from 'yargs'
+import { hideBin } from 'yargs/helpers'
+import { fsSearch } from './searchFiles.ts'
 
 type YargsOptions = { [key: string]: Options }
 
-export const example = '"glob/**/pattern" "!ignore/file/**/*.pattern" --ignore="**/ignore_pattern/**" --ignore-file=.gitignore --ignore=!**/unignore/**'
+export const example =
+  '"glob/**/pattern" "!ignore/file/**/*.pattern" --ignore="**/ignore_pattern/**" --ignore-file=.gitignore --ignore=!**/unignore/**'
 
 const opts = {
   ignore: {
@@ -29,7 +30,7 @@ const opts = {
     number: true,
     requiresArg: true,
     describe: 'maximum number of concurrent requests to read directories.',
-  }
+  },
 } as const satisfies YargsOptions
 
 export const options: YargsOptions = opts
@@ -44,10 +45,10 @@ if (import.meta.main) {
     })
     .options({
       ...opts,
-      'print0': {
+      print0: {
         boolean: true,
         describe: `print '\\0' instead '\\n' as lines separator`,
-      }
+      },
     })
     .scriptName('searchfiles')
     .parseSync()

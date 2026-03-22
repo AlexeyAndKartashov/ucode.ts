@@ -1,10 +1,4 @@
 {
-  "extends": [
-    "./base/node.json",
-    "./base/@types.json",
-  ],
-  "include": [
-    "${configDir}/*.d.ts",
-    "${configDir}/types",
-  ],
+  "extends": ["./base/node.json", "./base/@types.json"],
+  "include": ["${configDir}/*.d.ts", "${configDir}/types"]
 }
