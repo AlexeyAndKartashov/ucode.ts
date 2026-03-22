@@ -24,7 +24,11 @@ export const pluginTransformUcodeFixVarLetConst: ReturnType<typeof declare> = de
                 (parentType === 'ForInStatement' && path.key === 'left') ||
                 (parentType === 'ForOfStatement' && path.key === 'left')
 
-              if (path.node.kind === 'let') {
+              if (path.node.kind === 'const') {
+                if (isLoopHeader) {
+                  path.node.kind = 'let'
+                }
+              } else if (path.node.kind === 'let') {
                 if (isLoopHeader) return
 
                 const declarations = path.get('declarations')
