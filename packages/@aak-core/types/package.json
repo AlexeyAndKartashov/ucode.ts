@@ -30,10 +30,9 @@
     "types"
   ],
   "scripts": {
-    "build": "exit 0",
     "check": "tsc --build",
     "cleanup": "rm -rf ./dist && tsc --build --clean",
-    "prepublishOnly": "node --run cleanup && node --run check && node --run build"
+    "prepublishOnly": "node --run cleanup && node --run check"
   },
   "devDependencies": {
     "tsconfig": "workspace:*",

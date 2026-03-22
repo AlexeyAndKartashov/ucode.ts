@@ -59,6 +59,7 @@ catalog:
   sdbm: ^3.0.0
   sh-syntax: ^0.5.8
   tsconfig: ^7.0.0
+  turbo: ^2.8.20
   type-fest: ^5.4.4
   typescript: ^5.9.3
   unplugin-utils: ^0.3.1

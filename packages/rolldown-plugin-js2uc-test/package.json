@@ -33,9 +33,8 @@
   "scripts": {
     "_check": "tsc --build",
     "build": "rolldown -c rolldown.config.ts",
-    "check": "exit 0",
     "cleanup": "rolldown-clean-dir && tsc-clean",
-    "prepublishOnly": "node --run cleanup && node --run check && node --run build"
+    "prepublishOnly": "node --run cleanup && node --run build"
   },
   "dependencies": {
     "pathe": "catalog:",

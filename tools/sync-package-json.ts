@@ -80,11 +80,23 @@ function setupPackage(data: PackageJson, relativePkgDir: string): PackageJson | 
     // Scripts
     data.scripts = data.scripts ?? {}
 
-    data.scripts['cleanup'] = data.scripts['cleanup'] ?? 'exit 0'
-    data.scripts['check'] = data.scripts['check'] ?? 'exit 0'
-    data.scripts.build = data.scripts.build ?? 'exit 0'
+    data.scripts.prepublishOnly =
+      ['cleanup', 'check', 'build']
+        .map((name) => {
+          if (!data.scripts?.[name]) {
+            return null
+          }
 
-    data.scripts.prepublishOnly = data.scripts.prepublishOnly ?? 'node --run cleanup && node --run check && node --run build'
+          if (data.scripts?.[name] && data.scripts[name] === 'exit 0') {
+            data.scripts[name] = undefined
+            return null
+          }
+
+          return name
+        })
+        .filter(isNonNullable)
+        .map((name) => `node --run ${name}`)
+        .join(' && ') || undefined
 
     // Keywords
     const keywords: Array<[match: MaybeArray<string | RegExp>, keywords: MaybeArray<string>]> = [

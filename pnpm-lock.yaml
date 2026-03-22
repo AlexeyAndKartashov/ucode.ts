@@ -6,117 +6,18 @@ settings:
 
 catalogs:
   default:
-    '@babel/core':
-      specifier: ^7.28.6
-      version: 7.28.6
-    '@babel/helper-plugin-utils':
-      specifier: ^7.28.6
-      version: 7.28.6
-    '@babel/plugin-transform-destructuring':
-      specifier: ^7.28.5
-      version: 7.28.5
-    '@babel/plugin-transform-for-of':
-      specifier: ^7.27.1
-      version: 7.27.1
-    '@babel/plugin-transform-literals':
-      specifier: ^7.27.1
-      version: 7.27.1
-    '@babel/plugin-transform-member-expression-literals':
-      specifier: ^7.27.1
-      version: 7.27.1
-    '@babel/plugin-transform-optional-catch-binding':
-      specifier: ^7.28.6
-      version: 7.28.6
-    '@babel/plugin-transform-parameters':
-      specifier: ^7.27.7
-      version: 7.27.7
-    '@babel/plugin-transform-regexp-modifiers':
-      specifier: ^7.28.6
-      version: 7.28.6
-    '@babel/plugin-transform-shorthand-properties':
-      specifier: ^7.27.1
-      version: 7.27.1
-    '@babel/plugin-transform-strict-mode':
-      specifier: ^7.27.1
-      version: 7.27.1
-    '@babel/types':
-      specifier: ^7.29.0
-      version: 7.29.0
     '@changesets/cli':
       specifier: ^2.29.8
       version: 2.29.8
-    '@jridgewell/remapping':
-      specifier: ^2.3.5
-      version: 2.3.5
     '@manypkg/get-packages':
       specifier: ^3.1.0
       version: 3.1.0
-    '@prettier/plugin-oxc':
-      specifier: ^0.1.3
-      version: 0.1.3
-    '@sindresorhus/merge-streams':
-      specifier: ^4.0.0
-      version: 4.0.0
-    '@types/babel__core':
-      specifier: ~7.20.5
-      version: 7.20.5
-    '@types/babel__generator':
-      specifier: ~7.27.0
-      version: 7.27.0
-    '@types/babel__helper-plugin-utils':
-      specifier: ~7.10.3
-      version: 7.10.3
-    '@types/convert-source-map':
-      specifier: ^2.0.3
-      version: 2.0.3
     '@types/node':
       specifier: ^25.0.10
       version: 25.0.10
-    '@types/write-file-atomic':
-      specifier: ^4.0.3
-      version: 4.0.3
-    '@types/yargs':
-      specifier: ^17.0.35
-      version: 17.0.35
-    convert-source-map:
-      specifier: ^2.0.0
-      version: 2.0.0
-    fast-equals:
-      specifier: ^6.0.0
-      version: 6.0.0
-    fast-glob:
-      specifier: ^3.3.3
-      version: 3.3.3
-    file-entry-cache:
-      specifier: ^11.1.2
-      version: 11.1.2
-    find-cache-directory:
-      specifier: ^6.0.0
-      version: 6.0.0
-    ignore:
-      specifier: ^7.0.5
-      version: 7.0.5
-    json-schema-to-typescript:
-      specifier: ^15.0.4
-      version: 15.0.4
     lefthook:
       specifier: ^2.1.4
       version: 2.1.4
-    magic-string:
-      specifier: ^0.30.21
-      version: 0.30.21
-    memfs:
-      specifier: ^4.56.10
-      version: 4.56.10
-    minimatch:
-      specifier: ^10.2.2
-      version: 10.2.2
-    p-map:
-      specifier: ^7.0.4
-      version: 7.0.4
-    package-up:
-      specifier: ^5.0.0
-      version: 5.0.0
     pathe:
       specifier: ^2.0.3
       version: 2.0.3
@@ -126,51 +27,12 @@ catalogs:
     prettier:
       specifier: ^3.8.1
       version: 3.8.1
-    prettier-plugin-sh:
-      specifier: ^0.18.0
-      version: 0.18.0
-    read-pkg:
-      specifier: ^10.1.0
-      version: 10.1.0
-    remeda:
-      specifier: ^2.33.6
-      version: 2.33.6
-    rolldown:
-      specifier: 1.0.0-rc.10
-      version: 1.0.0-rc.10
-    rolldown-plugin-dts:
-      specifier: ^0.22.5
-      version: 0.22.5
-    rollup-plugin-shebang-bin:
-      specifier: ^0.1.0
-      version: 0.1.0
-    safe-stable-stringify:
-      specifier: ^2.5.0
-      version: 2.5.0
-    sdbm:
-      specifier: ^3.0.0
-      version: 3.0.0
-    sh-syntax:
-      specifier: ^0.5.8
-      version: 0.5.8
-    type-fest:
-      specifier: ^5.4.4
-      version: 5.4.4
+    turbo:
+      specifier: ^2.8.20
+      version: 2.8.20
     typescript:
       specifier: ^5.9.3
       version: 5.9.3
-    unplugin-utils:
-      specifier: ^0.3.1
-      version: 0.3.1
-    vitest:
-      specifier: ^4.0.18
-      version: 4.0.18
-    write-file-atomic:
-      specifier: ^7.0.0
-      version: 7.0.0
-    yargs:
-      specifier: ^18.0.0
-      version: 18.0.0
 
 pnpmfileChecksum: sha256-nVOmFZ6JT8FxIhcN+S5sJXuP1DtIhTre5ZGvjJU+4tk=
 
@@ -228,18 +90,12 @@ importers:
       prettier:
         specifier: 'catalog:'
         version: 3.8.1
-      remeda:
-        specifier: 'catalog:'
-        version: 2.33.6
-      rolldown:
-        specifier: 'catalog:'
-        version: 1.0.0-rc.10
-      sh-syntax:
-        specifier: 'catalog:'
-        version: 0.5.8
       tsconfig:
         specifier: workspace:*
         version: link:tsconfig
+      turbo:
+        specifier: 'catalog:'
+        version: 2.8.20
       typescript:
         specifier: 'catalog:'
         version: 5.9.3
@@ -754,7 +610,7 @@ importers:
         version: 5.9.3
       vitest:
         specifier: 'catalog:'
-        version: 4.0.18(@types/jsdom@28.0.1)(@types/node@25.0.10)(yaml@2.8.2)
+        version: 4.0.18(@types/node@25.0.10)(yaml@2.8.2)
 
   packages/@aak-utils/pkg:
     dependencies:
@@ -1828,7 +1684,7 @@ importers:
         version: 5.9.3
       vitest:
         specifier: 'catalog:'
-        version: 4.0.18(@types/jsdom@28.0.1)(@types/node@25.0.10)(yaml@2.8.2)
+        version: 4.0.18(@types/node@25.0.10)(yaml@2.8.2)
 
   packages/@ucode-ts/rolldown:
     dependencies:
@@ -1967,7 +1823,7 @@ importers:
         version: 5.9.3
       vitest:
         specifier: 'catalog:'
-        version: 4.0.18(@types/jsdom@28.0.1)(@types/node@25.0.10)(yaml@2.8.2)
+        version: 4.0.18(@types/node@25.0.10)(yaml@2.8.2)
 
   packages/rolldown-find-config:
     dependencies:
@@ -2169,7 +2025,7 @@ importers:
         version: 5.9.3
       vitest:
         specifier: 'catalog:'
-        version: 4.0.18(@types/jsdom@28.0.1)(@types/node@25.0.10)(yaml@2.8.2)
+        version: 4.0.18(@types/node@25.0.10)(yaml@2.8.2)
 
   packages/tsc-clean:
     dependencies:
@@ -3563,6 +3419,36 @@ packages:
   '@tsconfig/node24@24.0.4':
     resolution: {integrity: sha512-2A933l5P5oCbv6qSxHs7ckKwobs8BDAe9SJ/Xr2Hy+nDlwmLE1GhFh/g/vXGRZWgxBg9nX/5piDtHR9Dkw/XuA==}
 
+  '@turbo/darwin-64@2.8.20':
+    resolution: {integrity: sha512-FQ9EX1xMU5nbwjxXxM3yU88AQQ6Sqc6S44exPRroMcx9XZHqqppl5ymJF0Ig/z3nvQNwDmz1Gsnvxubo+nXWjQ==}
+    cpu: [x64]
+    os: [darwin]
+
+  '@turbo/darwin-arm64@2.8.20':
+    resolution: {integrity: sha512-Gpyh9ATFGThD6/s9L95YWY54cizg/VRWl2B67h0yofG8BpHf67DFAh9nuJVKG7bY0+SBJDAo5cMur+wOl9YOYw==}
+    cpu: [arm64]
+    os: [darwin]
+
+  '@turbo/linux-64@2.8.20':
+    resolution: {integrity: sha512-p2QxWUYyYUgUFG0b0kR+pPi8t7c9uaVlRtjTTI1AbCvVqkpjUfCcReBn6DgG/Hu8xrWdKLuyQFaLYFzQskZbcA==}
+    cpu: [x64]
+    os: [linux]
+
+  '@turbo/linux-arm64@2.8.20':
+    resolution: {integrity: sha512-Gn5yjlZGLRZWarLWqdQzv0wMqyBNIdq1QLi48F1oY5Lo9kiohuf7BPQWtWxeNVS2NgJ1+nb/DzK1JduYC4AWOA==}
+    cpu: [arm64]
+    os: [linux]
+
+  '@turbo/windows-64@2.8.20':
+    resolution: {integrity: sha512-vyaDpYk/8T6Qz5V/X+ihKvKFEZFUoC0oxYpC1sZanK6gaESJlmV3cMRT3Qhcg4D2VxvtC2Jjs9IRkrZGL+exLw==}
+    cpu: [x64]
+    os: [win32]
+
+  '@turbo/windows-arm64@2.8.20':
+    resolution: {integrity: sha512-voicVULvUV5yaGXo0Iue13BcHGYW3u0VgqSbfQwBaHbpj1zLjYV4KIe+7fYIo6DO8FVUJzxFps3ODCQG/Wy2Qw==}
+    cpu: [arm64]
+    os: [win32]
+
   '@tybys/wasm-util@0.10.1':
     resolution: {integrity: sha512-9tTaPJLSiejZKx+Bmog4uSubteqTvFrVrURwkmHixBo0G4seD0zUxp98E1DzUBJxLQ3NPwXrGKDiVjwx/DpPsg==}
 
@@ -3581,12 +3467,6 @@ packages:
   '@types/babel__traverse@7.28.0':
     resolution: {integrity: sha512-8PvcXf70gTDZBgt9ptxJ8elBeBjcLOAcOtoO/mPJjtji1+CdGbHgm77om1GrsPxsiE+uXIpNSK64UYaIwQXd4Q==}
 
-  '@types/brace-expansion@1.1.2':
-    resolution: {integrity: sha512-+YDjlWHMm/zoiQSKhEhL/0HdfYxCVuGlP5tQLm5hoHtxGPAMqyHjGpLqm58YDw7vG+RafAahp7HKXeNIwBP3kQ==}
-
-  '@types/braces@3.0.5':
-    resolution: {integrity: sha512-SQFof9H+LXeWNz8wDe7oN5zu7ket0qwMu5vZubW4GCJ8Kkeh6nBWUz87+KTz/G3Kqsrp0j/W253XJb3KMEeg3w==}
-
   '@types/cacheable-request@6.0.3':
     resolution: {integrity: sha512-IQ3EbTzGxIigb1I3qPZc1rWJnH0BmSKv5QYTalEwweFvyBDLSAe24zP0le/hyi7ecGfZVlIVAg4BZqb8WBwKqw==}
 
@@ -3595,9 +3475,6 @@ packages:
 
   '@types/convert-source-map@2.0.3':
     resolution: {integrity: sha512-ag0BfJLZf6CQz8VIuRIEYQ5Ggwk/82uvTQf27RcpyDNbY0Vw49LIPqAxk5tqYfrCs9xDaIMvl4aj7ZopnYL8bA==}
-
-  '@types/debug@4.1.13':
-    resolution: {integrity: sha512-KSVgmQmzMwPlmtljOomayoR89W4FynCAi3E8PPs7vmDVPe84hT+vGPKkJfThkmXs0x0jAaa9U8uW8bbfyS2fWw==}
 
   '@types/deep-eql@4.0.2':
     resolution: {integrity: sha512-c9h9dVVMigMPc4bwTvC5dxqtqJZwQPePsWjPlpSOnojbor6pGqdk541lfA7AqFQr5pB1BRdq0juY9db81BwyFw==}
@@ -3608,20 +3485,8 @@ packages:
   '@types/estree@1.0.8':
     resolution: {integrity: sha512-dWHzHa2WqEXI/O1E9OjrocMTKJl2mSrEolh1Iomrv6U+JuNwaHXsXx9bLu5gG7BUWFIN0skIQJQ/L1rIex4X6w==}
 
-  '@types/glob-parent@5.1.3':
-    resolution: {integrity: sha512-p+NciRH8TRvrgISOCQ55CP+lktMmDpOXsp4spULIIz0L4aJ6G9zFX+N0UZ2xulmJRgaQLRxXIp4xHdL6YOQjDg==}
-
   '@types/http-cache-semantics@4.2.0':
     resolution: {integrity: sha512-L3LgimLHXtGkWikKnsPg0/VFx9OGZaC+eN1u4r+OB1XRqH3meBIAVC2zr1WdMH+RHmnRkqliQAOHNJ/E0j/e0Q==}
-
-  '@types/is-glob@4.0.4':
-    resolution: {integrity: sha512-3mFBtIPQ0TQetKRDe94g8YrxJZxdMillMGegyv6zRBXvq4peRRhf2wLZ/Dl53emtTsC29dQQBwYvovS20yXpiQ==}
-
-  '@types/js-yaml@4.0.9':
-    resolution: {integrity: sha512-k4MGaQl5TGo/iipqb2UDG2UwjXziSWkh0uysQelTlJpX1qGlpUZYm8PnO4DxG1qBomtJUdYJ6qR6xdIah10JLg==}
-
-  '@types/jsdom@28.0.1':
-    resolution: {integrity: sha512-GJq2QE4TAZ5ajSoCasn5DOFm8u1mI3tIFvM5tIq3W5U/RTB6gsHwc6Yhpl91X9VSDOUVblgXmG+2+sSvFQrdlw==}
 
   '@types/jsesc@2.5.1':
     resolution: {integrity: sha512-9VN+6yxLOPLOav+7PwjZbxiID2bVaeq0ED4qSQmdQTdjnXJSaCVKTR58t15oqH1H5t8Ng2ZX1SabJVoN9Q34bw==}
@@ -3635,21 +3500,6 @@ packages:
   '@types/lodash@4.17.24':
     resolution: {integrity: sha512-gIW7lQLZbue7lRSWEFql49QJJWThrTFFeIMJdp3eH4tKoxm1OvEPg02rm4wCCSHS0cL3/Fizimb35b7k8atwsQ==}
 
-  '@types/lru-cache@5.1.1':
-    resolution: {integrity: sha512-ssE3Vlrys7sdIzs5LOxCzTVMsU7i9oa/IaW92wF32JFb3CVczqOkru2xspuKczHEbG3nvmPY7IFqVmGGHdNbYw==}
-
-  '@types/merge2@1.4.4':
-    resolution: {integrity: sha512-WZLSif3sHKMlq6vW22R9ub5f+/CEFFlSCY8actv9WBU/8RMJes5zHog9+8oEVLTkaIPaM8fp8XpLaHZggPWN9Q==}
-
-  '@types/micromatch@4.0.10':
-    resolution: {integrity: sha512-5jOhFDElqr4DKTrTEbnW8DZ4Hz5LRUEmyrGpCMrD/NphYv3nUnaF08xmSLx1rGGnyEs/kFnhiw6dCgcDqMr5PQ==}
-
-  '@types/minimist@1.2.5':
-    resolution: {integrity: sha512-hov8bUuiLiyFPGyFPE1lwWhmzYbirOXQNNo40+y3zow8aFVTeyn3VWL0VFFfdNddA8S4Vf0Tc062rzyNr7Paag==}
-
-  '@types/ms@2.1.0':
-    resolution: {integrity: sha512-GsCCIZDE/p3i96vtEqx+7dBUGXrc7zeSK3wwPHIaRThS+9OhWIXRqzs4d6k1SVU8g91DrNRWxWUGhp5KXQb2VA==}
-
   '@types/node@12.20.55':
     resolution: {integrity: sha512-J8xLz7q2OFulZ2cyGTLE1TbbZcjpno7FaN6zdJNrgAdrJ+DZzh/uFR6YrTb4C+nXakvud8Q4+rbhoIWlYQbUFQ==}
 
@@ -3662,20 +3512,8 @@ packages:
   '@types/normalize-package-data@2.4.4':
     resolution: {integrity: sha512-37i+OaWTh9qeK4LSHPsyRC7NahnGotNuZvjLSgcPzblpHB3rrCJxAOgI5gCdKm7coonsaX1Of0ILiTcnZjbfxA==}
 
-  '@types/picomatch@2.3.4':
-    resolution: {integrity: sha512-0so8lU8O5zatZS/2Fi4zrwks+vZv7e0dygrgEZXljODXBig97l4cPQD+9LabXfGJOWwoRkTVz6Q4edZvD12UOA==}
-
-  '@types/picomatch@4.0.2':
-    resolution: {integrity: sha512-qHHxQ+P9PysNEGbALT8f8YOSHW0KJu6l2xU8DYY0fu/EmGxXdVnuTLvFUvBgPJMSqXq29SYHveejeAha+4AYgA==}
-
   '@types/responselike@1.0.3':
     resolution: {integrity: sha512-H/+L+UkTV33uf49PH5pCAUBVPNj2nDBXTN+qS1dOwyyg24l3CcicicCA7ca+HMvJBZcFgl5r8e+RR6elsb4Lyw==}
-
-  '@types/run-parallel@1.1.2':
-    resolution: {integrity: sha512-VTfcfGokDmgvrrDyq4gXv8Psv0NJCTk2dVYP3PSskghSYljtEuX2LUF6rWGg1fZP/BXxt/4urZl6arSx1b/Sgw==}
-
-  '@types/semver@5.5.0':
-    resolution: {integrity: sha512-41qEJgBH/TWgo5NFSvBCJ1qkoi3Q6ONSF2avrHq1LVEZfYpdHmj0y9SuTK+u9ZhG1sYQKBL1AWXKyLWP4RaUoQ==}
 
   '@types/semver@6.2.7':
     resolution: {integrity: sha512-blctEWbzUFzQx799RZjzzIdBJOXmE37YYEyDtKkx5Dg+V7o/zyyAxLPiI98A2jdTtDgxZleMdfV+7p8WbRJ1OQ==}
@@ -3685,9 +3523,6 @@ packages:
 
   '@types/ssri@7.1.5':
     resolution: {integrity: sha512-odD/56S3B51liILSk5aXJlnYt99S6Rt9EFDDqGtJM26rKHApHcwyU/UoYHrzKkdkHMAIquGWCuHtQTbes+FRQw==}
-
-  '@types/tough-cookie@4.0.5':
-    resolution: {integrity: sha512-/Ad8+nIOV7Rl++6f1BdKxFSMgmoqEoYbHRpPcx3JEfv8VRsQe9Z4mCXeJBzxs7mbHY/XOZZuXlRNfhpVPbs6ZA==}
 
   '@types/treeify@1.0.3':
     resolution: {integrity: sha512-hx0o7zWEUU4R2Amn+pjCBQQt23Khy/Dk56gQU5xi5jtPL1h83ACJCeFaB2M/+WO1AntvWrSoVnnCAfI1AQH4Cg==}
@@ -4327,10 +4162,6 @@ packages:
   enquirer@2.4.1:
     resolution: {integrity: sha512-rRqJg/6gd538VHvR3PSrdRBb/1Vy2YfzHqzvbhGIQpDRKIa4FgV/54b5Q1xYSxOOwKvjXweS26E0Q+nAMwp2pQ==}
     engines: {node: '>=8.6'}
-
-  entities@6.0.1:
-    resolution: {integrity: sha512-aN97NXWF6AWBTahfVOIrB/NShkzi5H7F9r1s9mD3cDj4Ko5f2qhhVoYMibXF7GlLveb/D2ioWay8lxI97Ven3g==}
-    engines: {node: '>=0.12'}
 
   env-paths@2.2.1:
     resolution: {integrity: sha512-+h1lkLKhZMTYjog1VEpJNG7NZJWcuc2DDk/qsqSTRRCOXiLjeQ1d1/udrUGhqMxUgAlwKNZ0cf2uqan5GLuS2A==}
@@ -5538,9 +5369,6 @@ packages:
     resolution: {integrity: sha512-InpdgIdNe5xWMEUcrVQUniQKwnggBtJ7+SCwh7zQAZwbbIYZV9XdgJyhtmDSSvykFyQXoe4BINnzKTfCwWLs5g==}
     engines: {node: '>=8.15'}
 
-  parse5@7.3.0:
-    resolution: {integrity: sha512-IInvU7fabl34qmi9gY8XOVxhYyMyuH2xUNpb2q8/Y+7552KlejkRvqvD19nMoUW/uQGGbqNpA6Tufu5FL5BZgw==}
-
   pascal-case@3.1.2:
     resolution: {integrity: sha512-uWlGT3YSnK9x3BQJaOdcZwrnV6hPpd8jFH1/ucpiLRPh/2zCVJKS19E4GvYHvaCcACn3foXZ0cLB9Wrx1KGe5g==}
 
@@ -6239,6 +6067,10 @@ packages:
     resolution: {integrity: sha512-1h/Lnq9yajKY2PEbBadPXj3VxsDDu844OnaAo52UVmIzIvwwtBPIuNvkjuzBlTWpfJyUbG3ez0KSBibQkj4ojg==}
     engines: {node: '>=0.6.11 <=0.7.0 || >=0.7.3'}
 
+  turbo@2.8.20:
+    resolution: {integrity: sha512-Rb4qk5YT8RUwwdXtkLpkVhNEe/lor6+WV7S5tTlLpxSz6MjV5Qi8jGNn4gS6NAvrYGA/rNrE6YUQM85sCZUDbQ==}
+    hasBin: true
+
   typanion@3.14.0:
     resolution: {integrity: sha512-ZW/lVMRabETuYCd9O9ZvMhAh8GslSqaUjxmK/JLPCh6l73CvLBiuXswj/+7LdnWOgYsQ130FqLzFz5aGT4I3Ug==}
 
@@ -6306,9 +6138,6 @@ packages:
 
   undici-types@7.16.0:
     resolution: {integrity: sha512-Zz+aZWSj8LE6zoxD+xrjh4VfkIG8Ya6LvYkZqtUQGJPZjYl53ypCaUwWqo7eI0x66KBGeRo+mlBEkMSeSZ38Nw==}
-
-  undici-types@7.24.5:
-    resolution: {integrity: sha512-kNh333UBSbgK35OIW7FwJTr9tTfVIG51Fm1tSVT7m8foPHfDVjsb7OIee/q/rs3bB2aV/3qOPgG5mHNWl1odiA==}
 
   unicode-canonical-property-names-ecmascript@2.0.1:
     resolution: {integrity: sha512-dA8WbNeb2a6oQzAQ55YlT5vQAWGV9WXOsi3SskE3bcCdM0P4SDd+24zS/OCacdRq5BkdsRj9q3Pg6YyQoxIGqg==}
@@ -6433,7 +6262,6 @@ packages:
     peerDependencies:
       '@edge-runtime/vm': '*'
       '@opentelemetry/api': ^1.9.0
-      '@types/jsdom': '*'
       '@types/node': ^20.0.0 || ^22.0.0 || >=24.0.0
       '@vitest/browser-playwright': 4.0.18
       '@vitest/browser-preview': 4.0.18
@@ -6592,7 +6420,6 @@ snapshots:
   '@apidevtools/json-schema-ref-parser@11.9.3':
     dependencies:
       '@jsdevtools/ono': 7.1.3
-      '@types/js-yaml': 4.0.9
       '@types/json-schema': 7.0.15
       js-yaml: 4.1.1
 
@@ -6620,9 +6447,6 @@ snapshots:
       '@babel/traverse': 7.28.6
       '@babel/types': 7.29.0
       '@jridgewell/remapping': 2.3.5
-      '@types/convert-source-map': 2.0.3
-      '@types/debug': 4.1.13
-      '@types/semver': 5.5.0
       convert-source-map: 2.0.0
       debug: 4.4.3
       gensync: 1.0.0-beta.2
@@ -6656,8 +6480,6 @@ snapshots:
     dependencies:
       '@babel/compat-data': 7.28.6
       '@babel/helper-validator-option': 7.27.1
-      '@types/lru-cache': 5.1.1
-      '@types/semver': 5.5.0
       browserslist: 4.28.1
       lru-cache: 5.1.1
       semver: 6.3.1
@@ -7270,7 +7092,6 @@ snapshots:
   '@nodelib/fs.scandir@2.1.5':
     dependencies:
       '@nodelib/fs.stat': 2.0.5
-      '@types/run-parallel': 1.1.2
       run-parallel: 1.2.0
 
   '@nodelib/fs.stat@2.0.5': {}
@@ -8199,7 +8020,6 @@ snapshots:
   '@rollup/pluginutils@5.3.0(rollup@4.57.1)':
     dependencies:
       '@types/estree': 1.0.8
-      '@types/picomatch': 2.3.4
       estree-walker: 2.0.2
       picomatch: 4.0.3
     optionalDependencies:
@@ -8294,6 +8114,24 @@ snapshots:
 
   '@tsconfig/node24@24.0.4': {}
 
+  '@turbo/darwin-64@2.8.20':
+    optional: true
+
+  '@turbo/darwin-arm64@2.8.20':
+    optional: true
+
+  '@turbo/linux-64@2.8.20':
+    optional: true
+
+  '@turbo/linux-arm64@2.8.20':
+    optional: true
+
+  '@turbo/windows-64@2.8.20':
+    optional: true
+
+  '@turbo/windows-arm64@2.8.20':
+    optional: true
+
   '@tybys/wasm-util@0.10.1':
     dependencies:
       tslib: 2.8.1
@@ -8324,10 +8162,6 @@ snapshots:
     dependencies:
       '@babel/types': 7.29.0
 
-  '@types/brace-expansion@1.1.2': {}
-
-  '@types/braces@3.0.5': {}
-
   '@types/cacheable-request@6.0.3':
     dependencies:
       '@types/http-cache-semantics': 4.2.0
@@ -8342,30 +8176,13 @@ snapshots:
 
   '@types/convert-source-map@2.0.3': {}
 
-  '@types/debug@4.1.13':
-    dependencies:
-      '@types/ms': 2.1.0
-
   '@types/deep-eql@4.0.2': {}
 
   '@types/emscripten@1.41.5': {}
 
   '@types/estree@1.0.8': {}
 
-  '@types/glob-parent@5.1.3': {}
-
   '@types/http-cache-semantics@4.2.0': {}
-
-  '@types/is-glob@4.0.4': {}
-
-  '@types/js-yaml@4.0.9': {}
-
-  '@types/jsdom@28.0.1':
-    dependencies:
-      '@types/node': 25.0.10
-      '@types/tough-cookie': 4.0.5
-      parse5: 7.3.0
-      undici-types: 7.24.5
 
   '@types/jsesc@2.5.1': {}
 
@@ -8377,20 +8194,6 @@ snapshots:
 
   '@types/lodash@4.17.24': {}
 
-  '@types/lru-cache@5.1.1': {}
-
-  '@types/merge2@1.4.4':
-    dependencies:
-      '@types/node': 25.0.10
-
-  '@types/micromatch@4.0.10':
-    dependencies:
-      '@types/braces': 3.0.5
-
-  '@types/minimist@1.2.5': {}
-
-  '@types/ms@2.1.0': {}
-
   '@types/node@12.20.55': {}
 
   '@types/node@13.13.52': {}
@@ -8401,17 +8204,9 @@ snapshots:
 
   '@types/normalize-package-data@2.4.4': {}
 
-  '@types/picomatch@2.3.4': {}
-
-  '@types/picomatch@4.0.2': {}
-
   '@types/responselike@1.0.3':
     dependencies:
       '@types/node': 25.0.10
-
-  '@types/run-parallel@1.1.2': {}
-
-  '@types/semver@5.5.0': {}
 
   '@types/semver@6.2.7': {}
 
@@ -8420,8 +8215,6 @@ snapshots:
   '@types/ssri@7.1.5':
     dependencies:
       '@types/node': 25.0.10
-
-  '@types/tough-cookie@4.0.5': {}
 
   '@types/treeify@1.0.3': {}
 
@@ -9181,8 +8974,6 @@ snapshots:
       ansi-colors: 4.1.3
       strip-ansi: 6.0.1
 
-  entities@6.0.1: {}
-
   env-paths@2.2.1: {}
 
   err-code@2.0.3: {}
@@ -9346,9 +9137,6 @@ snapshots:
     dependencies:
       '@nodelib/fs.stat': 2.0.5
       '@nodelib/fs.walk': 1.2.8
-      '@types/glob-parent': 5.1.3
-      '@types/merge2': 1.4.4
-      '@types/micromatch': 4.0.10
       glob-parent: 5.1.2
       merge2: 1.4.1
       micromatch: 4.0.8
@@ -9949,11 +9737,8 @@ snapshots:
   json-schema-to-typescript@15.0.4(patch_hash=af889d43c7072b83e385e0298ed2d8aaf76ca2558a6e439acf8c4dcc75de7860):
     dependencies:
       '@apidevtools/json-schema-ref-parser': 11.9.3
-      '@types/is-glob': 4.0.4
-      '@types/js-yaml': 4.0.9
       '@types/json-schema': 7.0.15
       '@types/lodash': 4.17.24
-      '@types/minimist': 1.2.5
       is-glob: 4.0.3
       js-yaml: 4.1.1
       lodash: 4.17.23
@@ -10181,7 +9966,6 @@ snapshots:
 
   minimatch@9.0.5:
     dependencies:
-      '@types/brace-expansion': 1.1.2
       brace-expansion: 2.0.2
 
   minimist@1.2.8: {}
@@ -10520,10 +10304,6 @@ snapshots:
   parse-npm-tarball-url@3.0.0:
     dependencies:
       semver: 6.3.1
-
-  parse5@7.3.0:
-    dependencies:
-      entities: 6.0.1
 
   pascal-case@3.1.2:
     dependencies:
@@ -11313,6 +11093,15 @@ snapshots:
 
   tunnel@0.0.6: {}
 
+  turbo@2.8.20:
+    optionalDependencies:
+      '@turbo/darwin-64': 2.8.20
+      '@turbo/darwin-arm64': 2.8.20
+      '@turbo/linux-64': 2.8.20
+      '@turbo/linux-arm64': 2.8.20
+      '@turbo/windows-64': 2.8.20
+      '@turbo/windows-arm64': 2.8.20
+
   typanion@3.14.0: {}
 
   type-fest@0.20.2: {}
@@ -11398,8 +11187,6 @@ snapshots:
 
   undici-types@7.16.0: {}
 
-  undici-types@7.24.5: {}
-
   unicode-canonical-property-names-ecmascript@2.0.1: {}
 
   unicode-match-property-ecmascript@2.0.0:
@@ -11439,7 +11226,6 @@ snapshots:
 
   unplugin-utils@0.3.1:
     dependencies:
-      '@types/picomatch': 4.0.2
       pathe: 2.0.3
       picomatch: 4.0.3
 
@@ -11479,10 +11265,8 @@ snapshots:
       fsevents: 2.3.3
       yaml: 2.8.2
 
-  vitest@4.0.18(@types/jsdom@28.0.1)(@types/node@25.0.10)(yaml@2.8.2):
+  vitest@4.0.18(@types/node@25.0.10)(yaml@2.8.2):
     dependencies:
-      '@types/jsdom': 28.0.1
-      '@types/picomatch': 4.0.2
       '@vitest/expect': 4.0.18
       '@vitest/mocker': 4.0.18(vite@7.3.1(@types/node@25.0.10)(yaml@2.8.2))
       '@vitest/pretty-format': 4.0.18

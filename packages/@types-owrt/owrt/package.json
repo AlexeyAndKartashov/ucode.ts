@@ -23,10 +23,9 @@
     "*.d.ts"
   ],
   "scripts": {
-    "build": "exit 0",
     "check": "tsc --build",
     "cleanup": "tsc --build --clean",
-    "prepublishOnly": "node --run cleanup && node --run check && node --run build"
+    "prepublishOnly": "node --run cleanup && node --run check"
   },
   "dependencies": {
     "@aak-core/types": "workspace:*"

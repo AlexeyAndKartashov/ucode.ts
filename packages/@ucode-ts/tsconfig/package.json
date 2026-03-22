@@ -19,12 +19,7 @@
   "files": [
     "**/*.json"
   ],
-  "scripts": {
-    "build": "exit 0",
-    "check": "exit 0",
-    "cleanup": "exit 0",
-    "prepublishOnly": "node --run cleanup && node --run check && node --run build"
-  },
+  "scripts": {},
   "peerDependencies": {
     "typescript": "catalog:"
   },
