@@ -1,9 +1,22 @@
 {
   "name": "rolldown-plugin-js2uc",
   "version": "1.0.0",
+  "keywords": [
+    "rolldown",
+    "rolldown-plugin",
+    "plugin",
+    "openwrt",
+    "typescript",
+    "ucode"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "",
+    "directory": "packages/rolldown-plugin-js2uc"
+  },
+  "license": "MIT",
+  "sideEffects": false,
   "type": "module",
-  "main": "./dist/index.js",
-  "types": "./dist/index.d.ts",
   "exports": {
     ".": {
       "types": "./dist/index.d.ts",
@@ -11,20 +24,17 @@
     },
     "./package.json": "./package.json"
   },
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
   "files": [
     "dist",
     "!**/*.map"
   ],
   "scripts": {
-    "cleanup": "tsc-clean",
+    "build": "tsc --build",
     "check": "tsc --build",
-    "build": "tsc --build"
-  },
-  "devDependencies": {
-    "@types/babel__helper-plugin-utils": "catalog:",
-    "tsc-clean": "workspace:*",
-    "tsconfig": "workspace:*",
-    "typescript": "catalog:"
+    "cleanup": "tsc-clean",
+    "prepublishOnly": "node --run cleanup && node --run check && node --run build"
   },
   "dependencies": {
     "@aak-core/_": "workspace:*",
@@ -34,5 +44,14 @@
     "@ucode-ts/js2uc": "workspace:*",
     "magic-string": "catalog:",
     "unplugin-utils": "catalog:"
+  },
+  "devDependencies": {
+    "@types/babel__helper-plugin-utils": "catalog:",
+    "tsc-clean": "workspace:*",
+    "tsconfig": "workspace:*",
+    "typescript": "catalog:"
+  },
+  "engines": {
+    "node": ">=22.18"
   }
 }

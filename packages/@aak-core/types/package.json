@@ -1,9 +1,17 @@
 {
   "name": "@aak-core/types",
-  "version": "0.0.1",
+  "version": "1.0.0",
+  "keywords": [
+    "typescript"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "",
+    "directory": "packages/@aak-core/types"
+  },
+  "license": "MIT",
+  "sideEffects": false,
   "type": "commonjs",
-  "main": "",
-  "types": "./types/index.d.ts",
   "exports": {
     ".": "./types/index.d.ts",
     "./array": "./types/array.d.ts",
@@ -16,17 +24,16 @@
     "./tests": "./types/tests.d.ts",
     "./utils": "./types/utils.d.ts"
   },
+  "main": "",
+  "types": "./types/index.d.ts",
   "files": [
     "types"
   ],
   "scripts": {
-    "cleanup": "rm -rf ./dist && tsc --build --clean",
+    "build": "exit 0",
     "check": "tsc --build",
-    "build": "exit 0"
-  },
-  "sideEffects": false,
-  "publishConfig": {
-    "access": "public"
+    "cleanup": "rm -rf ./dist && tsc --build --clean",
+    "prepublishOnly": "node --run cleanup && node --run check && node --run build"
   },
   "devDependencies": {
     "tsconfig": "workspace:*",
@@ -34,5 +41,11 @@
   },
   "peerDependencies": {
     "typescript": "catalog:"
+  },
+  "engines": {
+    "node": ">=22.18"
+  },
+  "publishConfig": {
+    "access": "public"
   }
 }

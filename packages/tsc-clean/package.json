@@ -2,34 +2,6 @@
   "name": "tsc-clean",
   "version": "1.0.0",
   "description": "`tsc --build --clean` without `--build` (for non-composite projects)",
-  "license": "MIT",
-  "repository": "alexeyandkartashov/tsc-clean",
-  "author": {
-    "name": "Alexey Kartashov",
-    "email": "alexey.and.kartashov@gmail.com",
-    "url": "https://github.com/alexeyandkartashov"
-  },
-  "type": "module",
-  "main": "./dist/index.js",
-  "types": "./dist/index.d.ts",
-  "exports": {
-    ".": {
-      "types": "./dist/index.d.ts",
-      "default": "./dist/index.js"
-    },
-    "./package.json": "./package.json"
-  },
-  "bin": {
-    "tsc-clean": "./dist/cli.js"
-  },
-  "sideEffects": false,
-  "engines": {
-    "node": ">=16.0.0"
-  },
-  "files": [
-    "dist",
-    "!**/*.map"
-  ],
   "keywords": [
     "typescript",
     "tsc",
@@ -37,10 +9,40 @@
     "cli",
     "tooling"
   ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/alexeyandkartashov/openwrt-typescript",
+    "directory": "packages/tsc-clean"
+  },
+  "license": "MIT",
+  "author": {
+    "name": "Alexey Kartashov",
+    "email": "alexey.and.kartashov@gmail.com",
+    "url": "https://github.com/alexeyandkartashov"
+  },
+  "sideEffects": false,
+  "type": "module",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "bin": {
+    "tsc-clean": "./dist/cli.js"
+  },
+  "files": [
+    "dist",
+    "!**/*.map"
+  ],
   "scripts": {
-    "cleanup": "rm -rf ./dist && tsc --build --clean",
+    "build": "rolldown -c rolldown.config.ts",
     "check": "tsc --build",
-    "build": "rolldown -c rolldown.config.ts"
+    "cleanup": "rm -rf ./dist && tsc --build --clean",
+    "prepublishOnly": "node --run cleanup && node --run check && node --run build"
   },
   "dependencies": {
     "@aak-utils/path": "workspace:*",
@@ -48,10 +50,10 @@
     "yargs": "catalog:"
   },
   "devDependencies": {
-    "@aak-utils/cli-yargs": "workspace:*",
     "@aak-core/_": "workspace:*",
     "@aak-core/rolldown": "workspace:*",
     "@aak-core/types": "workspace:*",
+    "@aak-utils/cli-yargs": "workspace:*",
     "@aak-utils/node": "workspace:*",
     "@types/yargs": "catalog:",
     "p-map": "catalog:",
@@ -62,5 +64,8 @@
   },
   "peerDependencies": {
     "typescript": "catalog:"
+  },
+  "engines": {
+    "node": ">=16.0.0"
   }
 }

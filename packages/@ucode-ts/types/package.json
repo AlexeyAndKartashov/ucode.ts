@@ -1,9 +1,19 @@
 {
   "name": "@ucode-ts/types",
-  "version": "0.0.1",
+  "version": "1.0.0",
+  "keywords": [
+    "openwrt",
+    "typescript",
+    "ucode"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "",
+    "directory": "packages/@ucode-ts/types"
+  },
+  "license": "MIT",
+  "sideEffects": false,
   "type": "commonjs",
-  "main": "",
-  "types": "./types/index.d.ts",
   "exports": {
     ".": "./types/index.d.ts",
     "./array": "./types/array.d.ts",
@@ -16,16 +26,16 @@
     "./tests": "./types/tests.d.ts",
     "./utils": "./types/utils.d.ts"
   },
+  "main": "",
+  "types": "./types/index.d.ts",
   "files": [
     "types"
   ],
-  "publishConfig": {
-    "access": "public"
-  },
   "scripts": {
-    "cleanup": "rm -rf ./dist && tsc --build --clean",
+    "build": "exit 0",
     "check": "tsc --build",
-    "build": "exit 0"
+    "cleanup": "rm -rf ./dist && tsc --build --clean",
+    "prepublishOnly": "node --run cleanup && node --run check && node --run build"
   },
   "dependencies": {
     "@aak-core/types": "workspace:*",
@@ -37,5 +47,11 @@
   },
   "peerDependencies": {
     "typescript": "catalog:"
+  },
+  "engines": {
+    "node": ">=22.18"
+  },
+  "publishConfig": {
+    "access": "public"
   }
 }

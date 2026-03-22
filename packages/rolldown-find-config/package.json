@@ -1,9 +1,17 @@
 {
   "name": "rolldown-find-config",
   "version": "1.0.0",
+  "keywords": [
+    "rolldown"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "",
+    "directory": "packages/rolldown-find-config"
+  },
+  "license": "MIT",
+  "sideEffects": false,
   "type": "module",
-  "main": "./dist/index.js",
-  "types": "./dist/index.d.ts",
   "exports": {
     ".": {
       "types": "./dist/index.d.ts",
@@ -11,23 +19,28 @@
     },
     "./package.json": "./package.json"
   },
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
   "files": [
     "dist",
     "!**/*.map"
   ],
-  "sideEffects": false,
   "scripts": {
-    "cleanup": "tsc-clean",
+    "build": "tsc --build",
     "check": "tsc --build",
-    "build": "tsc --build"
+    "cleanup": "tsc-clean",
+    "prepublishOnly": "node --run cleanup && node --run check && node --run build"
   },
   "devDependencies": {
     "@types/node": "catalog:",
-    "tsconfig": "workspace:*",
     "tsc-clean": "workspace:*",
+    "tsconfig": "workspace:*",
     "typescript": "catalog:"
   },
   "peerDependencies": {
     "rolldown": "catalog:"
+  },
+  "engines": {
+    "node": ">=22.18"
   }
 }

@@ -1,24 +1,38 @@
 {
   "name": "@types-ubus/rpcd-mod-rpcsys",
   "version": "1.0.0",
+  "keywords": [
+    "openwrt",
+    "typescript",
+    "ubus"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "",
+    "directory": "packages/@types-ubus/rpcd-mod-rpcsys"
+  },
+  "license": "MIT",
+  "sideEffects": false,
   "type": "commonjs",
-  "main": "",
-  "types": "index.d.ts",
   "exports": {
     ".": "./index.d.ts",
     "./rpc-sys": "./rpc-sys.d.ts",
     "./package.json": "./package.json"
   },
+  "main": "",
+  "types": "index.d.ts",
   "files": [
     "*.d.ts"
   ],
-  "publishConfig": {
-    "access": "public"
-  },
   "scripts": {
-    "cleanup": "tsc --build --clean",
+    "build": "exit 0",
     "check": "tsc --build",
-    "build": "exit 0"
+    "cleanup": "tsc --build --clean",
+    "prepublishOnly": "node --run cleanup && node --run check && node --run build"
+  },
+  "dependencies": {
+    "@types-owrt/owrt": "workspace:*",
+    "@types-ubus/ubus": "workspace:*"
   },
   "devDependencies": {
     "tsconfig": "workspace:*",
@@ -27,8 +41,10 @@
   "peerDependencies": {
     "typescript": "catalog:"
   },
-  "dependencies": {
-    "@types-owrt/owrt": "workspace:*",
-    "@types-ubus/ubus": "workspace:*"
+  "engines": {
+    "node": ">=22.18"
+  },
+  "publishConfig": {
+    "access": "public"
   }
 }

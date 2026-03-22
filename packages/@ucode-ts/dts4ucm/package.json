@@ -1,9 +1,19 @@
 {
   "name": "@ucode-ts/dts4ucm",
   "version": "1.0.0",
+  "keywords": [
+    "openwrt",
+    "typescript",
+    "ucode"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "",
+    "directory": "packages/@ucode-ts/dts4ucm"
+  },
+  "license": "MIT",
+  "sideEffects": false,
   "type": "module",
-  "main": "./dist/index.js",
-  "types": "./dist/index.d.ts",
   "exports": {
     ".": {
       "types": "./dist/index.d.ts",
@@ -11,21 +21,30 @@
     },
     "./package.json": "./package.json"
   },
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
   "files": [
     "dist",
     "!**/*.map"
   ],
   "scripts": {
-    "cleanup": "tsc-clean",
+    "build": "tsc --build",
     "check": "tsc --build",
-    "build": "tsc --build"
-  },
-  "devDependencies": {
-    "tsconfig": "workspace:*",
-    "tsc-clean": "workspace:*",
-    "typescript": "catalog:"
+    "cleanup": "tsc-clean",
+    "prepublishOnly": "node --run cleanup && node --run check && node --run build"
   },
   "dependencies": {
     "magic-string": "catalog:"
+  },
+  "devDependencies": {
+    "tsc-clean": "workspace:*",
+    "tsconfig": "workspace:*",
+    "typescript": "catalog:"
+  },
+  "engines": {
+    "node": ">=22.18"
+  },
+  "publishConfig": {
+    "access": "public"
   }
 }

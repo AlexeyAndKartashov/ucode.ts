@@ -1,19 +1,34 @@
 {
   "name": "@types-ucode/ucode-mod-log",
   "version": "1.0.0",
+  "keywords": [
+    "openwrt",
+    "typescript",
+    "ucode"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "",
+    "directory": "packages/@types-ucode/ucode-mod-log"
+  },
+  "license": "MIT",
+  "sideEffects": false,
   "type": "commonjs",
   "main": "",
   "types": "index.d.ts",
   "files": [
     "*.d.ts"
   ],
-  "publishConfig": {
-    "access": "public"
-  },
   "scripts": {
-    "cleanup": "tsc --build --clean",
+    "build": "exit 0",
     "check": "tsc --build",
-    "build": "exit 0"
+    "cleanup": "tsc --build --clean",
+    "prepublishOnly": "node --run cleanup && node --run check && node --run build"
+  },
+  "dependencies": {
+    "@types-owrt/owrt": "workspace:*",
+    "@types-ucode/ucode": "workspace:*",
+    "@ucode-ts/types": "workspace:*"
   },
   "devDependencies": {
     "tsconfig": "workspace:*",
@@ -22,9 +37,10 @@
   "peerDependencies": {
     "typescript": "catalog:"
   },
-  "dependencies": {
-    "@types-owrt/owrt": "workspace:*",
-    "@ucode-ts/types": "workspace:*",
-    "@types-ucode/ucode": "workspace:*"
+  "engines": {
+    "node": ">=22.18"
+  },
+  "publishConfig": {
+    "access": "public"
   }
 }

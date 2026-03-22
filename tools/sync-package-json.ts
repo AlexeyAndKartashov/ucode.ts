@@ -1,35 +1,222 @@
 #!/usr/bin/env -S node --experimental-strip-types --disable-warning=ExperimentalWarning
 
-import { getPackages, getPackagesSync } from "@manypkg/get-packages"
-import { findPackage, findWorkspaceDir, readPackage, sortPackage, normalizePackage /* updatePackage */ } from 'pkg-types'
+import type { MaybeArray } from '@aak-core/types'
+import { isEqual, isNonNullable } from '@aak-core/_'
+import path from 'pathe'
+import { getPackages, type Package } from "@manypkg/get-packages"
+import { findWorkspaceDir, normalizePackage, type PackageJson, writePackageJSON } from 'pkg-types'
 
-const workspaceDir = await findWorkspaceDir()
+const noErrorOnWarnings = process.argv.includes('--no-error-on-warnings')
+let hasWarnings = false
 
-console.log('workspaceDir', workspaceDir)
-
-const { packages, rootPackage } = await getPackages(workspaceDir)
-
-// console.log('rootPackage', rootPackage)
-// console.log('packages', packages, packages.length)
-
-
-async function updatePackage(id, callback, options = {}) {
-  const resolvedPath = await findPackage(id, options);
-  const pkg = await readPackage(id, options);
-  // const proxy = new Proxy(pkg, {
-  //   get(target, prop) {
-  //     if (typeof prop === "string" && objectKeys.has(prop) && !Object.hasOwn(target, prop)) {
-  //       target[prop] = {};
-  //     }
-  //     return Reflect.get(target, prop);
-  //   }
-  // });
-  const updated = await callback(pkg) || pkg;
-  // await writePackage(resolvedPath, updated);
-}
-
-const res = await Promise.all(
-  packages.map(pkg => normalizePackage(pkg.packageJson))
+const { packages, rootPackage } = await getPackages(
+  await findWorkspaceDir()
 )
 
-console.log('res', res)
+const rootPkgJson = normalizePackage(rootPackage?.packageJson ?? {})
+
+const PKG_DEFAULTS: Omit<PackageJson, 'repository'> & {
+  repository: Exclude<PackageJson['repository'], string>
+} = {
+  ...rootPkgJson,
+  repository: typeof rootPkgJson.repository === 'string'
+  ? {
+    type: rootPkgJson.repository.match(/^([a-z]+)\+/i)?.[1] || 'git',
+    url: rootPkgJson.repository,
+  }
+  : {
+    type: 'git',
+    url: rootPkgJson.repository?.url || '',
+    ...rootPkgJson.repository
+  }
+}
+
+// prettier-ignore
+await Promise.all(
+  [rootPackage, ...packages]
+    .filter(isNonNullable)
+    .map(updatePackage)
+)
+
+if (hasWarnings && !noErrorOnWarnings) {
+  process.exit(1)
+}
+
+function setupPackage(data: PackageJson, relativePkgDir: string): PackageJson | null | void {
+  const isRootPkg = relativePkgDir === '.'
+
+  data.name = data.name ?? getPkgNameByPkgDir(relativePkgDir)
+
+  if (data.name.startsWith('@')) {
+    data.publishConfig = {
+      access: !data.private ? 'public' : 'restricted',
+      ...data.publishConfig,
+    }
+  }
+
+  // prettier-ignore
+  data.version = !data.version || data.version === '0.0.1'
+    ? '1.0.0'
+    : data.version
+
+  data.type = data.type || 'commonjs'
+  data['sideEffects'] = data['sideEffects'] || false
+
+  if (data.private) {
+    data['engines'] = undefined
+    if (!isRootPkg) {
+      data.packageManager = undefined
+    }
+  } else {
+    data['engines'] = data['engines'] || PKG_DEFAULTS['engines']
+
+    // Repo
+    data.license = data.license || PKG_DEFAULTS['license']
+    data.repository = {
+      type: 'git',
+      url: '',
+      ...PKG_DEFAULTS.repository,
+      ...(typeof data.repository === 'string' ? { url: data.repository } : data.repository),
+      directory: isRootPkg ? undefined : relativePkgDir,
+    }
+
+    // Scripts
+    data.scripts = data.scripts ?? {}
+
+    data.scripts['cleanup'] = data.scripts['cleanup'] ?? 'exit 0'
+    data.scripts['check'] = data.scripts['check'] ?? 'exit 0'
+    data.scripts.build = data.scripts.build ?? 'exit 0'
+
+    data.scripts.prepublishOnly = data.scripts.prepublishOnly ?? 'node --run cleanup && node --run check && node --run build'
+
+    // Keywords
+    const keywords: Array<[match: MaybeArray<string | RegExp>, keywords: MaybeArray<string>]> = [
+      ['rolldown', 'rolldown'],
+      ['rolldown-plugin', ['rolldown-plugin', 'plugin']],
+      [/\btsc\b/i, 'typescript'],
+      [/\btypes\b/i, 'typescript'],
+      ['tsconfig', ['typescript', 'tsconfig']],
+      ['json-schema', ['json-schema', 'json schema', 'json', 'schema', 'openapi', 'swagger']],
+      ['js2uc', ['openwrt', 'typescript', 'ucode']],
+      ['dts4ucm', ['openwrt', 'typescript', 'ucode']],
+      ['nftables', 'nftables'],
+    ]
+
+    keywords.forEach(([matches, kws]) => {
+      const isMatched = [matches].flat().every(m => (typeof m === 'string' && data.name?.includes(m)) || (m instanceof RegExp && m.test(data?.name ?? '')))
+
+      if (isMatched) {
+        data.keywords = [
+          ...(data.keywords ?? []),
+          ...[kws].flat(),
+        ]
+      }
+    })
+  }
+
+  switch (true) {
+    case data.name.startsWith('@ucode-ts/'): {
+      data.keywords = [
+        ...(data.keywords ?? []),
+        'openwrt',
+        'typescript',
+        'ucode',
+      ]
+      break
+    }
+    case data.name.startsWith('@types-owrt/'): {
+      data.keywords = [
+        ...(data.keywords ?? []),
+        'openwrt',
+        'typescript',
+      ]
+      break
+    }
+    case data.name.startsWith('@types-ubus/'): {
+      data.keywords = [
+        ...(data.keywords ?? []),
+        'openwrt',
+        'typescript',
+        'ubus',
+      ]
+      break
+    }
+    case data.name.startsWith('@types-ucode/'): {
+      data.keywords = [
+        ...(data.keywords ?? []),
+        'openwrt',
+        'typescript',
+        'ucode',
+      ]
+      break
+    }
+    case data.name.startsWith('@types-ucode-wizard/'): {
+      data.keywords = [
+        ...(data.keywords ?? []),
+        'openwrt',
+        'typescript',
+        'ucode',
+      ]
+      break
+    }
+  }
+
+  if (data.keywords?.length) {
+    data.keywords = data.keywords.filter((kw, idx, arr) => arr.indexOf(kw) === idx) // uniq
+  }
+
+  if (data.files?.length) {
+    data.files = data.files.filter((f, idx, arr) => arr.indexOf(f) === idx) // uniq
+  }
+
+  if (!data.private) {
+    if (!data.description) {
+      console.warn(`${data.name}: "description" is empty`)
+      hasWarnings = true
+    }
+    if (!data.files?.length) {
+      console.warn(`${data.name}: "files" is empty`)
+      hasWarnings = true
+    }
+    if (!data.keywords?.length) {
+      console.warn(`${data.name}: "keywords" is empty`)
+      hasWarnings = true
+    }
+  }
+
+  return data
+}
+
+async function updatePackage(pkg: Package) {
+  const updated = setupPackage(
+    structuredClone(pkg.packageJson),
+    path.normalize(pkg.relativeDir),
+  )
+
+  await savePkg(pkg, updated)
+}
+
+async function savePkg(pkg: Package, updated?: PackageJson | null | void | undefined) {
+  const normalized = normalizePackage(updated ?? pkg.packageJson)
+
+  if (!isEqual(pkg.packageJson, normalized)) {
+    await writePackageJSON(
+      path.join(pkg.dir, 'package.json'),
+      normalized,
+    )
+  }
+}
+
+function getPkgNameByPkgDir(packageDir: string): string {
+  if (packageDir.endsWith('package.json')) {
+    packageDir = path.dirname(packageDir)
+  }
+
+  const dir = path.basename(packageDir)
+  const parentDir = path.basename(path.dirname(packageDir))
+
+  // prettier-ignore
+  return parentDir.startsWith('@')
+    ? `${parentDir}/${dir}`
+    : dir
+}

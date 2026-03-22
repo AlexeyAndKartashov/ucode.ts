@@ -1,9 +1,17 @@
 {
   "name": "rolldown-external-internal",
-  "version": "0.0.1",
+  "version": "1.0.0",
+  "keywords": [
+    "rolldown"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "",
+    "directory": "packages/rolldown-external-internal"
+  },
+  "license": "MIT",
+  "sideEffects": false,
   "type": "module",
-  "main": "./dist/index.js",
-  "types": "./dist/index.d.ts",
   "exports": {
     ".": {
       "types": "./dist/index.d.ts",
@@ -11,25 +19,28 @@
     },
     "./package.json": "./package.json"
   },
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
   "files": [
     "dist",
     "!**/*.map"
   ],
   "scripts": {
-    "cleanup": "tsc-clean",
+    "build": "tsc --build",
     "check": "tsc --build && vitest run",
-    "build": "tsc --build"
-  },
-  "devDependencies": {
-    "tsconfig": "workspace:*",
-    "tsc-clean": "workspace:*",
-    "typescript": "catalog:",
-    "vitest": "catalog:"
+    "cleanup": "tsc-clean",
+    "prepublishOnly": "node --run cleanup && node --run check && node --run build"
   },
   "dependencies": {
     "@aak-core/types": "workspace:*",
     "@aak-utils/pkg": "workspace:*",
     "minimatch": "catalog:"
+  },
+  "devDependencies": {
+    "tsc-clean": "workspace:*",
+    "tsconfig": "workspace:*",
+    "typescript": "catalog:",
+    "vitest": "catalog:"
   },
   "peerDependencies": {
     "rolldown": "catalog:"
@@ -38,5 +49,8 @@
     "rolldown": {
       "optional": true
     }
+  },
+  "engines": {
+    "node": ">=22.18"
   }
 }

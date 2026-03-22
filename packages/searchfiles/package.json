@@ -1,37 +1,35 @@
 {
   "name": "searchfiles",
+  "version": "1.0.0",
   "private": true,
-  "version": "0.0.1",
+  "keywords": [],
+  "license": "MIT",
+  "sideEffects": false,
   "type": "module",
-  "main": "./dist/index.js",
-  "types": "./dist/index.d.ts",
   "exports": {
     ".": {
       "import": "./dist/index.js",
       "types": "./dist/index.d.ts"
     }
   },
-  "files": [
-    "dist"
-  ],
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
   "bin": {
     "searchfiles": "./dist/cli.js"
   },
+  "files": [
+    "dist"
+  ],
   "scripts": {
-    "_cleanup": "node --run cleanup:rolldown & node --run cleanup:tsc",
-    "cleanup:rolldown": "rolldown-clean-dir",
-    "cleanup:tsc": "tsc -b --clean",
     "_build": "node --run build:rolldown & node --run build:tsc",
+    "_cleanup": "node --run cleanup:rolldown & node --run cleanup:tsc",
+    "build": "exit 0",
     "build:rolldown": "rolldown -c rolldown.config.ts",
-    "build:tsc": "tsc -b"
-  },
-  "devDependencies": {
-    "@aak-core/types": "workspace:*",
-    "@types/yargs": "catalog:",
-    "tsconfig": "workspace:*",
-    "memfs": "catalog:",
-    "typescript": "catalog:",
-    "vitest": "catalog:"
+    "build:tsc": "tsc -b",
+    "check": "exit 0",
+    "cleanup": "exit 0",
+    "cleanup:rolldown": "rolldown-clean-dir",
+    "cleanup:tsc": "tsc -b --clean"
   },
   "dependencies": {
     "fast-glob": "catalog:",
@@ -41,5 +39,13 @@
     "remeda": "catalog:",
     "rolldown-clean-dir": "workspace:*",
     "yargs": "catalog:"
+  },
+  "devDependencies": {
+    "@aak-core/types": "workspace:*",
+    "@types/yargs": "catalog:",
+    "memfs": "catalog:",
+    "tsconfig": "workspace:*",
+    "typescript": "catalog:",
+    "vitest": "catalog:"
   }
 }

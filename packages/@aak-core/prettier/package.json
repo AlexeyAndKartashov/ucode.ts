@@ -1,0 +1,53 @@
+{
+  "name": "@aak-core/prettier",
+  "version": "1.0.0",
+  "description": "",
+  "keywords": [
+    "prettier",
+    "config",
+    "typescript"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/alexeyandkartashov/openwrt-typescript",
+    "directory": "packages/@aak-core/prettier"
+  },
+  "license": "Apache-2.0",
+  "sideEffects": false,
+  "type": "module",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "files": [
+    "dist",
+    "!**/*.map"
+  ],
+  "scripts": {
+    "build": "tsc --build",
+    "check": "tsc --build",
+    "cleanup": "rm -rf ./dist && tsc --build --clean",
+    "prepublishOnly": "node --run cleanup && node --run check && node --run build"
+  },
+  "dependencies": {
+    "@aak-core/_": "workspace:*",
+    "@aak-core/types": "workspace:*",
+    "@prettier/plugin-oxc": "catalog:",
+    "sh-syntax": "catalog:"
+  },
+  "devDependencies": {
+    "tsconfig": "workspace:*",
+    "typescript": "catalog:"
+  },
+  "peerDependencies": {
+    "prettier": "catalog:"
+  },
+  "publishConfig": {
+    "access": "public"
+  }
+}

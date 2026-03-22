@@ -1,12 +1,13 @@
 {
   "name": "tsconfig",
-  "private": true,
   "version": "1.0.0",
+  "private": true,
+  "sideEffects": false,
   "type": "commonjs",
+  "dependencies": {},
   "devDependencies": {
     "@aak-core/tsconfig": "workspace:*",
     "@luci-ts/configs": "workspace:*",
     "@ucode-ts/tsconfig": "workspace:*"
-  },
-  "dependencies": {}
+  }
 }

@@ -2,15 +2,7 @@
 .idea
 .vscode
 node_modules
-
 .turbo
 *.tsbuildinfo
 dist
 dts
-
-types/ucode/@ucode-types/_
-packages/**/usr/share/**/*.js
-packages/**/usr/share/**/*.uc
-packages/**/usr/share/**/ucode/**/*.d.ts
-!packages/**/usr/share/**/ucode/**/globals.d.ts
-!packages/**/usr/share/**/ucode/**/*.types.d.ts

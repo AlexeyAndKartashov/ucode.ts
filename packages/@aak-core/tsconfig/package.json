@@ -1,24 +1,37 @@
 {
   "name": "@aak-core/tsconfig",
   "version": "1.0.0",
-  "type": "commonjs",
   "description": "",
-  "license": "MIT",
-  "repository": {
-    "type": "git",
-    "_url": "https://github.com/tsconfig/bases.git",
-    "directory": "packages/@aak-core/tsconfig"
-  },
   "keywords": [
     "node",
     "typescript",
     "tsconfig"
   ],
+  "repository": {
+    "type": "git",
+    "url": "",
+    "directory": "packages/@aak-core/tsconfig",
+    "_url": "https://github.com/tsconfig/bases.git"
+  },
+  "license": "MIT",
+  "sideEffects": false,
+  "type": "commonjs",
   "files": [
     "**/*.json"
   ],
-  "sideEffects": false,
+  "scripts": {
+    "build": "exit 0",
+    "check": "exit 0",
+    "cleanup": "exit 0",
+    "prepublishOnly": "node --run cleanup && node --run check && node --run build"
+  },
   "dependencies": {
     "@tsconfig/node24": "^24.0.4"
+  },
+  "engines": {
+    "node": ">=22.18"
+  },
+  "publishConfig": {
+    "access": "public"
   }
 }

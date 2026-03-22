@@ -1,9 +1,15 @@
 {
   "name": "@aak-utils/sets",
   "version": "1.0.0",
+  "keywords": [],
+  "repository": {
+    "type": "git",
+    "url": "",
+    "directory": "packages/@aak-utils/sets"
+  },
+  "license": "MIT",
+  "sideEffects": false,
   "type": "module",
-  "main": "./dist/index.js",
-  "types": "./dist/index.d.ts",
   "exports": {
     ".": {
       "types": "./dist/index.d.ts",
@@ -11,23 +17,27 @@
     },
     "./package.json": "./package.json"
   },
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
   "files": [
     "dist",
     "!**/*.map"
   ],
-  "sideEffects": false,
-  "publishConfig": {
-    "access": "public"
-  },
   "scripts": {
-    "cleanup": "rm -rf ./dist && tsc --build --clean",
+    "build": "tsc --build",
     "check": "tsc --build",
-    "build": "tsc --build"
+    "cleanup": "rm -rf ./dist && tsc --build --clean",
+    "prepublishOnly": "node --run cleanup && node --run check && node --run build"
   },
+  "dependencies": {},
   "devDependencies": {
     "tsconfig": "workspace:*",
     "typescript": "catalog:"
   },
-  "dependencies": {
+  "engines": {
+    "node": ">=22.18"
+  },
+  "publishConfig": {
+    "access": "public"
   }
 }

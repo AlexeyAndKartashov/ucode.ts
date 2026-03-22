@@ -1,9 +1,15 @@
 {
   "name": "@aak-utils/fs-write-file-atomic",
   "version": "1.0.0",
+  "keywords": [],
+  "repository": {
+    "type": "git",
+    "url": "",
+    "directory": "packages/@aak-utils/fs-write-file-atomic"
+  },
+  "license": "MIT",
+  "sideEffects": false,
   "type": "module",
-  "main": "./dist/index.js",
-  "types": "./dist/index.d.ts",
   "exports": {
     ".": {
       "types": "./dist/index.d.ts",
@@ -11,25 +17,30 @@
     },
     "./package.json": "./package.json"
   },
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
   "files": [
     "dist",
     "!**/*.map"
   ],
-  "sideEffects": false,
-  "publishConfig": {
-    "access": "public"
-  },
   "scripts": {
-    "cleanup": "rm -rf ./dist && tsc --build --clean",
+    "build": "tsc --build",
     "check": "tsc --build",
-    "build": "tsc --build"
+    "cleanup": "rm -rf ./dist && tsc --build --clean",
+    "prepublishOnly": "node --run cleanup && node --run check && node --run build"
+  },
+  "dependencies": {
+    "@types/write-file-atomic": "catalog:",
+    "write-file-atomic": "catalog:"
   },
   "devDependencies": {
     "tsconfig": "workspace:*",
     "typescript": "catalog:"
   },
-  "dependencies": {
-    "@types/write-file-atomic": "catalog:",
-    "write-file-atomic": "catalog:"
+  "engines": {
+    "node": ">=22.18"
+  },
+  "publishConfig": {
+    "access": "public"
   }
 }
