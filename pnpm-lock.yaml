@@ -743,6 +743,9 @@ importers:
       '@types/node':
         specifier: 'catalog:'
         version: 25.0.10
+      remeda:
+        specifier: 'catalog:'
+        version: 2.33.6
       tsconfig:
         specifier: workspace:*
         version: link:../../../tsconfig

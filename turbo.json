@@ -4,18 +4,13 @@
     "build": {
       "dependsOn": ["^build"],
       "inputs": ["src/**", "types/**", "package.json", "tsconfig.json", "tsconfig.*.json", "rolldown.config.ts"],
-      "outputs": ["dist/**", "dts/**"]
+      "outputs": ["dist/**", "dts/**", "*.tsbuildinfo"]
     },
     "check": {
-      "dependsOn": ["^build"],
       "outputs": []
     },
     "cleanup": {
       "cache": false
     }
-    // "format": {
-    //   "outputs": [],
-    //   "cache": true
-    // }
   }
 }
