@@ -6,18 +6,117 @@ settings:
 
 catalogs:
   default:
+    '@babel/core':
+      specifier: ^7.28.6
+      version: 7.28.6
+    '@babel/helper-plugin-utils':
+      specifier: ^7.28.6
+      version: 7.28.6
+    '@babel/plugin-transform-destructuring':
+      specifier: ^7.28.5
+      version: 7.28.5
+    '@babel/plugin-transform-for-of':
+      specifier: ^7.27.1
+      version: 7.27.1
+    '@babel/plugin-transform-literals':
+      specifier: ^7.27.1
+      version: 7.27.1
+    '@babel/plugin-transform-member-expression-literals':
+      specifier: ^7.27.1
+      version: 7.27.1
+    '@babel/plugin-transform-optional-catch-binding':
+      specifier: ^7.28.6
+      version: 7.28.6
+    '@babel/plugin-transform-parameters':
+      specifier: ^7.27.7
+      version: 7.27.7
+    '@babel/plugin-transform-regexp-modifiers':
+      specifier: ^7.28.6
+      version: 7.28.6
+    '@babel/plugin-transform-shorthand-properties':
+      specifier: ^7.27.1
+      version: 7.27.1
+    '@babel/plugin-transform-strict-mode':
+      specifier: ^7.27.1
+      version: 7.27.1
+    '@babel/types':
+      specifier: ^7.29.0
+      version: 7.29.0
     '@changesets/cli':
       specifier: ^2.29.8
       version: 2.29.8
+    '@jridgewell/remapping':
+      specifier: ^2.3.5
+      version: 2.3.5
     '@manypkg/get-packages':
       specifier: ^3.1.0
       version: 3.1.0
+    '@prettier/plugin-oxc':
+      specifier: ^0.1.3
+      version: 0.1.3
+    '@sindresorhus/merge-streams':
+      specifier: ^4.0.0
+      version: 4.0.0
+    '@types/babel__core':
+      specifier: ~7.20.5
+      version: 7.20.5
+    '@types/babel__generator':
+      specifier: ~7.27.0
+      version: 7.27.0
+    '@types/babel__helper-plugin-utils':
+      specifier: ~7.10.3
+      version: 7.10.3
+    '@types/convert-source-map':
+      specifier: ^2.0.3
+      version: 2.0.3
     '@types/node':
       specifier: ^25.0.10
       version: 25.0.10
+    '@types/write-file-atomic':
+      specifier: ^4.0.3
+      version: 4.0.3
+    '@types/yargs':
+      specifier: ^17.0.35
+      version: 17.0.35
+    convert-source-map:
+      specifier: ^2.0.0
+      version: 2.0.0
+    fast-equals:
+      specifier: ^6.0.0
+      version: 6.0.0
+    fast-glob:
+      specifier: ^3.3.3
+      version: 3.3.3
+    file-entry-cache:
+      specifier: ^11.1.2
+      version: 11.1.2
+    find-cache-directory:
+      specifier: ^6.0.0
+      version: 6.0.0
+    ignore:
+      specifier: ^7.0.5
+      version: 7.0.5
+    json-schema-to-typescript:
+      specifier: ^15.0.4
+      version: 15.0.4
     lefthook:
       specifier: ^2.1.4
       version: 2.1.4
+    magic-string:
+      specifier: ^0.30.21
+      version: 0.30.21
+    memfs:
+      specifier: ^4.56.10
+      version: 4.56.10
+    minimatch:
+      specifier: ^10.2.2
+      version: 10.2.2
+    p-map:
+      specifier: ^7.0.4
+      version: 7.0.4
+    package-up:
+      specifier: ^5.0.0
+      version: 5.0.0
     pathe:
       specifier: ^2.0.3
       version: 2.0.3
@@ -27,12 +126,54 @@ catalogs:
     prettier:
       specifier: ^3.8.1
       version: 3.8.1
+    prettier-plugin-sh:
+      specifier: ^0.18.0
+      version: 0.18.0
+    read-pkg:
+      specifier: ^10.1.0
+      version: 10.1.0
+    remeda:
+      specifier: ^2.33.6
+      version: 2.33.6
+    rolldown:
+      specifier: 1.0.0-rc.10
+      version: 1.0.0-rc.10
+    rolldown-plugin-dts:
+      specifier: ^0.22.5
+      version: 0.22.5
+    rollup-plugin-shebang-bin:
+      specifier: ^0.1.0
+      version: 0.1.0
+    safe-stable-stringify:
+      specifier: ^2.5.0
+      version: 2.5.0
+    sdbm:
+      specifier: ^3.0.0
+      version: 3.0.0
+    sh-syntax:
+      specifier: ^0.5.8
+      version: 0.5.8
     turbo:
       specifier: ^2.8.20
       version: 2.8.20
+    type-fest:
+      specifier: ^5.4.4
+      version: 5.4.4
     typescript:
       specifier: ^5.9.3
       version: 5.9.3
+    unplugin-utils:
+      specifier: ^0.3.1
+      version: 0.3.1
+    vitest:
+      specifier: ^4.0.18
+      version: 4.0.18
+    write-file-atomic:
+      specifier: ^7.0.0
+      version: 7.0.0
+    yargs:
+      specifier: ^18.0.0
+      version: 18.0.0
 
 pnpmfileChecksum: sha256-nVOmFZ6JT8FxIhcN+S5sJXuP1DtIhTre5ZGvjJU+4tk=
 
