@@ -30,7 +30,7 @@
     "telemetry:off": "turbo telemetry disable",
     "typesync": "typesync && pnpm install",
     "wipe": "node --run wipe:cache && node --run wipe:ignored",
-    "wipe:artifacts": "searchfiles '**/dist' '**/dts' '**/*.tsbuildinfo' '**/.turbo' '!node_modules' --print0 | xargs -0 -I _ rm -rf '_'",
+    "wipe:artifacts": "searchfiles --delete '**/dist/' '**/dts/' '**/*.tsbuildinfo' '*/**/.turbo' '!node_modules'",
     "wipe:cache": "rm -rf node_modules/.cache && rm -rf .turbo"
   },
   "devDependencies": {

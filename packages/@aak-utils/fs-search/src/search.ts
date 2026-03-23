@@ -45,6 +45,8 @@ export async function* search(
 
   ignorePatterns.push(...[ignore].flat().filter(isNonNullable))
 
+  if (!patterns.length) return
+
   const globOpts: FastGlobOptions = {
     cwd,
     dot: true,
@@ -104,6 +106,8 @@ export async function* search(
 
     yield entry
   }
+
+  stream.destroy()
 }
 
 /**

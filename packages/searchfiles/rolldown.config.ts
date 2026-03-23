@@ -5,5 +5,6 @@ export default defineConfigCliApp({
     cli: 'src/cli.ts',
     index: 'src/index.ts',
   },
+  dts: true,
   external: [/^yargs/],
 })
