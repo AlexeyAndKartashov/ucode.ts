@@ -105,9 +105,6 @@ catalogs:
     magic-string:
       specifier: ^0.30.21
       version: 0.30.21
-    memfs:
-      specifier: ^4.56.10
-      version: 4.56.10
     minimatch:
       specifier: ^10.2.2
       version: 10.2.2
@@ -231,6 +228,9 @@ importers:
       prettier:
         specifier: 'catalog:'
         version: 3.8.1
+      searchfiles:
+        specifier: workspace:*
+        version: link:packages/searchfiles
       tsconfig:
         specifier: workspace:*
         version: link:tsconfig
@@ -243,222 +243,6 @@ importers:
       typesync:
         specifier: ^0.14.3
         version: 0.14.3
-
-  feed/utils/ucode-mod-fixerr:
-    dependencies:
-      '@types-ucode-wizard/ucode-mod-loudash':
-        specifier: workspace:*
-        version: link:../ucode-mod-loudash
-      '@types-ucode/ucode':
-        specifier: workspace:*
-        version: link:../../../packages/@types-ucode/ucode
-    devDependencies:
-      '@ucode-ts/rolldown':
-        specifier: workspace:*
-        version: link:../../../packages/@ucode-ts/rolldown
-      rolldown:
-        specifier: 'catalog:'
-        version: 1.0.0-rc.10
-      rolldown-clean-dir:
-        specifier: workspace:*
-        version: link:../../../packages/rolldown-clean-dir
-      tsc-clean:
-        specifier: workspace:*
-        version: link:../../../packages/tsc-clean
-      tsconfig:
-        specifier: workspace:*
-        version: link:../../../tsconfig
-      typescript:
-        specifier: 'catalog:'
-        version: 5.9.3
-
-  feed/utils/ucode-mod-flatry:
-    dependencies:
-      '@types-ucode-wizard/ucode-mod-fixerr':
-        specifier: workspace:*
-        version: link:../ucode-mod-fixerr
-      '@types-ucode-wizard/ucode-mod-loudash':
-        specifier: workspace:*
-        version: link:../ucode-mod-loudash
-      '@types-ucode/ucode':
-        specifier: workspace:*
-        version: link:../../../packages/@types-ucode/ucode
-    devDependencies:
-      '@ucode-ts/rolldown':
-        specifier: workspace:*
-        version: link:../../../packages/@ucode-ts/rolldown
-      rolldown:
-        specifier: 'catalog:'
-        version: 1.0.0-rc.10
-      rolldown-clean-dir:
-        specifier: workspace:*
-        version: link:../../../packages/rolldown-clean-dir
-      tsc-clean:
-        specifier: workspace:*
-        version: link:../../../packages/tsc-clean
-      tsconfig:
-        specifier: workspace:*
-        version: link:../../../tsconfig
-      typescript:
-        specifier: 'catalog:'
-        version: 5.9.3
-
-  feed/utils/ucode-mod-ip_utils:
-    dependencies:
-      '@types-ucode-wizard/ucode-mod-loudash':
-        specifier: workspace:*
-        version: link:../ucode-mod-loudash
-      '@types-ucode/ucode':
-        specifier: workspace:*
-        version: link:../../../packages/@types-ucode/ucode
-      '@ucode-ts/types':
-        specifier: workspace:*
-        version: link:../../../packages/@ucode-ts/types
-    devDependencies:
-      '@ucode-ts/rolldown':
-        specifier: workspace:*
-        version: link:../../../packages/@ucode-ts/rolldown
-      rolldown:
-        specifier: 'catalog:'
-        version: 1.0.0-rc.10
-      rolldown-clean-dir:
-        specifier: workspace:*
-        version: link:../../../packages/rolldown-clean-dir
-      tsc-clean:
-        specifier: workspace:*
-        version: link:../../../packages/tsc-clean
-      tsconfig:
-        specifier: workspace:*
-        version: link:../../../tsconfig
-      typescript:
-        specifier: 'catalog:'
-        version: 5.9.3
-
-  feed/utils/ucode-mod-loudash:
-    dependencies:
-      '@types-ucode/ucode':
-        specifier: workspace:*
-        version: link:../../../packages/@types-ucode/ucode
-      '@ucode-ts/types':
-        specifier: workspace:*
-        version: link:../../../packages/@ucode-ts/types
-    devDependencies:
-      '@ucode-ts/rolldown':
-        specifier: workspace:*
-        version: link:../../../packages/@ucode-ts/rolldown
-      rolldown:
-        specifier: 'catalog:'
-        version: 1.0.0-rc.10
-      rolldown-clean-dir:
-        specifier: workspace:*
-        version: link:../../../packages/rolldown-clean-dir
-      tsc-clean:
-        specifier: workspace:*
-        version: link:../../../packages/tsc-clean
-      tsconfig:
-        specifier: workspace:*
-        version: link:../../../tsconfig
-      typescript:
-        specifier: 'catalog:'
-        version: 5.9.3
-
-  feed/utils/ucode-mod-procd:
-    dependencies:
-      '@types-owrt/owrt':
-        specifier: workspace:*
-        version: link:../../../packages/@types-owrt/owrt
-      '@types-ubus/blockd':
-        specifier: workspace:*
-        version: link:../../../packages/@types-ubus/blockd
-      '@types-ubus/netifd':
-        specifier: workspace:*
-        version: link:../../../packages/@types-ubus/netifd
-      '@types-ubus/procd':
-        specifier: workspace:*
-        version: link:../../../packages/@types-ubus/procd
-      '@types-ubus/rpcd':
-        specifier: workspace:*
-        version: link:../../../packages/@types-ubus/rpcd
-      '@types-ubus/umdns':
-        specifier: workspace:*
-        version: link:../../../packages/@types-ubus/umdns
-      '@types-ucode-wizard/ucode-mod-flatry':
-        specifier: workspace:*
-        version: link:../ucode-mod-flatry
-      '@types-ucode-wizard/ucode-mod-loudash':
-        specifier: workspace:*
-        version: link:../ucode-mod-loudash
-      '@types-ucode-wizard/ucode-mod-sysutils':
-        specifier: workspace:*
-        version: link:../ucode-mod-sysutils
-      '@types-ucode/ucode':
-        specifier: workspace:*
-        version: link:../../../packages/@types-ucode/ucode
-      '@types-ucode/ucode-mod-ubus':
-        specifier: workspace:*
-        version: link:../../../packages/@types-ucode/ucode-mod-ubus
-      '@types-ucode/ucode-mod-uci':
-        specifier: workspace:*
-        version: link:../../../packages/@types-ucode/ucode-mod-uci
-      '@ucode-ts/types':
-        specifier: workspace:*
-        version: link:../../../packages/@ucode-ts/types
-    devDependencies:
-      '@ucode-ts/rolldown':
-        specifier: workspace:*
-        version: link:../../../packages/@ucode-ts/rolldown
-      rolldown:
-        specifier: 'catalog:'
-        version: 1.0.0-rc.10
-      rolldown-clean-dir:
-        specifier: workspace:*
-        version: link:../../../packages/rolldown-clean-dir
-      tsc-clean:
-        specifier: workspace:*
-        version: link:../../../packages/tsc-clean
-      tsconfig:
-        specifier: workspace:*
-        version: link:../../../tsconfig
-      typescript:
-        specifier: 'catalog:'
-        version: 5.9.3
-
-  feed/utils/ucode-mod-sysutils:
-    dependencies:
-      '@types-owrt/owrt':
-        specifier: workspace:*
-        version: link:../../../packages/@types-owrt/owrt
-      '@types-ucode-wizard/ucode-mod-loudash':
-        specifier: workspace:*
-        version: link:../ucode-mod-loudash
-      '@types-ucode/ucode':
-        specifier: workspace:*
-        version: link:../../../packages/@types-ucode/ucode
-      '@types-ucode/ucode-mod-fs':
-        specifier: workspace:*
-        version: link:../../../packages/@types-ucode/ucode-mod-fs
-      '@ucode-ts/types':
-        specifier: workspace:*
-        version: link:../../../packages/@ucode-ts/types
-    devDependencies:
-      '@ucode-ts/rolldown':
-        specifier: workspace:*
-        version: link:../../../packages/@ucode-ts/rolldown
-      rolldown:
-        specifier: 'catalog:'
-        version: 1.0.0-rc.10
-      rolldown-clean-dir:
-        specifier: workspace:*
-        version: link:../../../packages/rolldown-clean-dir
-      tsc-clean:
-        specifier: workspace:*
-        version: link:../../../packages/tsc-clean
-      tsconfig:
-        specifier: workspace:*
-        version: link:../../../tsconfig
-      typescript:
-        specifier: 'catalog:'
-        version: 5.9.3
 
   packages/@aak-core/_:
     dependencies:
@@ -1925,6 +1709,9 @@ importers:
       p-map:
         specifier: 'catalog:'
         version: 7.0.4
+      remeda:
+        specifier: 'catalog:'
+        version: 2.33.6
       rolldown:
         specifier: 'catalog:'
         version: 1.0.0-rc.10
@@ -1999,6 +1786,9 @@ importers:
       magic-string:
         specifier: 'catalog:'
         version: 0.30.21
+      rolldown:
+        specifier: 'catalog:'
+        version: 1.0.0-rc.10
       unplugin-utils:
         specifier: 'catalog:'
         version: 0.3.1
@@ -2033,6 +1823,9 @@ importers:
       magic-string:
         specifier: 'catalog:'
         version: 0.30.21
+      rolldown:
+        specifier: 'catalog:'
+        version: 1.0.0-rc.10
       unplugin-utils:
         specifier: 'catalog:'
         version: 0.3.1
@@ -2040,46 +1833,6 @@ importers:
       '@types/babel__helper-plugin-utils':
         specifier: 'catalog:'
         version: 7.10.3
-      tsc-clean:
-        specifier: workspace:*
-        version: link:../tsc-clean
-      tsconfig:
-        specifier: workspace:*
-        version: link:../../tsconfig
-      typescript:
-        specifier: 'catalog:'
-        version: 5.9.3
-
-  packages/rolldown-plugin-js2uc-test:
-    dependencies:
-      pathe:
-        specifier: 'catalog:'
-        version: 2.0.3
-      rolldown-plugin-js2uc:
-        specifier: workspace:*
-        version: link:../rolldown-plugin-js2uc
-    devDependencies:
-      '@aak-core/rolldown':
-        specifier: workspace:*
-        version: link:../@aak-core/rolldown
-      '@ucode-ts/rolldown':
-        specifier: workspace:*
-        version: link:../@ucode-ts/rolldown
-      rolldown:
-        specifier: 'catalog:'
-        version: 1.0.0-rc.10
-      rolldown-clean-dir:
-        specifier: workspace:*
-        version: link:../rolldown-clean-dir
-      rolldown-external-internal:
-        specifier: workspace:*
-        version: link:../rolldown-external-internal
-      rolldown-plugin-paths:
-        specifier: workspace:*
-        version: link:../rolldown-plugin-paths
-      rollup-plugin-shebang-bin:
-        specifier: 'catalog:'
-        version: 0.1.0(patch_hash=cbff76803c2ead748ccffa5535bb92b54a0e8b184f3fde534eb524e83c516ea5)(rollup@4.57.1)
       tsc-clean:
         specifier: workspace:*
         version: link:../tsc-clean
@@ -2129,47 +1882,40 @@ importers:
         version: 5.9.3
 
   packages/searchfiles:
-    dependencies:
+    devDependencies:
+      '@aak-core/rolldown':
+        specifier: workspace:*
+        version: link:../@aak-core/rolldown
+      '@aak-utils/cli-yargs':
+        specifier: workspace:*
+        version: link:../@aak-utils/cli-yargs
+      '@aak-utils/fs-search':
+        specifier: workspace:*
+        version: link:../@aak-utils/fs-search
       '@types/yargs':
         specifier: 'catalog:'
         version: 17.0.35
-      fast-glob:
-        specifier: 'catalog:'
-        version: 3.3.3
-      ignore:
-        specifier: 'catalog:'
-        version: 7.0.5
-      p-map:
-        specifier: 'catalog:'
-        version: 7.0.4
-      pathe:
-        specifier: 'catalog:'
-        version: 2.0.3
       remeda:
         specifier: 'catalog:'
         version: 2.33.6
+      rolldown:
+        specifier: 'catalog:'
+        version: 1.0.0-rc.10
       rolldown-clean-dir:
         specifier: workspace:*
         version: link:../rolldown-clean-dir
-      yargs:
-        specifier: 'catalog:'
-        version: 18.0.0
-    devDependencies:
-      '@aak-core/types':
+      tsc-clean:
         specifier: workspace:*
-        version: link:../@aak-core/types
-      memfs:
-        specifier: 'catalog:'
-        version: 4.56.10(tslib@2.8.1)
+        version: link:../tsc-clean
       tsconfig:
         specifier: workspace:*
         version: link:../../tsconfig
       typescript:
         specifier: 'catalog:'
         version: 5.9.3
-      vitest:
+      yargs:
         specifier: 'catalog:'
-        version: 4.0.18(@types/node@25.0.10)(yaml@2.8.2)
+        version: 18.0.0
 
   packages/tsc-clean:
     dependencies:
@@ -2213,6 +1959,225 @@ importers:
       tsconfig:
         specifier: workspace:*
         version: link:../../tsconfig
+      typescript:
+        specifier: 'catalog:'
+        version: 5.9.3
+
+  packages/ucode/ucode-lib-fixerr:
+    dependencies:
+      '@types-ucode/ucode':
+        specifier: workspace:*
+        version: link:../../@types-ucode/ucode
+      ucode-lib-loudash:
+        specifier: workspace:*
+        version: link:../ucode-lib-loudash
+    devDependencies:
+      '@ucode-ts/rolldown':
+        specifier: workspace:*
+        version: link:../../@ucode-ts/rolldown
+      rolldown:
+        specifier: 'catalog:'
+        version: 1.0.0-rc.10
+      rolldown-clean-dir:
+        specifier: workspace:*
+        version: link:../../rolldown-clean-dir
+      tsc-clean:
+        specifier: workspace:*
+        version: link:../../tsc-clean
+      tsconfig:
+        specifier: workspace:*
+        version: link:../../../tsconfig
+      typescript:
+        specifier: 'catalog:'
+        version: 5.9.3
+
+  packages/ucode/ucode-lib-flatry:
+    dependencies:
+      '@types-ucode/ucode':
+        specifier: workspace:*
+        version: link:../../@types-ucode/ucode
+      ucode-lib-fixerr:
+        specifier: workspace:*
+        version: link:../ucode-lib-fixerr
+      ucode-lib-loudash:
+        specifier: workspace:*
+        version: link:../ucode-lib-loudash
+    devDependencies:
+      '@ucode-ts/rolldown':
+        specifier: workspace:*
+        version: link:../../@ucode-ts/rolldown
+      rolldown:
+        specifier: 'catalog:'
+        version: 1.0.0-rc.10
+      rolldown-clean-dir:
+        specifier: workspace:*
+        version: link:../../rolldown-clean-dir
+      tsc-clean:
+        specifier: workspace:*
+        version: link:../../tsc-clean
+      tsconfig:
+        specifier: workspace:*
+        version: link:../../../tsconfig
+      typescript:
+        specifier: 'catalog:'
+        version: 5.9.3
+
+  packages/ucode/ucode-lib-iputils:
+    dependencies:
+      '@types-ucode/ucode':
+        specifier: workspace:*
+        version: link:../../@types-ucode/ucode
+      '@ucode-ts/types':
+        specifier: workspace:*
+        version: link:../../@ucode-ts/types
+      ucode-lib-loudash:
+        specifier: workspace:*
+        version: link:../ucode-lib-loudash
+    devDependencies:
+      '@ucode-ts/rolldown':
+        specifier: workspace:*
+        version: link:../../@ucode-ts/rolldown
+      rolldown:
+        specifier: 'catalog:'
+        version: 1.0.0-rc.10
+      rolldown-clean-dir:
+        specifier: workspace:*
+        version: link:../../rolldown-clean-dir
+      tsc-clean:
+        specifier: workspace:*
+        version: link:../../tsc-clean
+      tsconfig:
+        specifier: workspace:*
+        version: link:../../../tsconfig
+      typescript:
+        specifier: 'catalog:'
+        version: 5.9.3
+
+  packages/ucode/ucode-lib-loudash:
+    dependencies:
+      '@types-ucode/ucode':
+        specifier: workspace:*
+        version: link:../../@types-ucode/ucode
+      '@ucode-ts/types':
+        specifier: workspace:*
+        version: link:../../@ucode-ts/types
+    devDependencies:
+      '@ucode-ts/rolldown':
+        specifier: workspace:*
+        version: link:../../@ucode-ts/rolldown
+      rolldown:
+        specifier: 'catalog:'
+        version: 1.0.0-rc.10
+      rolldown-clean-dir:
+        specifier: workspace:*
+        version: link:../../rolldown-clean-dir
+      tsc-clean:
+        specifier: workspace:*
+        version: link:../../tsc-clean
+      tsconfig:
+        specifier: workspace:*
+        version: link:../../../tsconfig
+      typescript:
+        specifier: 'catalog:'
+        version: 5.9.3
+
+  packages/ucode/ucode-lib-procd:
+    dependencies:
+      '@types-ubus/blockd':
+        specifier: workspace:*
+        version: link:../../@types-ubus/blockd
+      '@types-ubus/netifd':
+        specifier: workspace:*
+        version: link:../../@types-ubus/netifd
+      '@types-ubus/procd':
+        specifier: workspace:*
+        version: link:../../@types-ubus/procd
+      '@types-ubus/rpcd':
+        specifier: workspace:*
+        version: link:../../@types-ubus/rpcd
+      '@types-ubus/umdns':
+        specifier: workspace:*
+        version: link:../../@types-ubus/umdns
+      '@types-ucode/ucode':
+        specifier: workspace:*
+        version: link:../../@types-ucode/ucode
+      '@types-ucode/ucode-mod-ubus':
+        specifier: workspace:*
+        version: link:../../@types-ucode/ucode-mod-ubus
+      '@types-ucode/ucode-mod-uci':
+        specifier: workspace:*
+        version: link:../../@types-ucode/ucode-mod-uci
+      '@ucode-ts/types':
+        specifier: workspace:*
+        version: link:../../@ucode-ts/types
+      ucode-lib-fixerr:
+        specifier: workspace:*
+        version: link:../ucode-lib-fixerr
+      ucode-lib-flatry:
+        specifier: workspace:*
+        version: link:../ucode-lib-flatry
+      ucode-lib-loudash:
+        specifier: workspace:*
+        version: link:../ucode-lib-loudash
+      ucode-lib-sysutils:
+        specifier: workspace:*
+        version: link:../ucode-lib-sysutils
+    devDependencies:
+      '@ucode-ts/rolldown':
+        specifier: workspace:*
+        version: link:../../@ucode-ts/rolldown
+      rolldown:
+        specifier: 'catalog:'
+        version: 1.0.0-rc.10
+      rolldown-clean-dir:
+        specifier: workspace:*
+        version: link:../../rolldown-clean-dir
+      tsc-clean:
+        specifier: workspace:*
+        version: link:../../tsc-clean
+      tsconfig:
+        specifier: workspace:*
+        version: link:../../../tsconfig
+      typescript:
+        specifier: 'catalog:'
+        version: 5.9.3
+
+  packages/ucode/ucode-lib-sysutils:
+    dependencies:
+      '@types-owrt/owrt':
+        specifier: workspace:*
+        version: link:../../@types-owrt/owrt
+      '@types-ucode/ucode':
+        specifier: workspace:*
+        version: link:../../@types-ucode/ucode
+      '@types-ucode/ucode-mod-fs':
+        specifier: workspace:*
+        version: link:../../@types-ucode/ucode-mod-fs
+      '@ucode-ts/types':
+        specifier: workspace:*
+        version: link:../../@ucode-ts/types
+      ucode-lib-fixerr:
+        specifier: workspace:*
+        version: link:../ucode-lib-fixerr
+      ucode-lib-loudash:
+        specifier: workspace:*
+        version: link:../ucode-lib-loudash
+    devDependencies:
+      '@ucode-ts/rolldown':
+        specifier: workspace:*
+        version: link:../../@ucode-ts/rolldown
+      rolldown:
+        specifier: 'catalog:'
+        version: 1.0.0-rc.10
+      rolldown-clean-dir:
+        specifier: workspace:*
+        version: link:../../rolldown-clean-dir
+      tsc-clean:
+        specifier: workspace:*
+        version: link:../../tsc-clean
+      tsconfig:
+        specifier: workspace:*
+        version: link:../../../tsconfig
       typescript:
         specifier: 'catalog:'
         version: 5.9.3
@@ -2666,126 +2631,6 @@ packages:
 
   '@jsdevtools/ono@7.1.3':
     resolution: {integrity: sha512-4JQNk+3mVzK3xh2rqd6RB4J46qUR19azEHBneZyTZM+c456qOrbbM/5xcR8huNCCcbVt7+UmizG6GuUvPvKUYg==}
-
-  '@jsonjoy.com/base64@1.1.2':
-    resolution: {integrity: sha512-q6XAnWQDIMA3+FTiOYajoYqySkO+JSat0ytXGSuRdq9uXE7o92gzuQwQM14xaCRlBLGq3v5miDGC4vkVTn54xA==}
-    engines: {node: '>=10.0'}
-    peerDependencies:
-      tslib: '2'
-
-  '@jsonjoy.com/base64@17.67.0':
-    resolution: {integrity: sha512-5SEsJGsm15aP8TQGkDfJvz9axgPwAEm98S5DxOuYe8e1EbfajcDmgeXXzccEjh+mLnjqEKrkBdjHWS5vFNwDdw==}
-    engines: {node: '>=10.0'}
-    peerDependencies:
-      tslib: '2'
-
-  '@jsonjoy.com/buffers@1.2.1':
-    resolution: {integrity: sha512-12cdlDwX4RUM3QxmUbVJWqZ/mrK6dFQH4Zxq6+r1YXKXYBNgZXndx2qbCJwh3+WWkCSn67IjnlG3XYTvmvYtgA==}
-    engines: {node: '>=10.0'}
-    peerDependencies:
-      tslib: '2'
-
-  '@jsonjoy.com/buffers@17.67.0':
-    resolution: {integrity: sha512-tfExRpYxBvi32vPs9ZHaTjSP4fHAfzSmcahOfNxtvGHcyJel+aibkPlGeBB+7AoC6hL7lXIE++8okecBxx7lcw==}
-    engines: {node: '>=10.0'}
-    peerDependencies:
-      tslib: '2'
-
-  '@jsonjoy.com/codegen@1.0.0':
-    resolution: {integrity: sha512-E8Oy+08cmCf0EK/NMxpaJZmOxPqM+6iSe2S4nlSBrPZOORoDJILxtbSUEDKQyTamm/BVAhIGllOBNU79/dwf0g==}
-    engines: {node: '>=10.0'}
-    peerDependencies:
-      tslib: '2'
-
-  '@jsonjoy.com/codegen@17.67.0':
-    resolution: {integrity: sha512-idnkUplROpdBOV0HMcwhsCUS5TRUi9poagdGs70A6S4ux9+/aPuKbh8+UYRTLYQHtXvAdNfQWXDqZEx5k4Dj2Q==}
-    engines: {node: '>=10.0'}
-    peerDependencies:
-      tslib: '2'
-
-  '@jsonjoy.com/fs-core@4.56.10':
-    resolution: {integrity: sha512-PyAEA/3cnHhsGcdY+AmIU+ZPqTuZkDhCXQ2wkXypdLitSpd6d5Ivxhnq4wa2ETRWFVJGabYynBWxIijOswSmOw==}
-    engines: {node: '>=10.0'}
-    peerDependencies:
-      tslib: '2'
-
-  '@jsonjoy.com/fs-fsa@4.56.10':
-    resolution: {integrity: sha512-/FVK63ysNzTPOnCCcPoPHt77TOmachdMS422txM4KhxddLdbW1fIbFMYH0AM0ow/YchCyS5gqEjKLNyv71j/5Q==}
-    engines: {node: '>=10.0'}
-    peerDependencies:
-      tslib: '2'
-
-  '@jsonjoy.com/fs-node-builtins@4.56.10':
-    resolution: {integrity: sha512-uUnKz8R0YJyKq5jXpZtkGV9U0pJDt8hmYcLRrPjROheIfjMXsz82kXMgAA/qNg0wrZ1Kv+hrg7azqEZx6XZCVw==}
-    engines: {node: '>=10.0'}
-    peerDependencies:
-      tslib: '2'
-
-  '@jsonjoy.com/fs-node-to-fsa@4.56.10':
-    resolution: {integrity: sha512-oH+O6Y4lhn9NyG6aEoFwIBNKZeYy66toP5LJcDOMBgL99BKQMUf/zWJspdRhMdn/3hbzQsZ8EHHsuekbFLGUWw==}
-    engines: {node: '>=10.0'}
-    peerDependencies:
-      tslib: '2'
-
-  '@jsonjoy.com/fs-node-utils@4.56.10':
-    resolution: {integrity: sha512-8EuPBgVI2aDPwFdaNQeNpHsyqPi3rr+85tMNG/lHvQLiVjzoZsvxA//Xd8aB567LUhy4QS03ptT+unkD/DIsNg==}
-    engines: {node: '>=10.0'}
-    peerDependencies:
-      tslib: '2'
-
-  '@jsonjoy.com/fs-node@4.56.10':
-    resolution: {integrity: sha512-7R4Gv3tkUdW3dXfXiOkqxkElxKNVdd8BDOWC0/dbERd0pXpPY+s2s1Mino+aTvkGrFPiY+mmVxA7zhskm4Ue4Q==}
-    engines: {node: '>=10.0'}
-    peerDependencies:
-      tslib: '2'
-
-  '@jsonjoy.com/fs-print@4.56.10':
-    resolution: {integrity: sha512-JW4fp5mAYepzFsSGrQ48ep8FXxpg4niFWHdF78wDrFGof7F3tKDJln72QFDEn/27M1yHd4v7sKHHVPh78aWcEw==}
-    engines: {node: '>=10.0'}
-    peerDependencies:
-      tslib: '2'
-
-  '@jsonjoy.com/fs-snapshot@4.56.10':
-    resolution: {integrity: sha512-DkR6l5fj7+qj0+fVKm/OOXMGfDFCGXLfyHkORH3DF8hxkpDgIHbhf/DwncBMs2igu/ST7OEkexn1gIqoU6Y+9g==}
-    engines: {node: '>=10.0'}
-    peerDependencies:
-      tslib: '2'
-
-  '@jsonjoy.com/json-pack@1.21.0':
-    resolution: {integrity: sha512-+AKG+R2cfZMShzrF2uQw34v3zbeDYUqnQ+jg7ORic3BGtfw9p/+N6RJbq/kkV8JmYZaINknaEQ2m0/f693ZPpg==}
-    engines: {node: '>=10.0'}
-    peerDependencies:
-      tslib: '2'
-
-  '@jsonjoy.com/json-pack@17.67.0':
-    resolution: {integrity: sha512-t0ejURcGaZsn1ClbJ/3kFqSOjlryd92eQY465IYrezsXmPcfHPE/av4twRSxf6WE+TkZgLY+71vCZbiIiFKA/w==}
-    engines: {node: '>=10.0'}
-    peerDependencies:
-      tslib: '2'
-
-  '@jsonjoy.com/json-pointer@1.0.2':
-    resolution: {integrity: sha512-Fsn6wM2zlDzY1U+v4Nc8bo3bVqgfNTGcn6dMgs6FjrEnt4ZCe60o6ByKRjOGlI2gow0aE/Q41QOigdTqkyK5fg==}
-    engines: {node: '>=10.0'}
-    peerDependencies:
-      tslib: '2'
-
-  '@jsonjoy.com/json-pointer@17.67.0':
-    resolution: {integrity: sha512-+iqOFInH+QZGmSuaybBUNdh7yvNrXvqR+h3wjXm0N/3JK1EyyFAeGJvqnmQL61d1ARLlk/wJdFKSL+LHJ1eaUA==}
-    engines: {node: '>=10.0'}
-    peerDependencies:
-      tslib: '2'
-
-  '@jsonjoy.com/util@1.9.0':
-    resolution: {integrity: sha512-pLuQo+VPRnN8hfPqUTLTHk126wuYdXVxE6aDmjSeV4NCAgyxWbiOIeNJVtID3h1Vzpoi9m4jXezf73I6LgabgQ==}
-    engines: {node: '>=10.0'}
-    peerDependencies:
-      tslib: '2'
-
-  '@jsonjoy.com/util@17.67.0':
-    resolution: {integrity: sha512-6+8xBaz1rLSohlGh68D1pdw3AwDi9xydm8QNlAFkvnavCJYSze+pxoW2VKP8p308jtlMRLs5NTHfPlZLd4w7ew==}
-    engines: {node: '>=10.0'}
-    peerDependencies:
-      tslib: '2'
 
   '@keyv/bigmap@1.3.1':
     resolution: {integrity: sha512-WbzE9sdmQtKy8vrNPa9BRnwZh5UF4s1KTmSK0KUVLo3eff5BlQNNWDnFOouNpKfPKDnms9xynJjsMYjMaT/aFQ==}
@@ -4585,12 +4430,6 @@ packages:
     resolution: {integrity: sha512-AOIgSQCepiJYwP3ARnGx+5VnTu2HBYdzbGP45eLw1vr3zB3vZLeyed1sC9hnbcOc9/SrMyM5RPQrkGz4aS9Zow==}
     engines: {node: '>= 6'}
 
-  glob-to-regex.js@1.2.0:
-    resolution: {integrity: sha512-QMwlOQKU/IzqMUOAZWubUOT8Qft+Y0KQWnX9nK3ch0CJg0tTp4TvGZsTfudYKv2NzoQSyPcnA6TYeIQ3jGichQ==}
-    engines: {node: '>=10.0'}
-    peerDependencies:
-      tslib: '2'
-
   glob@10.5.0:
     resolution: {integrity: sha512-DfXN8DfhJ7NH3Oe7cFmu3NCu1wKbkReJ8TorzSAFbSKrlNaQSKfIzqYqVY8zlbs2NLBbWpRiU52GX2PbaBVNkg==}
     hasBin: true
@@ -4723,10 +4562,6 @@ packages:
 
   humanize-ms@1.2.1:
     resolution: {integrity: sha512-Fl70vYtsAFb/C06PTS9dZBo7ihau+Tu/DNCk/OyHhea07S+aeMWpFFkUaXRa8fI+ScZbEI8dfSxwY7gxZ9SAVQ==}
-
-  hyperdyperid@1.2.0:
-    resolution: {integrity: sha512-Y93lCzHYgGWdrJ66yIktxiaGULYc6oGiABxhcO5AufBeOyoIdZF7bIfLaOrbM0iGIOXQQgxxRrFEnb+Y6w1n4A==}
-    engines: {node: '>=10.18'}
 
   iconv-lite@0.6.3:
     resolution: {integrity: sha512-4fCk79wshMdzMp2rH06qWrJE4iolqLhCUH+OiuIgU++RB0+94NlDL81atO7GX55uUKueo0txHNtvEyI6D7WdMw==}
@@ -5154,11 +4989,6 @@ packages:
   mem@8.1.1:
     resolution: {integrity: sha512-qFCFUDs7U3b8mBDPyz5EToEKoAkgCzqquIgi9nkkR9bixxOVOre+09lbuH7+9Kn2NFpm56M3GUWVbU2hQgdACA==}
     engines: {node: '>=10'}
-
-  memfs@4.56.10:
-    resolution: {integrity: sha512-eLvzyrwqLHnLYalJP7YZ3wBe79MXktMdfQbvMrVD80K+NhrIukCVBvgP30zTJYEEDh9hZ/ep9z0KOdD7FSHo7w==}
-    peerDependencies:
-      tslib: '2'
 
   merge-stream@2.0.0:
     resolution: {integrity: sha512-abv/qOcuPfk3URPfDzmZU1LKmuw8kT+0nIHvKrKgFrwifol/doWcdA4ZqsWQ8ENrFKkd67Mfpo/LovbIUsbt3w==}
@@ -6142,12 +5972,6 @@ packages:
     resolution: {integrity: sha512-wK0Ri4fOGjv/XPy8SBHZChl8CM7uMc5VML7SqiQ0zG7+J5Vr+RMQDoHa2CNT6KHUnTGIXH34UDMkPzAUyapBZg==}
     engines: {node: '>=8'}
 
-  thingies@2.5.0:
-    resolution: {integrity: sha512-s+2Bwztg6PhWUD7XMfeYm5qliDdSiZm7M7n8KjTkIsm3l/2lgVRc2/Gx/v+ZX8lT4FMA+i8aQvhcWylldc+ZNw==}
-    engines: {node: '>=10.18'}
-    peerDependencies:
-      tslib: ^2
-
   through2@2.0.5:
     resolution: {integrity: sha512-/mrRod8xqpA+IHSLyGCQ2s8SPHiCDEeQJSep1jqLYeEUClOFG2Qsh+4FU6G9VeqpZnGW/Su8LQGc4YKni5rYSQ==}
 
@@ -6186,12 +6010,6 @@ packages:
   totalist@3.0.1:
     resolution: {integrity: sha512-sf4i37nQ2LBx4m3wB74y+ubopq6W/dIzXg0FDGjsYnZHVa1Da8FH853wlL2gtUhg+xJXjfk3kUZS3BRoQeoQBQ==}
     engines: {node: '>=6'}
-
-  tree-dump@1.1.0:
-    resolution: {integrity: sha512-rMuvhU4MCDbcbnleZTFezWsaZXRFemSqAM+7jPnzUl1fo9w3YEKOxAeui0fz3OI4EU4hf23iyA7uQRVko+UaBA==}
-    engines: {node: '>=10.0'}
-    peerDependencies:
-      tslib: '2'
 
   treeify@1.1.0:
     resolution: {integrity: sha512-1m4RA7xVAJrSGrrXGs0L3YTwyvBs2S8PbRHaLZAkFw7JR8oIFwYtysxlBZhYIa7xSyiYJKZ3iGrrk55cGA3i9A==}
@@ -7059,133 +6877,6 @@ snapshots:
       '@jridgewell/sourcemap-codec': 1.5.5
 
   '@jsdevtools/ono@7.1.3': {}
-
-  '@jsonjoy.com/base64@1.1.2(tslib@2.8.1)':
-    dependencies:
-      tslib: 2.8.1
-
-  '@jsonjoy.com/base64@17.67.0(tslib@2.8.1)':
-    dependencies:
-      tslib: 2.8.1
-
-  '@jsonjoy.com/buffers@1.2.1(tslib@2.8.1)':
-    dependencies:
-      tslib: 2.8.1
-
-  '@jsonjoy.com/buffers@17.67.0(tslib@2.8.1)':
-    dependencies:
-      tslib: 2.8.1
-
-  '@jsonjoy.com/codegen@1.0.0(tslib@2.8.1)':
-    dependencies:
-      tslib: 2.8.1
-
-  '@jsonjoy.com/codegen@17.67.0(tslib@2.8.1)':
-    dependencies:
-      tslib: 2.8.1
-
-  '@jsonjoy.com/fs-core@4.56.10(tslib@2.8.1)':
-    dependencies:
-      '@jsonjoy.com/fs-node-builtins': 4.56.10(tslib@2.8.1)
-      '@jsonjoy.com/fs-node-utils': 4.56.10(tslib@2.8.1)
-      thingies: 2.5.0(tslib@2.8.1)
-      tslib: 2.8.1
-
-  '@jsonjoy.com/fs-fsa@4.56.10(tslib@2.8.1)':
-    dependencies:
-      '@jsonjoy.com/fs-core': 4.56.10(tslib@2.8.1)
-      '@jsonjoy.com/fs-node-builtins': 4.56.10(tslib@2.8.1)
-      '@jsonjoy.com/fs-node-utils': 4.56.10(tslib@2.8.1)
-      thingies: 2.5.0(tslib@2.8.1)
-      tslib: 2.8.1
-
-  '@jsonjoy.com/fs-node-builtins@4.56.10(tslib@2.8.1)':
-    dependencies:
-      tslib: 2.8.1
-
-  '@jsonjoy.com/fs-node-to-fsa@4.56.10(tslib@2.8.1)':
-    dependencies:
-      '@jsonjoy.com/fs-fsa': 4.56.10(tslib@2.8.1)
-      '@jsonjoy.com/fs-node-builtins': 4.56.10(tslib@2.8.1)
-      '@jsonjoy.com/fs-node-utils': 4.56.10(tslib@2.8.1)
-      tslib: 2.8.1
-
-  '@jsonjoy.com/fs-node-utils@4.56.10(tslib@2.8.1)':
-    dependencies:
-      '@jsonjoy.com/fs-node-builtins': 4.56.10(tslib@2.8.1)
-      tslib: 2.8.1
-
-  '@jsonjoy.com/fs-node@4.56.10(tslib@2.8.1)':
-    dependencies:
-      '@jsonjoy.com/fs-core': 4.56.10(tslib@2.8.1)
-      '@jsonjoy.com/fs-node-builtins': 4.56.10(tslib@2.8.1)
-      '@jsonjoy.com/fs-node-utils': 4.56.10(tslib@2.8.1)
-      '@jsonjoy.com/fs-print': 4.56.10(tslib@2.8.1)
-      '@jsonjoy.com/fs-snapshot': 4.56.10(tslib@2.8.1)
-      glob-to-regex.js: 1.2.0(tslib@2.8.1)
-      thingies: 2.5.0(tslib@2.8.1)
-      tslib: 2.8.1
-
-  '@jsonjoy.com/fs-print@4.56.10(tslib@2.8.1)':
-    dependencies:
-      '@jsonjoy.com/fs-node-utils': 4.56.10(tslib@2.8.1)
-      tree-dump: 1.1.0(tslib@2.8.1)
-      tslib: 2.8.1
-
-  '@jsonjoy.com/fs-snapshot@4.56.10(tslib@2.8.1)':
-    dependencies:
-      '@jsonjoy.com/buffers': 17.67.0(tslib@2.8.1)
-      '@jsonjoy.com/fs-node-utils': 4.56.10(tslib@2.8.1)
-      '@jsonjoy.com/json-pack': 17.67.0(tslib@2.8.1)
-      '@jsonjoy.com/util': 17.67.0(tslib@2.8.1)
-      tslib: 2.8.1
-
-  '@jsonjoy.com/json-pack@1.21.0(tslib@2.8.1)':
-    dependencies:
-      '@jsonjoy.com/base64': 1.1.2(tslib@2.8.1)
-      '@jsonjoy.com/buffers': 1.2.1(tslib@2.8.1)
-      '@jsonjoy.com/codegen': 1.0.0(tslib@2.8.1)
-      '@jsonjoy.com/json-pointer': 1.0.2(tslib@2.8.1)
-      '@jsonjoy.com/util': 1.9.0(tslib@2.8.1)
-      hyperdyperid: 1.2.0
-      thingies: 2.5.0(tslib@2.8.1)
-      tree-dump: 1.1.0(tslib@2.8.1)
-      tslib: 2.8.1
-
-  '@jsonjoy.com/json-pack@17.67.0(tslib@2.8.1)':
-    dependencies:
-      '@jsonjoy.com/base64': 17.67.0(tslib@2.8.1)
-      '@jsonjoy.com/buffers': 17.67.0(tslib@2.8.1)
-      '@jsonjoy.com/codegen': 17.67.0(tslib@2.8.1)
-      '@jsonjoy.com/json-pointer': 17.67.0(tslib@2.8.1)
-      '@jsonjoy.com/util': 17.67.0(tslib@2.8.1)
-      hyperdyperid: 1.2.0
-      thingies: 2.5.0(tslib@2.8.1)
-      tree-dump: 1.1.0(tslib@2.8.1)
-      tslib: 2.8.1
-
-  '@jsonjoy.com/json-pointer@1.0.2(tslib@2.8.1)':
-    dependencies:
-      '@jsonjoy.com/codegen': 1.0.0(tslib@2.8.1)
-      '@jsonjoy.com/util': 1.9.0(tslib@2.8.1)
-      tslib: 2.8.1
-
-  '@jsonjoy.com/json-pointer@17.67.0(tslib@2.8.1)':
-    dependencies:
-      '@jsonjoy.com/util': 17.67.0(tslib@2.8.1)
-      tslib: 2.8.1
-
-  '@jsonjoy.com/util@1.9.0(tslib@2.8.1)':
-    dependencies:
-      '@jsonjoy.com/buffers': 1.2.1(tslib@2.8.1)
-      '@jsonjoy.com/codegen': 1.0.0(tslib@2.8.1)
-      tslib: 2.8.1
-
-  '@jsonjoy.com/util@17.67.0(tslib@2.8.1)':
-    dependencies:
-      '@jsonjoy.com/buffers': 17.67.0(tslib@2.8.1)
-      '@jsonjoy.com/codegen': 17.67.0(tslib@2.8.1)
-      tslib: 2.8.1
 
   '@keyv/bigmap@1.3.1(keyv@5.6.0)':
     dependencies:
@@ -9477,10 +9168,6 @@ snapshots:
     dependencies:
       is-glob: 4.0.3
 
-  glob-to-regex.js@1.2.0(tslib@2.8.1):
-    dependencies:
-      tslib: 2.8.1
-
   glob@10.5.0:
     dependencies:
       foreground-child: 3.3.1
@@ -9643,8 +9330,6 @@ snapshots:
   humanize-ms@1.2.1:
     dependencies:
       ms: 2.1.3
-
-  hyperdyperid@1.2.0: {}
 
   iconv-lite@0.6.3:
     dependencies:
@@ -10061,23 +9746,6 @@ snapshots:
     dependencies:
       map-age-cleaner: 0.1.3
       mimic-fn: 3.1.0
-
-  memfs@4.56.10(tslib@2.8.1):
-    dependencies:
-      '@jsonjoy.com/fs-core': 4.56.10(tslib@2.8.1)
-      '@jsonjoy.com/fs-fsa': 4.56.10(tslib@2.8.1)
-      '@jsonjoy.com/fs-node': 4.56.10(tslib@2.8.1)
-      '@jsonjoy.com/fs-node-builtins': 4.56.10(tslib@2.8.1)
-      '@jsonjoy.com/fs-node-to-fsa': 4.56.10(tslib@2.8.1)
-      '@jsonjoy.com/fs-node-utils': 4.56.10(tslib@2.8.1)
-      '@jsonjoy.com/fs-print': 4.56.10(tslib@2.8.1)
-      '@jsonjoy.com/fs-snapshot': 4.56.10(tslib@2.8.1)
-      '@jsonjoy.com/json-pack': 1.21.0(tslib@2.8.1)
-      '@jsonjoy.com/util': 1.9.0(tslib@2.8.1)
-      glob-to-regex.js: 1.2.0(tslib@2.8.1)
-      thingies: 2.5.0(tslib@2.8.1)
-      tree-dump: 1.1.0(tslib@2.8.1)
-      tslib: 2.8.1
 
   merge-stream@2.0.0: {}
 
@@ -11183,10 +10851,6 @@ snapshots:
 
   term-size@2.2.1: {}
 
-  thingies@2.5.0(tslib@2.8.1):
-    dependencies:
-      tslib: 2.8.1
-
   through2@2.0.5:
     dependencies:
       readable-stream: 2.3.8
@@ -11220,10 +10884,6 @@ snapshots:
       is-number: 7.0.0
 
   totalist@3.0.1: {}
-
-  tree-dump@1.1.0(tslib@2.8.1):
-    dependencies:
-      tslib: 2.8.1
 
   treeify@1.1.0: {}
 

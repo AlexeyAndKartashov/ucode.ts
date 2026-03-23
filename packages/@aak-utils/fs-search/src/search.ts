@@ -19,6 +19,8 @@ export type SearchOptions = {
   cwd?: Maybe<string>
 }
 
+export type { FastGlobOptions }
+
 export async function* search(
   options: SearchOptions['pattern'] | SearchOptions,
   fastGlobOptions?: FastGlobOptions,

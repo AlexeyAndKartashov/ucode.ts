@@ -17,19 +17,19 @@ type A = { a: string; b: string; c: number }
 type B = { b: string; c: string; d: string }
 
 // prettier-ignore
-type PickUnion<T extends object, K extends KeyofUnion<T>> =
+export type PickUnion<T extends object, K extends KeyofUnion<T>> =
   T extends infer O
     ? { [U in keyof O as U extends K ? U : never]: O[U] }
     : never
 
 // prettier-ignore
-type OmitUnion<T extends object, K extends any> =
+export type OmitUnion<T extends object, K extends any> =
   T extends infer O
     ? { [U in keyof O as U extends K ? never : U ]: O[U] }
     : never
 
 // prettier-ignore
-type OmitUnionStrict<T extends object, K extends KeyofUnion<T>> =
+export type OmitUnionStrict<T extends object, K extends KeyofUnion<T>> =
   T extends infer O
     ? { [U in keyof O as U extends K ? never : U ]: O[U] }
     : never
@@ -228,7 +228,7 @@ type AssignTest = Expects<
 >
 
 // prettier-ignore
-type AssignDeep<A, B> = Prettify<
+export type AssignDeep<A, B> = Prettify<
   (A|B) extends TUnknownObject
     ?
       & Omit<A, keyof B>
@@ -297,7 +297,7 @@ type DefaultsTest = Expects<
 >
 
 // prettier-ignore
-type DefaultsDeep<A, B> = Prettify<
+export type DefaultsDeep<A, B> = Prettify<
   (A|B) extends TUnknownObject
     ?
       & Omit<A, keyof B>

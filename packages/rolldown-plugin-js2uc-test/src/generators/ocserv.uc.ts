@@ -1,5 +1,0 @@
-export type * from './ocserv/config.uc.ts'
-export { renderOcservConfig, ocservConfigKeysPersistent, ocservConfigKeysFilesReloadable } from './ocserv/config.uc.ts'
-export { renderOcservConfigMain, ocservConfigMainKeys, ocservConfigMainKeysWithoutVhost } from './ocserv/config.main.uc.ts'
-export { renderOcservConfigVhost, ocservConfigVhostKeys } from './ocserv/config.vhost.uc.ts'
-export { renderOcservConfigPersonal, ocservConfigPersonalKeys } from './ocserv/config.personal.uc.ts'

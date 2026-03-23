@@ -1,71 +1,65 @@
 #!/usr/bin/env -S node --experimental-strip-types --disable-warning=ExperimentalWarning
 
-import yargs, { type Options } from 'yargs'
+import yargs from 'yargs'
 import { hideBin } from 'yargs/helpers'
-import { fsSearch } from './searchFiles.ts'
+import {
+  useYargsPrintPath,
+  yargsPrintPathFormat,
+  useYargsCwd,
+  useYargsConcurrency,
+  useYargsPrint0,
+  yargsPrint0Log,
+} from '@aak-utils/cli-yargs'
+import { search, type FastGlobOptions, type SearchOptions } from '@aak-utils/fs-search'
+import { pipe } from 'remeda'
 
-type YargsOptions = { [key: string]: Options }
+export const example = `'glob/**/pattern' '!ignore/file/**/*.pattern' --ignore='**/ignore_pattern/**' --ignore-file=.gitignore --ignore='!**/unignore/**'`
 
-export const example =
-  '"glob/**/pattern" "!ignore/file/**/*.pattern" --ignore="**/ignore_pattern/**" --ignore-file=.gitignore --ignore=!**/unignore/**'
-
-const opts = {
-  ignore: {
-    array: true,
-    string: true,
-    requiresArg: true,
-    describe: 'glob pattern for ignore files',
-  },
-  'ignore-file': {
-    array: true,
-    string: true,
-    requiresArg: true,
-    describe: 'path or url to file with ignore patterns (similar to .gitignore syntax)',
-  },
-  'print-absolute': {
-    boolean: true,
-    describe: 'print absolute path instead of relative',
-  },
-  concurrency: {
-    number: true,
-    requiresArg: true,
-    describe: 'maximum number of concurrent requests to read directories.',
-  },
-} as const satisfies YargsOptions
-
-export const options: YargsOptions = opts
-
-// print0
-if (import.meta.main) {
-  const { _: patterns, ...argv } = yargs(hideBin(process.argv))
-    .usage(`Usage: $0 ${example}`)
-    .demandCommand(1)
-    .parserConfiguration({
-      'greedy-arrays': false,
+const argv = await pipe(
+  yargs(hideBin(process.argv))
+    .option('ignore', {
+      type: 'string',
+      description: 'Ignores glob',
     })
-    .options({
-      ...opts,
-      print0: {
-        boolean: true,
-        describe: `print '\\0' instead '\\n' as lines separator`,
-      },
+    .option('ignore-file', {
+      type: 'string',
+      description: 'Path to file with ignores globs in .gitignore syntax',
     })
-    .scriptName('searchfiles')
-    .parseSync()
+    .option('only-files', {
+      type: 'boolean',
+      default: false,
+      description: 'Search files only',
+    }),
+  useYargsCwd,
+  useYargsPrintPath,
+  useYargsPrint0,
+  useYargsConcurrency,
+)
+  .usage(`Usage: $0 ${example}`)
+  .demandCommand(1)
+  .help()
+  .version()
+  .parse()
 
-  let isFirstLoggedItem = true
+const { _: pattern, onlyFiles, ...rest } = argv
 
-  for await (const file of fsSearch({
-    patterns: (patterns ?? []).map(String),
-    ...argv,
-  })) {
-    if (argv.print0) {
-      !isFirstLoggedItem && process.stdout.write('\0')
-      process.stdout.write(file)
+const searchOpts: SearchOptions = {
+  pattern: pattern.map(String),
+  ...rest,
+}
 
-      isFirstLoggedItem = false
-    } else {
-      console.log(file)
-    }
-  }
+const globOpts: FastGlobOptions = {
+  onlyFiles,
+}
+
+let idx = 0
+for await (const entry of search(searchOpts, globOpts)) {
+  logEntry(entry, !idx++)
+}
+
+function logEntry(entry: string, isFirst: boolean) {
+  const { print0 } = argv
+  const formatted = yargsPrintPathFormat(entry, argv)
+
+  yargsPrint0Log(formatted, { print0, isFirst })
 }

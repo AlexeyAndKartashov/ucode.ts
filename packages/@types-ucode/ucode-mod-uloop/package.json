@@ -36,6 +36,11 @@
   "peerDependencies": {
     "typescript": "catalog:"
   },
+  "peerDependenciesMeta": {
+    "typescript": {
+      "optional": true
+    }
+  },
   "engines": {
     "node": ">=22.18"
   },

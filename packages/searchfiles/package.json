@@ -1,51 +1,45 @@
 {
   "name": "searchfiles",
   "version": "1.0.0",
-  "private": true,
   "keywords": [],
-  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/alexeyandkartashov/openwrt-typescript.git",
+    "directory": "packages/searchfiles"
+  },
+  "license": "Apache-2.0",
   "sideEffects": false,
   "type": "module",
   "exports": {
     ".": {
-      "import": "./dist/index.js",
-      "types": "./dist/index.d.ts"
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
     }
   },
-  "main": "./dist/index.js",
-  "types": "./dist/index.d.ts",
   "bin": {
     "searchfiles": "./dist/cli.js"
   },
   "files": [
-    "dist"
+    "dist",
+    "!**/*.map"
   ],
   "scripts": {
-    "_build": "node --run build:rolldown & node --run build:tsc",
-    "_cleanup": "node --run cleanup:rolldown & node --run cleanup:tsc",
-    "build": "exit 0",
-    "build:rolldown": "rolldown -c rolldown.config.ts",
-    "build:tsc": "tsc -b",
-    "check": "exit 0",
-    "cleanup": "exit 0",
-    "cleanup:rolldown": "rolldown-clean-dir",
-    "cleanup:tsc": "tsc -b --clean"
-  },
-  "dependencies": {
-    "fast-glob": "catalog:",
-    "ignore": "catalog:",
-    "p-map": "catalog:",
-    "pathe": "catalog:",
-    "remeda": "catalog:",
-    "rolldown-clean-dir": "workspace:*",
-    "yargs": "catalog:"
+    "build": "rolldown -c rolldown.config.ts",
+    "check": "tsc --build",
+    "cleanup": "rolldown-clean-dir && tsc-clean",
+    "prepublishOnly": "node --run cleanup && node --run check && node --run build"
   },
   "devDependencies": {
-    "@aak-core/types": "workspace:*",
+    "@aak-core/rolldown": "workspace:*",
+    "@aak-utils/cli-yargs": "workspace:*",
+    "@aak-utils/fs-search": "workspace:*",
     "@types/yargs": "catalog:",
-    "memfs": "catalog:",
+    "remeda": "catalog:",
+    "rolldown": "catalog:",
+    "rolldown-clean-dir": "workspace:*",
+    "tsc-clean": "workspace:*",
     "tsconfig": "workspace:*",
     "typescript": "catalog:",
-    "vitest": "catalog:"
+    "yargs": "catalog:"
   }
 }

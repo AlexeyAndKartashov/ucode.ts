@@ -21,7 +21,6 @@
     "build": "turbo build",
     "check": "turbo check",
     "ci": "pnpm install --frozen-lockfile",
-    "cleanup": "turbo cleanup",
     "dev": "turbo watch build",
     "format": "node --run format:prettier --",
     "format:prettier": "prettier --write --cache --config prettier.config.ts --ignore-path .gitignore --ignore-path .prettierignore --ignore-unknown --no-error-on-unmatched-pattern",
@@ -31,8 +30,8 @@
     "telemetry:off": "turbo telemetry disable",
     "typesync": "typesync && pnpm install",
     "wipe": "node --run wipe:cache && node --run wipe:ignored",
-    "wipe:cache": "rm -rf node_modules/.cache && rm -rf .turbo",
-    "wipe:ignored": "git ls-files --others --ignored --exclude-standard | grep -vE \"(\\.idea/|\\.vscode/)\" | xargs -I _ -n1 rm _"
+    "wipe:artifacts": "searchfiles '**/dist' '**/dts' '**/*.tsbuildinfo' '**/.turbo' '!node_modules' --print0 | xargs -0 -I _ rm -rf '_'",
+    "wipe:cache": "rm -rf node_modules/.cache && rm -rf .turbo"
   },
   "devDependencies": {
     "@aak-core/_": "workspace:*",
@@ -46,6 +45,7 @@
     "pkg-types": "catalog:",
     "pnpm-workspace-graph": "^0.2.1",
     "prettier": "catalog:",
+    "searchfiles": "workspace:*",
     "tsconfig": "workspace:*",
     "turbo": "catalog:",
     "typescript": "catalog:",

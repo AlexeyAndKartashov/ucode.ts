@@ -43,22 +43,22 @@
 assert_lefthook_installed: true
 
 pre-commit:
-  parallel: true
+  parallel: false
   jobs:
-    - name: package.json sync
-      run: node --run sync-packages-json -- --no-error-on-warnings
-      glob:
-        - '**/package.json'
-      stage_fixed: true
-      skip:
-        - merge
-        - rebase
-        - merge-commit
     - name: format
       run: node --run format -- "{staged_files}"
       stage_fixed: true
       # file_types:
       #   - text
+      skip:
+        - merge
+        - rebase
+        - merge-commit
+    - name: package.json sync
+      run: node --run sync-packages-json -- --no-error-on-warnings
+      glob:
+        - '**/package.json'
+      stage_fixed: true
       skip:
         - merge
         - rebase

@@ -10,7 +10,8 @@ import { dts4ucm, type Dts4UcmPluginOptions } from 'rolldown-plugin-dts4ucm'
 export type RolldownOptionsUcodeLibModuleBase = {
   output?: MaybeArray<Omit<OutputOptions, 'format'>>
   dts?: Omit<DtsOptions, 'emitDtsOnly'>
-  dts4ucm?: Dts4UcmPluginOptions
+  /** @default false */
+  dts4ucm?: boolean | Dts4UcmPluginOptions
 }
 
 export type RolldownOptionsUcodeLibModule = RolldownOptionsUcodeBase &
@@ -32,7 +33,11 @@ export function defineConfigUcodeLibModule(options: MaybeArray<RolldownOptionsUc
         format: 'esm',
       })),
 
-      plugins: [dts(getDtsOptions(opts.dts)), dts4ucm(opts.dts4ucm), ...[opts.plugins]],
+      plugins: [
+        dts(getDtsOptions(opts.dts)),
+        (opts.dts4ucm ?? false) ? dts4ucm(typeof opts.dts4ucm === 'boolean' ? {} : opts.dts4ucm) : null,
+        ...[opts.plugins],
+      ],
     })
   })
 

@@ -41,6 +41,11 @@
   "peerDependencies": {
     "rolldown": "catalog:"
   },
+  "peerDependenciesMeta": {
+    "rolldown": {
+      "optional": true
+    }
+  },
   "engines": {
     "node": ">=22.18"
   }

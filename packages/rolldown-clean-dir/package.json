@@ -53,6 +53,7 @@
     "@aak-utils/path": "workspace:*",
     "@types/yargs": "catalog:",
     "p-map": "catalog:",
+    "remeda": "catalog:",
     "rolldown": "catalog:",
     "rolldown-find-config": "workspace:*",
     "tsc-clean": "workspace:*",
@@ -61,6 +62,11 @@
   },
   "peerDependencies": {
     "rolldown": "catalog:"
+  },
+  "peerDependenciesMeta": {
+    "rolldown": {
+      "optional": true
+    }
   },
   "engines": {
     "node": ">=16.0.0"

@@ -1,7 +1,6 @@
 packages:
   - tsconfig
   - packages/**
-  - feed/**
   - '!**/__fixtures__/**'
 
 catalog:

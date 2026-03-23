@@ -45,6 +45,11 @@
   "peerDependencies": {
     "prettier": "catalog:"
   },
+  "peerDependenciesMeta": {
+    "prettier": {
+      "optional": true
+    }
+  },
   "publishConfig": {
     "access": "public"
   }

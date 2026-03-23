@@ -8,9 +8,6 @@
     },
     "check": {
       "outputs": []
-    },
-    "cleanup": {
-      "cache": false
     }
   }
 }

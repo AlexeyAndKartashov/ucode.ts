@@ -1,0 +1,56 @@
+{
+  "name": "ucode-lib-flatry",
+  "version": "1.0.0",
+  "keywords": [
+    "openwrt",
+    "typescript",
+    "ucode"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/alexeyandkartashov/openwrt-typescript.git",
+    "directory": "packages/ucode/ucode-lib-flatry"
+  },
+  "license": "Apache-2.0",
+  "sideEffects": false,
+  "type": "module",
+  "exports": {
+    ".": {
+      "types": "./src/flatry.uc.ts",
+      "default": "./src/flatry.uc.ts"
+    },
+    "./ucode": {
+      "types": "./dist/flatry.uc.d.ts",
+      "default": "./dist/flatry.uc"
+    }
+  },
+  "files": [
+    "src",
+    "dist"
+  ],
+  "scripts": {
+    "build": "rolldown -c rolldown.config.ts",
+    "check": "tsc --build",
+    "cleanup": "rolldown-clean-dir && tsc-clean",
+    "prepublishOnly": "node --run cleanup && node --run check && node --run build"
+  },
+  "dependencies": {
+    "@types-ucode/ucode": "workspace:*",
+    "ucode-lib-fixerr": "workspace:*",
+    "ucode-lib-loudash": "workspace:*"
+  },
+  "devDependencies": {
+    "@ucode-ts/rolldown": "workspace:*",
+    "rolldown": "catalog:",
+    "rolldown-clean-dir": "workspace:*",
+    "tsc-clean": "workspace:*",
+    "tsconfig": "workspace:*",
+    "typescript": "catalog:"
+  },
+  "engines": {
+    "node": ">=22.18"
+  },
+  "publishConfig": {
+    "access": "public"
+  }
+}

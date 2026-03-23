@@ -77,6 +77,16 @@ function setupPackage(data: PackageJson, relativePkgDir: string): PackageJson | 
       directory: isRootPkg ? undefined : relativePkgDir,
     }
 
+    // Peer deps
+    // make optional by default
+    Object.keys(data.peerDependencies ?? {}).forEach((dep) => {
+      data['peerDependenciesMeta'] ??= {}
+
+      if (!data['peerDependenciesMeta'][dep] || typeof data['peerDependenciesMeta'][dep].optional === 'undefined') {
+        data['peerDependenciesMeta'][dep] = { optional: true }
+      }
+    })
+
     // Scripts
     data.scripts = data.scripts ?? {}
 
