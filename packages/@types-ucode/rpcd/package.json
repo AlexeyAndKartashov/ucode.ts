@@ -32,7 +32,7 @@
     "@types-ucode/ucode-mod-ubus": "workspace:*"
   },
   "devDependencies": {
-    "tsconfig": "workspace:*",
+    "tsconfig.ucode": "workspace:*",
     "typescript": "catalog:"
   },
   "peerDependencies": {

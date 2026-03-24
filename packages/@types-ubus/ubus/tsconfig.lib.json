@@ -1,4 +1,4 @@
 {
-  "extends": "tsconfig/node/@types.json",
+  "extends": "tsconfig.node/@types.json",
   "exclude": ["node_modules", "*.spec.d.ts"]
 }

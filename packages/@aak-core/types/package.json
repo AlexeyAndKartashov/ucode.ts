@@ -35,7 +35,7 @@
     "prepublishOnly": "node --run cleanup && node --run check"
   },
   "devDependencies": {
-    "tsconfig": "workspace:*",
+    "tsconfig.node": "workspace:*",
     "typescript": "catalog:"
   },
   "peerDependencies": {

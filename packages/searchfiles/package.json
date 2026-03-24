@@ -38,7 +38,7 @@
     "rolldown": "catalog:",
     "rolldown-clean-dir": "workspace:*",
     "tsc-clean": "workspace:*",
-    "tsconfig": "workspace:*",
+    "tsconfig.node": "workspace:*",
     "typescript": "catalog:",
     "yargs": "catalog:"
   }

@@ -35,7 +35,7 @@
     "safe-stable-stringify": "catalog:"
   },
   "devDependencies": {
-    "tsconfig": "workspace:*",
+    "tsconfig.node": "workspace:*",
     "typescript": "catalog:"
   },
   "engines": {

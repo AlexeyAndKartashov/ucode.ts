@@ -9,7 +9,7 @@ import { getOutputAsNonEmptyArray } from './utils.ts'
 export type RolldownOptionsUcodeProgramBase = {
   output?: MaybeArray<Omit<OutputOptions, 'format'>>
   /** @default true */
-  shebang?: false | ShebangOptions
+  shebang?: boolean | ShebangOptions
 }
 
 export type RolldownOptionsUcodeProgram = RolldownOptionsUcodeBase &

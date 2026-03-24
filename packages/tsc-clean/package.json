@@ -59,7 +59,7 @@
     "p-map": "catalog:",
     "remeda": "catalog:",
     "rolldown": "catalog:",
-    "tsconfig": "workspace:*",
+    "tsconfig.node": "workspace:*",
     "typescript": "catalog:"
   },
   "peerDependencies": {

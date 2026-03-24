@@ -20,6 +20,9 @@
     "**/*.json"
   ],
   "scripts": {},
+  "dependencies": {
+    "@types-ucode/ucode": "workspace:*"
+  },
   "peerDependencies": {
     "typescript": "catalog:"
   },

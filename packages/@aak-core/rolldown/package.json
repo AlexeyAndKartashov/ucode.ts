@@ -42,7 +42,7 @@
     "rollup-plugin-shebang-bin": "catalog:"
   },
   "devDependencies": {
-    "tsconfig": "workspace:*",
+    "tsconfig.node": "workspace:*",
     "typescript": "catalog:"
   },
   "peerDependencies": {

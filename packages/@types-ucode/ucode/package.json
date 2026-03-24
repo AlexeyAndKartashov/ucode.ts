@@ -30,7 +30,7 @@
     "@types-ubus/ubus": "workspace:*"
   },
   "devDependencies": {
-    "tsconfig": "workspace:*",
+    "tsconfig.node": "workspace:*",
     "typescript": "catalog:"
   },
   "peerDependencies": {

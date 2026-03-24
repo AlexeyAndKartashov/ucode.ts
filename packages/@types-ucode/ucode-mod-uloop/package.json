@@ -30,7 +30,7 @@
     "@ucode-ts/types": "workspace:*"
   },
   "devDependencies": {
-    "tsconfig": "workspace:*",
+    "tsconfig.ucode": "workspace:*",
     "typescript": "catalog:"
   },
   "peerDependencies": {

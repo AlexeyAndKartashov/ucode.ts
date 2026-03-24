@@ -25,6 +25,7 @@
     "format": "node --run format:prettier --",
     "format:prettier": "prettier --write --cache --config prettier.config.ts --ignore-path .gitignore --ignore-path .prettierignore --ignore-unknown --no-error-on-unmatched-pattern",
     "monograph": "pnpm-workspace-graph",
+    "packages": "node ./tools/print-packages.ts",
     "publish": "node --run sync-packages-json && node --run build && pnpm -r publish",
     "sync-packages-json": "node ./tools/sync-package-json.ts",
     "telemetry:off": "turbo telemetry disable",
@@ -46,7 +47,7 @@
     "pnpm-workspace-graph": "^0.2.1",
     "prettier": "catalog:",
     "searchfiles": "workspace:*",
-    "tsconfig": "workspace:*",
+    "tsconfig.node": "workspace:*",
     "turbo": "catalog:",
     "typescript": "catalog:",
     "typesync": "^0.14.3"

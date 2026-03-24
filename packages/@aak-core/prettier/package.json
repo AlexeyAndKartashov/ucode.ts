@@ -39,7 +39,7 @@
     "sh-syntax": "catalog:"
   },
   "devDependencies": {
-    "tsconfig": "workspace:*",
+    "tsconfig.node": "workspace:*",
     "typescript": "catalog:"
   },
   "peerDependencies": {

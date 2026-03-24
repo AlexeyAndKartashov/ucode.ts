@@ -37,7 +37,7 @@
   "devDependencies": {
     "@types/node": "catalog:",
     "remeda": "catalog:",
-    "tsconfig": "workspace:*",
+    "tsconfig.node": "workspace:*",
     "typescript": "catalog:",
     "vitest": "catalog:"
   },

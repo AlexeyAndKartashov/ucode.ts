@@ -38,7 +38,7 @@
   },
   "devDependencies": {
     "@types/node": "catalog:",
-    "tsconfig": "workspace:*",
+    "tsconfig.node": "workspace:*",
     "typescript": "catalog:"
   },
   "engines": {

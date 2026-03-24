@@ -57,7 +57,7 @@
     "rolldown": "catalog:",
     "rolldown-find-config": "workspace:*",
     "tsc-clean": "workspace:*",
-    "tsconfig": "workspace:*",
+    "tsconfig.node": "workspace:*",
     "typescript": "catalog:"
   },
   "peerDependencies": {

@@ -34,7 +34,7 @@
   "devDependencies": {
     "@types/node": "catalog:",
     "tsc-clean": "workspace:*",
-    "tsconfig": "workspace:*",
+    "tsconfig.node": "workspace:*",
     "typescript": "catalog:"
   },
   "peerDependencies": {

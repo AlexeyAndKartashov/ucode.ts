@@ -1,0 +1,11 @@
+{
+  "name": "tsconfig.node",
+  "version": "1.0.0",
+  "private": true,
+  "sideEffects": false,
+  "type": "commonjs",
+  "dependencies": {},
+  "devDependencies": {
+    "@aak-core/tsconfig": "workspace:*"
+  }
+}

@@ -1,6 +1,8 @@
 packages:
-  - tsconfig
+  - tsconfig.node
+  - tsconfig.ucode
   - packages/**
+  - feed/**
   - '!**/__fixtures__/**'
 
 catalog:

@@ -33,7 +33,7 @@
     "@types-owrt/owrt": "workspace:*"
   },
   "devDependencies": {
-    "tsconfig": "workspace:*",
+    "tsconfig.node": "workspace:*",
     "typescript": "catalog:"
   },
   "peerDependencies": {

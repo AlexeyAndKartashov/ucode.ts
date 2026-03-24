@@ -1,5 +1,5 @@
 {
-  "extends": "tsconfig/node/pkg.json",
+  "extends": "tsconfig.node/pkg.json",
   "compilerOptions": {
     "composite": true
   }

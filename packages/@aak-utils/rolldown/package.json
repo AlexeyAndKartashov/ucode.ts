@@ -38,7 +38,7 @@
   "devDependencies": {
     "@types/convert-source-map": "catalog:",
     "rolldown": "catalog:",
-    "tsconfig": "workspace:*",
+    "tsconfig.node": "workspace:*",
     "typescript": "catalog:"
   },
   "peerDependencies": {
