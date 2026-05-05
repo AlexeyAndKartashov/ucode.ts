@@ -1,3 +1,4 @@
+export * from './consts.ts'
 export * from './defineConfigUcode.ts'
 export * from './defineConfigUcodeLibModule.ts'
 export * from './defineConfigUcodeLibRequirable.ts'

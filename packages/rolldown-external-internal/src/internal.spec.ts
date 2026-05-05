@@ -1,14 +1,14 @@
+import { join } from 'node:path'
 import { describe, expect, it } from 'vitest'
 import {
-  internal,
-  PATTERN_RELATIVES,
+  PATTERN_AUTO,
   PATTERN_DEPENDENCIES,
   PATTERN_DEV_DEPENDENCIES,
   PATTERN_PEER_DEPENDENCIES,
-  PATTERN_AUTO,
+  PATTERN_RELATIVES,
+  internal,
   internalExpandAutoPattern,
 } from './internal.ts'
-import { join } from 'node:path'
 
 describe('internal', () => {
   it('should match all as external with no pattern', () => {

@@ -15,6 +15,8 @@
   "exports": {
     ".": "./types/index.d.ts",
     "./array": "./types/array.d.ts",
+    "./base": "./types/base.d.ts",
+    "./brand": "./types/brand.d.ts",
     "./function": "./types/function.d.ts",
     "./is": "./types/is.d.ts",
     "./json": "./types/json.d.ts",

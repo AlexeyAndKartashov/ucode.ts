@@ -33,9 +33,8 @@
  *
  * @module fs
  */
-
 declare module 'fs' {
-  import type { Maybe, CombineStrings } from '@ucode-ts/types'
+  import type { Maybe, CombineStrings, LiteralUnion } from '@ucode-ts/types'
   import type { ErrorReturnType } from '@types-owrt/owrt/types'
 
   export const stdin: IFsFile
@@ -61,7 +60,8 @@ declare module 'fs' {
    */
   export function error(): ErrorReturnType
 
-  type MaybeOnError<T> = GetUcodeFeature<'mayBeOnError'> extends true ? Maybe<T> : T
+  // type NullOnError<T> = GetUcodeFeature<'mayBeOnErrorFs'> extends true ? Maybe<T> : T
+  type NullOnError<T> = Maybe<T>
 
   interface IWithError {
     error: typeof error
@@ -166,8 +166,8 @@ declare module 'fs' {
      * // Example 4: Read until encountering the character ':'
      * const field = fp.read(":");
      */
-    read(length: number | 'line' | 'all'): MaybeOnError<Maybe<string>>
-    read(length: string): MaybeOnError<Maybe<string>>
+    read(length: number | 'line' | 'all'): NullOnError<Maybe<string>>
+    read(length: string): NullOnError<Maybe<string>>
 
     /**
      * Writes a chunk of data to the program handle.
@@ -201,7 +201,7 @@ declare module 'fs' {
      *
      * fp.write("Hello world!\n");
      */
-    write(data: string | any): MaybeOnError<number>
+    write(data: string | any): NullOnError<number>
 
     /**
      * Forces a write of all buffered data to the underlying handle.
@@ -215,7 +215,7 @@ declare module 'fs' {
      * @returns {?true}
      *
      */
-    flush(): MaybeOnError<true>
+    flush(): NullOnError<true>
 
     /**
      * Obtains the number of the handle's underlying file descriptor.
@@ -228,7 +228,7 @@ declare module 'fs' {
      *
      * @returns {?number}
      */
-    fileno(): MaybeOnError<number>
+    fileno(): NullOnError<number>
   }
 
   /**
@@ -259,7 +259,7 @@ declare module 'fs' {
    * // Open a process
    * const process = popen('command', 'r');
    */
-  export function popen(command: string, mode?: Maybe<'r' | 'w'>): MaybeOnError<IFsProc>
+  export function popen(command: string, mode?: Maybe<'r' | 'w'>): NullOnError<IFsProc>
 
   /**
    * Represents a handle for interacting with a file opened by one of the file
@@ -316,12 +316,12 @@ declare module 'fs' {
      *    from the handle. Reading stops after the given amount of bytes or after
      *    encountering EOF, whatever comes first.
      *
-     *  - If length is the string "line", the method will read an entire line,
-     *    terminated by "\n" (a newline), from the handle. Reading stops at the next
+     *  - If length is the string `line`, the method will read an entire line,
+     *    terminated by `\n` (a newline), from the handle. Reading stops at the next
      *    newline or when encountering EOF. The returned data will contain the
      *    terminating newline character if one was read.
      *
-     *  - If length is the string "all", the method will read from the handle until
+     *  - If length is the string `all`, the method will read from the handle until
      *    encountering EOF and return the complete contents.
      *
      *  - If length is a single character string, the method will read from the
@@ -359,8 +359,7 @@ declare module 'fs' {
      * // Example 4: Read until encountering the character ':'
      * const field = fp.read(":");
      */
-    read(length: number | 'line' | 'all'): MaybeOnError<Maybe<string>>
-    read(length: string): MaybeOnError<Maybe<string>>
+    read(lengthOrChar: number | LiteralUnion<'line' | 'all'>): NullOnError<Maybe<string>>
 
     /**
      * Writes a chunk of data to the file handle.
@@ -394,7 +393,7 @@ declare module 'fs' {
      *
      * fp.write("Hello world!\n");
      */
-    write(data: string | any): MaybeOnError<number>
+    write(data: string | any): NullOnError<number>
 
     /**
      * Set file read position.
@@ -435,7 +434,7 @@ declare module 'fs' {
      * fp.seek(-10, 2);            // set position to ten bytes before EOF ...
      * print(fp.read(100), "\n");  // ... reads 10 bytes at most
      */
-    seek(offset?: Maybe<number>, position?: Maybe<0 | 1 | 2>): MaybeOnError<true>
+    seek(offset?: Maybe<number>, position?: Maybe<0 | 1 | 2>): NullOnError<true>
 
     /**
      * Truncate file to a given size
@@ -451,7 +450,7 @@ declare module 'fs' {
      *
      * @returns {?true}
      */
-    truncate(offset?: Maybe<number>): MaybeOnError<true>
+    truncate(offset?: Maybe<number>): NullOnError<true>
 
     /**
      * Locks or unlocks a file.
@@ -460,10 +459,10 @@ declare module 'fs' {
      *
      * | Flag    | Description                  |
      * |---------|------------------------------|
-     * | "s"     | shared lock                  |
-     * | "x"     | exclusive lock               |
-     * | "n"     | don't block when locking     |
-     * | "u"     | unlock                       |
+     * | `s`     | shared lock                  |
+     * | `x`     | exclusive lock               |
+     * | `n`     | don't block when locking     |
+     * | `u`     | unlock                       |
      *
      * Returns `true` if the file was successfully locked/unlocked.
      *
@@ -476,7 +475,7 @@ declare module 'fs' {
      *
      * @returns {?true}
      */
-    lock(op?: Maybe<CombineStrings<'s' | 'x' | 'n' | 'u'>>): MaybeOnError<true>
+    lock(op?: Maybe<CombineStrings<'s' | 'x' | 'n' | 'u'>>): NullOnError<true>
 
     /**
      * Obtain current read position.
@@ -491,7 +490,7 @@ declare module 'fs' {
      *
      * @returns {?number}
      */
-    tell(): MaybeOnError<number>
+    tell(): NullOnError<number>
 
     /**
      * Check for TTY.
@@ -509,7 +508,7 @@ declare module 'fs' {
      * @returns {?boolean}
      *
      */
-    isatty(): MaybeOnError<boolean>
+    isatty(): NullOnError<boolean>
 
     /**
      * Forces a write of all buffered data to the underlying handle.
@@ -523,7 +522,7 @@ declare module 'fs' {
      * @returns {?true}
      *
      */
-    flush(): MaybeOnError<true>
+    flush(): NullOnError<true>
 
     /**
      * Obtains the number of the handle's underlying file descriptor.
@@ -536,7 +535,7 @@ declare module 'fs' {
      *
      * @returns {?number}
      */
-    fileno(): MaybeOnError<number>
+    fileno(): NullOnError<number>
 
     /**
      * Performs an ioctl operation on the file.
@@ -544,12 +543,12 @@ declare module 'fs' {
      * The direction parameter specifies who is reading and writing,
      * from the user's point of view. It can be one of the following values:
      *
-     * | Direction      | Description                                                                       |
-     * |----------------|-----------------------------------------------------------------------------------|
-     * | IOC_DIR_NONE   | neither userspace nor kernel is writing, ioctl is executed without passing data.  |
-     * | IOC_DIR_WRITE  | userspace is writing and kernel is reading.                                       |
-     * | IOC_DIR_READ   | kernel is writing and userspace is reading.                                       |
-     * | IOC_DIR_RW     | userspace is writing and kernel is writing back into the data structure.          |
+     * | Direction       | Description                                                                       |
+     * |-----------------|-----------------------------------------------------------------------------------|
+     * | `IOC_DIR_NONE`  | neither userspace nor kernel is writing, ioctl is executed without passing data.  |
+     * | `IOC_DIR_WRITE` | userspace is writing and kernel is reading.                                       |
+     * | `IOC_DIR_READ`  | kernel is writing and userspace is reading.                                       |
+     * | `IOC_DIR_RW`    | userspace is writing and kernel is writing back into the data structure.          |
      *
      * Returns the result of the ioctl operation; for `IOC_DIR_READ` and
      * `IOC_DIR_RW` this is a string containing the data, otherwise a number as
@@ -578,16 +577,19 @@ declare module 'fs' {
      *
      * @returns {?number|?string}
      */
-    ioctl(direction: typeof IOC_DIR_NONE, type: number, num: number): MaybeOnError<number>
-    ioctl(direction: typeof IOC_DIR_WRITE, type: number, num: number, value: string): MaybeOnError<number>
-    ioctl(direction: typeof IOC_DIR_READ, type: number, num: number, value: number): MaybeOnError<string>
-    ioctl(direction: typeof IOC_DIR_RW, type: number, num: number, value: string): MaybeOnError<string>
+    ioctl(direction: typeof IOC_DIR_NONE, type: number, num: number): NullOnError<number>
+    ioctl(direction: typeof IOC_DIR_WRITE, type: number, num: number, value: string): NullOnError<number>
+    ioctl(direction: typeof IOC_DIR_READ, type: number, num: number, value: number): NullOnError<string>
+    ioctl(direction: typeof IOC_DIR_RW, type: number, num: number, value: string): NullOnError<string>
   }
 
   export const IOC_DIR_NONE: 0
   export const IOC_DIR_READ: 1
   export const IOC_DIR_WRITE: 2
-  export const IOC_DIR_RW: 3 // `IOC_DIR_READ | IOC_DIR_WRITE` bits
+  /**
+   * `IOC_DIR_READ | IOC_DIR_WRITE` bits
+   */
+  export const IOC_DIR_RW: 3
 
   /**
    * Opens a file.
@@ -597,20 +599,20 @@ declare module 'fs' {
    *
    * | Mode    | Description                                                                                                   |
    * |---------|---------------------------------------------------------------------------------------------------------------|
-   * | "r"     | Opens a file for reading. The file must exist.                                                                 |
-   * | "w"     | Opens a file for writing. If the file exists, it is truncated. If the file does not exist, it is created.     |
-   * | "a"     | Opens a file for appending. Data is written at the end of the file. If the file does not exist, it is created. |
-   * | "r+"    | Opens a file for both reading and writing. The file must exist.                                              |
-   * | "w+"    | Opens a file for both reading and writing. If the file exists, it is truncated. If the file does not exist, it is created. |
-   * | "a+"    | Opens a file for both reading and appending. Data can be read and written at the end of the file. If the file does not exist, it is created. |
+   * | `r`     | Opens a file for reading. The file must exist.                                                                 |
+   * | `w`     | Opens a file for writing. If the file exists, it is truncated. If the file does not exist, it is created.     |
+   * | `a`     | Opens a file for appending. Data is written at the end of the file. If the file does not exist, it is created. |
+   * | `r+`    | Opens a file for both reading and writing. The file must exist.                                              |
+   * | `w+`    | Opens a file for both reading and writing. If the file exists, it is truncated. If the file does not exist, it is created. |
+   * | `a+`    | Opens a file for both reading and appending. Data can be read and written at the end of the file. If the file does not exist, it is created. |
    *
    * Additionally, the following flag characters may be appended to
    * the mode value:
    *
    * | Flag    | Description                                                                                                   |
    * |---------|---------------------------------------------------------------------------------------------------------------|
-   * | "x"     | Opens a file for exclusive creation. If the file exists, the `open` call fails.                             |
-   * | "e"     | Opens a file with the `O_CLOEXEC` flag set, ensuring that the file descriptor is closed on `exec` calls.      |
+   * | `x`     | Opens a file for exclusive creation. If the file exists, the `open` call fails.                             |
+   * | `e`     | Opens a file with the `O_CLOEXEC` flag set, ensuring that the file descriptor is closed on `exec` calls.      |
    *
    * If the mode is one of `"w…"` or `"a…"`, the permission argument
    * controls the filesystem permissions bits used when creating
@@ -635,7 +637,7 @@ declare module 'fs' {
    * // Open a file in read-only mode
    * const fileHandle = open('file.txt', 'r');
    */
-  export function open(path: string, mode?: Maybe<TOpenMode>, perm?: Maybe<number>): MaybeOnError<Maybe<IFsFile>>
+  export function open(path: string, mode?: Maybe<TOpenMode>, perm?: Maybe<number>): NullOnError<Maybe<IFsFile>>
 
   type TOpenMode = TBaseOpenMode | `${TBaseOpenMode}${TAdditionalOpenMode}`
 
@@ -652,12 +654,12 @@ declare module 'fs' {
    *
    * | Mode    | Description                                                                                                  |
    * |---------|--------------------------------------------------------------------------------------------------------------|
-   * | "r"     | Opens a file stream for reading. The file descriptor must be valid and opened in read mode.                  |
-   * | "w"     | Opens a file stream for writing. The file descriptor must be valid and opened in write mode.                 |
-   * | "a"     | Opens a file stream for appending. The file descriptor must be valid and opened in write mode.               |
-   * | "r+"    | Opens a file stream for both reading and writing. The file descriptor must be valid and opened in read/write mode. |
-   * | "w+"    | Opens a file stream for both reading and writing. The file descriptor must be valid and opened in read/write mode. |
-   * | "a+"    | Opens a file stream for both reading and appending. The file descriptor must be valid and opened in read/write mode. |
+   * | `r`     | Opens a file stream for reading. The file descriptor must be valid and opened in read mode.                  |
+   * | `w`     | Opens a file stream for writing. The file descriptor must be valid and opened in write mode.                 |
+   * | `a`     | Opens a file stream for appending. The file descriptor must be valid and opened in write mode.               |
+   * | `r+`    | Opens a file stream for both reading and writing. The file descriptor must be valid and opened in read/write mode. |
+   * | `w+`    | Opens a file stream for both reading and writing. The file descriptor must be valid and opened in read/write mode. |
+   * | `a+`    | Opens a file stream for both reading and appending. The file descriptor must be valid and opened in read/write mode. |
    *
    * Returns the file handle object associated with the file descriptor.
    *
@@ -676,7 +678,7 @@ declare module 'fs' {
    * const stdinHandle = fdopen(0, 'r');
    * const stdoutHandle = fdopen(1, 'w');
    */
-  export function fdopen(fd: number, mode?: Maybe<TBaseOpenMode>): MaybeOnError<IFsFile>
+  export function fdopen(fd: number, mode?: Maybe<TBaseOpenMode>): NullOnError<IFsFile>
 
   /**
    * Represents a handle for interacting with a directory opened by `opendir()`.
@@ -708,7 +710,7 @@ declare module 'fs' {
      *
      * @returns {?number}
      */
-    fileno(): MaybeOnError<number>
+    fileno(): NullOnError<number>
 
     /**
      * Read the next entry from the open directory.
@@ -723,7 +725,7 @@ declare module 'fs' {
      *
      * @returns {?string}
      */
-    read(): MaybeOnError<string>
+    read(): NullOnError<string>
 
     /**
      * Obtain current read position.
@@ -741,7 +743,7 @@ declare module 'fs' {
      *
      * @returns {?number}
      */
-    tell(): MaybeOnError<number>
+    tell(): NullOnError<number>
 
     /**
      * Set read position.
@@ -772,7 +774,7 @@ declare module 'fs' {
      *
      * print(handle.read(), "\n");  // prints the first entry again
      */
-    seek(offset: number): MaybeOnError<true>
+    seek(offset: number): NullOnError<true>
 
     /**
      * Closes the directory handle.
@@ -809,7 +811,7 @@ declare module 'fs' {
    * // Open a directory
    * const directory = opendir('path/to/directory');
    */
-  export function opendir(path: string): MaybeOnError<IFsDir>
+  export function opendir(path: string): NullOnError<IFsDir>
 
   /**
    * Reads the target path of a symbolic link.
@@ -829,68 +831,66 @@ declare module 'fs' {
    * // Read the value of a symbolic link
    * const targetPath = readlink('symbolicLink');
    */
-  export function readlink(path: string): MaybeOnError<string>
+  export function readlink(path: string): NullOnError<string>
 
-  /**
-   * @property {Object} dev - The device information.
-   * @property {number} dev.major - The major device number.
-   * @property {number} dev.minor - The minor device number.
-   * @property {Object} perm - The file permissions.
-   * @property {boolean} perm.setuid - Whether the setuid bit is set.
-   * @property {boolean} perm.setgid - Whether the setgid bit is set.
-   * @property {boolean} perm.sticky - Whether the sticky bit is set.
-   * @property {boolean} perm.user_read - Whether the file is readable by the owner.
-   * @property {boolean} perm.user_write - Whether the file is writable by the owner.
-   * @property {boolean} perm.user_exec - Whether the file is executable by the owner.
-   * @property {boolean} perm.group_read - Whether the file is readable by the group.
-   * @property {boolean} perm.group_write - Whether the file is writable by the group.
-   * @property {boolean} perm.group_exec - Whether the file is executable by the group.
-   * @property {boolean} perm.other_read - Whether the file is readable by others.
-   * @property {boolean} perm.other_write - Whether the file is writable by others.
-   * @property {boolean} perm.other_exec - Whether the file is executable by others.
-   * @property {number} inode - The inode number.
-   * @property {number} mode - The file mode.
-   * @property {number} nlink - The number of hard links.
-   * @property {number} uid - The user ID of the owner.
-   * @property {number} gid - The group ID of the owner.
-   * @property {number} size - The file size in bytes.
-   * @property {number} blksize - The block size for file system I/O.
-   * @property {number} blocks - The number of 512-byte blocks allocated for the file.
-   * @property {number} atime - The timestamp when the file was last accessed.
-   * @property {number} mtime - The timestamp when the file was last modified.
-   * @property {number} ctime - The timestamp when the file status was last changed.
-   * @property {string} type - The type of the file ("directory", "file", etc.).
-   */
-  interface IFileStatResult {
+  export interface FileStatResult {
+    /** The device information. */
     dev: {
+      /** The major device number. */
       major: number
+      /** The minor device number. */
       minor: number
     }
+    /** The file permissions. */
     perm: {
+      /** Whether the setuid bit is set. */
       setuid: boolean
+      /** Whether the setgid bit is set. */
       setgid: boolean
+      /** Whether the sticky bit is set. */
       sticky: boolean
+      /** Whether the file is readable by the owner. */
       user_read: boolean
+      /** Whether the file is writable by the owner. */
       user_write: boolean
+      /** Whether the file is executable by the owner. */
       user_exec: boolean
+      /** Whether the file is readable by the group. */
       group_read: boolean
+      /** Whether the file is writable by the group. */
       group_write: boolean
+      /** Whether the file is executable by the group. */
       group_exec: boolean
+      /** Whether the file is readable by others. */
       other_read: boolean
+      /** Whether the file is writable by others. */
       other_write: boolean
+      /** Whether the file is executable by others. */
       other_exec: boolean
     }
+    /** The inode number. */
     inode: number
+    /** The file mode. */
     mode: number
+    /** The number of hard links. */
     nlink: number
+    /** The user ID of the owner. */
     uid: number
+    /** The group ID of the owner. */
     gid: number
+    /** The file size in bytes. */
     size: number
+    /** The block size for file system I/O. */
     blksize: number
+    /** The number of 512-byte blocks allocated for the file. */
     blocks: number
+    /** The timestamp when the file was last accessed. */
     atime: number
+    /** The timestamp when the file was last modified. */
     mtime: number
+    /** The timestamp when the file status was last changed. */
     ctime: number
+    /** The type of the file ("directory", "file", etc.). */
     type: 'file' | 'directory' | 'char' | 'block' | 'fifo' | 'link' | 'socket' | 'unknown'
   }
 
@@ -906,13 +906,13 @@ declare module 'fs' {
    * @param {string} path
    * The path to the file or directory.
    *
-   * @returns {?IFileStatResult}
+   * @returns {?FileStatResult}
    *
    * @example
    * // Get information about a file
    * const fileInfo = stat('path/to/file');
    */
-  export function stat(path: string): MaybeOnError<IFileStatResult>
+  export function stat(path: string): NullOnError<FileStatResult>
 
   /**
    * Retrieves information about a file or directory, without following symbolic
@@ -927,13 +927,101 @@ declare module 'fs' {
    * @param {string} path
    * The path to the file or directory.
    *
-   * @returns {?IFileStatResult}
+   * @returns {?FileStatResult}
    *
    * @example
    * // Get information about a directory
    * const dirInfo = lstat('path/to/directory');
    */
-  export function lstat(path: string): MaybeOnError<IFileStatResult>
+  export function lstat(path: string): NullOnError<FileStatResult>
+
+  /**
+   * Query filesystem statistics for a given pathname.
+   *
+   * The returned object mirrors the members of `struct statvfs`.
+   * Convenience properties `freesize` and `totalsize` are added,
+   * which are calculated as:
+   * - `frsize * bfree` to provide the free space in bytes and
+   * - `frsize * blocks` to provide the total size of the filesystem.
+   *
+   * On Linux an additional `type` field (magic number from `statfs`) is
+   * provided if the call succeeds.
+   *
+   * Returns `null` on failure (and sets `fs.last_error`).
+   *
+   * @function statvfs
+   *
+   * @param {string} path
+   * The path to the directory or file with which to query the filesystem.
+   *
+   * @returns {?StatVFSResult}
+   *
+   * @example
+   * // Get filesystem statistics for a path
+   * const stats = statvfs('path/to/directory');
+   * print(stats.bsize); // file system block size
+   */
+  export function statvfs(path: string): NullOnError<StatVFSResult>
+
+  export interface StatVFSResult {
+    /** file system block size */
+    bsize: number
+    /** fragment size */
+    frsize: number
+    /** total blocks */
+    blocks: number
+    /** free blocks */
+    bfree: number
+    /** free blocks available to unprivileged users */
+    bavail: number
+    /** total file nodes (inodes) */
+    files: number
+    /** free file nodes */
+    ffree: number
+    /** free nodes available to unprivileged users */
+    favail: number
+    /** file system id */
+    fsid: number
+    /** (Linux only) mount flags */
+    flag: ST_FLAGS
+    /** maximum filename length */
+    namemax: number
+    /** free space in bytes (calculated as frsize * bfree) */
+    freesize: number
+    /** total size of the filesystem (calculated as frsize * blocks) */
+    totalsize: number
+    /** (Linux only) magic number of the filesystem, obtained from statfs */
+    type: number
+  }
+
+  export enum ST_FLAGS {
+    /** Mount read-only.  */
+    ST_RDONLY = 1,
+    /** Ignore suid and sgid bits.  */
+    ST_NOSUID = 2,
+    /** Disallow access to device special files.  */
+    ST_NODEV = 4,
+    /** Disallow program execution.  */
+    ST_NOEXEC = 8,
+    /** Writes are synced at once.  */
+    ST_SYNCHRONOUS = 16,
+    /** Allow mandatory locks on an FS.  */
+    ST_MANDLOCK = 64,
+    /** Write on file/directory/symlink.  */
+    ST_WRITE = 128,
+    /** Append-only file.  */
+    ST_APPEND = 256,
+    /** Immutable file.  */
+    ST_IMMUTABLE = 512,
+    /** Do not update access times.  */
+    ST_NOATIME = 1024,
+    /** Do not update directory access times.  */
+    ST_NODIRATIME = 2048,
+    /** Update atime relative to mtime/ctime.  */
+    ST_RELATIME = 4096,
+    /** Do not follow symlinks.  */
+    ST_NOSYMFOLLOW = 8192,
+  }
 
   /**
    * Creates a new directory.
@@ -953,7 +1041,7 @@ declare module 'fs' {
    * // Create a directory
    * mkdir('path/to/new-directory');
    */
-  export function mkdir(path: string): MaybeOnError<true>
+  export function mkdir(path: string): NullOnError<true>
 
   /**
    * Removes the specified directory.
@@ -973,7 +1061,7 @@ declare module 'fs' {
    * // Remove a directory
    * rmdir('path/to/directory');
    */
-  export function rmdir(path: string): MaybeOnError<true>
+  export function rmdir(path: string): NullOnError<true>
 
   /**
    * Creates a new symbolic link.
@@ -996,7 +1084,7 @@ declare module 'fs' {
    * // Create a symbolic link
    * symlink('target', 'path/to/symlink');
    */
-  export function symlink(target: string, path: string): MaybeOnError<true>
+  export function symlink(target: string, path: string): NullOnError<true>
 
   /**
    * Removes the specified file or symbolic link.
@@ -1016,7 +1104,7 @@ declare module 'fs' {
    * // Remove a file
    * unlink('path/to/file');
    */
-  export function unlink(path: string): MaybeOnError<true>
+  export function unlink(path: string): NullOnError<true>
 
   /**
    * Retrieves the current working directory.
@@ -1033,7 +1121,7 @@ declare module 'fs' {
    * // Get the current working directory
    * const cwd = getcwd();
    */
-  export function getcwd(): MaybeOnError<string>
+  export function getcwd(): NullOnError<string>
 
   /**
    * Changes the current working directory to the specified path.
@@ -1054,7 +1142,7 @@ declare module 'fs' {
    * // Change the current working directory
    * chdir('new-directory');
    */
-  export function chdir(path: string): MaybeOnError<true>
+  export function chdir(path: string): NullOnError<true>
 
   /**
    * Changes the permission mode bits of a file or directory.
@@ -1078,7 +1166,7 @@ declare module 'fs' {
    * // Change the mode of a file
    * chmod('path/to/file', 0o644);
    */
-  export function chmod(path: string, mode: number): MaybeOnError<true>
+  export function chmod(path: string, mode: number): NullOnError<true>
 
   /**
    * Changes the owner and group of a file or directory.
@@ -1117,7 +1205,7 @@ declare module 'fs' {
    * // Change the group of a directory
    * chown('/htdocs/', null, 'www-data');
    */
-  export function chown(path: string, uid?: Maybe<number | string>, gid?: Maybe<number | string>): MaybeOnError<true>
+  export function chown(path: string, uid?: Maybe<number | string>, gid?: Maybe<number | string>): NullOnError<true>
 
   /**
    * Renames or moves a file or directory.
@@ -1140,17 +1228,62 @@ declare module 'fs' {
    * // Rename a file
    * rename('old-name.txt', 'new-name.txt');
    */
-  export function rename(oldPath: string, newPath: string): MaybeOnError<true>
+  export function rename(oldPath: string, newPath: string): NullOnError<true>
 
   /**
-   * Glob search.
-   * Call system's `glob` function
+   * Takes an arbitrary number of glob patterns and
+   * resolves matching files for each one. In case of multiple patterns,
+   * no efforts are made to remove duplicates or to globally sort the combined
+   * match list. The list of matches for each individual pattern is sorted.
+   * Returns an array containing all matched file paths.
    *
-   * @param {string[]} patterns
+   * @function glob
    *
-   * @returns {string[]}
+   * @param {...Arguments} pattern
+   *
+   * @returns {?string[]}
+   *
+   * @example
+   *
+   * import { chdir, glob } from 'fs';
+   * chdir('/etc/ssl/certs/');
+   * for (let cert in glob('*.crt', '*.pem')) {
+   *     if (cert != null)
+   *             print(cert, '\n');
+   * }
+   * // ACCVRAIZ1.crt
+   * // AC_RAIZ_FNMT-RCM.crt
+   * // AC_RAIZ_FNMT-RCM_SERVIDORES_SEGUROS.crt
+   * // ...
    */
   export function glob(...patterns: string[]): string[]
+
+  /**
+   * Duplicates a file descriptor.
+   *
+   * This function duplicates the file descriptor `oldfd` to `newfd`. If `newfd`
+   * was previously open, it is silently closed before being reused.
+   *
+   * Returns `true` on success.
+   * Returns `null` on error.
+   *
+   * @function dup2
+   *
+   * @param {number} oldfd
+   * The file descriptor to duplicate.
+   *
+   * @param {number} newfd
+   * The file descriptor number to duplicate to.
+   *
+   * @returns {?boolean}
+   *
+   * @example
+   * // Redirect stderr to a log file
+   * const logfile = open('/tmp/error.log', 'w');
+   * dup2(logfile.fileno(), 2);
+   * logfile.close();
+   */
+  export function dup2(fd: FdOrHandle): NullOnError<boolean>
 
   /**
    * Retrieves the directory name of a path.
@@ -1215,7 +1348,43 @@ declare module 'fs' {
    * // List the content of a directory
    * const fileList = lsdir('/path/to/directory');
    */
-  export function lsdir(path: string, pattern?: Maybe<string | RegExp>): MaybeOnError<string[]>
+  export function lsdir(path: string, pattern?: Maybe<string | RegExp>): NullOnError<string[]>
+
+  /**
+   * Creates a unique temporary directory based on the given template.
+   *
+   * If the template argument is given and contains a relative path, the created
+   * directory will be placed relative to the current working directory.
+   *
+   * If the template argument is given and contains an absolute path, the created
+   * directory will be placed relative to the given directory.
+   *
+   * If the template argument is given but does not contain a directory separator,
+   * the directory will be placed in `/tmp/`.
+   *
+   * If no template argument is given, the default `/tmp/XXXXXX` is used.
+   *
+   * The template argument must end with six consecutive X characters (`XXXXXX`),
+   * which will be replaced with a random string to create the unique directory name.
+   * If the template does not end with `XXXXXX`, it will be automatically appended.
+   *
+   * Returns a string containing the path of the created directory on success.
+   *
+   * Returns `null` if an error occurred, e.g. on insufficient permissions or
+   * inaccessible directory.
+   *
+   * @function module:fs#mkdtemp
+   *
+   * @param {string} [template="/tmp/XXXXXX"]
+   * The path template to use when forming the temporary directory name.
+   *
+   * @returns {?string}
+   *
+   * @example
+   * // Create a unique temporary directory in the current working directory
+   * const tempDir = mkdtemp('./data-XXXXXX');
+   */
+  export function mkdtemp(template?: Maybe<string>): NullOnError<IFsDir>
 
   /**
    * Creates a unique, ephemeral temporary file.
@@ -1248,7 +1417,7 @@ declare module 'fs' {
    * // Create a unique temporary file in the current working directory
    * const tempFile = mkstemp('./data-XXXXXX');
    */
-  export function mkstemp(template?: Maybe<string>): MaybeOnError<IFsFile>
+  export function mkstemp(template?: Maybe<string>): NullOnError<IFsFile>
 
   /**
    * Checks the accessibility of a file or directory.
@@ -1261,10 +1430,10 @@ declare module 'fs' {
    *
    * | Mode | Description                           |
    * |------|---------------------------------------|
-   * | "r"  | Tests whether the file is readable.   |
-   * | "w"  | Tests whether the file is writable.   |
-   * | "x"  | Tests whether the file is executable. |
-   * | "f"  | Tests whether the file exists.        |
+   * | `r`  | Tests whether the file is readable.   |
+   * | `w`  | Tests whether the file is writable.   |
+   * | `x`  | Tests whether the file is executable. |
+   * | `f`  | Tests whether the file exists.        |
    *
    * Returns `true` if the given path is accessible or `false` when it is not.
    *
@@ -1288,7 +1457,7 @@ declare module 'fs' {
    * // Check execute permissions
    * const mayExecute = access('/usr/bin/example', 'x');
    */
-  export function access(path: string, mode?: Maybe<CombineStrings<'r' | 'w' | 'x' | 'f'>>): MaybeOnError<true>
+  export function access(path: string, mode?: Maybe<CombineStrings<'r' | 'w' | 'x' | 'f'>>): NullOnError<true>
 
   /**
    * Reads the content of a file, optionally limited to the given amount of bytes.
@@ -1315,7 +1484,7 @@ declare module 'fs' {
    * // Read entire file content
    * const content = readfile('path/to/file');
    */
-  export function readfile(path: string, limit?: Maybe<number>): MaybeOnError<string>
+  export function readfile(path: string, limit?: Maybe<number>): NullOnError<string>
 
   /**
    * Writes the given data to a file, optionally truncated to the given amount
@@ -1364,7 +1533,7 @@ declare module 'fs' {
    * const obj = { foo: "Hello world", bar: true, baz: 123 };
    * const bytesWritten = writefile('debug.txt', obj, 1024);
    */
-  export function writefile(path: string, data: string, limit?: Maybe<number>): MaybeOnError<number>
+  export function writefile(path: string, data: string, limit?: Maybe<number>): NullOnError<number>
 
   /**
    * Resolves the absolute path of a file or directory.
@@ -1384,7 +1553,7 @@ declare module 'fs' {
    * // Resolve the absolute path of a file
    * const absolutePath = realpath('path/to/file', 'utf8');
    */
-  export function realpath(path: string): MaybeOnError<string>
+  export function realpath(path: string): NullOnError<string>
 
   /**
    * Creates a pipe and returns file handle objects associated with the read- and
@@ -1406,5 +1575,5 @@ declare module 'fs' {
    * pipeHandles[1].write("Hello world\n");
    * print(pipeHandles[0].read("line"));
    */
-  export function pipe(): MaybeOnError<[IFsFile, IFsFile]>
+  export function pipe(): NullOnError<[IFsFile, IFsFile]>
 }

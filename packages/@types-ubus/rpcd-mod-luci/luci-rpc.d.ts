@@ -1,6 +1,6 @@
+import type { Prettify, TUnknownObject } from '@aak-core/types'
+import type { IIwinfoHardware, IWINFO_80211_NAMES, IWINFO_OPMODE_NAMES, TIwinfoEncription } from '@types-ubus/rpcd-mod-iwinfo/iwinfo'
 import type { DeclareHandler } from '@types-ubus/ubus/types'
-import type { Prettify, WholeObjectOrNothing, TUnknownObject } from '@aak-core/types'
-import type { IIwinfoHardware, TIwinfoEncription, IWINFO_80211_NAMES, IWINFO_OPMODE_NAMES } from '@types-ubus/rpcd-mod-iwinfo/iwinfo'
 
 /**
  * https://git.openwrt.org/?p=project/luci.git;a=blob;f=libs/rpcd-mod-luci/src/luci.c;h=7cb56ae2afa56965dbc5d1728e616842dd1c4ddb;hb=HEAD#l2016
@@ -131,11 +131,14 @@ export type TNetworkDevice = {
     up_count: number
     down_count: number
   }
-} & WholeObjectOrNothing<{
-  ports: string[]
-  id: string
-  stp: boolean
-}>
+} & (
+  | {}
+  | {
+      ports: string[]
+      id: string
+      stp: boolean
+    }
+)
 
 export type TNetworkDeviceIpAddr = {
   address: string
@@ -144,13 +147,23 @@ export type TNetworkDeviceIpAddr = {
   broadcast?: string
 }
 
+// prettier-ignore
 export type TNetworkDeviceWireless = Prettify<
-  WholeObjectOrNothing<TDeviceIwinfo<true>> & {
+  & (
+    | {}
+    | TDeviceIwinfo<true>
+  )
+  & {
     // todo: fields from `ubus call network.wireless status`
     // [k: Exclude<string, 'iwinfo'>]: unknown
-  } & {
+  }
+  & {
     interfaces?: Array<
-      WholeObjectOrNothing<TDeviceIwinfo<false>> & {
+      & (
+        | {}
+        | TDeviceIwinfo<false>
+      )
+      & {
         // todo: fields from `ubus call network.wireless status`
         // [k: Exclude<string, 'iwinfo'>]: unknown
       }
@@ -158,49 +171,57 @@ export type TNetworkDeviceWireless = Prettify<
   }
 >
 
+// prettier-ignore
 export type TDeviceIwinfo<PhyOnly extends boolean> = {
-  iwinfo: {
-    signal: number
-    noise: number
-    channel: number
-    country: string
-    phy: string
-    txpower: number
-    txpower_offset: number
-    frequency: number
-    frequency_offset: number
+  iwinfo:
+    & {
+      signal: number
+      noise: number
+      channel: number
+      country: string
+      phy: string
+      txpower: number
+      txpower_offset: number
+      frequency: number
+      frequency_offset: number
 
-    hwmodes?: IWINFO_80211_NAMES[]
-    hwmodes_text?: string
-    hardware?: IIwinfoHardware
-  } & (PhyOnly extends true ? {}
-  : {
-      quality: number
-      quality_max: number
-      bitrate: number
-      mode?: IWINFO_OPMODE_NAMES
-      ssid: string
-      bssid: string
-      encription?: TIwinfoEncription
-    })
+      hwmodes?: IWINFO_80211_NAMES[]
+      hwmodes_text?: string
+      hardware?: IIwinfoHardware
+    }
+    & (
+      PhyOnly extends true
+        ? unknown
+        : {
+            quality: number
+            quality_max: number
+            bitrate: number
+            mode?: IWINFO_OPMODE_NAMES
+            ssid: string
+            bssid: string
+            encription?: TIwinfoEncription
+          }
+      )
 }
 
 export type AF_INET = 4
 export type AF_INET6 = 6
 
+// prettier-ignore
 export type TDhcpLeases<Type extends AF_INET | AF_INET6> = Prettify<
-  {
+  & {
     expires: false | number
     hostname?: string
     macaddr?: string
     duid?: string
     iaid?: string
-  } & (Type extends AF_INET ?
-    {
-      ipaddr: string
-    }
-  : {
-      ip6addr: string
-      ip6addrs: string[]
-    })
+  }
+  & (
+    Type extends AF_INET
+      ? { ipaddr: string }
+      : {
+          ip6addr: string
+          ip6addrs: string[]
+        }
+    )
 >

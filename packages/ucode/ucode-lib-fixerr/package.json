@@ -16,22 +16,18 @@
   "type": "module",
   "exports": {
     ".": {
-      "types": "./src/fixerr.uc.ts",
-      "default": "./src/fixerr.uc.ts"
-    },
-    "./ucode": {
       "types": "./dist/fixerr.uc.d.ts",
-      "default": "./dist/fixerr.uc"
+      "default": "./dist/fixerr.uc.js"
     }
   },
   "files": [
-    "src",
-    "dist"
+    "dist",
+    "!dist/**/*.map"
   ],
   "scripts": {
-    "build": "rolldown -c rolldown.config.ts",
+    "build": "tsc --build",
     "check": "tsc --build",
-    "cleanup": "rolldown-clean-dir && tsc-clean",
+    "cleanup": "tsc-clean",
     "prepublishOnly": "node --run cleanup && node --run check && node --run build"
   },
   "dependencies": {
@@ -39,11 +35,7 @@
     "ucode-lib-loudash": "workspace:*"
   },
   "devDependencies": {
-    "@ucode-ts/rolldown": "workspace:*",
-    "rolldown": "catalog:",
-    "rolldown-clean-dir": "workspace:*",
     "tsc-clean": "workspace:*",
-    "tsconfig.node": "workspace:*",
     "tsconfig.ucode": "workspace:*",
     "typescript": "catalog:"
   },

@@ -2,9 +2,9 @@
 
 import type { MaybeArray } from '@aak-core/types'
 import { isEqual, isNonNullable } from '@aak-core/_'
+import { type Package, getPackages } from '@manypkg/get-packages'
 import path from 'pathe'
-import { getPackages, type Package } from '@manypkg/get-packages'
-import { findWorkspaceDir, normalizePackage, type PackageJson, writePackageJSON } from 'pkg-types'
+import { type PackageJson, findWorkspaceDir, normalizePackage, writePackageJSON } from 'pkg-types'
 
 const noErrorOnWarnings = process.argv.includes('--no-error-on-warnings')
 let hasWarnings = false

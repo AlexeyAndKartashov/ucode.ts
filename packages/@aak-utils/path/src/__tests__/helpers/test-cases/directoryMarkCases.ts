@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { markAsDirectory, isMarkedAsDirectory, removeDirectoryMark } from '../../../directory-mark.ts'
+import { isMarkedAsDirectory, markAsDirectory, removeDirectoryMark } from '../../../directory-mark.ts'
 
 export function directoryMarkCases() {
   describe('markAsDirectory', () => {

@@ -1,14 +1,17 @@
-import type { OutputOptions, RolldownOptions } from 'rolldown'
-import shebang, { type ShebangOptions } from 'rollup-plugin-shebang-bin'
-import { guardObjectKeys, isNonNullable } from '@aak-core/_'
-import { isPlainObject, omit } from 'remeda'
 import type { KeyofUnion, MaybeArray } from '@aak-core/types'
-import { defineConfigUcode, type RolldownOptionsUcodeBase } from './defineConfigUcode.ts'
+import type { OutputOptions, RolldownOptions } from 'rolldown'
+import { isNonNullable, objectKeysGuard } from '@aak-core/_'
+import { isPlainObject, omit } from 'remeda'
+import shebang, { type ShebangOptions } from 'rollup-plugin-shebang-bin'
+import { type RolldownOptionsUcodeBase, defineConfigUcode } from './defineConfigUcode.ts'
 import { getOutputAsNonEmptyArray } from './utils.ts'
 
 export type RolldownOptionsUcodeProgramBase = {
   output?: MaybeArray<Omit<OutputOptions, 'format'>>
-  /** @default true */
+  /**
+   * @default true
+   * @see https://github.com/prantlf/rollup-plugin-shebang-bin
+   */
   shebang?: boolean | ShebangOptions
 }
 
@@ -24,7 +27,7 @@ export function defineConfigUcodeProgram(options: RolldownOptionsUcodeProgram[])
 export function defineConfigUcodeProgram(options: MaybeArray<RolldownOptionsUcodeProgram>): MaybeArray<RolldownOptions> {
   const configs = [options].flat().map((opts) => {
     return defineConfigUcode({
-      ...omit(opts, guardObjectKeys<RolldownOptionsUcodeProgramBase>(['output', 'shebang'])),
+      ...omit(opts, objectKeysGuard<RolldownOptionsUcodeProgramBase>()(['output', 'shebang'])),
 
       output: getOutputAsNonEmptyArray(opts.output).map((output) => ({
         ...output,

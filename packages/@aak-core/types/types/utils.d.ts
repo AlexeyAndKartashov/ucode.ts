@@ -1,21 +1,16 @@
+import type { Brand } from './brand'
 import type { Expects, IsEqual } from './tests'
 
-export type TPrimitive = string | number | boolean | symbol | bigint
-
-export type Maybe<T> = T | null
-
-export type MaybePromise<T> = T | Promise<T>
-
-export type Satisfies<T extends U, U> = T
-
-declare const __brand: unique symbol
-export type Brand<T extends TPrimitive | object, B extends string> = T & {
-  readonly [__brand]: B
-}
-
-// https://github.com/microsoft/TypeScript/issues/29729#issuecomment-700527227
-// export type LiteralUnion<T extends U, U = string> = T | (U & Record<never, never>)
-export type LiteralUnion<T extends U, U = string> = T | (U extends any ? U & Record<never, never> : never)
+/**
+ * `Satisfies`, но который не блокирует вывод дополнительных свойств (Excess Property Checking).
+ *
+ * Используется в аргументах функций, чтобы разрешить объекту иметь любые поля,
+ * при этом гарантируя наличие полей из `Base`.
+ *
+ * @template T - Выводимый тип объекта (дженерик из функции)
+ * @template Base - Базовый интерфейс, которому должен соответствовать объект
+ */
+export type InferenceSatisfies<T extends object, Base extends object> = { [K in keyof T]: T[K] } & (T extends Base ? unknown : Base)
 
 export type UnionToIntersection<U> = (U extends any ? (k: U) => void : never) extends (k: infer I) => void ? I : never
 
@@ -28,3 +23,5 @@ type IntersectUnionsTest = Expects<
   IsEqual<IntersectUnions<'a' | 'b', 'b' | 'c', 'c' | 'd'>, never>,
   IsEqual<IntersectUnions<string, number>, never>
 >
+
+export type ReportError<Msg extends string> = Brand<Msg, 'Error'>

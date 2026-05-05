@@ -1,14 +1,14 @@
 import type { MaybeArray, TUnknownObject } from '@aak-core/types'
-import { isNonNullable } from '@aak-core/_'
-import remapping from '@jridgewell/remapping'
 import type {
-  SourceMap as SourceMapRemapping,
   DecodedSourceMap,
   EncodedSourceMap,
   Options as OptionsRemapping,
   SourceMapInput,
+  SourceMap as SourceMapRemapping,
 } from '@jridgewell/remapping'
 import type { SourceMap as SourceMapMagicString } from 'magic-string'
+import { isNonNullable } from '@aak-core/_'
+import remapping from '@jridgewell/remapping'
 
 export type SourceMap = Omit<SourceMapRemapping, 'mappings'> & {
   mappings: EncodedSourceMap['mappings']

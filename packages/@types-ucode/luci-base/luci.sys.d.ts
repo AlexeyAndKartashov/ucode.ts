@@ -6,7 +6,7 @@
 
 declare module 'luci.sys' {
   import type { Maybe } from '@ucode-ts/types'
-  import type { TProcessListItem, TConntrackListItem } from '@types-owrt/owrt/types'
+  import type { TProcessListItem, TConntrackListItem } from '@types-ubus/luci-base/luci'
 
   export function process_list(): TProcessListItem[]
 

@@ -107,9 +107,10 @@ declare module 'uloop' {
    * else
    *     die(`Initialization failure: ${uloop.error()}\n`);
    */
-  export function init(): MaybeOnError<true>
+  export function init(): NullOnError<true>
 
-  type MaybeOnError<T> = GetUcodeFeature<'mayBeOnError'> extends true ? Maybe<T> : T
+  // type MaybeOnError<T> = GetUcodeFeature<'mayBeOnErrorUloop'> extends true ? Maybe<T> : T
+  type NullOnError<T> = Maybe<T>
 
   /**
    * Runs the uloop event loop.
@@ -120,32 +121,32 @@ declare module 'uloop' {
    * before returning. If the timeout is omitted or negative, the event loop
    * runs indefinitely until explicitly stopped.
    *
-   * @function run
+   * @function module:uloop#run
    *
    * @param {number} [timeout=-1]
    * Optional. The timeout value in milliseconds for running the event loop.
    * Defaults to -1, indicating an indefinite run.
    *
-   * @returns {?boolean}
-   * Returns `true` on success, `null` on error.
+   * @returns {?number}
+   * Returns a signal number or 0 on success, `null` on error.
    *
    * @example
    * // Run the uloop event loop indefinitely
    * const success = uloop.run();
-   * if (success)
-   *     printf("uloop event loop ran successfully\n");
-   * else
+   * if (rc == null)
    *     die(`Error occurred during uloop execution: ${uloop.error()}\n`);
+   * else if (rc != 0)
+   *     printf("uloop event loop was interrupted by a signal: %d\n", rc);
    *
    * // Run the uloop event loop for 1000 milliseconds
    * const success = uloop.run(1000);
-   * if (success)
-   *     printf("uloop event loop ran successfully\n");
-   * else
+   * if (rc == null)
    *     die(`Error occurred during uloop execution: ${uloop.error()}\n`);
+   * else if (rc != 0)
+   *     printf("uloop event loop was interrupted by a signal: %d\n", rc);
    */
-  export function run(): boolean
-  export function run(timeout: number): MaybeOnError<boolean>
+  export function run(): number
+  export function run(timeout: number): NullOnError<number>
 
   /**
    * Checks if the uloop event loop is currently shutting down.
@@ -269,7 +270,7 @@ declare module 'uloop' {
      * timeout.set();
      */
     set(): boolean
-    set(timeout: number): MaybeOnError<boolean>
+    set(timeout: number): NullOnError<boolean>
 
     /**
      * Returns the number of milliseconds until the uloop timer expires.
@@ -343,7 +344,7 @@ declare module 'uloop' {
    * myTimer.set(500);
    */
   export function timer(timeout: null, callback: () => void): ILoopTimer
-  export function timer(timeout: number, callback: () => void): MaybeOnError<ILoopTimer>
+  export function timer(timeout: number, callback: () => void): NullOnError<ILoopTimer>
 
   /**
    * Represents a uloop handle instance as returned by
@@ -363,7 +364,7 @@ declare module 'uloop' {
    *
    * handle.delete();
    */
-  export interface ILoopHandle {
+  export interface ILoopHandle<H extends FdOrHandle> {
     /**
      * Returns the file descriptor number.
      *
@@ -398,7 +399,7 @@ declare module 'uloop' {
      * const fileOrSocket = handle.handle();
      * printf("Handle: %s\n", fileOrSocket); // e.g. <socket 0x5> or <fs.proc …>
      */
-    handle(): IFileno
+    handle(): H
 
     /**
      * Unregisters the uloop handle.
@@ -417,7 +418,7 @@ declare module 'uloop' {
      * handle.delete();
      * printf("Handle deleted successfully\n");
      */
-    delete(): MaybeOnError<true>
+    delete(): NullOnError<true>
   }
 
   /**
@@ -431,7 +432,7 @@ declare module 'uloop' {
    *
    * @function handle
    *
-   * @param {number|module:fs.File|module:fs.Proc|module:socket.Socket} handle
+   * @param {number|module:fs.File|module:fs.Proc|module:socket.Socket|module:io.handle} handle
    * The file handle (descriptor number, file or socket instance).
    *
    * @param {Function} callback
@@ -458,11 +459,11 @@ declare module 'uloop' {
    *     sock.send("GET / HTTP/1.0\r\n\r\n");
    * }, uloop.ULOOP_WRITE)
    */
-  export function handle<Handle extends ILoopHandle, E extends EEventMode>(
-    handle: number | IFileno,
-    callback: (this: Handle, events: E) => void,
+  export function handle<FH extends FdOrHandle, Handle extends ILoopHandle<FH>, E extends EEventMode>(
+    handle: FH,
+    callback: (this: Handle, events: E, eof: boolean, error: boolean) => void,
     events: E,
-  ): MaybeOnError<Handle>
+  ): NullOnError<Handle>
 
   enum EEventMode {
     ULOOP_READ = 1,
@@ -530,7 +531,7 @@ declare module 'uloop' {
      *
      * proc.delete();
      */
-    delete(): MaybeOnError<true>
+    delete(): NullOnError<true>
   }
 
   /**
@@ -571,7 +572,7 @@ declare module 'uloop' {
     args: Maybe<string[]>,
     env: Maybe<Record<string, any>>,
     callback: (this: Process, code: number) => void,
-  ): MaybeOnError<Process>
+  ): NullOnError<Process>
 
   /**
    * Represents a uloop task communication pipe instance, passed as sole argument
@@ -616,7 +617,7 @@ declare module 'uloop' {
      * else
      *     die(`Error sending message: ${uloop.error()}\n`);
      */
-    send(msg: T): MaybeOnError<boolean>
+    send(msg: T): NullOnError<boolean>
 
     /**
      * Reads input from the task handle.
@@ -642,7 +643,7 @@ declare module 'uloop' {
      * else
      *     die(`Error receiving message: ${uloop.error()}\n`);
      */
-    receive(): MaybeOnError<T>
+    receive(): NullOnError<T>
 
     /**
      * Checks if the task handle provides input.
@@ -723,7 +724,7 @@ declare module 'uloop' {
      *
      * printf("Process ID: %d\n", task.pid());
      */
-    pid(): MaybeOnError<number>
+    pid(): NullOnError<number>
 
     /**
      * Terminates the task process.
@@ -748,7 +749,7 @@ declare module 'uloop' {
      * else
      *     die(`Error terminating task process: ${uloop.error()}\n`);
      */
-    kill(): MaybeOnError<true>
+    kill(): NullOnError<true>
 
     /**
      * Checks if the task ran to completion.
@@ -825,7 +826,7 @@ declare module 'uloop' {
     taskFunction: (pipe: ILoopPipe<TData>) => void,
     outputCallback?: Maybe<(this: Task, output: TData) => void>,
     inputCallback?: Maybe<(this: Task) => TData>,
-  ): MaybeOnError<Task>
+  ): NullOnError<Task>
 
   /**
    * Represents a uloop interval timer instance as returned by
@@ -879,7 +880,7 @@ declare module 'uloop' {
      *     printf("Error occurred while disabling interval: ${uloop.error()}\n");
      */
     set(): boolean
-    set(interval: number): MaybeOnError<boolean>
+    set(interval: number): NullOnError<boolean>
 
     /**
      * Returns the milliseconds until the next expiration.
@@ -973,7 +974,7 @@ declare module 'uloop' {
    * myInterval.set(500);
    */
   export function interval<IInterval extends ILoopInterval>(timeout: null, callback: (this: IInterval) => void): IInterval
-  export function interval<IInterval extends ILoopInterval>(timeout: number, callback: (this: IInterval) => void): MaybeOnError<IInterval>
+  export function interval<IInterval extends ILoopInterval>(timeout: number, callback: (this: IInterval) => void): NullOnError<IInterval>
 
   /**
    * Represents a uloop signal Unix process signal handler as returned by
@@ -1023,7 +1024,7 @@ declare module 'uloop' {
      * const sighandler = uloop.signal(…);
      * sighandler.delete();
      */
-    delete(): MaybeOnError<true>
+    delete(): NullOnError<true>
   }
 
   /**
@@ -1053,8 +1054,4 @@ declare module 'uloop' {
    * });
    */
   export function signal<Signal extends ILoopSignal>(signal: TSignal, callback: (this: Signal) => void): Signal
-
-  interface IFileno {
-    fileno(): number
-  }
 }

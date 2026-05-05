@@ -1,11 +1,11 @@
 #!/usr/bin/env -S node --experimental-strip-types --disable-warning=ExperimentalWarning
 
 import * as ts from 'typescript'
+import { useYargsConcurrency, useYargsPrint0, useYargsPrintPath, yargsPrint0Log, yargsPrintPathFormat } from '@aak-utils/cli-yargs'
+import { pipe } from 'remeda'
 import yargs from 'yargs'
 import { hideBin } from 'yargs/helpers'
 import { collectEntries, tscCleanIterable } from './tsc-clean.ts'
-import { pipe } from 'remeda'
-import { useYargsPrintPath, yargsPrintPathFormat, useYargsConcurrency, useYargsPrint0, yargsPrint0Log } from '@aak-utils/cli-yargs'
 
 const argv = await pipe(
   yargs(hideBin(process.argv))

@@ -27,3 +27,9 @@ const o = {
 
 `globalThis.`
 `self.`
+
+#### unsupported
+
+- loop labels
+
+- assign named function to variable - `let fn = function fn() {}`

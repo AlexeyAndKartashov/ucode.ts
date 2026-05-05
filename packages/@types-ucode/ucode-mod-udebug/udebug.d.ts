@@ -8,7 +8,7 @@
  */
 
 declare module 'udebug' {
-  import type { Maybe, MaybeArray, FixOptionals } from '@ucode-ts/types'
+  import type { Maybe, MaybeArray, PartialNullable } from '@ucode-ts/types'
 
   const Format: {
     FORMAT_PACKET: 0
@@ -38,7 +38,7 @@ declare module 'udebug' {
   export function init(path?: Maybe<string>, flag_auto?: Maybe<boolean>): Maybe<true>
 
   export function create_ring(
-    meta: FixOptionals<{
+    meta: PartialNullable<{
       name: string
       flags?: string[]
       size: number
@@ -51,9 +51,9 @@ declare module 'udebug' {
 
   export function trace_ring(instance?: Maybe<string>): Maybe<IUdebugTbuf>
 
-  export function pcap_file(file?: Maybe<string>, args?: Maybe<FixOptionals<IPcapArgs>>): Maybe<IUdebugPcap>
+  export function pcap_file(file?: Maybe<string>, args?: Maybe<PartialNullable<IPcapArgs>>): Maybe<IUdebugPcap>
 
-  export function pcap_udp(host: string, port: string | number, args?: Maybe<FixOptionals<IPcapArgs>>): Maybe<IUdebugPcap>
+  export function pcap_udp(host: string, port: string | number, args?: Maybe<PartialNullable<IPcapArgs>>): Maybe<IUdebugPcap>
 
   export function foreach_packet<T extends MaybeArray<IUdebugSnapshot>>(
     arg: MaybeArray<T>,

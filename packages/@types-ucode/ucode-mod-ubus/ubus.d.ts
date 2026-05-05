@@ -25,7 +25,7 @@ declare module 'ubus' {
     Expects,
     IsEqual,
     IsExtends,
-    FixOptionals,
+    PartialNullable,
     IsNever,
     IsUnknownObject,
     FilterImplicitKeys,
@@ -47,7 +47,8 @@ declare module 'ubus' {
     UbusHandlerRes,
   } from '@types-ubus/ubus/types'
 
-  type MaybeOnError<T> = GetUcodeFeature<'mayBeOnError'> extends true ? Maybe<T> : T
+  // type MaybeOnError<T> = GetUcodeFeature<'mayBeOnErrorUbus'> extends true ? Maybe<T> : T
+  type NullOnError<T> = Maybe<T>
 
   // get all objects names
   export type TUbusObjects = keyof IUbusMethods | keyof IUbusNotifications
@@ -127,16 +128,14 @@ declare module 'ubus' {
   /**
    * Establish a connection to the ubus daemon. Returns a connection object that can be used for further ubus operations.
    */
-  export function connect(socket?: Maybe<string>, timeout?: Maybe<number>): MaybeOnError<IUbusConnection>
-
-  type TFileDescriptor = number | { fileno: () => Maybe<number> }
+  export function connect(socket?: Maybe<string>, timeout?: Maybe<number>): NullOnError<IUbusConnection>
 
   /**
    * Create a ubus channel connection using an existing file descriptor.
    * Used for bidirectional communication over established connections.
    */
   export function open_channel<ObjectName extends keyof TUbusMethods>(
-    fd: TFileDescriptor,
+    fd: FdOrHandle,
     cb?: Maybe<
       <
         HandlerName extends keyof TUbusMethods[ObjectName],
@@ -156,15 +155,15 @@ declare module 'ubus' {
     >,
     disconnect_cb?: Maybe<(this: IUbusConnection) => void>,
     timeout?: Maybe<number>,
-  ): MaybeOnError<IUbusChannel<ObjectName>>
+  ): NullOnError<IUbusChannel<ObjectName>>
 
   // todo all `IConnection` methods as module consts
 
   export interface IUbusConnection extends IWithError {
-    list(): MaybeOnError<(keyof TUbusMethods)[]>
+    list(): NullOnError<(keyof TUbusMethods)[]>
     list<ObjectName extends keyof TUbusMethods>(
       objectName: ObjectName,
-    ): MaybeOnError<
+    ): NullOnError<
       [
         {
           [HandlerName in keyof TUbusMethods[ObjectName]]: Required<{
@@ -188,7 +187,7 @@ declare module 'ubus' {
       ...rest: IsUbusHandlerEmptyArgsAllowed<HandlerArgs> extends true
         ? [data?: Maybe<HandlerArgs>, returnMode?: Maybe<ReturnMode>]
         : [data: HandlerArgs, returnMode?: Maybe<ReturnMode>]
-    ): MaybeOnError<UbusHandlerResByReturnMode<HandlerRes, ReturnMode>>
+    ): NullOnError<UbusHandlerResByReturnMode<HandlerRes, ReturnMode>>
     call<
       const ObjectName extends keyof TUbusMethods,
       const MethodName extends keyof TUbusMethods[ObjectName],
@@ -203,16 +202,16 @@ declare module 'ubus' {
           ? { data?: Maybe<HandlerArgs> }
           : { data: HandlerArgs }
         )
-        & FixOptionals<{
+        & PartialNullable<{
           object: ObjectName
           method: MethodName
           return?: ReturnMode
-          fd?: TFileDescriptor
+          fd?: FdOrHandle
           fd_cb?: (this: IUbusDeferred, fd: number) => void
         }
       >,
-    ): MaybeOnError<UbusHandlerResByReturnMode<HandlerRes, ReturnMode>>
-    call(module: number, method: string, data?: Maybe<TUnknownArgs>, returnMode?: Maybe<TConnectionReturnMode>): MaybeOnError<TUnknownRes>
+    ): NullOnError<UbusHandlerResByReturnMode<HandlerRes, ReturnMode>>
+    call(module: number, method: string, data?: Maybe<TUnknownArgs>, returnMode?: Maybe<TConnectionReturnMode>): NullOnError<TUnknownRes>
 
     defer<
       const ObjectName extends keyof TUbusMethods,
@@ -225,9 +224,9 @@ declare module 'ubus' {
       method: MethodName,
       // prettier-ignore
       ...rest: IsUbusHandlerEmptyArgsAllowed<HandlerArgs> extends true
-        ? [data?: FixOptionals<Maybe<HandlerArgs>>, cb?: Maybe<TConnectionDeferCb<HandlerRes>>, data_cb?: Maybe<TConnectionDeferDataCb<HandlerRes>>]
-        : [data: FixOptionals<HandlerArgs>, cb?: Maybe<TConnectionDeferCb<HandlerRes>>, data_cb?: Maybe<TConnectionDeferDataCb<HandlerRes>>]
-    ): MaybeOnError<IUbusDeferred>
+        ? [data?: PartialNullable<Maybe<HandlerArgs>>, cb?: Maybe<TConnectionDeferCb<HandlerRes>>, data_cb?: Maybe<TConnectionDeferDataCb<HandlerRes>>]
+        : [data: PartialNullable<HandlerArgs>, cb?: Maybe<TConnectionDeferCb<HandlerRes>>, data_cb?: Maybe<TConnectionDeferDataCb<HandlerRes>>]
+    ): NullOnError<IUbusDeferred>
     defer<
       const ObjectName extends keyof TUbusMethods,
       const MethodName extends keyof TUbusMethods[ObjectName],
@@ -241,36 +240,36 @@ declare module 'ubus' {
           ? { data?: Maybe<HandlerArgs> }
           : { data: HandlerArgs }
         )
-        & FixOptionals<{
+        & PartialNullable<{
           object: ObjectName
           method: MethodName
           cb?: TConnectionDeferCb<HandlerRes>
           data_cb?: TConnectionDeferDataCb<HandlerRes>
-          fd?: TFileDescriptor
+          fd?: FdOrHandle
           fd_cb?: (this: IUbusDeferred, fd: number) => void
         }
       >,
-    ): MaybeOnError<IUbusDeferred>
+    ): NullOnError<IUbusDeferred>
 
     publish<const ObjectName extends keyof TUbusMethods>(
       objectName: ObjectName,
       methods: UbusObjectImpl<ObjectName>,
       subscribe_cb?: (this: IUbusObject<ObjectName>) => void,
-    ): MaybeOnError<IUbusObject<ObjectName>>
+    ): NullOnError<IUbusObject<ObjectName>>
 
-    remove(arg: IUbusObject<keyof TUbusMethods> | IUbusSubscriber<keyof TUbusNotifications> | IUbusListener): MaybeOnError<true>
+    remove(arg: IUbusObject<keyof TUbusMethods> | IUbusSubscriber<keyof TUbusNotifications> | IUbusListener): NullOnError<true>
 
     subscriber<ObjectName extends keyof TUbusNotifications, ISubscriber extends IUbusSubscriber<ObjectName>>(
       notify_cb: UbusSubscriberNotifyCallback<ObjectName>,
       remove_cb?: Maybe<(this: ISubscriber, id: number) => void>,
       /** matches by `fnmatch(pattern, path, 0)` */
       subscriptionPatterns?: Maybe<string[]>,
-    ): MaybeOnError<ISubscriber>
+    ): NullOnError<ISubscriber>
     subscriber<ObjectName extends keyof TUbusNotifications, ISubscriber extends IUbusSubscriber<ObjectName>>(
       notify_cb: null,
       remove_cb: (this: ISubscriber, id: number) => void,
       subscriptionPatterns?: Maybe<string[]>,
-    ): MaybeOnError<ISubscriber>
+    ): NullOnError<ISubscriber>
 
     listener<
       EventName extends keyof IUbusEvents,
@@ -288,7 +287,7 @@ declare module 'ubus' {
             ]
           : never
       ) => void,
-    ): MaybeOnError<IUbusListener>
+    ): NullOnError<IUbusListener>
 
     event<const EventName extends keyof IUbusEvents, EventData extends UbusEventData<IUbusEvents[EventName]>>(
       eventId: EventName,
@@ -296,7 +295,7 @@ declare module 'ubus' {
       ...rest: IsUbusHandlerEmptyArgsAllowed<EventData> extends true
         ? [eventData?: Maybe<EventData>]
         : [eventData: EventData]
-    ): MaybeOnError<true>
+    ): NullOnError<true>
 
     disconnect(): true
   }
@@ -323,15 +322,15 @@ declare module 'ubus' {
   // >
 
   export interface IUbusRequest<ObjectName extends keyof TUbusMethods, Res> {
-    reply(res: Res, rcode?: Maybe<number>): MaybeOnError<true>
+    reply(res: Res, rcode?: Maybe<number>): NullOnError<true>
 
-    error(rcode: number): MaybeOnError<true>
+    error(rcode: number): NullOnError<true>
 
-    defer(): MaybeOnError<true>
+    defer(): NullOnError<true>
 
-    get_fd(): MaybeOnError<number>
+    get_fd(): NullOnError<number>
 
-    set_fd(fd: TFileDescriptor): MaybeOnError<true>
+    set_fd(fd: FdOrHandle): NullOnError<true>
 
     new_channel(
       cb?: Maybe<
@@ -352,7 +351,7 @@ declare module 'ubus' {
       >,
       disconnect_cb?: Maybe<(this: IUbusChannel<ObjectName>) => void>,
       timeout?: Maybe<number>,
-    ): MaybeOnError<IUbusChannel<ObjectName>>
+    ): NullOnError<IUbusChannel<ObjectName>>
   }
 
   export interface IUbusChannel<ObjectName extends keyof TUbusMethods> extends IWithError {
@@ -368,7 +367,7 @@ declare module 'ubus' {
       ...rest: IsUbusHandlerEmptyArgsAllowed<HandlerArgs> extends true
         ? [data?: Maybe<HandlerArgs>, returnMode?: Maybe<ReturnMode>]
         : [data: HandlerArgs, returnMode?: Maybe<ReturnMode>]
-    ): MaybeOnError<UbusHandlerResByReturnMode<HandlerRes, ReturnMode>>
+    ): NullOnError<UbusHandlerResByReturnMode<HandlerRes, ReturnMode>>
     request<
       const MethodName extends keyof TUbusMethods[ObjectName],
       Handler extends UbusHandler<TUbusMethods, ObjectName, MethodName>,
@@ -382,14 +381,14 @@ declare module 'ubus' {
           ? { data?: Maybe<HandlerArgs> }
           : { data: HandlerArgs }
         )
-        & FixOptionals<{
+        & PartialNullable<{
           method: MethodName
           return?: ReturnMode
-          fd?: TFileDescriptor
+          fd?: FdOrHandle
           fd_cb?: (this: IUbusDeferred, fd: number) => void
         }
       >,
-    ): MaybeOnError<UbusHandlerResByReturnMode<HandlerRes, ReturnMode>>
+    ): NullOnError<UbusHandlerResByReturnMode<HandlerRes, ReturnMode>>
 
     defer<
       const MethodName extends keyof TUbusMethods[ObjectName],
@@ -402,7 +401,7 @@ declare module 'ubus' {
       ...rest: IsUbusHandlerEmptyArgsAllowed<HandlerArgs> extends true
         ? [data?: Maybe<HandlerArgs>, cb?: Maybe<TConnectionDeferCb<HandlerRes>>, data_cb?: Maybe<TConnectionDeferDataCb<HandlerRes>>]
         : [data: HandlerArgs, cb?: Maybe<TConnectionDeferCb<HandlerRes>>, data_cb?: Maybe<TConnectionDeferDataCb<HandlerRes>>]
-    ): MaybeOnError<IUbusDeferred>
+    ): NullOnError<IUbusDeferred>
     defer<
       const MethodName extends keyof TUbusMethods[ObjectName],
       Handler extends UbusHandler<TUbusMethods, ObjectName, MethodName>,
@@ -415,15 +414,15 @@ declare module 'ubus' {
           ? { data?: Maybe<HandlerArgs> }
           : { data: HandlerArgs }
         )
-        & FixOptionals<{
+        & PartialNullable<{
           method: MethodName
           cb?: TConnectionDeferCb<HandlerRes>
           data_cb?: TConnectionDeferDataCb<HandlerRes>
-          fd?: TFileDescriptor
+          fd?: FdOrHandle
           fd_cb?: (this: IUbusDeferred, fd: number) => void
         }
       >,
-    ): MaybeOnError<IUbusDeferred>
+    ): NullOnError<IUbusDeferred>
 
     disconnect(): true
   }
@@ -456,11 +455,11 @@ declare module 'ubus' {
   >
 
   export interface IUbusDeferred {
-    await(): MaybeOnError<boolean>
+    await(): NullOnError<boolean>
 
     completed(): boolean
 
-    abort(): MaybeOnError<boolean>
+    abort(): NullOnError<boolean>
   }
 
   const TUbusMsgType: {
@@ -504,7 +503,7 @@ declare module 'ubus' {
   }
 
   export interface IUbusObject<ObjectName extends TUbusObjects> {
-    subscribed(): MaybeOnError<boolean>
+    subscribed(): NullOnError<boolean>
 
     // signature: default
     notify<
@@ -529,7 +528,7 @@ declare module 'ubus' {
           status_cb?: Maybe<(this: INotify, idx: number, ret: ValueOf<typeof EStatus>) => void>,
           cb?: Maybe<(this: INotify, idx: number, ret: ValueOf<typeof EStatus>) => void>,
         ]
-    ): MaybeOnError<INotify>
+    ): NullOnError<INotify>
     // signature: with timeout
     notify<
       const HandlerName extends keyof TUbusNotifications[ObjectName],
@@ -547,7 +546,7 @@ declare module 'ubus' {
       status_cb: Maybe<(this: INotify, idx: number, ret: ValueOf<typeof EStatus>) => void>,
       cb: Maybe<(this: INotify, idx: number, ret: ValueOf<typeof EStatus>) => void>,
       timeout: number,
-    ): MaybeOnError<number>
+    ): NullOnError<number>
     // signature: args as named object
     notify<
       const HandlerName extends keyof TUbusNotifications[ObjectName],
@@ -562,13 +561,13 @@ declare module 'ubus' {
           ? { data?: Maybe<HandlerArgs> }
           : { data: HandlerArgs }
         )
-        & FixOptionals<{
+        & PartialNullable<{
           type: HandlerName
           data_cb?: (this: INotify, type: ValueOf<typeof TUbusMsgType>, msg: HandlerRes) => void
           status_cb?: (this: INotify, idx: number, ret: ValueOf<typeof EStatus>) => void
           cb?: (this: INotify, idx: number, ret: ValueOf<typeof EStatus>) => void
         }>,
-    ): MaybeOnError<INotify>
+    ): NullOnError<INotify>
     // signature: args as named object and timeout
     notify<
       const HandlerName extends keyof TUbusNotifications[ObjectName],
@@ -583,16 +582,16 @@ declare module 'ubus' {
           ? { data?: Maybe<HandlerArgs> }
           : { data: HandlerArgs }
         )
-        & FixOptionals<{
+        & PartialNullable<{
           type: HandlerName
           data_cb?: (this: INotify, type: ValueOf<typeof TUbusMsgType>, msg: HandlerRes) => void
           status_cb?: (this: INotify, idx: number, ret: ValueOf<typeof EStatus>) => void
           cb?: (this: INotify, idx: number, ret: ValueOf<typeof EStatus>) => void
           timeout: number
         }>,
-    ): MaybeOnError<number>
+    ): NullOnError<number>
 
-    remove(): MaybeOnError<boolean>
+    remove(): NullOnError<boolean>
   }
 
   export interface IUbusNotify {
@@ -602,15 +601,15 @@ declare module 'ubus' {
   }
 
   export interface IUbusListener {
-    remove(): MaybeOnError<true>
+    remove(): NullOnError<true>
   }
 
   export interface IUbusSubscriber<ObjectName extends TUbusObjects> {
-    subscribe(objectName: ObjectName): MaybeOnError<true>
+    subscribe(objectName: ObjectName): NullOnError<true>
 
-    unsubscribe(objectName: ObjectName): MaybeOnError<true>
+    unsubscribe(objectName: ObjectName): NullOnError<true>
 
-    remove(): MaybeOnError<true>
+    remove(): NullOnError<true>
   }
 
   /** Normalize args for `request.args` */

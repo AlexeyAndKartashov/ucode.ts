@@ -1,4 +1,6 @@
 export type * from './array'
+export type * from './base'
+export type * from './brand'
 export type * from './function'
 export type * from './is'
 export type * from './json'

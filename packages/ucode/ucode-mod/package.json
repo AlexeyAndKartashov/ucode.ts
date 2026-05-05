@@ -1,0 +1,93 @@
+{
+  "name": "ucode-mod",
+  "version": "1.0.0",
+  "keywords": [
+    "openwrt",
+    "typescript",
+    "ucode",
+    "fs",
+    "io",
+    "resolv",
+    "rtnl",
+    "socket",
+    "ubus",
+    "uci",
+    "uloop"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/alexeyandkartashov/openwrt-typescript.git",
+    "directory": "packages/ucode/ucode-mod"
+  },
+  "license": "Apache-2.0",
+  "sideEffects": false,
+  "type": "module",
+  "exports": {
+    "./fs": {
+      "types": "./dist/fs.uc.d.ts",
+      "default": "./dist/fs.uc.js"
+    },
+    "./io": {
+      "types": "./dist/io.uc.d.ts",
+      "default": "./dist/io.uc.js"
+    },
+    "./resolv": {
+      "types": "./dist/resolv.uc.d.ts",
+      "default": "./dist/resolv.uc.js"
+    },
+    "./rtnl": {
+      "types": "./dist/rtnl.uc.d.ts",
+      "default": "./dist/rtnl.uc.js"
+    },
+    "./socket": {
+      "types": "./dist/socket.uc.d.ts",
+      "default": "./dist/socket.uc.js"
+    },
+    "./ubus": {
+      "types": "./dist/ubus.uc.d.ts",
+      "default": "./dist/ubus.uc.js"
+    },
+    "./uci": {
+      "types": "./dist/uci.uc.d.ts",
+      "default": "./dist/uci.uc.js"
+    },
+    "./uloop": {
+      "types": "./dist/uloop.uc.d.ts",
+      "default": "./dist/uloop.uc.js"
+    }
+  },
+  "files": [
+    "dist",
+    "!dist/**/*.map"
+  ],
+  "scripts": {
+    "build": "tsc --build",
+    "check": "tsc --build",
+    "cleanup": "tsc-clean",
+    "prepublishOnly": "node --run cleanup && node --run check && node --run build"
+  },
+  "dependencies": {
+    "@types-ucode/ucode": "workspace:*",
+    "@types-ucode/ucode-mod-fs": "workspace:*",
+    "@types-ucode/ucode-mod-resolv": "workspace:*",
+    "@types-ucode/ucode-mod-rtnl": "workspace:*",
+    "@types-ucode/ucode-mod-socket": "workspace:*",
+    "@types-ucode/ucode-mod-ubus": "workspace:*",
+    "@types-ucode/ucode-mod-uci": "workspace:*",
+    "@types-ucode/ucode-mod-uloop": "workspace:*",
+    "@ucode-ts/types": "workspace:*",
+    "ucode-lib-fixerr": "workspace:*",
+    "ucode-lib-loudash": "workspace:*"
+  },
+  "devDependencies": {
+    "tsc-clean": "workspace:*",
+    "tsconfig.ucode": "workspace:*",
+    "typescript": "catalog:"
+  },
+  "engines": {
+    "node": ">=22.18"
+  },
+  "publishConfig": {
+    "access": "public"
+  }
+}

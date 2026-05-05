@@ -1,13 +1,12 @@
 // todo: NOTICE
 
-Ucode Wizard SDK (или твое название проекта)
-Copyright 2026 [Твое Имя / Никнейм]
+OpenWrt Typescript SDK
+Copyright 2026 Alexey Kartashov
 
-This product includes software developed by [Твое Имя] (https://github.com).
+This product includes software developed by [Alexey Kartashov](https://github.com/AlexeyAndKartashov).
 
 This project is a high-level SDK and TypeScript pipeline for OpenWrt ucode development.
 It leverages and acknowledges the following open-source projects:
-- The OpenWrt Project (https://openwrt.org)
-- ucode interpreter (https://github.com)
-- nftables-rs by nameless-it (https://github.com)
-- TypeScript (https://www.typescriptlang.org)
+- [The OpenWrt Project](https://openwrt.org)
+- [ucode](https://github.com/jow-/ucode)
+- [TypeScript](https://www.typescriptlang.org)

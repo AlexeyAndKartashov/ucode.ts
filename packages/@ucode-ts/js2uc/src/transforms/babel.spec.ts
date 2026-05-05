@@ -1,9 +1,8 @@
 /// <reference path="./babel.plugins.d.ts" />
-
-import { describe, expect, it } from 'vitest'
-import { babelTransform } from './babel/__helpers__/babelTransform.ts'
 import pluginTransformDestructing from '@babel/plugin-transform-destructuring'
 import pluginTransformParameters from '@babel/plugin-transform-parameters'
+import { describe, expect, it } from 'vitest'
+import { babelTransform } from './babel/__helpers__/babelTransform.ts'
 import { pluginTransformUcodeFixVarLetConst } from './babel/plugin-transform-ucode-fix-var-let-const.ts'
 
 // todo tests for all plugins set

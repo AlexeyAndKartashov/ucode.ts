@@ -36,9 +36,8 @@
 
 declare module 'uci' {
   import type { Maybe, MaybeArray } from '@ucode-ts/types'
-  import type { ErrorReturnType, TSectionObject, TUciChangesRecord } from '@types-owrt/owrt/types'
-
-  export type { TSectionObject, TUciChangesRecord }
+  import type { ErrorReturnType } from '@types-owrt/owrt/types'
+  import type { TSectionObject, TUciChangesRecord } from '@types-ucode/ucode-mod-uci/types'
 
   /**
    * Query error information.
@@ -60,7 +59,8 @@ declare module 'uci' {
    */
   export function error(): ErrorReturnType
 
-  type MaybeOnError<T> = GetUcodeFeature<'mayBeOnError'> extends true ? Maybe<T> : T
+  // type MaybeOnError<T> = GetUcodeFeature<'mayBeOnErrorUci'> extends true ? Maybe<T> : T
+  type NullOnError<T> = Maybe<T>
 
   /**
    * Instantiate uci cursor.
@@ -114,7 +114,7 @@ declare module 'uci' {
       /** Print parser errors to stderr. */
       print_errors: boolean
     }>,
-  ): MaybeOnError<IUciCursor>
+  ): NullOnError<IUciCursor>
 
   /**
    * Represents a context for interacting with uci configuration files.
@@ -192,7 +192,7 @@ declare module 'uci' {
      *
      * @returns {?boolean}
      */
-    load(config: string): MaybeOnError<true>
+    load(config: string): NullOnError<true>
 
     /**
      * Explicitly unload configuration file.
@@ -257,8 +257,8 @@ declare module 'uci' {
      * // Query a section type (should yield 'interface')
      * ctx.get('network', 'lan');
      */
-    get(config: string, sectionName: string, option: string): MaybeOnError<string | string[]>
-    get(config: string, sectionName: string): MaybeOnError<string>
+    get(config: string, sectionName: string, option: string): NullOnError<string | string[]>
+    get(config: string, sectionName: string): NullOnError<string>
 
     /**
      * Query a complete section or configuration.
@@ -298,8 +298,8 @@ declare module 'uci' {
      * // Dump the entire dhcp configuration
      * ctx.get_all('dhcp');
      */
-    get_all(config: string, sectionName: string): MaybeOnError<TSectionObject>
-    get_all(config: string): MaybeOnError<Record<string, TSectionObject>>
+    get_all(config: string, sectionName: string): NullOnError<TSectionObject>
+    get_all(config: string): NullOnError<Record<string, TSectionObject>>
 
     /**
      * Query option value or name of first section of given type.
@@ -343,8 +343,8 @@ declare module 'uci' {
      * // Figure out name of first network interface section (usually "loopback")
      * ctx.get_first('network', 'interface');
      */
-    get_first(config: string, type: string): MaybeOnError<string>
-    get_first(config: string, type: string, option: Maybe<string>): MaybeOnError<string | string[]>
+    get_first(config: string, type: string): NullOnError<string>
+    get_first(config: string, type: string, option: Maybe<string>): NullOnError<string | string[]>
 
     /**
      * Add anonymous section to given configuration.
@@ -389,7 +389,7 @@ declare module 'uci' {
      * ctx.set('firewall', sid, 'target', 'ACCEPT');
      * …
      */
-    add(config: string, type: string): MaybeOnError<string>
+    add(config: string, type: string): NullOnError<string>
 
     /**
      * Set option value or add named section in given configuration.
@@ -445,8 +445,8 @@ declare module 'uci' {
      * // Delete 'disabled' option in first wifi-iface section
      * ctx.set('wireless', '@wifi-iface[0]', 'disabled', '');
      */
-    set(config: string, section: string, option: string, value: MaybeArray<string | boolean | number>): MaybeOnError<true>
-    set(config: string, section: string, type: string): MaybeOnError<true>
+    set(config: string, section: string, option: string, value: MaybeArray<string | boolean | number>): NullOnError<true>
+    set(config: string, section: string, type: string): NullOnError<true>
 
     /**
      * Delete an option or section from given configuration.
@@ -492,7 +492,7 @@ declare module 'uci' {
      * // Delete last firewall rule
      * ctx.delete('firewall', '@rule[-1]');
      */
-    delete(config: string, section: string, option?: Maybe<string>): MaybeOnError<boolean>
+    delete(config: string, section: string, option?: Maybe<string>): NullOnError<boolean>
 
     /**
      * Add an item to a list option in given configuration.
@@ -535,7 +535,7 @@ declare module 'uci' {
      * // Add a port to the first redirect section
      * ctx.add_list('firewall', '@redirect[0]', 'src_dport', '8080');
      */
-    list_append(config: string, section: string, option: string, value: Maybe<string | boolean | number>): MaybeOnError<true>
+    list_append(config: string, section: string, option: string, value: Maybe<string | boolean | number>): NullOnError<true>
 
     /**
      * Remove an item from a list option in given configuration.
@@ -578,7 +578,7 @@ declare module 'uci' {
      * // Remove a port from the first redirect section
      * ctx.list_remove('firewall', '@redirect[0]', 'src_dport', '8080');
      */
-    list_remove(config: string, section: string, option: string, value: Maybe<string | boolean | number>): MaybeOnError<true>
+    list_remove(config: string, section: string, option: string, value: Maybe<string | boolean | number>): NullOnError<true>
 
     /**
      * Rename an option or section in given configuration.
@@ -629,8 +629,8 @@ declare module 'uci' {
      * // Rename 'wan' interface to 'external'
      * ctx.rename('network', 'wan', 'external');
      */
-    rename(config: string, section: string, name: string): MaybeOnError<boolean>
-    rename(config: string, section: string, option: string, name: string): MaybeOnError<boolean>
+    rename(config: string, section: string, name: string): NullOnError<boolean>
+    rename(config: string, section: string, option: string, name: string): NullOnError<boolean>
 
     /**
      * Reorder sections in given configuration.
@@ -697,7 +697,7 @@ declare module 'uci' {
      * for (let sid in values)
      *   ctx.reorder('firewall', sid, position++);
      */
-    reorder(config: string, section: string, index: number): MaybeOnError<true>
+    reorder(config: string, section: string, index: number): NullOnError<true>
 
     /**
      * Save accumulated cursor changes to delta directory.
@@ -743,7 +743,7 @@ declare module 'uci' {
      * @see {@link IUciCursor#commit|commit()}
      * @see {@link IUciCursor#revert|revert()}
      */
-    save(config?: Maybe<string>): MaybeOnError<true>
+    save(config?: Maybe<string>): NullOnError<true>
 
     /**
      * Update configuration files with accumulated cursor changes.
@@ -778,7 +778,7 @@ declare module 'uci' {
      *
      * @see {@link IUciCursor#save|save()}
      */
-    commit(config?: Maybe<string>): MaybeOnError<true>
+    commit(config?: Maybe<string>): NullOnError<true>
 
     /**
      * Revert accumulated cursor changes and associated delta records.
@@ -812,7 +812,7 @@ declare module 'uci' {
      *
      * @see {@link IUciCursor#save|save()}
      */
-    revert(config?: Maybe<string>): MaybeOnError<true>
+    revert(config?: Maybe<string>): NullOnError<true>
 
     /**
      * Enumerate pending changes.
@@ -847,7 +847,7 @@ declare module 'uci' {
      * // Explicitly load and enumerate changes for the "system" configuration
      * const deltas = ctx.changes('system');
      */
-    changes(config?: Maybe<string>): MaybeOnError<Record<string, TUciChangesRecord[]>>
+    changes(config?: Maybe<string>): NullOnError<Record<string, TUciChangesRecord[]>>
 
     /**
      * Iterate configuration sections.
@@ -894,7 +894,7 @@ declare module 'uci' {
      * ctx.foreach('network', 'interface',
      * 	   section => print(`Have interface ${section[".name"]}\n`));
      */
-    foreach(config: string, type: Maybe<string>, callback: (section: TSectionObject) => void): MaybeOnError<boolean>
+    foreach(config: string, type: Maybe<string>, callback: (section: TSectionObject) => void): NullOnError<boolean>
 
     /**
      * Enumerate existing configurations.
@@ -916,6 +916,6 @@ declare module 'uci' {
      * // Enumerate all present configuration file names
      * const configurations = ctx.configs();
      */
-    configs(): MaybeOnError<string[]>
+    configs(): NullOnError<string[]>
   }
 }

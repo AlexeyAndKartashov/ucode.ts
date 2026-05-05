@@ -1,0 +1,20 @@
+/// <reference types="@types-ucode/ucode-mod-rtnl" preserve="true" />
+import { errorCleanify } from './utils/errorCleanify.uc.ts'
+
+import rtnl = require('rtnl')
+
+/**
+ * # RTNL
+ *
+ * The rtnl plugin provides access to the Linux routing netlink API.
+ *
+ * {@link https://github.com/openwrt/openwrt/blob/9736d42141289455eb47b6088800fd384ab732be/package/utils/ucode/Makefile#L159-L161 package}
+ *
+ * {@link https://github.com/jow-/ucode/blob/61679aa81ba0fe8f035d8a6ff1cbc3e129e1cf61/lib/rtnl.c source}
+ *
+ * {@link https://github.com/freifunk-berlin/falter-packages/blob/1f502de3f1405746748508fbe7e3266c71955ff0/packages/tunspace/tunspace.uc example}
+ */
+const wrapped = errorCleanify(rtnl, 'rtnl')
+
+export default wrapped
+export { wrapped as rtnl }

@@ -1,5 +1,4 @@
 /// <reference types="@types-owrt/owrt" />
-
 import type { DeclareHandler, TUnknownArgs, TUnknownRes } from '@types-ubus/ubus/types'
 
 export type THotplugObjectNames = `hotplug.${ISystem['hotplugSubsystems']}`

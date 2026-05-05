@@ -1,6 +1,6 @@
-import { describe, expect, it } from 'vitest'
 import path from 'node:path'
 import pathe from 'pathe'
+import { describe, expect, it } from 'vitest'
 import { formatPath } from '../../../formatPath.ts'
 
 export function formatPathCases() {

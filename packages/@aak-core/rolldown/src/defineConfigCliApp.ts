@@ -1,9 +1,9 @@
 import type { KeyofUnion, MaybeArray } from '@aak-core/types'
-import { guardObjectKeys, isNonNullable } from '@aak-core/_'
 import type { InputOption, RolldownOptions } from 'rolldown'
-import shebang, { type ShebangOptions } from 'rollup-plugin-shebang-bin'
+import { isNonNullable, objectKeysGuard } from '@aak-core/_'
 import { omit } from 'remeda'
-import { defineConfigNodePkg, type RolldownNodePkgOptionsBase } from './defineConfigNodePkg.ts'
+import shebang, { type ShebangOptions } from 'rollup-plugin-shebang-bin'
+import { type RolldownNodePkgOptionsBase, defineConfigNodePkg } from './defineConfigNodePkg.ts'
 
 const DEFAULT_INPUT_CLI = 'src/cli.ts'
 
@@ -14,7 +14,10 @@ export type RolldownCliAppOptionsBase = {
         cli: string
         [entry: string]: string
       }
-  shebang?: false | ShebangOptions | null
+  /**
+   * @see https://github.com/prantlf/rollup-plugin-shebang-bin
+   */
+  shebang?: boolean | ShebangOptions
 }
 
 export type RolldownCliAppOptions = RolldownNodePkgOptionsBase &
@@ -45,17 +48,17 @@ export function defineConfigCliApp(options?: MaybeArray<RolldownCliAppOptions>):
       : input.cli
 
       return defineConfigNodePkg({
-        ...omit(opts, guardObjectKeys<RolldownCliAppOptionsBase>(['input', 'shebang'])),
+        ...omit(opts, objectKeysGuard<RolldownCliAppOptionsBase>()(['input', 'shebang'])),
 
         input,
 
         plugins: [
-          opts.shebang !== false &&
+          opts.shebang &&
             shebang({
               include: cliEntry,
               preserve: false,
               shebang: '#!/usr/bin/env node',
-              ...opts.shebang,
+              ...(typeof opts.shebang === 'boolean' ? {} : opts.shebang),
             }),
 
           ...[opts.plugins].flat(),

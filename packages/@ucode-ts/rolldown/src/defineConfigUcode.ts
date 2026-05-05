@@ -1,9 +1,11 @@
 import type { MaybeArray } from '@aak-core/types'
-import { guardObjectKeys, isNullable } from '@aak-core/_'
+import { isNullable, objectKeysGuard } from '@aak-core/_'
 import { omit } from 'remeda'
-import { defineConfig, type RolldownOptions } from 'rolldown'
-import { js2uc, type Js2UcPluginOptions } from 'rolldown-plugin-js2uc'
-import { stripRegionComments, type StripRegionCommentsPluginOptions } from 'rolldown-plugin-strip-region-comments'
+import { type RolldownOptions, defineConfig } from 'rolldown'
+import { type Js2UcPluginOptions, js2uc } from 'rolldown-plugin-js2uc'
+import { type StripRegionCommentsPluginOptions, stripRegionComments } from 'rolldown-plugin-strip-region-comments'
+import { type AnalyzerPluginOptions, analyzer, unstableRolldownAdapter } from 'vite-bundle-analyzer'
+import { AMBIENT_UCODE_MODULES_RE } from './consts.ts'
 import { getOutputAsNonEmptyArray } from './utils.ts'
 
 /**
@@ -19,6 +21,15 @@ export type RolldownOptionsUcodeBase = {
   js2uc?: Js2UcPluginOptions
   /** @default true */
   stripRegionComments?: boolean | StripRegionCommentsPluginOptions
+  /**
+   * @see https://github.com/nonzzz/vite-bundle-analyzer
+   */
+  analyzer?: boolean | AnalyzerPluginOptions
+}
+interface ModuleSideEffectsRule {
+  test?: RegExp
+  external?: boolean
+  sideEffects: boolean
 }
 
 export type RolldownOptionsUcode = RolldownOptionsUcodeBase & Omit<RolldownOptions, keyof RolldownOptionsUcodeBase>
@@ -29,14 +40,45 @@ export function defineConfigUcode(options: MaybeArray<RolldownOptionsUcode>): Ma
   const configs = [options].flat().map((opts) => {
     return defineConfig({
       tsconfig: true,
-      treeshake: true,
       moduleTypes: {
         '.uc': 'js',
         '.ucode': 'js',
       },
-      ...omit(opts, guardObjectKeys<RolldownOptionsUcodeBase>(['js2uc'])),
+      ...omit(opts, objectKeysGuard<RolldownOptionsUcodeBase>()(['js2uc', 'stripRegionComments', 'analyzer'])),
 
       platform: 'node',
+
+      treeshake: (() => {
+        if (opts.treeshake === false) {
+          return false
+        } else {
+          const ambientModulesSideEffectsOff: ModuleSideEffectsRule = {
+            test: AMBIENT_UCODE_MODULES_RE,
+            sideEffects: false,
+          }
+
+          const optsTreeshake = typeof opts.treeshake === 'boolean' ? {} : (opts.treeshake ?? {})
+
+          const moduleSideEffects = (() => {
+            const { moduleSideEffects } = optsTreeshake
+
+            if (typeof moduleSideEffects === 'undefined' || moduleSideEffects === true) {
+              return [ambientModulesSideEffectsOff]
+            }
+
+            if (Array.isArray(moduleSideEffects) && typeof moduleSideEffects[0] !== 'string') {
+              return [...moduleSideEffects, ambientModulesSideEffectsOff]
+            }
+
+            return moduleSideEffects
+          })()
+
+          return {
+            ...optsTreeshake,
+            moduleSideEffects,
+          }
+        }
+      })(),
 
       output: getOutputAsNonEmptyArray(opts.output).map((output) => ({
         minify: 'dce-only',
@@ -56,6 +98,8 @@ export function defineConfigUcode(options: MaybeArray<RolldownOptionsUcode>): Ma
       })),
 
       plugins: [
+        opts.analyzer && unstableRolldownAdapter(analyzer(typeof opts.analyzer === 'boolean' ? {} : opts.analyzer)),
+
         js2uc(opts.js2uc ?? {}),
 
         ...[opts.plugins].flat(),

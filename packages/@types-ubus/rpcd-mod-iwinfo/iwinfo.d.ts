@@ -1,5 +1,5 @@
+import type { Maybe } from '@aak-core/types'
 import type { DeclareHandler } from '@types-ubus/ubus/types'
-import type { Maybe, WholeObjectOrNothing } from '@aak-core/types'
 
 /**
  * https://git.openwrt.org/?p=project/rpcd.git;a=blob;f=iwinfo.c;h=ff0f38b7face5fb66cea0cad73542de2a5ab2315;hb=HEAD
@@ -228,7 +228,8 @@ export type TIwinfoRateInfo = {
   eht: boolean
   mhz: number
   rate: number
-} & WholeObjectOrNothing<
+} & (
+  | {}
   | {
       mcs: number
       '40mhz': boolean
@@ -250,7 +251,7 @@ export type TIwinfoRateInfo = {
       nss: number
       eht_gi: number
     }
->
+)
 
 export type IWINFO_80211_NAMES = 'a' | 'b' | 'g' | 'n' | 'ac' | 'ad' | 'ax' | 'be'
 

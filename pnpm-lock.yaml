@@ -39,6 +39,9 @@ catalogs:
     '@babel/plugin-transform-strict-mode':
       specifier: ^7.27.1
       version: 7.27.1
+    '@babel/traverse':
+      specifier: ^7.29.0
+      version: 7.29.0
     '@babel/types':
       specifier: ^7.29.0
       version: 7.29.0
@@ -51,12 +54,12 @@ catalogs:
     '@manypkg/get-packages':
       specifier: ^3.1.0
       version: 3.1.0
-    '@prettier/plugin-oxc':
-      specifier: ^0.1.3
-      version: 0.1.3
     '@sindresorhus/merge-streams':
       specifier: ^4.0.0
       version: 4.0.0
+    '@trivago/prettier-plugin-sort-imports':
+      specifier: ^6.0.2
+      version: 6.0.2
     '@types/babel__core':
       specifier: ~7.20.5
       version: 7.20.5
@@ -66,6 +69,9 @@ catalogs:
     '@types/babel__helper-plugin-utils':
       specifier: ~7.10.3
       version: 7.10.3
+    '@types/babel__traverse':
+      specifier: ^7.28.0
+      version: 7.28.0
     '@types/convert-source-map':
       specifier: ^2.0.3
       version: 2.0.3
@@ -133,8 +139,8 @@ catalogs:
       specifier: ^2.33.6
       version: 2.33.6
     rolldown:
-      specifier: 1.0.0-rc.10
-      version: 1.0.0-rc.10
+      specifier: 1.0.0-rc.18
+      version: 1.0.0-rc.18
     rolldown-plugin-dts:
       specifier: ^0.22.5
       version: 0.22.5
@@ -162,6 +168,9 @@ catalogs:
     unplugin-utils:
       specifier: ^0.3.1
       version: 0.3.1
+    vite-bundle-analyzer:
+      specifier: ^1.3.6
+      version: 1.3.6
     vitest:
       specifier: ^4.0.18
       version: 4.0.18
@@ -181,6 +190,9 @@ patchedDependencies:
   '@babel/plugin-transform-destructuring':
     hash: cea87862e908992530b7bb4719d33740ea14eae8bb5d275f40fe3079e9477e38
     path: patches/@babel__plugin-transform-destructuring.patch
+  '@babel/plugin-transform-for-of':
+    hash: c32d6623dce68050422bff8c2132a2d231e8df6e9cc89230e0a82f9f0bddde7f
+    path: patches/@babel__plugin-transform-for-of.patch
   '@babel/plugin-transform-parameters':
     hash: 5bed44e512fb668ef16dc519d098c80e68eb0174f838d7ba0719b94f4eeb4187
     path: patches/@babel__plugin-transform-parameters.patch
@@ -246,12 +258,24 @@ importers:
 
   feed/wizard:
     devDependencies:
+      '@aak-core/tsconfig':
+        specifier: workspace:*
+        version: link:../../packages/@aak-core/tsconfig
+      '@types-ubus/procd':
+        specifier: workspace:*
+        version: link:../../packages/@types-ubus/procd
       '@types-ucode/ucode':
         specifier: workspace:*
         version: link:../../packages/@types-ucode/ucode
+      '@types-ucode/ucode-mod-fs':
+        specifier: workspace:*
+        version: link:../../packages/@types-ucode/ucode-mod-fs
       '@types-ucode/ucode-mod-ubus':
         specifier: workspace:*
         version: link:../../packages/@types-ucode/ucode-mod-ubus
+      '@types-ucode/ucode-mod-uci':
+        specifier: workspace:*
+        version: link:../../packages/@types-ucode/ucode-mod-uci
       '@ucode-ts/rolldown':
         specifier: workspace:*
         version: link:../../packages/@ucode-ts/rolldown
@@ -260,7 +284,7 @@ importers:
         version: link:../../packages/@ucode-ts/types
       rolldown:
         specifier: 'catalog:'
-        version: 1.0.0-rc.10
+        version: 1.0.0-rc.18
       rolldown-clean-dir:
         specifier: workspace:*
         version: link:../../packages/rolldown-clean-dir
@@ -273,24 +297,33 @@ importers:
       tsconfig.ucode:
         specifier: workspace:*
         version: link:../../tsconfig.ucode
+      ucode-lib-addr:
+        specifier: workspace:*
+        version: link:../../packages/ucode/ucode-lib-addr
+      ucode-lib-angie:
+        specifier: workspace:*
+        version: link:../../packages/ucode/ucode-lib-angie
       ucode-lib-fixerr:
         specifier: workspace:*
         version: link:../../packages/ucode/ucode-lib-fixerr
       ucode-lib-flatry:
         specifier: workspace:*
         version: link:../../packages/ucode/ucode-lib-flatry
-      ucode-lib-iputils:
-        specifier: workspace:*
-        version: link:../../packages/ucode/ucode-lib-iputils
       ucode-lib-loudash:
         specifier: workspace:*
         version: link:../../packages/ucode/ucode-lib-loudash
-      ucode-lib-procd:
+      ucode-lib-ocserv:
         specifier: workspace:*
-        version: link:../../packages/ucode/ucode-lib-procd
-      ucode-lib-sysutils:
+        version: link:../../packages/ucode/ucode-lib-ocserv
+      ucode-lib-openwrt:
         specifier: workspace:*
-        version: link:../../packages/ucode/ucode-lib-sysutils
+        version: link:../../packages/ucode/ucode-lib-openwrt
+      ucode-lib-sys:
+        specifier: workspace:*
+        version: link:../../packages/ucode/ucode-lib-sys
+      ucode-mod:
+        specifier: workspace:*
+        version: link:../../packages/ucode/ucode-mod
 
   packages/@aak-core/_:
     dependencies:
@@ -313,9 +346,9 @@ importers:
 
   packages/@aak-core/prettier:
     dependencies:
-      '@prettier/plugin-oxc':
+      '@trivago/prettier-plugin-sort-imports':
         specifier: 'catalog:'
-        version: 0.1.3
+        version: 6.0.2(prettier@3.8.1)
       prettier:
         specifier: 'catalog:'
         version: 3.8.1
@@ -346,13 +379,16 @@ importers:
         version: 2.33.6
       rolldown:
         specifier: 'catalog:'
-        version: 1.0.0-rc.10
+        version: 1.0.0-rc.18
       rolldown-plugin-dts:
         specifier: 'catalog:'
-        version: 0.22.5(rolldown@1.0.0-rc.10)(typescript@5.9.3)
+        version: 0.22.5(rolldown@1.0.0-rc.18)(typescript@5.9.3)
       rollup-plugin-shebang-bin:
         specifier: 'catalog:'
         version: 0.1.0(patch_hash=cbff76803c2ead748ccffa5535bb92b54a0e8b184f3fde534eb524e83c516ea5)(rollup@4.57.1)
+      vite-bundle-analyzer:
+        specifier: 'catalog:'
+        version: 1.3.6
     devDependencies:
       tsconfig.node:
         specifier: workspace:*
@@ -630,7 +666,7 @@ importers:
     devDependencies:
       rolldown:
         specifier: 'catalog:'
-        version: 1.0.0-rc.10
+        version: 1.0.0-rc.18
       tsconfig.node:
         specifier: workspace:*
         version: link:../../../tsconfig.node
@@ -860,6 +896,9 @@ importers:
       '@types-ubus/ubus':
         specifier: workspace:*
         version: link:../ubus
+      '@types-ucode/ucode-mod-uci':
+        specifier: workspace:*
+        version: link:../../@types-ucode/ucode-mod-uci
     devDependencies:
       tsconfig.node:
         specifier: workspace:*
@@ -1609,7 +1648,7 @@ importers:
         version: 7.28.5(patch_hash=cea87862e908992530b7bb4719d33740ea14eae8bb5d275f40fe3079e9477e38)(@babel/core@7.28.6)
       '@babel/plugin-transform-for-of':
         specifier: 'catalog:'
-        version: 7.27.1(@babel/core@7.28.6)
+        version: 7.27.1(patch_hash=c32d6623dce68050422bff8c2132a2d231e8df6e9cc89230e0a82f9f0bddde7f)(@babel/core@7.28.6)
       '@babel/plugin-transform-literals':
         specifier: 'catalog:'
         version: 7.27.1(@babel/core@7.28.6)
@@ -1631,6 +1670,9 @@ importers:
       '@babel/plugin-transform-strict-mode':
         specifier: 'catalog:'
         version: 7.27.1(@babel/core@7.28.6)
+      '@babel/traverse':
+        specifier: 'catalog:'
+        version: 7.29.0
       '@types/babel__core':
         specifier: 'catalog:'
         version: 7.20.5
@@ -1640,15 +1682,21 @@ importers:
       '@types/babel__helper-plugin-utils':
         specifier: 'catalog:'
         version: 7.10.3
+      '@types/babel__traverse':
+        specifier: 'catalog:'
+        version: 7.28.0
       remeda:
         specifier: 'catalog:'
         version: 2.33.6
       rolldown:
         specifier: 'catalog:'
-        version: 1.0.0-rc.10
+        version: 1.0.0-rc.18
       rolldown-clean-dir:
         specifier: workspace:*
         version: link:../../rolldown-clean-dir
+      rolldown-external-internal:
+        specifier: workspace:*
+        version: link:../../rolldown-external-internal
       tsc-clean:
         specifier: workspace:*
         version: link:../../tsc-clean
@@ -1675,10 +1723,10 @@ importers:
         version: 2.33.6
       rolldown:
         specifier: 'catalog:'
-        version: 1.0.0-rc.10
+        version: 1.0.0-rc.18
       rolldown-plugin-dts:
         specifier: 'catalog:'
-        version: 0.22.5(rolldown@1.0.0-rc.10)(typescript@5.9.3)
+        version: 0.22.5(rolldown@1.0.0-rc.18)(typescript@5.9.3)
       rolldown-plugin-dts4ucm:
         specifier: workspace:*
         version: link:../../rolldown-plugin-dts4ucm
@@ -1691,6 +1739,9 @@ importers:
       rollup-plugin-shebang-bin:
         specifier: 'catalog:'
         version: 0.1.0(patch_hash=cbff76803c2ead748ccffa5535bb92b54a0e8b184f3fde534eb524e83c516ea5)(rollup@4.57.1)
+      vite-bundle-analyzer:
+        specifier: 'catalog:'
+        version: 1.3.6
     devDependencies:
       tsc-clean:
         specifier: workspace:*
@@ -1765,7 +1816,7 @@ importers:
         version: 2.33.6
       rolldown:
         specifier: 'catalog:'
-        version: 1.0.0-rc.10
+        version: 1.0.0-rc.18
       rolldown-find-config:
         specifier: workspace:*
         version: link:../rolldown-find-config
@@ -1792,7 +1843,7 @@ importers:
         version: 10.2.2
       rolldown:
         specifier: 'catalog:'
-        version: 1.0.0-rc.10
+        version: 1.0.0-rc.18
     devDependencies:
       tsc-clean:
         specifier: workspace:*
@@ -1811,7 +1862,7 @@ importers:
     dependencies:
       rolldown:
         specifier: 'catalog:'
-        version: 1.0.0-rc.10
+        version: 1.0.0-rc.18
     devDependencies:
       '@types/node':
         specifier: 'catalog:'
@@ -1839,7 +1890,7 @@ importers:
         version: 0.30.21
       rolldown:
         specifier: 'catalog:'
-        version: 1.0.0-rc.10
+        version: 1.0.0-rc.18
       unplugin-utils:
         specifier: 'catalog:'
         version: 0.3.1
@@ -1876,7 +1927,7 @@ importers:
         version: 0.30.21
       rolldown:
         specifier: 'catalog:'
-        version: 1.0.0-rc.10
+        version: 1.0.0-rc.18
       unplugin-utils:
         specifier: 'catalog:'
         version: 0.3.1
@@ -1898,7 +1949,7 @@ importers:
     dependencies:
       rolldown:
         specifier: 'catalog:'
-        version: 1.0.0-rc.10
+        version: 1.0.0-rc.18
     devDependencies:
       tsc-clean:
         specifier: workspace:*
@@ -1917,7 +1968,7 @@ importers:
         version: 0.30.21
       rolldown:
         specifier: 'catalog:'
-        version: 1.0.0-rc.10
+        version: 1.0.0-rc.18
       unplugin-utils:
         specifier: 'catalog:'
         version: 0.3.1
@@ -1951,7 +2002,7 @@ importers:
         version: 2.33.6
       rolldown:
         specifier: 'catalog:'
-        version: 1.0.0-rc.10
+        version: 1.0.0-rc.18
       rolldown-clean-dir:
         specifier: workspace:*
         version: link:../rolldown-clean-dir
@@ -2006,10 +2057,57 @@ importers:
         version: 2.33.6
       rolldown:
         specifier: 'catalog:'
-        version: 1.0.0-rc.10
+        version: 1.0.0-rc.18
       tsconfig.node:
         specifier: workspace:*
         version: link:../../tsconfig.node
+      typescript:
+        specifier: 'catalog:'
+        version: 5.9.3
+
+  packages/ucode/ucode-lib-addr:
+    dependencies:
+      '@types-ucode/ucode':
+        specifier: workspace:*
+        version: link:../../@types-ucode/ucode
+      '@ucode-ts/types':
+        specifier: workspace:*
+        version: link:../../@ucode-ts/types
+      ucode-lib-loudash:
+        specifier: workspace:*
+        version: link:../ucode-lib-loudash
+    devDependencies:
+      tsc-clean:
+        specifier: workspace:*
+        version: link:../../tsc-clean
+      tsconfig.ucode:
+        specifier: workspace:*
+        version: link:../../../tsconfig.ucode
+      typescript:
+        specifier: 'catalog:'
+        version: 5.9.3
+
+  packages/ucode/ucode-lib-angie:
+    dependencies:
+      '@types-ucode/ucode':
+        specifier: workspace:*
+        version: link:../../@types-ucode/ucode
+      '@ucode-ts/types':
+        specifier: workspace:*
+        version: link:../../@ucode-ts/types
+      ucode-lib-addr:
+        specifier: workspace:*
+        version: link:../ucode-lib-addr
+      ucode-lib-loudash:
+        specifier: workspace:*
+        version: link:../ucode-lib-loudash
+    devDependencies:
+      tsc-clean:
+        specifier: workspace:*
+        version: link:../../tsc-clean
+      tsconfig.ucode:
+        specifier: workspace:*
+        version: link:../../../tsconfig.ucode
       typescript:
         specifier: 'catalog:'
         version: 5.9.3
@@ -2023,21 +2121,9 @@ importers:
         specifier: workspace:*
         version: link:../ucode-lib-loudash
     devDependencies:
-      '@ucode-ts/rolldown':
-        specifier: workspace:*
-        version: link:../../@ucode-ts/rolldown
-      rolldown:
-        specifier: 'catalog:'
-        version: 1.0.0-rc.10
-      rolldown-clean-dir:
-        specifier: workspace:*
-        version: link:../../rolldown-clean-dir
       tsc-clean:
         specifier: workspace:*
         version: link:../../tsc-clean
-      tsconfig.node:
-        specifier: workspace:*
-        version: link:../../../tsconfig.node
       tsconfig.ucode:
         specifier: workspace:*
         version: link:../../../tsconfig.ucode
@@ -2057,55 +2143,30 @@ importers:
         specifier: workspace:*
         version: link:../ucode-lib-loudash
     devDependencies:
-      '@ucode-ts/rolldown':
+      '@types-ucode/ucode-mod-fs':
         specifier: workspace:*
-        version: link:../../@ucode-ts/rolldown
-      rolldown:
-        specifier: 'catalog:'
-        version: 1.0.0-rc.10
-      rolldown-clean-dir:
+        version: link:../../@types-ucode/ucode-mod-fs
+      '@types-ucode/ucode-mod-resolv':
         specifier: workspace:*
-        version: link:../../rolldown-clean-dir
+        version: link:../../@types-ucode/ucode-mod-resolv
+      '@types-ucode/ucode-mod-rtnl':
+        specifier: workspace:*
+        version: link:../../@types-ucode/ucode-mod-rtnl
+      '@types-ucode/ucode-mod-socket':
+        specifier: workspace:*
+        version: link:../../@types-ucode/ucode-mod-socket
+      '@types-ucode/ucode-mod-ubus':
+        specifier: workspace:*
+        version: link:../../@types-ucode/ucode-mod-ubus
+      '@types-ucode/ucode-mod-uci':
+        specifier: workspace:*
+        version: link:../../@types-ucode/ucode-mod-uci
+      '@types-ucode/ucode-mod-uloop':
+        specifier: workspace:*
+        version: link:../../@types-ucode/ucode-mod-uloop
       tsc-clean:
         specifier: workspace:*
         version: link:../../tsc-clean
-      tsconfig.node:
-        specifier: workspace:*
-        version: link:../../../tsconfig.node
-      tsconfig.ucode:
-        specifier: workspace:*
-        version: link:../../../tsconfig.ucode
-      typescript:
-        specifier: 'catalog:'
-        version: 5.9.3
-
-  packages/ucode/ucode-lib-iputils:
-    dependencies:
-      '@types-ucode/ucode':
-        specifier: workspace:*
-        version: link:../../@types-ucode/ucode
-      '@ucode-ts/types':
-        specifier: workspace:*
-        version: link:../../@ucode-ts/types
-      ucode-lib-loudash:
-        specifier: workspace:*
-        version: link:../ucode-lib-loudash
-    devDependencies:
-      '@ucode-ts/rolldown':
-        specifier: workspace:*
-        version: link:../../@ucode-ts/rolldown
-      rolldown:
-        specifier: 'catalog:'
-        version: 1.0.0-rc.10
-      rolldown-clean-dir:
-        specifier: workspace:*
-        version: link:../../rolldown-clean-dir
-      tsc-clean:
-        specifier: workspace:*
-        version: link:../../tsc-clean
-      tsconfig.node:
-        specifier: workspace:*
-        version: link:../../../tsconfig.node
       tsconfig.ucode:
         specifier: workspace:*
         version: link:../../../tsconfig.ucode
@@ -2122,21 +2183,9 @@ importers:
         specifier: workspace:*
         version: link:../../@ucode-ts/types
     devDependencies:
-      '@ucode-ts/rolldown':
-        specifier: workspace:*
-        version: link:../../@ucode-ts/rolldown
-      rolldown:
-        specifier: 'catalog:'
-        version: 1.0.0-rc.10
-      rolldown-clean-dir:
-        specifier: workspace:*
-        version: link:../../rolldown-clean-dir
       tsc-clean:
         specifier: workspace:*
         version: link:../../tsc-clean
-      tsconfig.node:
-        specifier: workspace:*
-        version: link:../../../tsconfig.node
       tsconfig.ucode:
         specifier: workspace:*
         version: link:../../../tsconfig.ucode
@@ -2144,7 +2193,32 @@ importers:
         specifier: 'catalog:'
         version: 5.9.3
 
-  packages/ucode/ucode-lib-procd:
+  packages/ucode/ucode-lib-ocserv:
+    dependencies:
+      '@types-ucode/ucode':
+        specifier: workspace:*
+        version: link:../../@types-ucode/ucode
+      '@ucode-ts/types':
+        specifier: workspace:*
+        version: link:../../@ucode-ts/types
+      ucode-lib-addr:
+        specifier: workspace:*
+        version: link:../ucode-lib-addr
+      ucode-lib-loudash:
+        specifier: workspace:*
+        version: link:../ucode-lib-loudash
+    devDependencies:
+      tsc-clean:
+        specifier: workspace:*
+        version: link:../../tsc-clean
+      tsconfig.ucode:
+        specifier: workspace:*
+        version: link:../../../tsconfig.ucode
+      typescript:
+        specifier: 'catalog:'
+        version: 5.9.3
+
+  packages/ucode/ucode-lib-openwrt:
     dependencies:
       '@types-ubus/blockd':
         specifier: workspace:*
@@ -2164,6 +2238,12 @@ importers:
       '@types-ucode/ucode':
         specifier: workspace:*
         version: link:../../@types-ucode/ucode
+      '@types-ucode/ucode-mod-digest':
+        specifier: workspace:*
+        version: link:../../@types-ucode/ucode-mod-digest
+      '@types-ucode/ucode-mod-fs':
+        specifier: workspace:*
+        version: link:../../@types-ucode/ucode-mod-fs
       '@types-ucode/ucode-mod-ubus':
         specifier: workspace:*
         version: link:../../@types-ucode/ucode-mod-ubus
@@ -2173,6 +2253,9 @@ importers:
       '@ucode-ts/types':
         specifier: workspace:*
         version: link:../../@ucode-ts/types
+      ucode-lib-addr:
+        specifier: workspace:*
+        version: link:../ucode-lib-addr
       ucode-lib-fixerr:
         specifier: workspace:*
         version: link:../ucode-lib-fixerr
@@ -2182,25 +2265,19 @@ importers:
       ucode-lib-loudash:
         specifier: workspace:*
         version: link:../ucode-lib-loudash
-      ucode-lib-sysutils:
+      ucode-lib-path:
         specifier: workspace:*
-        version: link:../ucode-lib-sysutils
+        version: link:../ucode-lib-path
+      ucode-lib-sys:
+        specifier: workspace:*
+        version: link:../ucode-lib-sys
+      ucode-mod:
+        specifier: workspace:*
+        version: link:../ucode-mod
     devDependencies:
-      '@ucode-ts/rolldown':
-        specifier: workspace:*
-        version: link:../../@ucode-ts/rolldown
-      rolldown:
-        specifier: 'catalog:'
-        version: 1.0.0-rc.10
-      rolldown-clean-dir:
-        specifier: workspace:*
-        version: link:../../rolldown-clean-dir
       tsc-clean:
         specifier: workspace:*
         version: link:../../tsc-clean
-      tsconfig.node:
-        specifier: workspace:*
-        version: link:../../../tsconfig.node
       tsconfig.ucode:
         specifier: workspace:*
         version: link:../../../tsconfig.ucode
@@ -2208,7 +2285,38 @@ importers:
         specifier: 'catalog:'
         version: 5.9.3
 
-  packages/ucode/ucode-lib-sysutils:
+  packages/ucode/ucode-lib-path:
+    dependencies:
+      '@types-ucode/ucode':
+        specifier: workspace:*
+        version: link:../../@types-ucode/ucode
+      '@types-ucode/ucode-mod-fs':
+        specifier: workspace:*
+        version: link:../../@types-ucode/ucode-mod-fs
+      '@ucode-ts/types':
+        specifier: workspace:*
+        version: link:../../@ucode-ts/types
+      ucode-lib-loudash:
+        specifier: workspace:*
+        version: link:../ucode-lib-loudash
+    devDependencies:
+      '@ucode-ts/rolldown':
+        specifier: workspace:*
+        version: link:../../@ucode-ts/rolldown
+      rolldown:
+        specifier: 'catalog:'
+        version: 1.0.0-rc.18
+      tsc-clean:
+        specifier: workspace:*
+        version: link:../../tsc-clean
+      tsconfig.ucode:
+        specifier: workspace:*
+        version: link:../../../tsconfig.ucode
+      typescript:
+        specifier: 'catalog:'
+        version: 5.9.3
+
+  packages/ucode/ucode-lib-sys:
     dependencies:
       '@types-owrt/owrt':
         specifier: workspace:*
@@ -2229,21 +2337,55 @@ importers:
         specifier: workspace:*
         version: link:../ucode-lib-loudash
     devDependencies:
-      '@ucode-ts/rolldown':
-        specifier: workspace:*
-        version: link:../../@ucode-ts/rolldown
-      rolldown:
-        specifier: 'catalog:'
-        version: 1.0.0-rc.10
-      rolldown-clean-dir:
-        specifier: workspace:*
-        version: link:../../rolldown-clean-dir
       tsc-clean:
         specifier: workspace:*
         version: link:../../tsc-clean
-      tsconfig.node:
+      tsconfig.ucode:
         specifier: workspace:*
-        version: link:../../../tsconfig.node
+        version: link:../../../tsconfig.ucode
+      typescript:
+        specifier: 'catalog:'
+        version: 5.9.3
+
+  packages/ucode/ucode-mod:
+    dependencies:
+      '@types-ucode/ucode':
+        specifier: workspace:*
+        version: link:../../@types-ucode/ucode
+      '@types-ucode/ucode-mod-fs':
+        specifier: workspace:*
+        version: link:../../@types-ucode/ucode-mod-fs
+      '@types-ucode/ucode-mod-resolv':
+        specifier: workspace:*
+        version: link:../../@types-ucode/ucode-mod-resolv
+      '@types-ucode/ucode-mod-rtnl':
+        specifier: workspace:*
+        version: link:../../@types-ucode/ucode-mod-rtnl
+      '@types-ucode/ucode-mod-socket':
+        specifier: workspace:*
+        version: link:../../@types-ucode/ucode-mod-socket
+      '@types-ucode/ucode-mod-ubus':
+        specifier: workspace:*
+        version: link:../../@types-ucode/ucode-mod-ubus
+      '@types-ucode/ucode-mod-uci':
+        specifier: workspace:*
+        version: link:../../@types-ucode/ucode-mod-uci
+      '@types-ucode/ucode-mod-uloop':
+        specifier: workspace:*
+        version: link:../../@types-ucode/ucode-mod-uloop
+      '@ucode-ts/types':
+        specifier: workspace:*
+        version: link:../../@ucode-ts/types
+      ucode-lib-fixerr:
+        specifier: workspace:*
+        version: link:../ucode-lib-fixerr
+      ucode-lib-loudash:
+        specifier: workspace:*
+        version: link:../ucode-lib-loudash
+    devDependencies:
+      tsc-clean:
+        specifier: workspace:*
+        version: link:../../tsc-clean
       tsconfig.ucode:
         specifier: workspace:*
         version: link:../../../tsconfig.ucode
@@ -2276,6 +2418,10 @@ packages:
     resolution: {integrity: sha512-JYgintcMjRiCvS8mMECzaEn+m3PfoQiyqukOMCCVQtoJGYJw8j/8LBJEiqkHLkfwCcs74E3pbAUFNg7d9VNJ+Q==}
     engines: {node: '>=6.9.0'}
 
+  '@babel/code-frame@7.29.0':
+    resolution: {integrity: sha512-9NhCeYjq9+3uxgdtp20LSiJXJvN0FeCtNGpJxuMFZ1Kv3cWUNb6DOhJwUvcVCzKGR66cw4njwM6hrJLqgOwbcw==}
+    engines: {node: '>=6.9.0'}
+
   '@babel/compat-data@7.28.6':
     resolution: {integrity: sha512-2lfu57JtzctfIrcGMz992hyLlByuzgIk58+hhGCxjKZ3rWI82NnVLjXcaTqkI2NvlcvOskZaiZ5kjUALo3Lpxg==}
     engines: {node: '>=6.9.0'}
@@ -2286,6 +2432,10 @@ packages:
 
   '@babel/generator@7.28.6':
     resolution: {integrity: sha512-lOoVRwADj8hjf7al89tvQ2a1lf53Z+7tiXMgpZJL3maQPDxh0DgLMN62B2MKUOFcoodBHLMbDM6WAbKgNy5Suw==}
+    engines: {node: '>=6.9.0'}
+
+  '@babel/generator@7.29.1':
+    resolution: {integrity: sha512-qsaF+9Qcm2Qv8SRIMMscAvG4O3lJ0F1GuMo5HR/Bp02LopNgnZBC/EkbevHFeGs4ls/oPz9v+Bsmzbkbe+0dUw==}
     engines: {node: '>=6.9.0'}
 
   '@babel/generator@8.0.0-rc.2':
@@ -2357,6 +2507,11 @@ packages:
     engines: {node: '>=6.0.0'}
     hasBin: true
 
+  '@babel/parser@7.29.2':
+    resolution: {integrity: sha512-4GgRzy/+fsBa72/RZVJmGKPmZu9Byn8o4MoLpmNe1m8ZfYnz5emHLQz3U4gLud6Zwl0RZIcgiLD7Uq7ySFuDLA==}
+    engines: {node: '>=6.0.0'}
+    hasBin: true
+
   '@babel/parser@8.0.0-rc.2':
     resolution: {integrity: sha512-29AhEtcq4x8Dp3T72qvUMZHx0OMXCj4Jy/TEReQa+KWLln524Cj1fWb3QFi0l/xSpptQBR6y9RNEXuxpFvwiUQ==}
     engines: {node: ^20.19.0 || >=22.12.0}
@@ -2424,8 +2579,8 @@ packages:
     resolution: {integrity: sha512-YA6Ma2KsCdGb+WC6UpBVFJGXL58MDA6oyONbjyF/+5sBgxY/dwkhLogbMT2GXXyU84/IhRw/2D1Os1B/giz+BQ==}
     engines: {node: '>=6.9.0'}
 
-  '@babel/traverse@7.28.6':
-    resolution: {integrity: sha512-fgWX62k02qtjqdSNTAGxmKYY/7FSL9WAS1o2Hu5+I5m9T0yxZzr4cnrfXQ/MX0rIifthCSs6FKTlzYbJcPtMNg==}
+  '@babel/traverse@7.29.0':
+    resolution: {integrity: sha512-4HPiQr0X7+waHfyXPZpWPfWL/J7dcN1mx9gL6WdQVMbPnF3+ZhSMs8tCxN7oHddJE9fhNE7+lxdnlyemKfJRuA==}
     engines: {node: '>=6.9.0'}
 
   '@babel/types@7.29.0':
@@ -2497,14 +2652,14 @@ packages:
   '@changesets/write@0.4.0':
     resolution: {integrity: sha512-CdTLvIOPiCNuH71pyDu3rA+Q0n65cmAbXnwWH84rKGiFumFzkmHNT8KHTMEchcxN+Kl8I54xGUhJ7l3E7X396Q==}
 
-  '@emnapi/core@1.8.1':
-    resolution: {integrity: sha512-AvT9QFpxK0Zd8J0jopedNm+w/2fIzvtPKPjqyw9jwvBaReTTqPBk9Hixaz7KbjimP+QNz605/XnjFcDAL2pqBg==}
+  '@emnapi/core@1.10.0':
+    resolution: {integrity: sha512-yq6OkJ4p82CAfPl0u9mQebQHKPJkY7WrIuk205cTYnYe+k2Z8YBh11FrbRG/H6ihirqcacOgl2BIO8oyMQLeXw==}
 
-  '@emnapi/runtime@1.8.1':
-    resolution: {integrity: sha512-mehfKSMWjjNol8659Z8KxEMrdSJDDot5SXMq00dM8BN4o+CLNXQ0xH2V7EchNHV4RmbZLmmPdEaXZc5H2FXmDg==}
+  '@emnapi/runtime@1.10.0':
+    resolution: {integrity: sha512-ewvYlk86xUoGI0zQRNq/mC+16R1QeDlKQy21Ki3oSYXNgLb45GV1P6A0M+/s6nyCuNDqe5VpaY84BzXGwVbwFA==}
 
-  '@emnapi/wasi-threads@1.1.0':
-    resolution: {integrity: sha512-WI0DdZ8xFSbgMjR1sFsKABJ/C5OnRrjT06JXbZKexJGrDuPTzZdDYfFlsgcCXCyf+suG5QU2e/y1Wo2V/OapLQ==}
+  '@emnapi/wasi-threads@1.2.1':
+    resolution: {integrity: sha512-uTII7OYF+/Mes/MrcIOYp5yOtSMLBWSIoLPpcgwipoiKbli6k322tcoFsxoIIxPDqW01SQGAgko4EzZi2BNv2w==}
 
   '@esbuild/aix-ppc64@0.27.3':
     resolution: {integrity: sha512-9fJMTNFTWZMh5qwrBItuziu834eOCUcEqymSH7pY+zoMVEZg3gcPuBNxH1EvfVYe9h0x/Ptw8KBzv7qxb7l8dg==}
@@ -2728,8 +2883,11 @@ packages:
     resolution: {integrity: sha512-0FOIepYR4ugPYaHwK7hDeHDkfPOBVvayt9QpvRbi2LT/h2b0GaE/gM9Gag7fsnyYyNaTZ2IGyOuVg07IYepvYQ==}
     engines: {node: '>=20.0.0'}
 
-  '@napi-rs/wasm-runtime@1.1.1':
-    resolution: {integrity: sha512-p64ah1M1ld8xjWv3qbvFwHiFVWrq1yFvV4f7w+mzaqiR4IlSgkqhcRdHwsGgomwzBH51sRY4NEowLxnaBjcW/A==}
+  '@napi-rs/wasm-runtime@1.1.4':
+    resolution: {integrity: sha512-3NQNNgA1YSlJb/kMH1ildASP9HW7/7kYnRI2szWJaofaS1hWmbGI4H+d3+22aGzXXN9IJ+n+GiFVcGipJP18ow==}
+    peerDependencies:
+      '@emnapi/core': ^1.7.1
+      '@emnapi/runtime': ^1.7.1
 
   '@nodelib/fs.scandir@2.1.5':
     resolution: {integrity: sha512-vq24Bq3ym5HEQm2NKCr3yXDwjc7vTsEThRDnkp2DK9p1uqLR+DHurm/NOTo0KG7HYHU7eppKZj3MyqYuMBf62g==}
@@ -2764,106 +2922,8 @@ packages:
     resolution: {integrity: sha512-7VmYAmk4csGv08QzrDKScdzn11jHPFGyqJW39FyPgPuAp3zIaUmuCo1yxw9aGs+NEJuTGQ9Gwqpt93vtJubucg==}
     engines: {node: ^18.17.0 || >=20.5.0}
 
-  '@oxc-parser/binding-android-arm64@0.99.0':
-    resolution: {integrity: sha512-V4jhmKXgQQdRnm73F+r3ZY4pUEsijQeSraFeaCGng7abSNJGs76X6l82wHnmjLGFAeY00LWtjcELs7ZmbJ9+lA==}
-    engines: {node: ^20.19.0 || >=22.12.0}
-    cpu: [arm64]
-    os: [android]
-
-  '@oxc-parser/binding-darwin-arm64@0.99.0':
-    resolution: {integrity: sha512-Rp41nf9zD5FyLZciS9l1GfK8PhYqrD5kEGxyTOA2esTLeAy37rZxetG2E3xteEolAkeb2WDkVrlxPtibeAncMg==}
-    engines: {node: ^20.19.0 || >=22.12.0}
-    cpu: [arm64]
-    os: [darwin]
-
-  '@oxc-parser/binding-darwin-x64@0.99.0':
-    resolution: {integrity: sha512-WVonp40fPPxo5Gs0POTI57iEFv485TvNKOHMwZRhigwZRhZY2accEAkYIhei9eswF4HN5B44Wybkz7Gd1Qr/5Q==}
-    engines: {node: ^20.19.0 || >=22.12.0}
-    cpu: [x64]
-    os: [darwin]
-
-  '@oxc-parser/binding-freebsd-x64@0.99.0':
-    resolution: {integrity: sha512-H30bjOOttPmG54gAqu6+HzbLEzuNOYO2jZYrIq4At+NtLJwvNhXz28Hf5iEAFZIH/4hMpLkM4VN7uc+5UlNW3Q==}
-    engines: {node: ^20.19.0 || >=22.12.0}
-    cpu: [x64]
-    os: [freebsd]
-
-  '@oxc-parser/binding-linux-arm-gnueabihf@0.99.0':
-    resolution: {integrity: sha512-0Z/Th0SYqzSRDPs6tk5lQdW0i73UCupnim3dgq2oW0//UdLonV/5wIZCArfKGC7w9y4h8TxgXpgtIyD1kKzzlQ==}
-    engines: {node: ^20.19.0 || >=22.12.0}
-    cpu: [arm]
-    os: [linux]
-
-  '@oxc-parser/binding-linux-arm-musleabihf@0.99.0':
-    resolution: {integrity: sha512-xo0wqNd5bpbzQVNpAIFbHk1xa+SaS/FGBABCd942SRTnrpxl6GeDj/s1BFaGcTl8MlwlKVMwOcyKrw/2Kdfquw==}
-    engines: {node: ^20.19.0 || >=22.12.0}
-    cpu: [arm]
-    os: [linux]
-
-  '@oxc-parser/binding-linux-arm64-gnu@0.99.0':
-    resolution: {integrity: sha512-u26I6LKoLTPTd4Fcpr0aoAtjnGf5/ulMllo+QUiBhupgbVCAlaj4RyXH/mvcjcsl2bVBv9E/gYJZz2JjxQWXBA==}
-    engines: {node: ^20.19.0 || >=22.12.0}
-    cpu: [arm64]
-    os: [linux]
-    libc: [glibc]
-
-  '@oxc-parser/binding-linux-arm64-musl@0.99.0':
-    resolution: {integrity: sha512-qhftDo2D37SqCEl3ZTa367NqWSZNb1Ddp34CTmShLKFrnKdNiUn55RdokLnHtf1AL5ssaQlYDwBECX7XiBWOhw==}
-    engines: {node: ^20.19.0 || >=22.12.0}
-    cpu: [arm64]
-    os: [linux]
-    libc: [musl]
-
-  '@oxc-parser/binding-linux-riscv64-gnu@0.99.0':
-    resolution: {integrity: sha512-zxn/xkf519f12FKkpL5XwJipsylfSSnm36h6c1zBDTz4fbIDMGyIhHfWfwM7uUmHo9Aqw1pLxFpY39Etv398+Q==}
-    engines: {node: ^20.19.0 || >=22.12.0}
-    cpu: [riscv64]
-    os: [linux]
-    libc: [glibc]
-
-  '@oxc-parser/binding-linux-s390x-gnu@0.99.0':
-    resolution: {integrity: sha512-Y1eSDKDS5E4IVC7Oxw+NbYAKRmJPMJTIjW+9xOWwteDHkFqpocKe0USxog+Q1uhzalD9M0p9eXWEWdGQCMDBMQ==}
-    engines: {node: ^20.19.0 || >=22.12.0}
-    cpu: [s390x]
-    os: [linux]
-    libc: [glibc]
-
-  '@oxc-parser/binding-linux-x64-gnu@0.99.0':
-    resolution: {integrity: sha512-YVJMfk5cFWB8i2/nIrbk6n15bFkMHqWnMIWkVx7r2KwpTxHyFMfu2IpeVKo1ITDSmt5nBrGdLHD36QRlu2nDLg==}
-    engines: {node: ^20.19.0 || >=22.12.0}
-    cpu: [x64]
-    os: [linux]
-    libc: [glibc]
-
-  '@oxc-parser/binding-linux-x64-musl@0.99.0':
-    resolution: {integrity: sha512-2+SDPrie5f90A1b9EirtVggOgsqtsYU5raZwkDYKyS1uvJzjqHCDhG/f4TwQxHmIc5YkczdQfwvN91lwmjsKYQ==}
-    engines: {node: ^20.19.0 || >=22.12.0}
-    cpu: [x64]
-    os: [linux]
-    libc: [musl]
-
-  '@oxc-parser/binding-wasm32-wasi@0.99.0':
-    resolution: {integrity: sha512-DKA4j0QerUWSMADziLM5sAyM7V53Fj95CV9SjP77bPfEfT7MnvFKnneaRMqPK1cpzjAGiQF52OBUIKyk0dwOQA==}
-    engines: {node: '>=14.0.0'}
-    cpu: [wasm32]
-
-  '@oxc-parser/binding-win32-arm64-msvc@0.99.0':
-    resolution: {integrity: sha512-EaB3AvsxqdNUhh9FOoAxRZ2L4PCRwDlDb//QXItwyOJrX7XS+uGK9B1KEUV4FZ/7rDhHsWieLt5e07wl2Ti5AQ==}
-    engines: {node: ^20.19.0 || >=22.12.0}
-    cpu: [arm64]
-    os: [win32]
-
-  '@oxc-parser/binding-win32-x64-msvc@0.99.0':
-    resolution: {integrity: sha512-sJN1Q8h7ggFOyDn0zsHaXbP/MklAVUvhrbq0LA46Qum686P3SZQHjbATqJn9yaVEvaSKXCshgl0vQ1gWkGgpcQ==}
-    engines: {node: ^20.19.0 || >=22.12.0}
-    cpu: [x64]
-    os: [win32]
-
-  '@oxc-project/types@0.120.0':
-    resolution: {integrity: sha512-k1YNu55DuvAip/MGE1FTsIuU3FUCn6v/ujG9V7Nq5Df/kX2CWb13hhwD0lmJGMGqE+bE1MXvv9SZVnMzEXlWcg==}
-
-  '@oxc-project/types@0.99.0':
-    resolution: {integrity: sha512-LLDEhXB7g1m5J+woRSgfKsFPS3LhR9xRhTeIoEBm5WrkwMxn6eZ0Ld0c0K5eHB57ChZX6I3uSmmLjZ8pcjlRcw==}
+  '@oxc-project/types@0.128.0':
+    resolution: {integrity: sha512-huv1Y/LzBJkBVHt3OlC7u0zHBW9qXf1FdD7sGmc1rXc2P1mTwHssYv7jyGx5KAACSCH+9B3Bhn6Z9luHRvf7pQ==}
 
   '@pkgjs/parseargs@0.11.0':
     resolution: {integrity: sha512-+1VkjdD0QBLPodGrJUeqarH8VAIvQODIbwh9XpP5Syisf7YoQgsJKPNFoqqLQlu+VQ/tVSshMR6loPMn8U+dPg==}
@@ -3202,111 +3262,107 @@ packages:
   '@polka/url@1.0.0-next.29':
     resolution: {integrity: sha512-wwQAWhWSuHaag8c4q/KN/vCoeOJYshAIvMQwD4GpSb3OiZklFfvAgmj0VCBBImRpuF/aFgIRzllXlVX93Jevww==}
 
-  '@prettier/plugin-oxc@0.1.3':
-    resolution: {integrity: sha512-aABz3zIRilpWMekbt1FL1JVBQrQLR8L4Td2SRctECrWSsXGTNn/G1BqNSKCdbvQS1LWstAXfqcXzDki7GAAJyg==}
-    engines: {node: '>=14'}
-
   '@reteps/dockerfmt@0.3.6':
     resolution: {integrity: sha512-Tb5wIMvBf/nLejTQ61krK644/CEMB/cpiaIFXqGApfGqO3GwcR3qnI0DbmkFVCl2OyEp8LnLX3EkucoL0+tbFg==}
     engines: {node: ^v12.20.0 || ^14.13.0 || >=16.0.0}
 
-  '@rolldown/binding-android-arm64@1.0.0-rc.10':
-    resolution: {integrity: sha512-jOHxwXhxmFKuXztiu1ORieJeTbx5vrTkcOkkkn2d35726+iwhrY1w/+nYY/AGgF12thg33qC3R1LMBF5tHTZHg==}
+  '@rolldown/binding-android-arm64@1.0.0-rc.18':
+    resolution: {integrity: sha512-lIDyUAfD7U3+BWKzdxMbJcsYHuqXqmGz40aeRqvuAm3y5TkJSYTBW2RDrn65DJFPQqVjUAUqq5uz8urzQ8aBdQ==}
     engines: {node: ^20.19.0 || >=22.12.0}
     cpu: [arm64]
     os: [android]
 
-  '@rolldown/binding-darwin-arm64@1.0.0-rc.10':
-    resolution: {integrity: sha512-gED05Teg/vtTZbIJBc4VNMAxAFDUPkuO/rAIyyxZjTj1a1/s6z5TII/5yMGZ0uLRCifEtwUQn8OlYzuYc0m70w==}
+  '@rolldown/binding-darwin-arm64@1.0.0-rc.18':
+    resolution: {integrity: sha512-apJq2ktnGp27nSInMR5Vcj8kY6xJzDAvfdIFlpDcAK/w4cDO58qVoi1YQsES/SKiFNge/6e4CUzgjfHduYqWpQ==}
     engines: {node: ^20.19.0 || >=22.12.0}
     cpu: [arm64]
     os: [darwin]
 
-  '@rolldown/binding-darwin-x64@1.0.0-rc.10':
-    resolution: {integrity: sha512-rI15NcM1mA48lqrIxVkHfAqcyFLcQwyXWThy+BQ5+mkKKPvSO26ir+ZDp36AgYoYVkqvMcdS8zOE6SeBsR9e8A==}
+  '@rolldown/binding-darwin-x64@1.0.0-rc.18':
+    resolution: {integrity: sha512-5Ofot8xbs+pxRHJqm9/9N/4sTQOvdrwEsmPE9pdLEEoAbdZtG6F2LMDfO1sp6ZAtXJuJV/21ew2srq3W8NXB5g==}
     engines: {node: ^20.19.0 || >=22.12.0}
     cpu: [x64]
     os: [darwin]
 
-  '@rolldown/binding-freebsd-x64@1.0.0-rc.10':
-    resolution: {integrity: sha512-XZRXHdTa+4ME1MuDVp021+doQ+z6Ei4CCFmNc5/sKbqb8YmkiJdj8QKlV3rCI0AJtAeSB5n0WGPuJWNL9p/L2w==}
+  '@rolldown/binding-freebsd-x64@1.0.0-rc.18':
+    resolution: {integrity: sha512-7h8eeOTT1eyqJyx64BFCnWZpNm486hGWt2sqeLLgDxA0xI1oGZ9H7gK1S85uNGmBhkdPwa/6reTxfFFKvIsebw==}
     engines: {node: ^20.19.0 || >=22.12.0}
     cpu: [x64]
     os: [freebsd]
 
-  '@rolldown/binding-linux-arm-gnueabihf@1.0.0-rc.10':
-    resolution: {integrity: sha512-R0SQMRluISSLzFE20sPWYHVmJdDQnRyc/FzSCN72BqQmh2SOZUFG+N3/vBZpR4C6WpEUVYJLrYUXaj43sJsNLA==}
+  '@rolldown/binding-linux-arm-gnueabihf@1.0.0-rc.18':
+    resolution: {integrity: sha512-eRcm/HVt9U/JFu5RKAEKwGQYtDCKWLiaH6wOnsSEp6NMBb/3Os8LgHZlNyzMpFVNmiiMFlfb2zEnebfzJrHFmg==}
     engines: {node: ^20.19.0 || >=22.12.0}
     cpu: [arm]
     os: [linux]
 
-  '@rolldown/binding-linux-arm64-gnu@1.0.0-rc.10':
-    resolution: {integrity: sha512-Y1reMrV/o+cwpduYhJuOE3OMKx32RMYCidf14y+HssARRmhDuWXJ4yVguDg2R/8SyyGNo+auzz64LnPK9Hq6jg==}
+  '@rolldown/binding-linux-arm64-gnu@1.0.0-rc.18':
+    resolution: {integrity: sha512-SOrT/cT4ukTmgnrEz/Hg3m7LBnuCLW9psDeMKrimRWY4I8DmnO7Lco8W2vtqPmMkbVu8iJ+g4GFLVLLOVjJ9DQ==}
     engines: {node: ^20.19.0 || >=22.12.0}
     cpu: [arm64]
     os: [linux]
     libc: [glibc]
 
-  '@rolldown/binding-linux-arm64-musl@1.0.0-rc.10':
-    resolution: {integrity: sha512-vELN+HNb2IzuzSBUOD4NHmP9yrGwl1DVM29wlQvx1OLSclL0NgVWnVDKl/8tEks79EFek/kebQKnNJkIAA4W2g==}
+  '@rolldown/binding-linux-arm64-musl@1.0.0-rc.18':
+    resolution: {integrity: sha512-QWjdxN1HJCpBTAcZ5N5F7wju3gVPzRzSpmGzx7na0c/1qpN9CFil+xt+l9lV/1M6/gqHSNXCiqPfwhVJPeLnug==}
     engines: {node: ^20.19.0 || >=22.12.0}
     cpu: [arm64]
     os: [linux]
     libc: [musl]
 
-  '@rolldown/binding-linux-ppc64-gnu@1.0.0-rc.10':
-    resolution: {integrity: sha512-ZqrufYTgzxbHwpqOjzSsb0UV/aV2TFIY5rP8HdsiPTv/CuAgCRjM6s9cYFwQ4CNH+hf9Y4erHW1GjZuZ7WoI7w==}
+  '@rolldown/binding-linux-ppc64-gnu@1.0.0-rc.18':
+    resolution: {integrity: sha512-ugCOyj7a4d9h3q9B+wXmf6g3a68UsjGh6dob5DHevHGMwDUbhsYNbSPxJsENcIttJZ9jv7qGM2UesLw5jqIhdg==}
     engines: {node: ^20.19.0 || >=22.12.0}
     cpu: [ppc64]
     os: [linux]
     libc: [glibc]
 
-  '@rolldown/binding-linux-s390x-gnu@1.0.0-rc.10':
-    resolution: {integrity: sha512-gSlmVS1FZJSRicA6IyjoRoKAFK7IIHBs7xJuHRSmjImqk3mPPWbR7RhbnfH2G6bcmMEllCt2vQ/7u9e6bBnByg==}
+  '@rolldown/binding-linux-s390x-gnu@1.0.0-rc.18':
+    resolution: {integrity: sha512-kKWRhbsotpXkGbcd5dllUWg5gEXcDAa8u5YnP9AV5DYNbvJHGzzuwv7dpmhc8NqKMJldl0a+x76IHbspEpEmdA==}
     engines: {node: ^20.19.0 || >=22.12.0}
     cpu: [s390x]
     os: [linux]
     libc: [glibc]
 
-  '@rolldown/binding-linux-x64-gnu@1.0.0-rc.10':
-    resolution: {integrity: sha512-eOCKUpluKgfObT2pHjztnaWEIbUabWzk3qPZ5PuacuPmr4+JtQG4k2vGTY0H15edaTnicgU428XW/IH6AimcQw==}
+  '@rolldown/binding-linux-x64-gnu@1.0.0-rc.18':
+    resolution: {integrity: sha512-uCo8ElcCIAMyYAZyuIZ81oFkhTSIllNvUCHCAlbhlN4ji3uC28h7IIdlXyIvGO7HsuqnV9p3rD/bpH7XhIyhRw==}
     engines: {node: ^20.19.0 || >=22.12.0}
     cpu: [x64]
     os: [linux]
     libc: [glibc]
 
-  '@rolldown/binding-linux-x64-musl@1.0.0-rc.10':
-    resolution: {integrity: sha512-Xdf2jQbfQowJnLcgYfD/m0Uu0Qj5OdxKallD78/IPPfzaiaI4KRAwZzHcKQ4ig1gtg1SuzC7jovNiM2TzQsBXA==}
+  '@rolldown/binding-linux-x64-musl@1.0.0-rc.18':
+    resolution: {integrity: sha512-XNOQZtuE6yUIvx4rwGemwh8kpL1xvU41FXy/s9K7T/3JVcqGzo3NfKM2HrbrGgfPYGFW42f07Wk++aOC6B9NWA==}
     engines: {node: ^20.19.0 || >=22.12.0}
     cpu: [x64]
     os: [linux]
     libc: [musl]
 
-  '@rolldown/binding-openharmony-arm64@1.0.0-rc.10':
-    resolution: {integrity: sha512-o1hYe8hLi1EY6jgPFyxQgQ1wcycX+qz8eEbVmot2hFkgUzPxy9+kF0u0NIQBeDq+Mko47AkaFFaChcvZa9UX9Q==}
+  '@rolldown/binding-openharmony-arm64@1.0.0-rc.18':
+    resolution: {integrity: sha512-tSn/kzrfa7tNOXr7sEacDBN4YsIqTyLqh45IO0nHDwtpKIDNDJr+VFojt+4klSpChxB29JLyduSsE0MKEwa65A==}
     engines: {node: ^20.19.0 || >=22.12.0}
     cpu: [arm64]
     os: [openharmony]
 
-  '@rolldown/binding-wasm32-wasi@1.0.0-rc.10':
-    resolution: {integrity: sha512-Ugv9o7qYJudqQO5Y5y2N2SOo6S4WiqiNOpuQyoPInnhVzCY+wi/GHltcLHypG9DEUYMB0iTB/huJrpadiAcNcA==}
-    engines: {node: '>=14.0.0'}
+  '@rolldown/binding-wasm32-wasi@1.0.0-rc.18':
+    resolution: {integrity: sha512-+J9YGmc+czgqlhYmwun3S3O0FIZhsH8ep2456xwjAdIOmuJxM7xz4P4PtrxU+Bz17a/5bqPA8o3HAAoX0teUdg==}
+    engines: {node: ^20.19.0 || >=22.12.0}
     cpu: [wasm32]
 
-  '@rolldown/binding-win32-arm64-msvc@1.0.0-rc.10':
-    resolution: {integrity: sha512-7UODQb4fQUNT/vmgDZBl3XOBAIOutP5R3O/rkxg0aLfEGQ4opbCgU5vOw/scPe4xOqBwL9fw7/RP1vAMZ6QlAQ==}
+  '@rolldown/binding-win32-arm64-msvc@1.0.0-rc.18':
+    resolution: {integrity: sha512-zsu47DgU0FQzSwi6sU9dZoEdUv7pc1AptSEz/Z8HBg54sV0Pbs3N0+CrIbTsgiu6EyoaNN9CHboqbLaz9lhOyQ==}
     engines: {node: ^20.19.0 || >=22.12.0}
     cpu: [arm64]
     os: [win32]
 
-  '@rolldown/binding-win32-x64-msvc@1.0.0-rc.10':
-    resolution: {integrity: sha512-PYxKHMVHOb5NJuDL53vBUl1VwUjymDcYI6rzpIni0C9+9mTiJedvUxSk7/RPp7OOAm3v+EjgMu9bIy3N6b408w==}
+  '@rolldown/binding-win32-x64-msvc@1.0.0-rc.18':
+    resolution: {integrity: sha512-7H+3yqGgmnlDTRRhw/xpYY9J1kf4GC681nVc4GqKhExZTDrVVrV2tsOR9kso0fvgBdcTCcQShx4SLLoHgaLwhg==}
     engines: {node: ^20.19.0 || >=22.12.0}
     cpu: [x64]
     os: [win32]
 
-  '@rolldown/pluginutils@1.0.0-rc.10':
-    resolution: {integrity: sha512-UkVDEFk1w3mveXeKgaTuYfKWtPbvgck1dT8TUG3bnccrH0XtLTuAyfCoks4Q/M5ZGToSVJTIQYCzy2g/atAOeg==}
+  '@rolldown/pluginutils@1.0.0-rc.18':
+    resolution: {integrity: sha512-CUY5Mnhe64xQBGZEEXQ5WyZwsc1JU3vAZLIxtrsBt3LO6UOb+C8GunVKqe9sT8NeWb4lqSaoJtp2xo6GxT1MNw==}
 
   '@rollup/pluginutils@5.3.0':
     resolution: {integrity: sha512-5EdhGZtnu3V88ces7s53hhfK5KSASnJZv8Lulpc04cWO3REESroJXg73DFsOmgbU2BhwV0E20bu2IDZb3VKW4Q==}
@@ -3473,6 +3529,25 @@ packages:
   '@tootallnate/once@2.0.0':
     resolution: {integrity: sha512-XCuKFP5PS55gnMVu3dty8KPatLqUoy/ZYzDzAGCQ8JNFCkLXzmI7vNHCR+XpbZaMWQK/vQubr7PkYq8g470J/A==}
     engines: {node: '>= 10'}
+
+  '@trivago/prettier-plugin-sort-imports@6.0.2':
+    resolution: {integrity: sha512-3DgfkukFyC/sE/VuYjaUUWoFfuVjPK55vOFDsxD56XXynFMCZDYFogH2l/hDfOsQAm1myoU/1xByJ3tWqtulXA==}
+    engines: {node: '>= 20'}
+    peerDependencies:
+      '@vue/compiler-sfc': 3.x
+      prettier: 2.x - 3.x
+      prettier-plugin-ember-template-tag: '>= 2.0.0'
+      prettier-plugin-svelte: 3.x
+      svelte: 4.x || 5.x
+    peerDependenciesMeta:
+      '@vue/compiler-sfc':
+        optional: true
+      prettier-plugin-ember-template-tag:
+        optional: true
+      prettier-plugin-svelte:
+        optional: true
+      svelte:
+        optional: true
 
   '@tsconfig/node24@24.0.4':
     resolution: {integrity: sha512-2A933l5P5oCbv6qSxHs7ckKwobs8BDAe9SJ/Xr2Hy+nDlwmLE1GhFh/g/vXGRZWgxBg9nX/5piDtHR9Dkw/XuA==}
@@ -4871,6 +4946,9 @@ packages:
   jackspeak@3.4.3:
     resolution: {integrity: sha512-OGlZQpz2yfahA/Rd1Y8Cd9SIEsqvXkLVoSw/cgwhnhFMDbsQFeZYoJJ7bIZBS9BcamUW96asq/npPWugM+RQBw==}
 
+  javascript-natural-sort@0.7.1:
+    resolution: {integrity: sha512-nO6jcEfZWQXDhOiBtG2KvKyEptz7RVbpGP4vTD2hLBdmNQSsCiicO2Ioinv6UI4y9ukqnBpy+XZ9H6uLNgJTlw==}
+
   jju@1.4.0:
     resolution: {integrity: sha512-8wb9Yw966OSxApiCt0K3yNJL8pnNeIv+OEq2YMidz4FKP6nonSRoOXc80iXY4JaN2FC11B9qsNmDsm+ZOfMROA==}
 
@@ -5000,6 +5078,9 @@ packages:
   locate-path@6.0.0:
     resolution: {integrity: sha512-iPZK6eYjbxRu3uB4/WZ3EsEIMJFMqAoopl3R+zuq0UjcAm/MO6KCweDgPfP3elTztoKP3KtnVHxTn2NHBSDVUw==}
     engines: {node: '>=10'}
+
+  lodash-es@4.18.1:
+    resolution: {integrity: sha512-J8xewKD/Gk22OZbhpOVSwcs60zhd95ESDwezOFuA3/099925PdHJ7OFHNTGtajL3AlZkykD32HykiMo+BIBI8A==}
 
   lodash.startcase@4.4.0:
     resolution: {integrity: sha512-+WKqsK294HMSc2jEbNgpHpd0JfIBhp7rEV4aqXWqFr6AlXov+SlcgB1Fv01y2kGe3Gc8nMW7VA0SrGuSkRfIEg==}
@@ -5303,10 +5384,6 @@ packages:
     resolution: {integrity: sha512-qFOyK5PjiWZd+QQIh+1jhdb9LpxTF0qs7Pm8o5QHYZ0M3vKqSqzsZaEB6oWlxZ+q2sJBMI/Ktgd2N5ZwQoRHfg==}
     engines: {node: '>= 0.4'}
 
-  oxc-parser@0.99.0:
-    resolution: {integrity: sha512-MpS1lbd2vR0NZn1v0drpgu7RUFu3x9Rd0kxExObZc2+F+DIrV0BOMval/RO3BYGwssIOerII6iS8EbbpCCZQpQ==}
-    engines: {node: ^20.19.0 || >=22.12.0}
-
   p-cancelable@2.1.1:
     resolution: {integrity: sha512-BZOr3nRQHOntUjTrH8+Lh54smKHoHyur8We1V8DSMVrl5A2malOOwuJRnKRDjSnkoeBh4at6BwEnb5I7Jl31wg==}
     engines: {node: '>=8'}
@@ -5396,6 +5473,9 @@ packages:
   pako@0.2.9:
     resolution: {integrity: sha512-NUcwaKxUxWrZLpDG+z/xZaCgQITkA/Dv4V/T6bw7VON6l1Xz/VnrBqrYjZQ12TamKHzITTfOEIYUj48y2KXImA==}
 
+  parse-imports-exports@0.2.4:
+    resolution: {integrity: sha512-4s6vd6dx1AotCx/RCI2m7t7GCh5bDRUtGNvRfHSP2wbBQdMi67pPe7mtzmgwcaQ8VKK/6IB7Glfyu3qdZJPybQ==}
+
   parse-json@5.2.0:
     resolution: {integrity: sha512-ayCKvm/phCGxOkYRSCM82iDwct8/EonSEgCSxWxD7ve6jHggsFl4fZVQBPRNgQoKiuV/odhFrGzQXZwbifC8Rg==}
     engines: {node: '>=8'}
@@ -5411,6 +5491,9 @@ packages:
   parse-npm-tarball-url@3.0.0:
     resolution: {integrity: sha512-InpdgIdNe5xWMEUcrVQUniQKwnggBtJ7+SCwh7zQAZwbbIYZV9XdgJyhtmDSSvykFyQXoe4BINnzKTfCwWLs5g==}
     engines: {node: '>=8.15'}
+
+  parse-statements@1.0.11:
+    resolution: {integrity: sha512-HlsyYdMBnbPQ9Jr/VgJ1YF4scnldvJpJxCVx6KgqPL4dxppsWrJHCIIxQXMJrqGnsRkNPATbeMJ8Yxu7JMsYcA==}
 
   pascal-case@3.1.2:
     resolution: {integrity: sha512-uWlGT3YSnK9x3BQJaOdcZwrnV6hPpd8jFH1/ucpiLRPh/2zCVJKS19E4GvYHvaCcACn3foXZ0cLB9Wrx1KGe5g==}
@@ -5711,8 +5794,8 @@ packages:
       vue-tsc:
         optional: true
 
-  rolldown@1.0.0-rc.10:
-    resolution: {integrity: sha512-q7j6vvarRFmKpgJUT8HCAUljkgzEp4LAhPlJUvQhA5LA1SUL36s5QCysMutErzL3EbNOZOkoziSx9iZC4FddKA==}
+  rolldown@1.0.0-rc.18:
+    resolution: {integrity: sha512-phmyKBpuBdRYDf4hgyynGAYn/rDDe+iZXKVJ7WX5b1zQzpLkP5oJRPGsfJuHdzPMlyyEO/4sPW6yfSx2gf7lVg==}
     engines: {node: ^20.19.0 || >=22.12.0}
     hasBin: true
 
@@ -6246,6 +6329,10 @@ packages:
     resolution: {integrity: sha512-PSvMIZS7C1MuVNBXl/CDG2pZq8EXy/NW2dHIdm3bVP5N0PC8utDK8ttXLXj44Gn3J0lQE3U7Mpm1estAOd+eiA==}
     engines: {node: '>=10.13'}
 
+  vite-bundle-analyzer@1.3.6:
+    resolution: {integrity: sha512-elFXkF9oGy4CJEeOdP1DSEHRDKWfmaEDfT9/GuF4jmyfmUF6nC//iN+ythqMEVvrtchOEHGKLumZwnu1NjoI0w==}
+    hasBin: true
+
   vite@7.3.1:
     resolution: {integrity: sha512-w+N7Hifpc3gRjZ63vYBXA56dvvRlNWRczTdmCBBa+CotUzAPf5b7YMdMR/8CQoeYE5LX3W4wj6RYTgonm1b9DA==}
     engines: {node: ^20.19.0 || >=22.12.0}
@@ -6464,6 +6551,12 @@ snapshots:
       js-tokens: 4.0.0
       picocolors: 1.1.1
 
+  '@babel/code-frame@7.29.0':
+    dependencies:
+      '@babel/helper-validator-identifier': 7.28.5
+      js-tokens: 4.0.0
+      picocolors: 1.1.1
+
   '@babel/compat-data@7.28.6': {}
 
   '@babel/core@7.28.6':
@@ -6475,7 +6568,7 @@ snapshots:
       '@babel/helpers': 7.28.6(patch_hash=e7c71d1b5c9717e05aa1d82dedc3453b4acfdd77ee0bcbb931e54cfca92bc6e7)
       '@babel/parser': 7.28.6
       '@babel/template': 7.28.6
-      '@babel/traverse': 7.28.6
+      '@babel/traverse': 7.29.0
       '@babel/types': 7.29.0
       '@jridgewell/remapping': 2.3.5
       convert-source-map: 2.0.0
@@ -6489,6 +6582,14 @@ snapshots:
   '@babel/generator@7.28.6':
     dependencies:
       '@babel/parser': 7.28.6
+      '@babel/types': 7.29.0
+      '@jridgewell/gen-mapping': 0.3.13
+      '@jridgewell/trace-mapping': 0.3.31
+      jsesc: 3.1.0
+
+  '@babel/generator@7.29.1':
+    dependencies:
+      '@babel/parser': 7.29.2
       '@babel/types': 7.29.0
       '@jridgewell/gen-mapping': 0.3.13
       '@jridgewell/trace-mapping': 0.3.31
@@ -6526,7 +6627,7 @@ snapshots:
 
   '@babel/helper-module-imports@7.28.6':
     dependencies:
-      '@babel/traverse': 7.28.6
+      '@babel/traverse': 7.29.0
       '@babel/types': 7.29.0
     transitivePeerDependencies:
       - supports-color
@@ -6536,7 +6637,7 @@ snapshots:
       '@babel/core': 7.28.6
       '@babel/helper-module-imports': 7.28.6
       '@babel/helper-validator-identifier': 7.28.5
-      '@babel/traverse': 7.28.6
+      '@babel/traverse': 7.29.0
     transitivePeerDependencies:
       - supports-color
 
@@ -6544,7 +6645,7 @@ snapshots:
 
   '@babel/helper-skip-transparent-expression-wrappers@7.27.1':
     dependencies:
-      '@babel/traverse': 7.28.6
+      '@babel/traverse': 7.29.0
       '@babel/types': 7.29.0
     transitivePeerDependencies:
       - supports-color
@@ -6568,6 +6669,10 @@ snapshots:
     dependencies:
       '@babel/types': 7.29.0
 
+  '@babel/parser@7.29.2':
+    dependencies:
+      '@babel/types': 7.29.0
+
   '@babel/parser@8.0.0-rc.2':
     dependencies:
       '@babel/types': 8.0.0-rc.2
@@ -6576,11 +6681,11 @@ snapshots:
     dependencies:
       '@babel/core': 7.28.6
       '@babel/helper-plugin-utils': 7.28.6
-      '@babel/traverse': 7.28.6
+      '@babel/traverse': 7.29.0
     transitivePeerDependencies:
       - supports-color
 
-  '@babel/plugin-transform-for-of@7.27.1(@babel/core@7.28.6)':
+  '@babel/plugin-transform-for-of@7.27.1(patch_hash=c32d6623dce68050422bff8c2132a2d231e8df6e9cc89230e0a82f9f0bddde7f)(@babel/core@7.28.6)':
     dependencies:
       '@babel/core': 7.28.6
       '@babel/helper-plugin-utils': 7.28.6
@@ -6632,12 +6737,12 @@ snapshots:
       '@babel/parser': 7.28.6
       '@babel/types': 7.29.0
 
-  '@babel/traverse@7.28.6':
+  '@babel/traverse@7.29.0':
     dependencies:
-      '@babel/code-frame': 7.28.6
-      '@babel/generator': 7.28.6
+      '@babel/code-frame': 7.29.0
+      '@babel/generator': 7.29.1
       '@babel/helper-globals': 7.28.0
-      '@babel/parser': 7.28.6
+      '@babel/parser': 7.29.2
       '@babel/template': 7.28.6
       '@babel/types': 7.29.0
       debug: 4.4.3
@@ -6810,18 +6915,18 @@ snapshots:
       human-id: 4.1.3
       prettier: 2.8.8
 
-  '@emnapi/core@1.8.1':
+  '@emnapi/core@1.10.0':
     dependencies:
-      '@emnapi/wasi-threads': 1.1.0
+      '@emnapi/wasi-threads': 1.2.1
       tslib: 2.8.1
     optional: true
 
-  '@emnapi/runtime@1.8.1':
+  '@emnapi/runtime@1.10.0':
     dependencies:
       tslib: 2.8.1
     optional: true
 
-  '@emnapi/wasi-threads@1.1.0':
+  '@emnapi/wasi-threads@1.2.1':
     dependencies:
       tslib: 2.8.1
     optional: true
@@ -6986,10 +7091,10 @@ snapshots:
       js-yaml: 4.1.1
       tinyglobby: 0.2.15
 
-  '@napi-rs/wasm-runtime@1.1.1':
+  '@napi-rs/wasm-runtime@1.1.4(@emnapi/core@1.10.0)(@emnapi/runtime@1.10.0)':
     dependencies:
-      '@emnapi/core': 1.8.1
-      '@emnapi/runtime': 1.8.1
+      '@emnapi/core': 1.10.0
+      '@emnapi/runtime': 1.10.0
       '@tybys/wasm-util': 0.10.1
     optional: true
 
@@ -7031,56 +7136,7 @@ snapshots:
 
   '@npmcli/redact@3.2.2': {}
 
-  '@oxc-parser/binding-android-arm64@0.99.0':
-    optional: true
-
-  '@oxc-parser/binding-darwin-arm64@0.99.0':
-    optional: true
-
-  '@oxc-parser/binding-darwin-x64@0.99.0':
-    optional: true
-
-  '@oxc-parser/binding-freebsd-x64@0.99.0':
-    optional: true
-
-  '@oxc-parser/binding-linux-arm-gnueabihf@0.99.0':
-    optional: true
-
-  '@oxc-parser/binding-linux-arm-musleabihf@0.99.0':
-    optional: true
-
-  '@oxc-parser/binding-linux-arm64-gnu@0.99.0':
-    optional: true
-
-  '@oxc-parser/binding-linux-arm64-musl@0.99.0':
-    optional: true
-
-  '@oxc-parser/binding-linux-riscv64-gnu@0.99.0':
-    optional: true
-
-  '@oxc-parser/binding-linux-s390x-gnu@0.99.0':
-    optional: true
-
-  '@oxc-parser/binding-linux-x64-gnu@0.99.0':
-    optional: true
-
-  '@oxc-parser/binding-linux-x64-musl@0.99.0':
-    optional: true
-
-  '@oxc-parser/binding-wasm32-wasi@0.99.0':
-    dependencies:
-      '@napi-rs/wasm-runtime': 1.1.1
-    optional: true
-
-  '@oxc-parser/binding-win32-arm64-msvc@0.99.0':
-    optional: true
-
-  '@oxc-parser/binding-win32-x64-msvc@0.99.0':
-    optional: true
-
-  '@oxc-project/types@0.120.0': {}
-
-  '@oxc-project/types@0.99.0': {}
+  '@oxc-project/types@0.128.0': {}
 
   '@pkgjs/parseargs@0.11.0':
     optional: true
@@ -7866,60 +7922,58 @@ snapshots:
 
   '@polka/url@1.0.0-next.29': {}
 
-  '@prettier/plugin-oxc@0.1.3':
-    dependencies:
-      oxc-parser: 0.99.0
-
   '@reteps/dockerfmt@0.3.6': {}
 
-  '@rolldown/binding-android-arm64@1.0.0-rc.10':
+  '@rolldown/binding-android-arm64@1.0.0-rc.18':
     optional: true
 
-  '@rolldown/binding-darwin-arm64@1.0.0-rc.10':
+  '@rolldown/binding-darwin-arm64@1.0.0-rc.18':
     optional: true
 
-  '@rolldown/binding-darwin-x64@1.0.0-rc.10':
+  '@rolldown/binding-darwin-x64@1.0.0-rc.18':
     optional: true
 
-  '@rolldown/binding-freebsd-x64@1.0.0-rc.10':
+  '@rolldown/binding-freebsd-x64@1.0.0-rc.18':
     optional: true
 
-  '@rolldown/binding-linux-arm-gnueabihf@1.0.0-rc.10':
+  '@rolldown/binding-linux-arm-gnueabihf@1.0.0-rc.18':
     optional: true
 
-  '@rolldown/binding-linux-arm64-gnu@1.0.0-rc.10':
+  '@rolldown/binding-linux-arm64-gnu@1.0.0-rc.18':
     optional: true
 
-  '@rolldown/binding-linux-arm64-musl@1.0.0-rc.10':
+  '@rolldown/binding-linux-arm64-musl@1.0.0-rc.18':
     optional: true
 
-  '@rolldown/binding-linux-ppc64-gnu@1.0.0-rc.10':
+  '@rolldown/binding-linux-ppc64-gnu@1.0.0-rc.18':
     optional: true
 
-  '@rolldown/binding-linux-s390x-gnu@1.0.0-rc.10':
+  '@rolldown/binding-linux-s390x-gnu@1.0.0-rc.18':
     optional: true
 
-  '@rolldown/binding-linux-x64-gnu@1.0.0-rc.10':
+  '@rolldown/binding-linux-x64-gnu@1.0.0-rc.18':
     optional: true
 
-  '@rolldown/binding-linux-x64-musl@1.0.0-rc.10':
+  '@rolldown/binding-linux-x64-musl@1.0.0-rc.18':
     optional: true
 
-  '@rolldown/binding-openharmony-arm64@1.0.0-rc.10':
+  '@rolldown/binding-openharmony-arm64@1.0.0-rc.18':
     optional: true
 
-  '@rolldown/binding-wasm32-wasi@1.0.0-rc.10':
+  '@rolldown/binding-wasm32-wasi@1.0.0-rc.18':
     dependencies:
-      '@napi-rs/wasm-runtime': 1.1.1
+      '@emnapi/core': 1.10.0
+      '@emnapi/runtime': 1.10.0
+      '@napi-rs/wasm-runtime': 1.1.4(@emnapi/core@1.10.0)(@emnapi/runtime@1.10.0)
     optional: true
 
-  '@rolldown/binding-win32-arm64-msvc@1.0.0-rc.10':
+  '@rolldown/binding-win32-arm64-msvc@1.0.0-rc.18':
     optional: true
 
-  '@rolldown/binding-win32-x64-msvc@1.0.0-rc.10':
+  '@rolldown/binding-win32-x64-msvc@1.0.0-rc.18':
     optional: true
 
-  '@rolldown/pluginutils@1.0.0-rc.10': {}
+  '@rolldown/pluginutils@1.0.0-rc.18': {}
 
   '@rollup/pluginutils@5.3.0(rollup@4.57.1)':
     dependencies:
@@ -8015,6 +8069,20 @@ snapshots:
       defer-to-connect: 2.0.1
 
   '@tootallnate/once@2.0.0': {}
+
+  '@trivago/prettier-plugin-sort-imports@6.0.2(prettier@3.8.1)':
+    dependencies:
+      '@babel/generator': 7.29.1
+      '@babel/parser': 7.29.2
+      '@babel/traverse': 7.29.0
+      '@babel/types': 7.29.0
+      javascript-natural-sort: 0.7.1
+      lodash-es: 4.18.1
+      minimatch: 9.0.5
+      parse-imports-exports: 0.2.4
+      prettier: 3.8.1
+    transitivePeerDependencies:
+      - supports-color
 
   '@tsconfig/node24@24.0.4': {}
 
@@ -9613,6 +9681,8 @@ snapshots:
     optionalDependencies:
       '@pkgjs/parseargs': 0.11.0
 
+  javascript-natural-sort@0.7.1: {}
+
   jju@1.4.0: {}
 
   js-tokens@4.0.0: {}
@@ -9733,6 +9803,8 @@ snapshots:
   locate-path@6.0.0:
     dependencies:
       p-locate: 5.0.0
+
+  lodash-es@4.18.1: {}
 
   lodash.startcase@4.4.0: {}
 
@@ -10072,26 +10144,6 @@ snapshots:
       object-keys: 1.1.1
       safe-push-apply: 1.0.0
 
-  oxc-parser@0.99.0:
-    dependencies:
-      '@oxc-project/types': 0.99.0
-    optionalDependencies:
-      '@oxc-parser/binding-android-arm64': 0.99.0
-      '@oxc-parser/binding-darwin-arm64': 0.99.0
-      '@oxc-parser/binding-darwin-x64': 0.99.0
-      '@oxc-parser/binding-freebsd-x64': 0.99.0
-      '@oxc-parser/binding-linux-arm-gnueabihf': 0.99.0
-      '@oxc-parser/binding-linux-arm-musleabihf': 0.99.0
-      '@oxc-parser/binding-linux-arm64-gnu': 0.99.0
-      '@oxc-parser/binding-linux-arm64-musl': 0.99.0
-      '@oxc-parser/binding-linux-riscv64-gnu': 0.99.0
-      '@oxc-parser/binding-linux-s390x-gnu': 0.99.0
-      '@oxc-parser/binding-linux-x64-gnu': 0.99.0
-      '@oxc-parser/binding-linux-x64-musl': 0.99.0
-      '@oxc-parser/binding-wasm32-wasi': 0.99.0
-      '@oxc-parser/binding-win32-arm64-msvc': 0.99.0
-      '@oxc-parser/binding-win32-x64-msvc': 0.99.0
-
   p-cancelable@2.1.1: {}
 
   p-defer@1.0.0: {}
@@ -10167,6 +10219,10 @@ snapshots:
 
   pako@0.2.9: {}
 
+  parse-imports-exports@0.2.4:
+    dependencies:
+      parse-statements: 1.0.11
+
   parse-json@5.2.0:
     dependencies:
       '@babel/code-frame': 7.28.6
@@ -10185,6 +10241,8 @@ snapshots:
   parse-npm-tarball-url@3.0.0:
     dependencies:
       semver: 6.3.1
+
+  parse-statements@1.0.11: {}
 
   pascal-case@3.1.2:
     dependencies:
@@ -10487,7 +10545,7 @@ snapshots:
     dependencies:
       glob: 7.2.3
 
-  rolldown-plugin-dts@0.22.5(rolldown@1.0.0-rc.10)(typescript@5.9.3):
+  rolldown-plugin-dts@0.22.5(rolldown@1.0.0-rc.18)(typescript@5.9.3):
     dependencies:
       '@babel/generator': 8.0.0-rc.2
       '@babel/helper-validator-identifier': 8.0.0-rc.2
@@ -10498,32 +10556,32 @@ snapshots:
       dts-resolver: 2.1.3
       get-tsconfig: 4.13.6
       obug: 2.1.1
-      rolldown: 1.0.0-rc.10
+      rolldown: 1.0.0-rc.18
     optionalDependencies:
       typescript: 5.9.3
     transitivePeerDependencies:
       - oxc-resolver
 
-  rolldown@1.0.0-rc.10:
+  rolldown@1.0.0-rc.18:
     dependencies:
-      '@oxc-project/types': 0.120.0
-      '@rolldown/pluginutils': 1.0.0-rc.10
+      '@oxc-project/types': 0.128.0
+      '@rolldown/pluginutils': 1.0.0-rc.18
     optionalDependencies:
-      '@rolldown/binding-android-arm64': 1.0.0-rc.10
-      '@rolldown/binding-darwin-arm64': 1.0.0-rc.10
-      '@rolldown/binding-darwin-x64': 1.0.0-rc.10
-      '@rolldown/binding-freebsd-x64': 1.0.0-rc.10
-      '@rolldown/binding-linux-arm-gnueabihf': 1.0.0-rc.10
-      '@rolldown/binding-linux-arm64-gnu': 1.0.0-rc.10
-      '@rolldown/binding-linux-arm64-musl': 1.0.0-rc.10
-      '@rolldown/binding-linux-ppc64-gnu': 1.0.0-rc.10
-      '@rolldown/binding-linux-s390x-gnu': 1.0.0-rc.10
-      '@rolldown/binding-linux-x64-gnu': 1.0.0-rc.10
-      '@rolldown/binding-linux-x64-musl': 1.0.0-rc.10
-      '@rolldown/binding-openharmony-arm64': 1.0.0-rc.10
-      '@rolldown/binding-wasm32-wasi': 1.0.0-rc.10
-      '@rolldown/binding-win32-arm64-msvc': 1.0.0-rc.10
-      '@rolldown/binding-win32-x64-msvc': 1.0.0-rc.10
+      '@rolldown/binding-android-arm64': 1.0.0-rc.18
+      '@rolldown/binding-darwin-arm64': 1.0.0-rc.18
+      '@rolldown/binding-darwin-x64': 1.0.0-rc.18
+      '@rolldown/binding-freebsd-x64': 1.0.0-rc.18
+      '@rolldown/binding-linux-arm-gnueabihf': 1.0.0-rc.18
+      '@rolldown/binding-linux-arm64-gnu': 1.0.0-rc.18
+      '@rolldown/binding-linux-arm64-musl': 1.0.0-rc.18
+      '@rolldown/binding-linux-ppc64-gnu': 1.0.0-rc.18
+      '@rolldown/binding-linux-s390x-gnu': 1.0.0-rc.18
+      '@rolldown/binding-linux-x64-gnu': 1.0.0-rc.18
+      '@rolldown/binding-linux-x64-musl': 1.0.0-rc.18
+      '@rolldown/binding-openharmony-arm64': 1.0.0-rc.18
+      '@rolldown/binding-wasm32-wasi': 1.0.0-rc.18
+      '@rolldown/binding-win32-arm64-msvc': 1.0.0-rc.18
+      '@rolldown/binding-win32-x64-msvc': 1.0.0-rc.18
 
   rollup-plugin-shebang-bin@0.1.0(patch_hash=cbff76803c2ead748ccffa5535bb92b54a0e8b184f3fde534eb524e83c516ea5)(rollup@4.57.1):
     dependencies:
@@ -11124,6 +11182,8 @@ snapshots:
   version-selector-type@3.0.0:
     dependencies:
       semver: 7.7.3
+
+  vite-bundle-analyzer@1.3.6: {}
 
   vite@7.3.1(@types/node@25.0.10)(yaml@2.8.2):
     dependencies:

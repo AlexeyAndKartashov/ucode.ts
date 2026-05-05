@@ -1,5 +1,5 @@
-import { access } from 'node:fs/promises'
 import { isNodeError } from '@aak-utils/node'
+import { access } from 'node:fs/promises'
 
 export async function exists(path: string): Promise<boolean> {
   try {

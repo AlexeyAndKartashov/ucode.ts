@@ -1,9 +1,9 @@
 import type { MaybePromise } from '@aak-core/types'
 import { isThenable } from '@aak-core/_'
-import { dirname } from 'node:path'
-import { packageUp, packageUpSync } from 'package-up'
-import { fileURLToPath } from 'node:url'
 import { __dirname } from '@aak-utils/path'
+import { dirname } from 'node:path'
+import { fileURLToPath } from 'node:url'
+import { packageUp, packageUpSync } from 'package-up'
 
 export type FindHostPackageJsonOptions = {
   cwd?: string

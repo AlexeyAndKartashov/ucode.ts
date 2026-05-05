@@ -1,11 +1,9 @@
 import type { Maybe, Prettify } from '@aak-core/types'
 import type { DeclareHandler } from '@types-ubus/ubus/types'
-import type { TProcessListItem, TConntrackListItem } from '@types-owrt/owrt/types'
 
 /**
  * https://git.openwrt.org/?p=project/luci.git;a=blob;f=modules/luci-base/root/usr/share/rpcd/ucode/luci;h=056db549c47a856f7dd170d098f7ce273130e653;hb=HEAD#l48
  */
-
 export interface IUbusMethodsLuci {
   // todo some methods unexists in 24.10
   luci: {
@@ -253,8 +251,10 @@ export type TFeaturesNames =
 
 export type TWifiFeaturesNames = 'eap' | '11ac' | '11ax' | '11be' | '11r' | 'acs' | 'sae' | 'owe' | 'suiteb192' | 'wep' | 'wps' | 'ocv'
 
+// prettier-ignore
 export type TFeatures = Prettify<
-  Record<TFeaturesNames, boolean> & {
+  & Record<TFeaturesNames, boolean>
+  & {
     hostapd?: Record<TWifiFeaturesNames, boolean> & {
       cli: boolean
     }
@@ -274,3 +274,29 @@ export type TFeatures = Prettify<
     }
   }
 >
+
+export type TProcessListItem = {
+  PID: string
+  PPID: string
+  USER: string
+  STAT: string
+  VSZ: string
+  '%MEM': string
+  '%CPU': string
+  COMMAND: string
+}
+
+// prettier-ignore
+export type TConntrackListItem =
+  & {
+    bytes: number
+    packets: number
+    layer3: string
+    layer4: string
+    timeout: number
+    src: string | null
+    dst: string | null
+    sport: number
+    dport: number
+  }
+  & { [k: string]: string }

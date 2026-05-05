@@ -1,6 +1,6 @@
-import { readPackage, readPackageSync, type NormalizedPackageJson, type NormalizeOptions, type PackageJson } from 'read-pkg'
-import { findHostPackageJson, findHostPackageJsonSync, type FindHostPackageJsonOptions } from './findHostPackageJson.ts'
 import { dirname } from 'node:path'
+import { type NormalizeOptions, type NormalizedPackageJson, type PackageJson, readPackage, readPackageSync } from 'read-pkg'
+import { type FindHostPackageJsonOptions, findHostPackageJson, findHostPackageJsonSync } from './findHostPackageJson.ts'
 
 type ResolveHostPackageJsonOptions = FindHostPackageJsonOptions
 type ResolveHostPackageJsonOptionsNormalize = FindHostPackageJsonOptions & Omit<NormalizeOptions, 'cwd'>

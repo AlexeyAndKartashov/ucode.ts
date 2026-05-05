@@ -16,22 +16,18 @@
   "type": "module",
   "exports": {
     ".": {
-      "types": "./src/loudash.uc.ts",
-      "default": "./src/loudash.uc.ts"
-    },
-    "./ucode": {
       "types": "./dist/loudash.uc.d.ts",
-      "default": "./dist/loudash.uc"
+      "default": "./dist/loudash.uc.js"
     }
   },
   "files": [
-    "src",
-    "dist"
+    "dist",
+    "!dist/**/*.map"
   ],
   "scripts": {
-    "build": "rolldown -c rolldown.config.ts",
+    "build": "tsc --build",
     "check": "tsc --build",
-    "cleanup": "rolldown-clean-dir && tsc-clean",
+    "cleanup": "tsc-clean",
     "prepublishOnly": "node --run cleanup && node --run check && node --run build"
   },
   "dependencies": {
@@ -39,11 +35,7 @@
     "@ucode-ts/types": "workspace:*"
   },
   "devDependencies": {
-    "@ucode-ts/rolldown": "workspace:*",
-    "rolldown": "catalog:",
-    "rolldown-clean-dir": "workspace:*",
     "tsc-clean": "workspace:*",
-    "tsconfig.node": "workspace:*",
     "tsconfig.ucode": "workspace:*",
     "typescript": "catalog:"
   },

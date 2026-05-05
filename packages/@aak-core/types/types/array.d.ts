@@ -1,4 +1,24 @@
+import type { Stringified } from './base'
+import type { IsNever } from './is'
 import type { Expects, IsEqual } from './tests'
+import type { ReportError } from './utils'
+
+export type TStrictEmptyArray = never[]
+
+// prettier-ignore
+export type IsStrictEmptyArray<T> =
+  T extends ReadonlyArray<unknown>
+    ? IsNever<ArrayItem<T>>
+    : false
+
+type IsStrictEmptyArrayTest = Expects<
+  IsEqual<IsStrictEmptyArray<[]>, true>,
+  IsEqual<IsStrictEmptyArray<TStrictEmptyArray>, true>,
+  IsEqual<IsStrictEmptyArray<string[]>, false>,
+  IsEqual<IsStrictEmptyArray<[] | string[]>, boolean>
+>
+
+export type TNonEmptyArray<T> = [T, ...T[]]
 
 export type MaybeArray<T, Readonly extends boolean = true> = T | (Readonly extends true ? readonly T[] : T[])
 
@@ -40,8 +60,6 @@ export type UnwrapArray<T> =
     ? ArrayItem<T>
     : T
 
-export type NonEmptyArray<T> = [T, ...T[]]
-
 // prettier-ignore
 export type JoinArray<T extends readonly (string | number | boolean)[], D extends string> =
   T extends readonly [infer First extends (string | number | boolean), ...infer Rest extends readonly (string | number | boolean)[]]
@@ -51,7 +69,36 @@ export type JoinArray<T extends readonly (string | number | boolean)[], D extend
       : `${First}${D}${JoinArray<Rest, D>}`
     : ''
 
-type JoinTest = Expects<
+type JoinArrayJoinTest = Expects<
   IsEqual<JoinArray<['qwe', 'asd'], ' '>, 'qwe asd'>,
   IsEqual<JoinArray<['qwe', 'asd'] | ['qwe', number, 'asd'], ', '>, `qwe, asd` | `qwe, ${number}, asd`>
 >
+
+// prettier-ignore
+export type ExtractArrayDuplicates<
+  T extends ReadonlyArray<any>,
+  Acc = never
+> = T extends readonly [infer F, ...infer R]
+  ? F extends R[number]
+    ? ExtractArrayDuplicates<R, Acc | F>
+    : ExtractArrayDuplicates<R, Acc>
+  : Acc
+
+type ExtractArrayDuplicatesTest = Expects<
+  IsEqual<ExtractArrayDuplicates<[]>, never>,
+  IsEqual<ExtractArrayDuplicates<['asd', 'zxc']>, never>,
+  IsEqual<ExtractArrayDuplicates<['asd', 'zxc', 'asd']>, 'asd'>,
+  IsEqual<ExtractArrayDuplicates<['asd', 'zxc', 'asd', 'zxc']>, 'asd' | 'zxc'>
+>
+
+// prettier-ignore
+export type StrictArrayItems<I, A extends ReadonlyArray<unknown>> =
+  IsNever<Exclude<I, A[number]>> extends true
+    ? IsNever<Exclude<A[number], I>> extends true
+      ? IsNever<ExtractArrayDuplicates<A>> extends true
+        ? A
+        : ReportError<`Has duplicates: ${Extract<ExtractArrayDuplicates<A>, Stringified>}`>
+      : ReportError<`Extra keys found: ${Extract<Exclude<A[number], I>, Stringified>}`>
+    : ReportError<`Missing keys: ${Extract<Exclude<I, A[number]>, Stringified>}`>
+
+// todo type StrictArrayItemsTest =

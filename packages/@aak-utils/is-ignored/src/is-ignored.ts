@@ -1,9 +1,9 @@
 import type { Maybe, MaybeArray } from '@aak-core/types'
+import { isNonNullable } from '@aak-core/_'
 import { isNodeError } from '@aak-utils/node'
 import { formatPath } from '@aak-utils/path'
-import { isNonNullable } from '@aak-core/_'
-import { readFile } from 'node:fs/promises'
 import createIgnore, { type Ignore } from 'ignore'
+import { readFile } from 'node:fs/promises'
 import { dirname } from 'node:path'
 
 type File = URL | string

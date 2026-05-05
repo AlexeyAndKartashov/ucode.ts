@@ -2,6 +2,60 @@ import type { Expects, IsEqual } from './tests'
 
 export type NonEmptyString = `${any}${string}`
 
+export type ParseInt<T extends string | number, Default = T> = T extends `${infer N extends number}` ? N : Default
+
+type ParseIntTest = Expects<
+  IsEqual<ParseInt<0>, 0>,
+  IsEqual<ParseInt<'0'>, 0>,
+  IsEqual<ParseInt<string>, string>,
+  IsEqual<ParseInt<string, 0>, 0>,
+  IsEqual<ParseInt<number>, number>,
+  IsEqual<ParseInt<number, 0>, 0>
+>
+
+export type UnwrapTpl<T, Base extends string | number = string> = T extends `${infer U extends Base}` ? U : T
+
+type TestBrandedString = '123' & { __brand: 'brand' }
+type TestBrandedNumber = 123 & { __brand: 'brand' }
+
+// prettier-ignore
+type UnwrapTplTest = Expects<
+  IsEqual<
+    `${TestBrandedString}-123` extends `${infer T extends string}-${number}` ? T : never,
+    `${TestBrandedString}`
+  >,
+  IsEqual<
+    UnwrapTpl<`${TestBrandedString}-123` extends `${infer T extends string}-${number}` ? T : never>,
+    TestBrandedString
+  >,
+  IsEqual<
+    UnwrapTpl<`${TestBrandedNumber}-123` extends `${infer T}-${number}` ? T : never, number>,
+    TestBrandedNumber
+  >
+>
+
+// prettier-ignore
+export type SplitString<T, Sep extends NonEmptyString, Base extends string | number = string> =
+  T extends `${infer Part}${Sep}${infer Rest}`
+    ? [UnwrapTpl<Part, Base>, ...SplitString<Rest, Sep, Base>]
+    : [UnwrapTpl<T, Base>]
+
+// prettier-ignore
+type SplitStringTest = Expects<
+  IsEqual<
+    SplitString<`${TestBrandedString}-`, '-'>,
+    [TestBrandedString, '']
+  >,
+  IsEqual<
+    SplitString<`${TestBrandedString}-123`, '-'>,
+    [TestBrandedString, '123']
+  >,
+  IsEqual<
+    SplitString<`${123 & { brand: 'brand'}}-321`, '-', number>,
+    [123 & { brand: 'brand'}, number]
+  >
+>
+
 // prettier-ignore
 export type StringWithWildcardVariants<T extends string> =
   T extends `${infer L}.${infer R}`

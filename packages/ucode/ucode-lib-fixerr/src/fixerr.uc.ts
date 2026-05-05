@@ -6,17 +6,18 @@ declare global {
   }
 }
 
+const ERROR_SYMBOL = '\x00__ucode_ts_error__\x00'
+
 export function isError(arg: unknown): arg is Error {
   if (!isPlainObject(arg)) {
     return false
   }
 
-  if ('type' in arg && 'stacktrace' in arg && isArray(arg['stacktrace'])) {
-    // if (/* 'tostring' in arg && */ isFunction(arg['tostring'])) {
+  if (arg[ERROR_SYMBOL]) {
     return true
   }
 
-  return false
+  return 'type' in arg && 'stacktrace' in arg && isArray(arg['stacktrace'])
 }
 
 const ERR_PROTO: ErrorPrototype = {
@@ -35,19 +36,23 @@ const ERR_PROTO: ErrorPrototype = {
 /** system error has stange behavior with some properties when its `print/-f`, normalize it */
 function fixupError(arg: object) {
   // @ts-expect-error
+  if (arg[ERROR_SYMBOL]) return
+
+  // @ts-expect-error
+  arg[ERROR_SYMBOL] = true
+  // @ts-expect-error
   arg.message = ('message' in arg ? `${arg.message}` : arg.tostring()) || ''
   // @ts-expect-error
   arg.type = `${arg.type}`
   // arg.stacktrace = arg.stacktrace
-
-  proto(arg, ERR_PROTO)
 }
 
-export function Error(arg: string | Error | IStringable, opts?: { cause?: Error | IStringable }): Error {
+export function Error(arg: unknown /* string | Error | IStringable */, opts?: { cause?: unknown /* Error | IStringable */ }): Error {
   const { cause } = opts ?? {}
 
   if (isError(arg)) {
     fixupError(arg)
+
     cause && (arg.cause = Error(cause))
     return arg
   }
@@ -65,6 +70,7 @@ export function Error(arg: string | Error | IStringable, opts?: { cause?: Error 
       message: toString(arg),
       type: 'Error' as Error['type'],
       stacktrace,
+      [ERROR_SYMBOL]: true,
     },
     ERR_PROTO,
   )

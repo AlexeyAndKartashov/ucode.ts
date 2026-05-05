@@ -1,4 +1,4 @@
-import type { TUnknownObject, WholeObjectOrNothing } from '@aak-core/types'
+import type { TUnknownObject } from '@aak-core/types'
 import type { DeclareHandler } from '@types-ubus/ubus/types'
 
 export interface IUbusMethodsUmdns {
@@ -28,20 +28,24 @@ export interface IUbusMethodsUmdns {
         type?: number
       },
       {
+        // prettier-ignore
         records: Array<
-          {
+          & {
             name: string
             type: string
             ttl: number
-          } & (
-            | { data: string[] } /** txt type */
+          }
+          & (
+            /** txt type */
+            | { data: string[] }
             /** srv type */
-            | WholeObjectOrNothing<{
+            | {}
+            | {
                 priority: number
                 weight: number
                 port: number
                 target: string
-              }>
+              }
             /** ptr/a/aaaa types */
             | { target?: string }
           )

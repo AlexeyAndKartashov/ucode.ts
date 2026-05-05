@@ -19,15 +19,18 @@ catalog:
   '@babel/plugin-transform-regexp-modifiers': ^7.28.6
   '@babel/plugin-transform-shorthand-properties': ^7.27.1
   '@babel/plugin-transform-strict-mode': ^7.27.1
+  '@babel/traverse': ^7.29.0
   '@babel/types': ^7.29.0
   '@changesets/cli': ^2.29.8
   '@jridgewell/remapping': ^2.3.5
   '@manypkg/get-packages': ^3.1.0
   '@prettier/plugin-oxc': ^0.1.3
   '@sindresorhus/merge-streams': ^4.0.0
+  '@trivago/prettier-plugin-sort-imports': ^6.0.2
   '@types/babel__core': ~7.20.5
   '@types/babel__generator': ~7.27.0
   '@types/babel__helper-plugin-utils': ~7.10.3
+  '@types/babel__traverse': ^7.28.0
   '@types/convert-source-map': ^2.0.3
   '@types/node': ^25.0.10
   '@types/write-file-atomic': ^4.0.3
@@ -50,10 +53,11 @@ catalog:
   pathe: ^2.0.3
   pkg-types: ^2.3.0
   prettier: ^3.8.1
+  prettier-plugin-organize-imports: ^4.3.0
   prettier-plugin-sh: ^0.18.0
   read-pkg: ^10.1.0
   remeda: ^2.33.6
-  rolldown: 1.0.0-rc.10
+  rolldown: 1.0.0-rc.18
   rolldown-plugin-dts: ^0.22.5
   rollup-plugin-shebang-bin: ^0.1.0
   safe-stable-stringify: ^2.5.0
@@ -64,6 +68,7 @@ catalog:
   type-fest: ^5.4.4
   typescript: ^5.9.3
   unplugin-utils: ^0.3.1
+  vite-bundle-analyzer: ^1.3.6
   vitest: ^4.0.18
   write-file-atomic: ^7.0.0
   yargs: ^18.0.0
@@ -82,6 +87,7 @@ includeWorkspaceRoot: true
 patchedDependencies:
   '@babel/helpers': patches/@babel__helpers.patch
   '@babel/plugin-transform-destructuring': patches/@babel__plugin-transform-destructuring.patch
+  '@babel/plugin-transform-for-of': patches/@babel__plugin-transform-for-of.patch
   '@babel/plugin-transform-parameters': patches/@babel__plugin-transform-parameters.patch
   json-schema-to-typescript: patches/json-schema-to-typescript.patch
   rollup-plugin-shebang-bin: patches/rollup-plugin-shebang-bin.patch

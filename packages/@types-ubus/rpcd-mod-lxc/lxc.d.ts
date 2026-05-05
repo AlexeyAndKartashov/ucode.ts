@@ -1,7 +1,6 @@
 /**
  * https://github.com/openwrt/packages/blob/openwrt-24.10/utils/rpcd-mod-lxc/files/lxc.c#L541
  */
-
 import type { DeclareHandler } from '@types-ubus/ubus/types'
 
 export interface IUbusMethodsLxc {

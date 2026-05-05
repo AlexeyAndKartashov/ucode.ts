@@ -9,7 +9,6 @@
  *
  * https://git.openwrt.org/?p=project/libubox.git;a=blob;f=examples/json_script-example.c;h=5328e599a5919e01c171e1125ab94e2e7782509d;hb=HEAD
  */
-
 import { Expects, IsExtends, MaybeArray } from '@aak-core/types'
 
 export type TJsonScript<TCommand extends TJsonScriptCommand = TJsonScriptCommand, VarNames extends string = string> =
@@ -37,8 +36,8 @@ export type TJsonScriptInclude = ['include', file: string]
 export type TJsonScriptIf<TCommand extends TJsonScriptCommand = TJsonScriptCommand, VarName extends string = string> = [
   'if',
   conditionStmt: TJsonScriptIfExpr<VarName>,
-  thenStmt: TCommand,
-  elseStmt?: TCommand,
+  thenStmt: TJsonScript<TCommand, VarName>,
+  elseStmt?: TJsonScript<TCommand, VarName>,
 ]
 
 export type TJsonScriptIfExpr<VarNames extends string> =

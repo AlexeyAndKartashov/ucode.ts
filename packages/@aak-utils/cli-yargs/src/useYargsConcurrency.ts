@@ -1,6 +1,6 @@
-import { cpus } from 'node:os'
 import type { KebabCasedProperties } from 'type-fest'
 import type { Argv } from 'yargs'
+import { cpus } from 'node:os'
 
 export interface UseYargsWithConcurrencyOpts {
   concurrency?: number

@@ -1,5 +1,5 @@
+import { type PluginObj, type PluginPass, types } from '@babel/core'
 import { declare } from '@babel/helper-plugin-utils'
-import { types, type PluginObj, type PluginPass } from '@babel/core'
 
 type TImportSpecifierLocalName = string
 type TImportSourceValue = string

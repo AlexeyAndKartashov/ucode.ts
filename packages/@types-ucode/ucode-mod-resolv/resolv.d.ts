@@ -200,7 +200,7 @@
  * @module resolv
  */
 declare module 'resolv' {
-  import type { Maybe, FixOptionals } from '@ucode-ts/types'
+  import type { Maybe, PartialNullable } from '@ucode-ts/types'
   import type { ErrorReturnType } from '@types-owrt/owrt/types'
 
   /**
@@ -380,9 +380,10 @@ declare module 'resolv' {
    * //   }
    * // }
    */
-  export function query(names: string | string[], options?: Maybe<FixOptionals<IQueryOptions>>): MaybeOnError<TResolvResponse>
+  export function query(names: string | string[], options?: Maybe<PartialNullable<IQueryOptions>>): NullOnError<TResolvResponse>
 
-  type MaybeOnError<T> = GetUcodeFeature<'mayBeOnError'> extends true ? Maybe<T> : T
+  // type MaybeOnError<T> = GetUcodeFeature<'mayBeOnErrorResolv'> extends true ? Maybe<T> : T
+  type NullOnError<T> = Maybe<T>
 
   /**
    * Get the last error message from DNS operations.

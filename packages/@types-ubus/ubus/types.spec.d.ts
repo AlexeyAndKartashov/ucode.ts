@@ -1,4 +1,4 @@
-import type { TUnknownObject, Expects, Maybe, TStrictEmptyObject, IsEqual, IsNotEqual } from '@aak-core/types'
+import type { Expects, IsEqual, IsNotEqual, Maybe, Prettify, PrettifyDeep, TStrictEmptyObject, TUnknownObject } from '@aak-core/types'
 import type {
   DeclareHandler,
   DeclareHandlerWithAuth,
@@ -76,10 +76,18 @@ interface IUbusMock {
   }
 }
 
+// prettier-ignore
 type UbusHandlerTest = Expects<
-  IsEqual<UbusHandler<IUbusMock, 'object', 'empty'>, { object: 'object'; name: 'empty'; args: TUnknownArgs; res: TUnknownRes }>,
   IsEqual<
-    UbusHandler<IUbusMock, 'object', 'onlyArgs'>,
+    PrettifyDeep<
+      UbusHandler<IUbusMock, 'object', 'empty'>
+    >,
+    { object: 'object'; name: 'empty'; args: TUnknownArgs; res: TUnknownRes }
+  >,
+  IsEqual<
+    PrettifyDeep<
+      UbusHandler<IUbusMock, 'object', 'onlyArgs'>
+    >,
     {
       object: 'object'
       name: 'onlyArgs'
@@ -88,7 +96,9 @@ type UbusHandlerTest = Expects<
     }
   >,
   IsEqual<
-    UbusHandler<IUbusMock, 'object', 'onlyRes'>,
+    PrettifyDeep<
+      UbusHandler<IUbusMock, 'object', 'onlyRes'>
+    >,
     {
       object: 'object'
       name: 'onlyRes'
@@ -97,9 +107,16 @@ type UbusHandlerTest = Expects<
     }
   >,
   // IsEqual<UbusHandler<IUbusMock, 'object', 'method1'>, { object: 'object', name: 'method1', args: TEmptyArgs | TUnknownArgs, res: TUnknownRes }>,
-  IsEqual<UbusHandler<IUbusMock, 'object', 'method2'>, { object: 'object'; name: 'method2'; args: TEmptyArgs; res: TEmptyRes }>,
   IsEqual<
-    UbusHandler<IUbusMock, 'object', 'method3'>,
+    PrettifyDeep<
+      UbusHandler<IUbusMock, 'object', 'method2'>
+    >,
+    { object: 'object'; name: 'method2'; args: TEmptyArgs; res: TEmptyRes }
+  >,
+  IsEqual<
+    PrettifyDeep<
+      UbusHandler<IUbusMock, 'object', 'method3'>
+    >,
     {
       object: 'object'
       name: 'method3'
@@ -108,7 +125,9 @@ type UbusHandlerTest = Expects<
     }
   >,
   IsEqual<
-    UbusHandler<IUbusMock, 'object', 'method4'>,
+    PrettifyDeep<
+      UbusHandler<IUbusMock, 'object', 'method4'>
+    >,
     {
       object: 'object'
       name: 'method4'
@@ -117,7 +136,9 @@ type UbusHandlerTest = Expects<
     }
   >,
   IsEqual<
-    UbusHandler<IUbusMock, 'object', 'method5'>,
+    PrettifyDeep<
+      UbusHandler<IUbusMock, 'object', 'method5'>
+    >,
     {
       object: 'object'
       name: 'method5'
@@ -126,7 +147,9 @@ type UbusHandlerTest = Expects<
     }
   >,
   IsEqual<
-    UbusHandler<IUbusMock, 'object', 'method6'>,
+    PrettifyDeep<
+      UbusHandler<IUbusMock, 'object', 'method6'>
+    >,
     {
       object: 'object'
       name: 'method6'
@@ -135,7 +158,9 @@ type UbusHandlerTest = Expects<
     }
   >,
   IsEqual<
-    UbusHandler<IUbusMock, 'object', 'method7'>,
+    PrettifyDeep<
+      UbusHandler<IUbusMock, 'object', 'method7'>
+    >,
     {
       object: 'object'
       name: 'method7'
@@ -144,7 +169,9 @@ type UbusHandlerTest = Expects<
     }
   >,
   IsEqual<
-    UbusHandler<IUbusMock, 'object', 'method8'>,
+    PrettifyDeep<
+      UbusHandler<IUbusMock, 'object', 'method8'>
+    >,
     {
       object: 'object'
       name: 'method8'
@@ -153,7 +180,9 @@ type UbusHandlerTest = Expects<
     }
   >,
   IsEqual<
-    UbusHandler<IUbusMock, 'object', 'method9'>,
+    PrettifyDeep<
+      UbusHandler<IUbusMock, 'object', 'method9'>
+    >,
     {
       object: 'object'
       name: 'method9'
@@ -162,7 +191,9 @@ type UbusHandlerTest = Expects<
     }
   >,
   IsEqual<
-    UbusHandler<IUbusMock, 'object', 'method10'>,
+    PrettifyDeep<
+      UbusHandler<IUbusMock, 'object', 'method10'>
+    >,
     {
       object: 'object'
       name: 'method10'
@@ -171,7 +202,9 @@ type UbusHandlerTest = Expects<
     }
   >,
   IsEqual<
-    UbusHandler<IUbusMock, 'object', 'method11'>,
+    PrettifyDeep<
+      UbusHandler<IUbusMock, 'object', 'method11'>
+    >,
     {
       object: 'object'
       name: 'method11'
@@ -180,7 +213,9 @@ type UbusHandlerTest = Expects<
     }
   >,
   IsEqual<
-    UbusHandler<IUbusMock, 'object', 'method12'>,
+    PrettifyDeep<
+      UbusHandler<IUbusMock, 'object', 'method12'>
+    >,
     | {
         object: 'object'
         name: 'method12'
@@ -195,7 +230,9 @@ type UbusHandlerTest = Expects<
       }
   >,
   IsEqual<
-    UbusHandler<IUbusMock, 'object', 'method13'>,
+    PrettifyDeep<
+      UbusHandler<IUbusMock, 'object', 'method13'>
+    >,
     | {
         object: 'object'
         name: 'method13'
@@ -210,7 +247,9 @@ type UbusHandlerTest = Expects<
       }
   >,
   IsEqual<
-    UbusHandler<IUbusMock, 'object', 'method14'>,
+    PrettifyDeep<
+      UbusHandler<IUbusMock, 'object', 'method14'>
+    >,
     | {
         object: 'object'
         name: 'method14'
@@ -225,7 +264,9 @@ type UbusHandlerTest = Expects<
       }
   >,
   IsEqual<
-    UbusHandler<IUbusMock, 'object', 'method15'>,
+    PrettifyDeep<
+      UbusHandler<IUbusMock, 'object', 'method15'>
+    >,
     | {
         object: 'object'
         name: 'method15'
@@ -242,8 +283,8 @@ type UbusHandlerTest = Expects<
 >
 
 // prettier-ignore
-type UbusHandlerArgsMocked<MethodName extends keyof IUbusMock['object']> = UbusHandlerArgs<
-  UbusHandler<IUbusMock, 'object', MethodName>
+type UbusHandlerArgsMocked<MethodName extends keyof IUbusMock['object']> = Prettify<
+  UbusHandlerArgs<UbusHandler<IUbusMock, 'object', MethodName>>
 >
 
 type UbusHandlerArgsTest = Expects<
@@ -284,9 +325,11 @@ type UbusHandlerResMocked<
   MethodName extends keyof IUbusMock['object'],
   Args extends Handler['args'],
   Handler extends TUbusHandler = UbusHandler<IUbusMock, 'object', MethodName>
-> = UbusHandlerRes<
-  Handler,
-  Args
+> = Prettify<
+  UbusHandlerRes<
+    Handler,
+    Args
+  >
 >
 
 type UbusHandlerResTest = Expects<

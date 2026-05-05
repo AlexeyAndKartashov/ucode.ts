@@ -2,9 +2,9 @@ import type { Maybe, TUnknownObject } from '@aak-core/types'
 import { stringify } from '@aak-core/_'
 import { createHash } from '@aak-utils/create-hash'
 import fileEntryCache, {
-  FileEntryCache,
   type FileDescriptor,
   type FileDescriptorMeta,
+  FileEntryCache,
   type GetFileDescriptorOptions,
 } from 'file-entry-cache'
 import fs from 'node:fs'

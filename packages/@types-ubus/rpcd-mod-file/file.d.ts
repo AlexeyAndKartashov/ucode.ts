@@ -1,4 +1,4 @@
-import type { TUnknownObject, Prettify } from '@aak-core/types'
+import type { Prettify, TUnknownObject } from '@aak-core/types'
 import type { DeclareHandlerWithAuth } from '@types-ubus/ubus/types'
 
 /**

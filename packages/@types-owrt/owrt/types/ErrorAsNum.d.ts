@@ -4,9 +4,13 @@ export type ErrorAsNumArg = Maybe<boolean | undefined>
 
 export type ErrorReturnType = Maybe<string>
 
+// prettier-ignore
 export type ErrorAsNumReturnType<ErrAsNum extends ErrorAsNumArg> = Maybe<
-  [ErrAsNum] extends [true] ? number
-  : [ErrAsNum] extends [false] ? string
-  : [ErrAsNum] extends [boolean] ? number | string
-  : string
+  [ErrAsNum] extends [true]
+    ? number
+    : [ErrAsNum] extends [false]
+      ? string
+      : [ErrAsNum] extends [boolean]
+        ? number | string
+        : string
 >

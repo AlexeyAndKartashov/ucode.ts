@@ -1,5 +1,4 @@
 /// <reference types="@types-owrt/owrt" />
-
 import type { DeclareHandler } from '@types-ubus/ubus/types'
 
 /**

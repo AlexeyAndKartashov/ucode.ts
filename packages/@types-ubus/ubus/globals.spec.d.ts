@@ -1,5 +1,4 @@
 /// <reference path="globals.d.ts" />
-
 import type { TUnknownObject } from '@aak-core/types'
 import type { IUbusHandlerDecl } from './types'
 

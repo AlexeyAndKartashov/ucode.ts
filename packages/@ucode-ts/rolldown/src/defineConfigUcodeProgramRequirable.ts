@@ -1,8 +1,8 @@
-import type { OutputOptions, RolldownOptions } from 'rolldown'
-import { guardObjectKeys } from '@aak-core/_'
-import { omit } from 'remeda'
 import type { KeyofUnion, MaybeArray } from '@aak-core/types'
-import { defineConfigUcode, type RolldownOptionsUcodeBase } from './defineConfigUcode.ts'
+import type { OutputOptions, RolldownOptions } from 'rolldown'
+import { objectKeysGuard } from '@aak-core/_'
+import { omit } from 'remeda'
+import { type RolldownOptionsUcodeBase, defineConfigUcode } from './defineConfigUcode.ts'
 import { getOutputAsNonEmptyArray } from './utils.ts'
 
 export type RolldownOptionsUcodeProgramRequirableBase = {
@@ -23,7 +23,7 @@ export function defineConfigUcodeProgramRequirable(
 ): MaybeArray<RolldownOptions> {
   const configs = [options].flat().map((opts) => {
     return defineConfigUcode({
-      ...omit(opts, guardObjectKeys<RolldownOptionsUcodeProgramRequirableBase>(['output'])),
+      ...omit(opts, objectKeysGuard<RolldownOptionsUcodeProgramRequirableBase>()(['output'])),
 
       output: getOutputAsNonEmptyArray(opts.output).map((output) => ({
         ...output,

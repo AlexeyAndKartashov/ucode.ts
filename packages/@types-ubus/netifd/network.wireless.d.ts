@@ -1,4 +1,4 @@
-import type { TUnknownObject, TStrictEmptyObject } from '@aak-core/types'
+import type { TStrictEmptyObject, TUnknownObject } from '@aak-core/types'
 import type { DeclareHandler } from '@types-ubus/ubus/types'
 import type { TUbusNetifdValidate } from './network'
 

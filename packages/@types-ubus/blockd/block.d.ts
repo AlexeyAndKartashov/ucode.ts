@@ -6,22 +6,25 @@ export interface IUbusMethodsBlock {
    * @see https://git.openwrt.org/?p=project/fstools.git;a=blob;f=blockd.c;h=9572fd0087d5c98d385e2fac492c7a6876970710;hb=HEAD#l515
    */
   block: {
+    // prettier-ignore
     hotplug: DeclareHandler<
-      {
+      & {
         device: string
         target?: string
-      } & (
+      }
+      & (
         | { remove?: 1 }
         | {
             autofs?: 1
             anon?: 1
           }
-      ) & {
-          uuid?: string
-          label?: string
-          options?: string
-          enabled?: 0
-        },
+      )
+      & {
+        uuid?: string
+        label?: string
+        options?: string
+        enabled?: 0
+      },
       null
     >
 
@@ -29,15 +32,7 @@ export interface IUbusMethodsBlock {
 
     umount: DeclareHandler<{ device: string }, null>
 
-    info: // | DeclareHandler<{ test?: number }, { result: 123 }> // todo tmp
-      // | DeclareHandler<{ test?: string | null }, { result?: '123' }> // todo tmp
-      | DeclareHandler<{ device: string }, IDeviceDump>
-      | DeclareHandler<
-          null,
-          {
-            devices: IDeviceDump[]
-          }
-        >
+    info: DeclareHandler<{ device: string }, IDeviceDump> | DeclareHandler<null, { devices: IDeviceDump[] }>
   }
 }
 
@@ -56,6 +51,7 @@ export interface IUbusNotificationsBlock {
   }
 }
 
+// prettire-ignore
 export type IDeviceDump = Prettify<
   {
     mount?: string

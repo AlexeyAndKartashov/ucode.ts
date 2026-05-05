@@ -15,7 +15,7 @@
  *
  */
 declare module 'uclient' {
-  import type { Maybe, FixOptionals } from '@ucode-ts/types'
+  import type { Maybe, PartialNullable } from '@ucode-ts/types'
 
   /**
    * `create` and `_new` functions is a typescript's alias for ucode's `new` function.
@@ -49,7 +49,7 @@ declare module 'uclient' {
     free(): null
 
     ssl_init(
-      args: FixOptionals<{
+      args: PartialNullable<{
         cert_file?: string
         key_file?: string
         ca_files?: string[]
@@ -72,7 +72,7 @@ declare module 'uclient' {
     request(
       method: 'GET' | 'HEAD' | 'POST' | 'PUT' | 'DELETE',
       arg: Maybe<
-        FixOptionals<{
+        PartialNullable<{
           headers?: Record<string, string>
           post_data?: string
         }>

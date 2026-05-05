@@ -1,4 +1,5 @@
-export { guardObjectKeys } from './guards/guardObjectKeys.ts'
+export { arrayItemsGuard } from './guards/arrayItemsGuard.ts'
+export { objectKeysGuard } from './guards/objectKeysGuard.ts'
 export { assertNever } from './guards/assertNever.ts'
 export { isThenable } from './guards/isThenable.ts'
 export { isNullable, isNonNullable } from './guards/nullables.ts'

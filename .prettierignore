@@ -7,3 +7,5 @@ dts
 pnpm-lock.yaml
 pnpm-workspace.yaml
 package.json
+*.uc
+*.ucode

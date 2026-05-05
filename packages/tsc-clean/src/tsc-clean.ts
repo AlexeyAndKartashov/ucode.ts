@@ -1,14 +1,14 @@
 import * as ts from 'typescript'
-import { resolve, dirname, normalize, join, sep } from 'node:path'
-import { readdirSync } from 'node:fs'
 import { isNonNullable } from '@aak-core/_'
-import { setsDifference, setsIntersection } from '@aak-utils/sets'
 import { isNodeError } from '@aak-utils/node'
 import { isSubDirectory, markAsDirectory } from '@aak-utils/path'
-import { cpus } from 'node:os'
-import { pMapIterable } from 'p-map'
+import { setsDifference, setsIntersection } from '@aak-utils/sets'
+import { readdirSync } from 'node:fs'
 import { rm } from 'node:fs/promises'
-import type { TscCleanEntryResult, TscCleanError, TscCleanOpts, TsConfigArtifacts } from './types.ts'
+import { cpus } from 'node:os'
+import { dirname, join, normalize, resolve, sep } from 'node:path'
+import { pMapIterable } from 'p-map'
+import type { TsConfigArtifacts, TscCleanEntryResult, TscCleanError, TscCleanOpts } from './types.ts'
 
 export async function tscClean(tsconfigPath: string, opts?: TscCleanOpts): Promise<string[]> {
   const deleted: string[] = []

@@ -16,7 +16,11 @@ declare const global: {
   REQUIRE_SEARCH_PATH: typeof REQUIRE_SEARCH_PATH
   modules: typeof modules
   global: null
-} & Record<string, unknown>
+} & IGLobal
+//  & Record<string, unknown>
+
+interface IGLobal {}
+type FdOrHandle = number | { fileno: () => number | null }
 
 /**
  * Print any of the given values to stdout.
@@ -286,8 +290,8 @@ declare function die(msg?: any /* null | string | IToStringable */): never
  * exists(x, 'qrx');  // true
  * exists(x, 'baz');  // false
  */
-declare function exists<T extends Record<PropertyKey, unknown>>(obj: T, key: import('@aak-core/types').KeyofUnion<T>): true
-declare function exists<T extends Record<PropertyKey, unknown>>(obj: T, key: PropertyKey): boolean
+declare function exists<T extends object>(obj: T, key: import('@aak-core/types').KeyofUnion<T>): true
+declare function exists<T extends object>(obj: T, key: PropertyKey): key is keyof T
 
 /**
  * Terminate the interpreter with the given exit code.
@@ -406,7 +410,7 @@ declare function hex(x: string): number
  * int("xyz", 16)     // NaN, bad value
  * int("1010", "2")   // NaN, bad base
  */
-declare function int(x: string | number, base?: null | number): number
+declare function int(x: unknown, base?: null | number): number
 
 /**
  * Joins the array passed as the second argument into a string, using the
@@ -439,7 +443,7 @@ declare function join(sep: string, arr: ReadonlyArray<unknown>): string
  *
  * @returns {?Array}
  */
-declare function keys<T extends Record<PropertyKey, unknown>>(obj: T): import('@aak-core/types').KeyofUnion<T>[]
+declare function keys<T extends object>(obj: T): import('@aak-core/types').KeyofUnion<T>[]
 
 /**
  * Convert the given string to lowercase and return the resulting string.
@@ -517,7 +521,7 @@ declare function lc<T extends string>(str: T): Lowercase<T>
  * a = map(["22", "1010", "0001", "0101"], (x) => int(x, 2))
  * // a = [NaN, 10, 1, 5]
  */
-declare function map<T, U>(arr: ReadonlyArray<T>, callbackfn: (value: T, index: number, array: T[]) => U): U[]
+declare function map<const A extends ReadonlyArray<any>, const U>(arr: A, callbackfn: (value: A[number], index: number, array: A) => U): U[]
 
 /**
  * Without further arguments, this declare function returns the byte value of the first
@@ -607,7 +611,7 @@ declare function type(
  * reverse("Abc");       // "cbA"
  */
 declare function reverse(str: string): string
-declare function reverse<T>(arr: ReadonlyArray<T>): T[]
+declare function reverse<const A extends ReadonlyArray<any>>(arr: A): A
 
 /**
  * Sort the given array according to the given sort function.
@@ -638,11 +642,11 @@ declare function reverse<T>(arr: ReadonlyArray<T>): T[]
  *    return length(a) - length(b);
  * }) // ["Bean", "Apple", "Orange"]
  */
-declare function sort<T>(arr: ReadonlyArray<T>, comparatorfn?: null | ((a: T, b: T) => number)): T[]
-declare function sort<Obj extends Record<PropertyKey, unknown>, KeysA extends keyof Obj, KeysB extends keyof Obj>(
-  obj: Obj,
-  comparatorfn?: null | ((keyA: KeysA, keyB: KeysB, valueA: Obj[KeysA], ValueB: Obj[KeysB]) => number),
-): Obj[]
+declare function sort<const A extends ReadonlyArray<any>, I extends A[number]>(arr: A, comparatorfn?: null | ((a: I, b: I) => number)): A
+declare function sort<const T extends object, O extends import('@aak-core/types').ObjectsUnion2ObjectValuesUnion<T>, K extends keyof O>(
+  obj: T,
+  comparatorfn?: null | ((keyA: K, keyB: K, valueA: O[K], ValueB: O[K]) => number),
+): T
 
 /**
  * Removes the elements designated by `off` and `len` from the given array,
@@ -673,7 +677,12 @@ declare function sort<Obj extends Record<PropertyKey, unknown>, KeysA extends ke
  * splice(x, 1, 2, "a", "b", "c");  // [ 1, "a", "b", "c", 4 ]
  * print(x, "\n");                  // [ 1, "a", "b", "c", 4 ]
  */
-declare function splice<T, U>(arr: ReadonlyArray<T>, offset: number, len?: null | number, ...elements: U[]): (T | U)[]
+declare function splice<const A extends ReadonlyArray<any>, const U>(
+  arr: A,
+  offset: number,
+  len?: null | number,
+  ...elements: U[]
+): A extends any ? (A[number] | U)[] : never
 
 /**
  * Performs a shallow copy of a portion of the source array, as specified by
@@ -704,7 +713,7 @@ declare function splice<T, U>(arr: ReadonlyArray<T>, offset: number, len?: null 
  * slice([1, 2, 3], 2, 1)    // []
  * slice("invalid", 1, 2)    // null
  */
-declare function slice<T>(arr: ReadonlyArray<T>, offset?: null | number, end?: null | number): T[]
+declare function slice<const A extends ReadonlyArray<any>>(arr: A, offset?: null | number, end?: null | number): A
 
 /**
  * Split the given string using the separator passed as the second argument
@@ -738,6 +747,7 @@ declare function slice<T>(arr: ReadonlyArray<T>, offset?: null | number, end?: n
  * split("foo=bar=baz", "=", 2)  // ["foo", "bar=baz"]
  */
 declare function split(str: string, sep: string | RegExp, limit?: null | number): string[]
+declare function split(str: unknown, sep: string | RegExp, limit?: null | number): null
 
 /**
  * Extracts a substring out of `str` and returns it. First character is at
@@ -770,7 +780,13 @@ declare function split(str: string, sep: string | RegExp, limit?: null | number)
  * substr(s, -4);        // tree
  * substr(s, -4, 2);     // tr
  */
-declare function substr(str: string, offset?: null | number, len?: null | number): string
+declare function substr<S extends string | null | undefined>(
+  str: S,
+  offset?: null | number,
+  len?: null | number,
+): S extends string ? string
+: S extends null | undefined ? null
+: never
 
 /**
  * Returns the current UNIX epoch.
@@ -859,7 +875,12 @@ declare function values<T extends Record<PropertyKey, unknown>>(obj: T): T exten
  *
  * @returns {string}
  */
-declare function trim(str: string, chr?: null | string): string
+declare function trim<T extends string | null | undefined>(
+  str: T,
+  chr?: string | null | undefined,
+): T extends string ? string
+: T extends null | undefined ? null
+: T
 
 /**
  * Trim any of the specified characters from the start of the string.
@@ -882,7 +903,12 @@ declare function trim(str: string, chr?: null | string): string
  * ltrim("  foo  \n")     // "foo  \n"
  * ltrim("--bar--", "-")  // "bar--"
  */
-declare function ltrim(str: string, chr?: null | string): string
+declare function ltrim<T extends string | null | undefined>(
+  str: T,
+  chr?: string | null | undefined,
+): T extends string ? string
+: T extends null | undefined ? null
+: T
 
 /**
  * Trim any of the specified characters from the end of the string.
@@ -905,7 +931,12 @@ declare function ltrim(str: string, chr?: null | string): string
  * rtrim("  foo  \n")     // "  foo"
  * rtrim("--bar--", "-")  // "--bar"
  */
-declare function rtrim(str: string, chr?: null | string): string
+declare function rtrim<T extends string | null | undefined>(
+  str: T,
+  chr?: string | null | undefined,
+): T extends string ? string
+: T extends null | undefined ? null
+: T
 
 /**
  * Formats the given arguments according to the given format string.
@@ -1093,74 +1124,129 @@ declare function printf(fmt: string, ...args: any[]): number
  */
 declare function require<M extends null | Record<string, unknown>>(name: string): M
 
-// examples
+type Ip4Base = `${number}.${number}.${number}.${number}`
+type Ip6Base = `${string}:${string}`
+type Ip4ArrBase = readonly [number, number, number, number]
+// prettier-ignore
+type Ip6ArrBase = readonly [number, number, number, number, number, number, number, number, number, number, number, number, number, number, number, number]
+
+type __Ip4Like = { readonly __ipVersionLike: 4 }
+type __Ip6Like = { readonly __ipVersionLike: 6 }
+
+type __Ip4<Base, Brand extends object | unknown = unknown> = Base &
+  import('@aak-core/types').Pretty<{ readonly __ipVersion: 4 } & __Ip4Like & Brand>
+
+type __Ip6<Base, Brand extends object | unknown = unknown> = Base &
+  import('@aak-core/types').Pretty<{ readonly __ipVersion: 6 } & __Ip6Like & Brand>
 
 type IpExample = Ip4Example | Ip6Example
-type Ip4Example = '127.0.0.1' | '192.168.1.1'
-type Ip6Example = '::1' | 'fe80::fc54:ff:fe82:abbd'
+type Ip4Example = '127.0.0.1' | '192.168.0.1'
+type Ip6Example = '::1' | '::ffff:c0a8:1'
+type Ip4Raw<E extends Ip4Example = Ip4Example> = import('@aak-core/types').LiteralUnion<E>
+type Ip6Raw<E extends Ip6Example = Ip6Example> = import('@aak-core/types').LiteralUnion<E>
 
-type IpZeroExample = Ip4ZeroExample | Ip6ZeroExample
-type Ip4ZeroExample = '0.0.0.0'
-type Ip6ZeroExample = '::'
-
-type Ip4MaskExample = '255.255.255.0'
-
-// raw types for functions argument with examples
-
-type IpLike = import('@aak-core/types').LiteralUnion<Ip4Example | Ip6Example>
-type Ip4Like = import('@aak-core/types').LiteralUnion<Ip4Example | Ip4ZeroExample>
-type Ip6Like = import('@aak-core/types').LiteralUnion<Ip6Example | Ip6ZeroExample>
-
-type IpZeroLike = import('@aak-core/types').LiteralUnion<Ip4ZeroExample | Ip6ZeroExample>
-type Ip4ZeroLike = import('@aak-core/types').LiteralUnion<Ip4ZeroExample>
-type Ip6ZeroLike = import('@aak-core/types').LiteralUnion<Ip6ZeroExample>
-
-type IpArrLike = Ip4ArrLike | Ip6ArrLike
-type Ip4ArrLike = [number, number, number, number]
-type Ip6ArrLike = [
-  number,
-  number,
-  number,
-  number,
-  number,
-  number,
-  number,
-  number,
-  number,
-  number,
-  number,
-  number,
-  number,
-  number,
-  number,
-  number,
-]
-
-type IpZeroArrLike = Ip4ZeroArrLike | Ip6ZeroArrLike
-type Ip4ZeroArrLike = [0, 0, 0, 0]
-type Ip6ZeroArrLike = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
-
-// base ip's types
+//
 
 type Ip = Ip4 | Ip6
-type IpZero = Ip4Zero | Ip6Zero
-
-type Ip4 = import('@aak-core/types').Brand<`${number}.${number}.${number}.${number}`, 'Ip4' | 'Ip4Zero'>
-type Ip4Zero = import('@aak-core/types').Brand<`0.0.0.0`, 'Ip4Zero'>
-
-type Ip6 = import('@aak-core/types').Brand<`${string}:${string}`, 'Ip6' | 'Ip6Zero'>
-type Ip6Zero = import('@aak-core/types').Brand<`::`, 'Ip6Zero'>
-
-// base ip's array types
+type IpLike = Ip4Like | Ip6Like
+type IpRaw = Ip4Raw | Ip6Raw
 
 type IpArr = Ip4Arr | Ip6Arr
-type IpZeroArr = Ip4ZeroArr | Ip6ZeroArr
+// type IpArrRaw = readonly number[]
+type IpArrRaw = ReadonlyArray<unknown>
 
-type Ip4Arr = import('@aak-core/types').Brand<Ip4ArrLike, 'Ip4Arr' | 'Ip4ZeroArr'>
-type Ip4ZeroArr = import('@aak-core/types').Brand<Ip4ZeroArrLike, 'Ip4ZeroArr'>
+type Ip4 = __Ip4<Ip4Base>
+type Ip6 = __Ip6<Ip6Base>
+type Ip4Like = Ip4Base & __Ip4Like
+type Ip6Like = Ip6Base & __Ip6Like
 
-type Ip6Arr = import('@aak-core/types').Brand<Ip6ArrLike, 'Ip6Arr' | 'Ip6ZeroArr'>
-type Ip6ZeroArr = import('@aak-core/types').Brand<Ip6ZeroArrLike, 'Ip6ZeroArr'>
+type Ip4Arr = __Ip4<Ip4ArrBase>
+type Ip6Arr = __Ip6<Ip6ArrBase>
+
+// Start/end
+
+type IpStartRaw = Ip4StartRaw | Ip6StartRaw
+type IpStartArrRaw = IpArrRaw
+type IpEndRaw = Ip4EndRaw | Ip6EndRaw
+type IpEndArrRaw = IpArrRaw
+
+type IpStart = Ip4Start | Ip6Start
+type IpStartArr = Ip4StartArr | Ip6StartArr
+type IpEnd = Ip4End | Ip6End
+type IpEndArr = Ip4EndArr | Ip6EndArr
+
+type Ip4StartBase = '0.0.0.0'
+type Ip6StartBase = '::'
+type Ip4EndBase = '255.255.255.255'
+type Ip6EndBase = 'ffff:ffff:ffff:ffff:ffff:ffff:ffff:ffff'
+type Ip4StartArrBase = readonly [0, 0, 0, 0]
+type Ip6StartArrBase = readonly [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+type Ip4EndArrBase = readonly [255, 255, 255, 255]
+type Ip6EndArrBase = readonly [255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255]
+
+type Ip4StartExample = Ip4StartBase
+type Ip6StartExample = Ip6StartBase
+type Ip4EndExample = Ip4EndBase
+type Ip6EndExample = Ip6EndBase
+
+type Ip4StartRaw<E extends Ip4StartBase = Ip4StartExample> = import('@aak-core/types').LiteralUnion<E>
+type Ip6StartRaw<E extends Ip6StartBase = Ip6StartExample> = import('@aak-core/types').LiteralUnion<E>
+type Ip4EndRaw<E extends Ip4EndBase = Ip4EndExample> = import('@aak-core/types').LiteralUnion<E>
+type Ip6EndRaw<E extends Ip6EndBase = Ip6EndExample> = import('@aak-core/types').LiteralUnion<E>
+
+type __Ip4Edge<T extends Ip4StartBase | Ip4EndBase | Ip4StartArrBase | Ip4EndArrBase, Brand extends object | unknown = unknown> = __Ip4<
+  T,
+  __IpNetmask & Brand
+>
+
+type __Ip6Edge<T extends Ip6StartBase | Ip6EndBase | Ip6StartArrBase | Ip6EndArrBase, Brand extends object | unknown = unknown> = __Ip6<
+  T,
+  Brand
+>
+
+type Ip4Start = __Ip4Edge<Ip4StartBase>
+type Ip6Start = __Ip6Edge<Ip6StartBase>
+type Ip4End = __Ip4Edge<Ip4EndBase>
+type Ip6End = __Ip6Edge<Ip6EndBase>
+
+type Ip4StartArr = __Ip4Edge<Ip4StartArrBase>
+type Ip6StartArr = __Ip6Edge<Ip6StartArrBase>
+type Ip4EndArr = __Ip4Edge<Ip4EndArrBase>
+type Ip6EndArr = __Ip6Edge<Ip6EndArrBase>
+
+// Netmask
+
+type __IpNetmask = {
+  readonly __ipNetmask: true
+}
+
+type IpNetmaskFirstOctet = 0 | 128 | 192 | 224 | 240 | 248 | 252 | 254 | 255
+
+type IpNetmaskExample = '255.255.255.0'
+type IpNetmaskAnyExample = Ip4StartExample
+type IpNetmaskHostExample = Ip4EndExample
+
+type IpNetMaskRaw<T extends string = IpNetmaskExample> = import('@aak-core/types').LiteralUnion<T>
+type IpNetMaskArrRaw = IpArrRaw
+
+type IpNetmaskBase = Ip4Base
+type IpNetmaskLike = Ip4Like
+type IpNetmaskAnyBase = Ip4StartBase
+type IpNetmaskHostBase = Ip4EndBase
+
+type IpNetmaskArrBase = Ip4ArrBase
+type IpNetmaskAnyArrBase = Ip4StartArrBase
+type IpNetmaskHostArrBase = Ip4EndArrBase
+
+type IpNetmask = __Ip4<Ip4Base, __IpNetmask>
+type IpNetmaskAny = Ip4Start
+type IpNetmaskHost = Ip4End
+
+type IpNetmaskArr = __Ip4<Ip4ArrBase, __IpNetmask>
+type IpNetmaskAnyArr = Ip4StartArr
+type IpNetmaskHostArr = Ip4EndArr
+
+type __ExBr<T, Base> = import('@aak-core/types').ExtractBrand<T, Base>
 
 /**
  * Convert the given IP address string to an array of byte values.
@@ -1186,14 +1272,19 @@ type Ip6ZeroArr = import('@aak-core/types').Brand<Ip6ZeroArrLike, 'Ip6ZeroArr'>
  * iptoarr("foo")                      // null (invalid address)
  * iptoarr(123)                        // null (not a string)
  */
-declare function iptoarr(address: Ip4Zero): Ip4ZeroArr
-declare function iptoarr(address: Ip4): Ip4Arr
-declare function iptoarr(address: Ip6Zero): Ip6ZeroArr
-declare function iptoarr(address: Ip6): Ip6Arr
-declare function iptoarr(address: IpZero): IpZeroArr
-declare function iptoarr(address: Ip): IpArr
-declare function iptoarr(address?: null | IpLike): null | IpArr
-declare function iptoarr(address?: null): null
+declare function iptoarr<const T extends IpRaw | null | undefined>(address: T): IpToArr<T>
+declare function iptoarr(address: unknown): IpArr | null
+
+type IpToArr<T extends IpRaw | null | undefined> =
+  T extends null | undefined ? null
+  : T extends Ip4StartBase ? __Ip4Edge<Ip4StartArrBase, __ExBr<T, Ip4StartBase>>
+  : T extends Ip6StartBase ? __Ip6Edge<Ip6StartArrBase, __ExBr<T, Ip6StartBase>>
+  : T extends Ip4EndBase ? __Ip4Edge<Ip4EndArrBase, __ExBr<T, Ip4EndBase>>
+  : T extends Ip6EndBase ? __Ip6Edge<Ip6EndArrBase, __ExBr<T, Ip6EndBase>>
+  : T extends Ip4Base ? __Ip4<Ip4ArrBase, __ExBr<T, Ip4Base>> | (T extends Ip ? never : null)
+  : T extends Ip6Base ? __Ip6<Ip6ArrBase, __ExBr<T, Ip6Base>> | (T extends Ip ? never : null)
+  : T extends IpRaw ? IpArr | null
+  : never
 
 /**
  * Convert the given input array of byte values to an IP address string.
@@ -1220,15 +1311,19 @@ declare function iptoarr(address?: null): null
  * arrtoip([ 1, "2", -5, 300 ])  // null (invalid values)
  * arrtoip("123")                // null (not an array)
  */
-declare function arrtoip(arr: Ip4ZeroArr): Ip4Zero
-declare function arrtoip(arr: Ip4Arr): Ip4
-declare function arrtoip(arr: Ip6ZeroArr): Ip6Zero
-declare function arrtoip(arr: Ip6Arr): Ip6
-declare function arrtoip(arr: IpZeroArr): IpZero
-declare function arrtoip(arr: IpArr): Ip
-declare function arrtoip(arr: IpArrLike): null | Ip
-declare function arrtoip(arr?: null | IpArrLike): null | Ip
-declare function arrtoip(arr?: null): null
+declare function arrtoip<const T extends IpArrRaw | null | undefined>(arr: T): ArrToIp<T>
+declare function arrtoip(arr: unknown): Ip | null
+
+type ArrToIp<T extends IpArrRaw | null | undefined> =
+  T extends null | undefined ? null
+  : T extends Ip4StartArrBase ? __Ip4Edge<Ip4StartBase, __ExBr<T, Ip4StartArrBase>>
+  : T extends Ip6StartArrBase ? __Ip6Edge<Ip6StartBase, __ExBr<T, Ip6StartArrBase>>
+  : T extends Ip4EndArrBase ? __Ip4Edge<Ip4EndBase, __ExBr<T, Ip4EndArrBase>>
+  : T extends Ip6EndArrBase ? __Ip6Edge<Ip6EndBase, __ExBr<T, Ip6EndArrBase>>
+  : T extends Ip4ArrBase ? __Ip4<Ip4Base, __ExBr<T, Ip4ArrBase>> | (T extends IpArr ? never : null)
+  : T extends Ip6ArrBase ? __Ip6<Ip6Base, __ExBr<T, Ip6ArrBase>> | (T extends IpArr ? never : null)
+  : T extends IpArrRaw ? Ip | null
+  : never
 
 /**
  * Match the given string against the regular expression pattern specified as
@@ -1504,7 +1599,7 @@ declare function warn(...values: unknown[]): number
  * // returns -9
  * system("sleep 3 && echo 'Success'", 1000);
  */
-declare function system(command: string | ReadonlyArray<string>, timeout?: null | number): null | number
+declare function system(command: string | ReadonlyArray<string>, timeout?: null | number): number | null
 
 /**
  * Enables or disables VM opcode tracing.
@@ -1601,6 +1696,11 @@ declare function assert(cond: unknown, message?: null | string): asserts cond
  * Construct a regular expression instance from the given `source` pattern
  * string and any flags optionally specified by the `flags` argument.
  *
+ * Supported flags:
+ *  - `i`: Case-insensitive matching
+ *  - `s`: DotAll - makes `.` match newline characters (default: `.` does not match newlines)
+ *  - `g`: Global matching (for match() function)
+ *
  *  - Throws a type error exception if `flags` is not a string or if the string
  *    in `flags` contains unrecognized regular expression flag characters.
  *  - Throws a syntax error when the pattern in `source` cannot be compiled into
@@ -1608,13 +1708,13 @@ declare function assert(cond: unknown, message?: null | string): asserts cond
  *
  * Returns the compiled regular expression value.
  *
- * @declare function regexp
+ * @function module:core#regexp
  *
  * @param {string} source
  * The pattern string.
  *
  * @param {string} [flags]
- * The optional regular expression flags.
+ * The optional regular expression flags (`i`=ignore case, `s`=dotAll, `g`=global).
  *
  * @returns {RegExp}
  *
@@ -1622,8 +1722,16 @@ declare function assert(cond: unknown, message?: null | string): asserts cond
  * regexp('foo.*bar', 'is');   // equivalent to /foo.*bar/is
  * regexp('foo.*bar', 'x');    // throws a "Type error: Unrecognized flag character 'x'" exception
  * regexp('foo.*(');           // throws a "Syntax error: Unmatched ( or \( exception"
+ *
+ * @example
+ * // Without 's' flag, . does not match newlines
+ * match("hello\nworld", /hello.world/);    // null
+ *
+ * @example
+ * // With 's' flag, . matches newlines (dotAll behavior)
+ * match("hello\nworld", /hello.world/s);   // matches
  */
-declare function regexp(source: string, flags?: null | string): RegExp
+declare function regexp(source: string, flags?: null | import('@aak-core/types').CombineStrings<'i' | 's' | 'g'>): RegExp
 
 /**
  * Match the given subject against the supplied wildcard (file glob) pattern.
@@ -1896,7 +2004,7 @@ declare function gmtime(epoch?: null | number): Required<TimeSpec>
  * timelocal({ "sec": 42, "min": 51, "hour": 13, "mday": 22, "mon": 3, "year": 2022, "isdst": 0 });
  * // Returns 1647953502
  */
-declare function timelocal(datetimespec: import('@aak-core/types').FixOptionals<TimeSpec>): null | number
+declare function timelocal(datetimespec: import('@aak-core/types').PartialNullable<TimeSpec>): null | number
 
 /**
  * Like `timelocal()` but interpreting the given date time specification as UTC
@@ -1915,7 +2023,7 @@ declare function timelocal(datetimespec: import('@aak-core/types').FixOptionals<
  * timegm({ "sec": 42, "min": 51, "hour": 13, "mday": 22, "mon": 3, "year": 2022, "isdst": 0 });
  * // Returns 1647953502
  */
-declare function timegm(datetimespec: import('@aak-core/types').FixOptionals<TimeSpec>): null | number
+declare function timegm(datetimespec: import('@aak-core/types').PartialNullable<TimeSpec>): null | number
 
 /**
  * Reads the current second and microsecond value of the system clock.
@@ -2110,7 +2218,7 @@ interface ParseConfig {
  * let fn2 = loadstring("return 1 + 2;", { raw_mode: true });
  * fn2(); // 3
  */
-declare function loadstring(code: string, options?: null | import('@aak-core/types').FixOptionals<ParseConfig>): () => unknown
+declare function loadstring(code: string, options?: null | import('@aak-core/types').PartialNullable<ParseConfig>): () => unknown
 
 /**
  * Compiles the given file into a ucode program and returns the resulting
@@ -2135,7 +2243,7 @@ declare function loadstring(code: string, options?: null | import('@aak-core/typ
  * @example
  * loadfile("./templates/example.uc");  // declare function main() { ... }
  */
-declare function loadfile<R>(path: string, options?: null | import('@aak-core/types').FixOptionals<ParseConfig>): () => R
+declare function loadfile<R>(path: string, options?: null | import('@aak-core/types').PartialNullable<ParseConfig>): () => R
 
 /**
  * Calls the given declare function value with a modified environment.

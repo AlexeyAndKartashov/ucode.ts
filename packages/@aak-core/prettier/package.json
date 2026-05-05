@@ -34,7 +34,7 @@
     "prepublishOnly": "node --run cleanup && node --run check && node --run build"
   },
   "dependencies": {
-    "@prettier/plugin-oxc": "catalog:",
+    "@trivago/prettier-plugin-sort-imports": "catalog:",
     "prettier-plugin-sh": "catalog:",
     "sh-syntax": "catalog:"
   },

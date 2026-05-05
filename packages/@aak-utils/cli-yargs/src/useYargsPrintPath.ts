@@ -1,6 +1,6 @@
 import type { KebabCasedProperties } from 'type-fest'
-import { formatPath } from '@aak-utils/path'
 import type { Argv } from 'yargs'
+import { formatPath } from '@aak-utils/path'
 
 export interface UseYargsPrintPathOpts {
   printPathStyle?: 'relative' | 'absolute'

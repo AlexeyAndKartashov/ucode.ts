@@ -42,7 +42,8 @@
     "rolldown-plugin-dts4ucm": "workspace:*",
     "rolldown-plugin-js2uc": "workspace:*",
     "rolldown-plugin-strip-region-comments": "workspace:*",
-    "rollup-plugin-shebang-bin": "catalog:"
+    "rollup-plugin-shebang-bin": "catalog:",
+    "vite-bundle-analyzer": "catalog:"
   },
   "devDependencies": {
     "tsc-clean": "workspace:*",

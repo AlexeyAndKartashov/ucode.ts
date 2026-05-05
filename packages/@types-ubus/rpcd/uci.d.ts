@@ -1,8 +1,6 @@
-/// <reference types="@types-owrt/owrt" />
-
 import type { Prettify, RequiredAtLeastOneProperty } from '@aak-core/types'
 import type { DeclareHandler, DeclareHandlerWithAuth } from '@types-ubus/ubus/types'
-import type { TUciChangesRecord } from '@types-owrt/owrt/types'
+import type { TUciChangesRecord } from '@types-ucode/ucode-mod-uci/types'
 
 /**
  * https://git.openwrt.org/?p=project/rpcd.git;a=blob;f=uci.c;h=3cd2b829efd055e3096da1499fbf2e70f5f1850b;hb=HEAD
@@ -166,14 +164,16 @@ export type IUbusMethodUciGetCommon =
       IUbusUciGetResOption
     >
 
+// prettier-ignore
 export type TUciSectionDump = Prettify<
-  {
+  & {
     '.anonymous': boolean
     '.type': TUciSectionType
     '.name': TUciSectionName
     /** only if index >= 0  */
     '.index'?: number
-  } & TUciOptions
+  }
+  & TUciOptions
 >
 
 export type TUciOptions = Record<TUciOptionName, TUciOptionValue>

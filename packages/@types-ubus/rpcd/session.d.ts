@@ -1,4 +1,4 @@
-import type { TUnknownObject, Prettify, LiteralUnion } from '@aak-core/types'
+import type { LiteralUnion, Prettify, TUnknownObject } from '@aak-core/types'
 import type { DeclareHandler, DeclareHandlerWithAuth, TUbusRpcSessionArgs } from '@types-ubus/ubus/types'
 
 /**
@@ -67,8 +67,10 @@ export type ISessionIclArgs = {
   objects: string[][]
 }
 
+// prettier-ignore
 export type ISessionDump = Prettify<
-  TUbusRpcSessionArgs & {
+  & TUbusRpcSessionArgs
+  & {
     timeout: number
     /** uint64 */
     expires: number
@@ -77,13 +79,14 @@ export type ISessionDump = Prettify<
   }
 >
 
+// prettier-ignore
 export type ISessionAclDump = Prettify<
-  ISessionAclAccessGroupDump &
-    ISessionAclAccessCgiIoDump &
-    ISessionAclAccessFileDump &
-    ISessionAclAccessUbusDump &
-    ISessionAclUciDump &
-    ISessionAclCommonDump
+  & ISessionAclAccessGroupDump
+  & ISessionAclAccessCgiIoDump
+  & ISessionAclAccessFileDump
+  & ISessionAclAccessUbusDump
+  & ISessionAclUciDump
+  & ISessionAclCommonDump
 >
 
 export type ISessionAclCommonDump = {

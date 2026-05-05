@@ -1,8 +1,8 @@
+import type { Maybe } from '@aak-core/types'
+import { assertNever } from '@aak-core/_'
 import path from 'node:path'
 import pathe from 'pathe'
-import { assertNever } from '@aak-core/_'
 import { isMarkedAsDirectory, markAsDirectory, removeDirectoryMark } from './directory-mark.ts'
-import type { Maybe } from '@aak-core/types'
 
 export interface IFormatPathOpts {
   type?: Maybe<'asis' | 'relative' | 'absolute'>

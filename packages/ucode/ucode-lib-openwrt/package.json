@@ -1,0 +1,66 @@
+{
+  "name": "ucode-lib-openwrt",
+  "version": "1.0.0",
+  "keywords": [
+    "openwrt",
+    "typescript",
+    "ucode"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/alexeyandkartashov/openwrt-typescript.git",
+    "directory": "packages/ucode/ucode-lib-openwrt"
+  },
+  "license": "Apache-2.0",
+  "sideEffects": [
+    "./src/service/procd/locks.uc.ts"
+  ],
+  "type": "module",
+  "exports": {
+    ".": {
+      "types": "./dist/index.uc.d.ts",
+      "default": "./dist/index.uc.js"
+    }
+  },
+  "files": [
+    "dist",
+    "!dist/**/*.map"
+  ],
+  "scripts": {
+    "build": "tsc --build",
+    "check": "tsc --build",
+    "cleanup": "tsc-clean",
+    "prepublishOnly": "node --run cleanup && node --run check && node --run build"
+  },
+  "dependencies": {
+    "@types-ubus/blockd": "workspace:*",
+    "@types-ubus/netifd": "workspace:*",
+    "@types-ubus/procd": "workspace:*",
+    "@types-ubus/rpcd": "workspace:*",
+    "@types-ubus/umdns": "workspace:*",
+    "@types-ucode/ucode": "workspace:*",
+    "@types-ucode/ucode-mod-digest": "workspace:*",
+    "@types-ucode/ucode-mod-fs": "workspace:*",
+    "@types-ucode/ucode-mod-ubus": "workspace:*",
+    "@types-ucode/ucode-mod-uci": "workspace:*",
+    "@ucode-ts/types": "workspace:*",
+    "ucode-lib-addr": "workspace:*",
+    "ucode-lib-fixerr": "workspace:*",
+    "ucode-lib-flatry": "workspace:*",
+    "ucode-lib-loudash": "workspace:*",
+    "ucode-lib-path": "workspace:*",
+    "ucode-lib-sys": "workspace:*",
+    "ucode-mod": "workspace:*"
+  },
+  "devDependencies": {
+    "tsc-clean": "workspace:*",
+    "tsconfig.ucode": "workspace:*",
+    "typescript": "catalog:"
+  },
+  "engines": {
+    "node": ">=22.18"
+  },
+  "publishConfig": {
+    "access": "public"
+  }
+}

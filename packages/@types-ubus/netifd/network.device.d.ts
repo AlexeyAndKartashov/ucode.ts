@@ -1,5 +1,4 @@
 /// <reference types="@types-owrt/owrt" />
-
 import type { Prettify } from '@aak-core/types'
 import type { DeclareHandler } from '@types-ubus/ubus/types'
 
@@ -92,54 +91,59 @@ export type TUbusDeviceNotificationsArgs = {
   link_active: boolean
 }
 
+// prettier-ignore
 export type TDeviceStatusDump = Prettify<
-  {
+  & {
     external: boolean
     type: string
-  } & (
+  }
+  & (
     | { present: false }
-    | ({
-        present: true
-        up: boolean
-        carrier: boolean
-        auth_status: boolean
-        tags?: unknown
+    | (
+      & {
+          present: true
+          up: boolean
+          carrier: boolean
+          auth_status: boolean
+          tags?: unknown
 
-        conduit?: string
-        mtu?: number
-        mtu6?: number
-        macaddr?: string
-        txqueuelen?: number
-        ipv6?: boolean
-        ip6segmentrouting?: boolean
-        promisc?: boolean
-        rpfilter?: number
-        acceptlocal?: boolean
-        igmpversion?: number
-        mldversion?: number
-        neigh4reachabletime?: number
-        neigh6reachabletime?: number
-        neigh4gcstaletime?: number
-        neigh6gcstaletime?: number
-        neigh4locktime?: number
-        dadtransmits?: number
-        multicast_to_unicast?: boolean
-        multicast_router?: number
-        multicast_fast_leave?: boolean
-        multicast?: boolean
-        learning?: boolean
-        unicast_flood?: boolean
-        sendredirects?: boolean
-        drop_v4_unicast_in_l2_multicast?: boolean
-        drop_v6_unicast_in_l2_multicast?: boolean
-        drop_gratuitous_arp?: boolean
-        drop_unsolicited_na?: boolean
-        arp_accept?: boolean
-        auth?: boolean
-        gro?: boolean
-        eee?: boolean
-        statistics: IDeviceStatsDump
-      } & IDeviceDataDump)
+          conduit?: string
+          mtu?: number
+          mtu6?: number
+          macaddr?: string
+          txqueuelen?: number
+          ipv6?: boolean
+          ip6segmentrouting?: boolean
+          promisc?: boolean
+          rpfilter?: number
+          acceptlocal?: boolean
+          igmpversion?: number
+          mldversion?: number
+          neigh4reachabletime?: number
+          neigh6reachabletime?: number
+          neigh4gcstaletime?: number
+          neigh6gcstaletime?: number
+          neigh4locktime?: number
+          dadtransmits?: number
+          multicast_to_unicast?: boolean
+          multicast_router?: number
+          multicast_fast_leave?: boolean
+          multicast?: boolean
+          learning?: boolean
+          unicast_flood?: boolean
+          sendredirects?: boolean
+          drop_v4_unicast_in_l2_multicast?: boolean
+          drop_v6_unicast_in_l2_multicast?: boolean
+          drop_gratuitous_arp?: boolean
+          drop_unsolicited_na?: boolean
+          arp_accept?: boolean
+          auth?: boolean
+          gro?: boolean
+          eee?: boolean
+          statistics: IDeviceStatsDump
+        }
+        & IDeviceDataDump
+      )
   )
 >
 
@@ -198,11 +202,13 @@ export type TDeviceDataDumpSystem = {
 
   autoneg: boolean
 
+  // prettier-ignore
   'flow-control': Prettify<
-    {
+    & {
       supported: Array<'pause' | 'asym_pause'>
       'link-partner-advertising'?: Array<'pause' | 'asym_pause'>
-    } & (
+    }
+    & (
       | {
           autoneg: true
           'link-advertising': Array<'pause' | 'asym_pause'>

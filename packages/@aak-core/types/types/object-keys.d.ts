@@ -1,7 +1,9 @@
-import type { TUnknownObject, TStrictEmptyObject, Prettify, IsRealObject } from './object'
+import type { ExtractArrayDuplicates } from './array'
+import type { LiteralUnion, Stringified } from './base'
 import type { IsNever } from './is'
-import type { LiteralUnion } from './utils'
+import type { IsRealObject, PrettifyDeep, TStrictEmptyObject, TUnknownObject } from './object'
 import type { Expects, IsEqual } from './tests'
+import type { ReportError } from './utils'
 
 export type KeyofUnion<T extends object> = T extends any ? keyof T : never
 
@@ -23,16 +25,16 @@ type KeyofUnionTest = Expects<
 >
 
 // prettier-ignore
-export type GuardObjectKeys<O extends object, A extends ReadonlyArray<keyof O>> =
-  A extends ReadonlyArray<infer Keys extends PropertyKey>
-    ? Record<keyof O, unknown> extends Record<Keys, unknown>
-      ? Record<Keys, unknown> extends Record<keyof O, unknown>
+export type StrictObjectKeys<O extends object, A extends ReadonlyArray<KeyofUnion<O>>> =
+  IsNever<Exclude<KeyofUnion<O>, A[number]>> extends true
+    ? IsNever<Exclude<A[number], KeyofUnion<O>>> extends true
+      ? IsNever<ExtractArrayDuplicates<A>> extends true
         ? A
-        : never
-      : never
-    : never
+        : ReportError<`Has duplicates: ${Extract<ExtractArrayDuplicates<A>, Stringified>}`>
+      : ReportError<`Extra keys found: ${Extract<Exclude<A[number], KeyofUnion<O>>, Stringified>}`>
+    : ReportError<`Missing keys: ${Extract<Exclude<KeyofUnion<O>, A[number]>, Stringified>}`>
 
-// todo type GuardObjectKeysTest =
+// todo type StrictObjectKeysTest =
 
 export type SuggestKeys<T extends object> = keyof T extends never ? keyof any : KeyofUnion<T>
 
@@ -81,6 +83,11 @@ type NonNeverKeysTest = Expects<
   IsEqual<NonNeverKeys<{ asd: 123; zxc: never; [K: PropertyKey]: unknown }>, 'asd' | PropertyKey>,
   IsEqual<NonNeverKeys<{ zxc: never; [K: PropertyKey]: never }>, never>
 >
+
+export type ExtraKeysAsNever<Shape extends object, Base extends object> = {
+  [K in keyof Shape]: K extends keyof Base ? Shape[K] : never
+}
+type ExtraKeysAsNeverTest = Expects<IsEqual<ExtraKeysAsNever<{ a: string; b: number }, { a: string; c: boolean }>, { a: string; b: never }>>
 
 /*
  * Required
@@ -289,22 +296,23 @@ type IsOptionalOrNullableTest = Expects<
 //   IsEqual<StringifiedPropertyKey<keyof unknown[]>, number>
 // >
 
-// todo rename `FixOptionals` to `NullableOptionals`
 // prettier-ignore
-export type FixOptionals<T> =
+export type PartialNullable<T> =
   T extends object
     ? IsRealObject<T> extends true
-      ? Prettify<
-          { [K in keyof T as IsNullableProp<T, K> extends true ? never : K]-?: FixOptionals<T[K]> }
-          &
-          { [K in keyof T as IsNullableProp<T, K> extends true ? K : never]?: FixOptionals<Exclude<T[K], undefined>> | null }
-        >
+      ? (
+          & { [K in keyof T as IsNullableProp<T, K> extends true ? never : K]-?: PartialNullable<T[K]> }
+          & { [K in keyof T as IsNullableProp<T, K> extends true ? K : never]?: PartialNullable<Exclude<T[K], undefined>> | null }
+        )
       : T
     : T
 
-type FixOptionalsTest = Expects<
+// prettier-ignore
+type PartialNullableTest = Expects<
   IsEqual<
-    FixOptionals<TMockObj>,
+    PrettifyDeep<
+      PartialNullable<TMockObj>
+    >,
     {
       prop1?: string | null
       prop12?: LiteralUnion<'123' | '321'> | null
@@ -323,7 +331,9 @@ type FixOptionalsTest = Expects<
     }
   >,
   IsEqual<
-    FixOptionals<IMockObj>,
+    PrettifyDeep<
+      PartialNullable<IMockObj>
+    >,
     {
       // [k: string]: unknown
       prop1?: string | null
@@ -343,16 +353,18 @@ type FixOptionalsTest = Expects<
     }
   >,
   IsEqual<
-    FixOptionals<
-      | {
-          ca: true
-          max_pathlen?: number
-        }
-      | {
-          ca?: false
-          max_pathlen?: undefined
-          withfalse: false
-        }
+    PrettifyDeep<
+      PartialNullable<
+        | {
+            ca: true
+            max_pathlen?: number
+          }
+        | {
+            ca?: false
+            max_pathlen?: undefined
+            withfalse: false
+          }
+      >
     >,
     | {
         ca: true
@@ -364,5 +376,10 @@ type FixOptionalsTest = Expects<
         max_pathlen?: null
       }
   >,
-  IsEqual<FixOptionals<{ prop?: string } | number>, { prop?: string | null } | number>
+  IsEqual<
+    PrettifyDeep<
+      PartialNullable<{ prop?: string } | number>
+    >,
+    { prop?: string | null } | number
+  >
 >

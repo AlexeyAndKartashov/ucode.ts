@@ -18,8 +18,7 @@
     ".": {
       "types": "./dist/index.d.ts",
       "default": "./dist/index.js"
-    },
-    "./package.json": "./package.json"
+    }
   },
   "main": "./dist/index.js",
   "types": "./dist/index.d.ts",
@@ -50,12 +49,15 @@
     "@babel/plugin-transform-regexp-modifiers": "catalog:",
     "@babel/plugin-transform-shorthand-properties": "catalog:",
     "@babel/plugin-transform-strict-mode": "catalog:",
+    "@babel/traverse": "catalog:",
     "@types/babel__core": "catalog:",
     "@types/babel__generator": "catalog:",
     "@types/babel__helper-plugin-utils": "catalog:",
+    "@types/babel__traverse": "catalog:",
     "remeda": "catalog:",
     "rolldown": "catalog:",
     "rolldown-clean-dir": "workspace:*",
+    "rolldown-external-internal": "workspace:*",
     "tsc-clean": "workspace:*",
     "tsconfig.node": "workspace:*",
     "typescript": "catalog:",

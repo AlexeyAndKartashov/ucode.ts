@@ -1,4 +1,6 @@
 {
-  "files": [],
-  "references": [{ "path": "./tsconfig.lib.json" }, { "path": "./tsconfig.tooling.json" }]
+  "extends": "tsconfig.ucode/lib.json",
+  "compilerOptions": {
+    "isolatedDeclarations": false
+  }
 }

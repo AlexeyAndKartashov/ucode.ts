@@ -1,9 +1,10 @@
+import type { PluginConfig as SortImportsConfig } from '@trivago/prettier-plugin-sort-imports'
 import type { Config } from 'prettier'
-import type { ShOptions } from 'sh-syntax'
+import { type ShOptions } from 'sh-syntax'
 
-export type { Config, ShOptions }
+export type { Config, ShOptions, SortImportsConfig }
 
-const baseOptions: Config = {
+const base: Config = {
   semi: false,
   useTabs: false,
   singleQuote: true,
@@ -18,14 +19,32 @@ const baseOptions: Config = {
       options: { parser: 'json' },
     },
   ],
-  plugins: [import.meta.resolve('prettier-plugin-sh'), import.meta.resolve('@prettier/plugin-oxc')],
+  plugins: [
+    import.meta.resolve('prettier-plugin-sh'),
+    // todo: https://github.com/trivago/prettier-plugin-sort-imports/pull/398
+    // import.meta.resolve('@prettier/plugin-oxc'),
+    import.meta.resolve('@trivago/prettier-plugin-sort-imports'),
+  ],
 }
 
-const shOptions: ShOptions = {}
+const sh: ShOptions = {}
 
-const options: Config & ShOptions = {
-  ...baseOptions,
-  ...shOptions,
+const sortImports: SortImportsConfig = {
+  importOrder: [
+    // '<BUILTIN_MODULES>',
+    '<THIRD_PARTY_TS_TYPES>',
+    '<THIRD_PARTY_MODULES>',
+    '^[./]',
+  ],
+  importOrderSeparation: false,
+  importOrderSortSpecifiers: true,
+  importOrderGroupNamespaceSpecifiers: true,
+}
+
+const options: Config & ShOptions & SortImportsConfig = {
+  ...base,
+  ...sh,
+  ...sortImports,
 }
 
 export default options

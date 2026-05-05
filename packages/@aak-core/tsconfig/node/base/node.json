@@ -18,6 +18,7 @@
     "noUncheckedSideEffectImports": true,
     "allowSyntheticDefaultImports": true,
     "allowImportingTsExtensions": true,
+    "libReplacement": false,
 
     // emit
     "rewriteRelativeImportExtensions": true,

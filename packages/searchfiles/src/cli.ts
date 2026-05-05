@@ -1,18 +1,18 @@
 #!/usr/bin/env -S node --experimental-strip-types --disable-warning=ExperimentalWarning
 
+import {
+  useYargsConcurrency,
+  useYargsCwd,
+  useYargsPrint0,
+  useYargsPrintPath,
+  yargsPrint0Log,
+  yargsPrintPathFormat,
+} from '@aak-utils/cli-yargs'
+import { type FastGlobOptions, type SearchOptions, search } from '@aak-utils/fs-search'
+import { rmSync } from 'node:fs'
+import { pipe } from 'remeda'
 import yargs from 'yargs'
 import { hideBin } from 'yargs/helpers'
-import {
-  useYargsPrintPath,
-  yargsPrintPathFormat,
-  useYargsCwd,
-  useYargsConcurrency,
-  useYargsPrint0,
-  yargsPrint0Log,
-} from '@aak-utils/cli-yargs'
-import { search, type FastGlobOptions, type SearchOptions } from '@aak-utils/fs-search'
-import { pipe } from 'remeda'
-import { rmSync } from 'node:fs'
 
 const DEFAULT_IGNORE = ['.git']
 

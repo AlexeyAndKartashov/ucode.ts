@@ -40,10 +40,11 @@
  * @module socket
  */
 declare module 'socket' {
-  import type { Maybe, FixOptionals, ValueOf, TUnknownObject, Satisfies, Enum2Object, Prettify, MaybeArray } from '@ucode-ts/types'
+  import type { Maybe, PartialNullable, ValueOf, TUnknownObject, Satisfies, Enum2Object, Prettify, MaybeArray } from '@ucode-ts/types'
   import type { ErrorAsNumArg, ErrorAsNumReturnType } from '@types-owrt/owrt/types'
 
-  type MaybeOnError<T> = GetUcodeFeature<'mayBeOnError'> extends true ? Maybe<T> : T
+  // type MaybeOnError<T> = GetUcodeFeature<'mayBeOnErrorSocket'> extends true ? Maybe<T> : T
+  type NullOnError<T> = Maybe<T>
 
   /**
    * Address Families
@@ -1053,9 +1054,12 @@ declare module 'socket' {
     | IpArr
     | IpArrLike
     | Prettify<
-        | ({
-            family?: typeof AddressFamily.AF_UNSPEC
-          } & ({ address: string } | { path: Path }))
+        // prettier-ignore
+        | (& { family?: typeof AddressFamily.AF_UNSPEC }
+            & (
+                | { address: string }
+                | { path: Path }
+              ))
         | {
             family: typeof AddressFamily.AF_INET
             address: string
@@ -1226,7 +1230,7 @@ declare module 'socket' {
       level: L,
       option: O,
       value: Sv2Type<SocketLevelOptionValueTypes[L][O], true>,
-    ): MaybeOnError<true>
+    ): NullOnError<true>
 
     /**
      * Gets options from the socket.
@@ -1256,7 +1260,7 @@ declare module 'socket' {
     getopt<L extends SocketLevel, O extends SocketLevelOption<L>>(
       level: L,
       option: O,
-    ): MaybeOnError<Sv2Type<SocketLevelOptionValueTypes[L][O], false>>
+    ): NullOnError<Sv2Type<SocketLevelOptionValueTypes[L][O], false>>
 
     /**
      * Returns the UNIX file descriptor number associated with the socket.
@@ -1289,7 +1293,7 @@ declare module 'socket' {
      *
      * @returns {?true}
      */
-    connect(address: FixOptionals<TSocketAddressRaw>, port?: Maybe<number>): MaybeOnError<true>
+    connect(address: PartialNullable<TSocketAddressRaw>, port?: Maybe<number>): NullOnError<true>
 
     /**
      * Sends data through the socket.
@@ -1335,7 +1339,7 @@ declare module 'socket' {
      *   port: 9000
      * });
      */
-    send(data: Maybe<string>, flags?: Maybe<EMessageFlagSend>, address?: Maybe<FixOptionals<TSocketAddressRaw>>): MaybeOnError<number>
+    send(data: Maybe<string>, flags?: Maybe<EMessageFlagSend>, address?: Maybe<PartialNullable<TSocketAddressRaw>>): NullOnError<number>
 
     /**
      * Receives data from the socket.
@@ -1366,7 +1370,7 @@ declare module 'socket' {
      *
      * @returns {?string}
      */
-    recv(length?: Maybe<number>, flags?: Maybe<EMessageFlagRecv>, address?: Maybe<FixOptionals<TSocketAddressRaw>>): MaybeOnError<string>
+    recv(length?: Maybe<number>, flags?: Maybe<EMessageFlagRecv>, address?: Maybe<PartialNullable<TSocketAddressRaw>>): NullOnError<string>
 
     /**
      * Sends a message through the socket.
@@ -1419,10 +1423,10 @@ declare module 'socket' {
      */
     sendmsg(
       data?: Maybe<MaybeArray<any>>,
-      ancillaryData?: Maybe<FixOptionals<IControlMessage>[] | string>,
-      address?: Maybe<FixOptionals<TSocketAddressRaw>>,
+      ancillaryData?: Maybe<PartialNullable<IControlMessage>[] | string>,
+      address?: Maybe<PartialNullable<TSocketAddressRaw>>,
       flags?: Maybe<EMessageFlagSend>,
-    ): MaybeOnError<number>
+    ): NullOnError<number>
 
     /**
      * Receives a message from the socket.
@@ -1475,11 +1479,7 @@ declare module 'socket' {
      * const msg = sk.recvmsg(0, 0, socket.MSG_PEEK|socket.MSG_TRUNC);
      * print(`Received ${length(msg.data)} bytes, ${msg.length} bytes available\n`);
      */
-    recvmsg(
-      sizes?: Maybe<number | number[]>,
-      ancillarySize?: Maybe<number>,
-      flags?: Maybe<EMessageFlagRecv>,
-    ): MaybeOnError<IReceivedMessage>
+    recvmsg(sizes?: Maybe<number | number[]>, ancillarySize?: Maybe<number>, flags?: Maybe<EMessageFlagRecv>): NullOnError<IReceivedMessage>
 
     /**
      * Binds a socket to a specific address.
@@ -1506,7 +1506,7 @@ declare module 'socket' {
      * else
      *     print(`Failed to bind socket: ${sock.error()}.\n`);
      */
-    bind(address?: Maybe<FixOptionals<TSocketAddressRaw>>): MaybeOnError<boolean>
+    bind(address?: Maybe<PartialNullable<TSocketAddressRaw>>): NullOnError<boolean>
 
     /**
      * Listen for connections on a socket.
@@ -1542,7 +1542,7 @@ declare module 'socket' {
      * else
      *     print(`Failed to listen on socket: ${sock.error()}\n`);
      */
-    listen(backlog?: Maybe<number>): MaybeOnError<true>
+    listen(backlog?: Maybe<number>): NullOnError<true>
 
     /**
      * Accept a connection on a socket.
@@ -1588,7 +1588,7 @@ declare module 'socket' {
      * else
      *     print(`Failed to accept connection: ${sock.error()}\n`);
      */
-    accept(address?: Maybe<FixOptionals<TSocketAddressRaw>>, flags?: Maybe<ESocketTypeOr>): MaybeOnError<ISocket>
+    accept(address?: Maybe<PartialNullable<TSocketAddressRaw>>, flags?: Maybe<ESocketTypeOr>): NullOnError<ISocket>
 
     /**
      * Shutdown part of a full-duplex connection.
@@ -1624,7 +1624,7 @@ declare module 'socket' {
      * else
      *     print(`Failed to shut down send operations: ${sock.error()}\n`);
      */
-    shutdown(how?: Maybe<ValueOf<typeof ShutdownOption>>): MaybeOnError<true>
+    shutdown(how?: Maybe<ValueOf<typeof ShutdownOption>>): NullOnError<true>
 
     /**
      * Retrieves the peer credentials.
@@ -1649,7 +1649,7 @@ declare module 'socket' {
      * else
      *     print(`Failed to retrieve peer credentials: ${sock.error()}\n`);
      */
-    peercred(): MaybeOnError<IPeerCredentials>
+    peercred(): NullOnError<IPeerCredentials>
 
     /**
      * Retrieves the remote address.
@@ -1675,7 +1675,7 @@ declare module 'socket' {
      * else
      *     print(`Failed to retrieve peer address: ${sock.error()}\n`);
      */
-    peername(): MaybeOnError<TSocketAddress>
+    peername(): NullOnError<TSocketAddress>
 
     /**
      * Retrieves the local address.
@@ -1701,7 +1701,7 @@ declare module 'socket' {
      * else
      *     print(`Failed to retrieve peer address: ${sock.error()}\n`);
      */
-    sockname(): MaybeOnError<TSocketAddress>
+    sockname(): NullOnError<TSocketAddress>
 
     /**
      * Closes the socket.
@@ -1722,7 +1722,7 @@ declare module 'socket' {
      * // Perform operations with the socket…
      * sock.close();
      */
-    close(): MaybeOnError<boolean>
+    close(): NullOnError<boolean>
 
     error: typeof error
   }
@@ -1828,7 +1828,7 @@ declare module 'socket' {
    * // Convert a path value to a UNIX domain socket address
    * const address5 = sockaddr('/var/run/daemon.sock');
    */
-  export function sockaddr(address: FixOptionals<TSocketAddressRaw>): Maybe<TSocketAddress>
+  export function sockaddr(address: PartialNullable<TSocketAddressRaw>): Maybe<TSocketAddress>
 
   /**
    * todo: missing in 24.10
@@ -1864,7 +1864,7 @@ declare module 'socket' {
    * // Create a nonblocking IPv6 UDP socket pair
    * const udp_sockets = pair(SOCK_DGRAM | SOCK_NONBLOCK);
    */
-  export function pair(type?: Maybe<ValueOf<typeof SocketType> | ESocketTypeOr>): MaybeOnError<[ISocket, ISocket]>
+  export function pair(type?: Maybe<ValueOf<typeof SocketType> | ESocketTypeOr>): NullOnError<[ISocket, ISocket]>
 
   /**
    * todo: missing in 24.10
@@ -1918,9 +1918,9 @@ declare module 'socket' {
    * print(result); // { "hostname": "example.com", "service": "http" }
    */
   export function nameinfo(
-    address: FixOptionals<TSocketAddressRaw>,
+    address: PartialNullable<TSocketAddressRaw>,
     flags?: Maybe<ENameInfoFlag>,
-  ): MaybeOnError<{ hostname: string; service: string }>
+  ): NullOnError<{ hostname: string; service: string }>
 
   /**
    * Resolves the given hostname and optional service name into a list of network
@@ -1974,8 +1974,8 @@ declare module 'socket' {
   >(
     hostname: IsStringNotPath<H>,
     service?: Maybe<string>,
-    hints?: Maybe<FixOptionals<TAddressInfoHints<Family, Type, Proto, Flag>>>,
-  ): MaybeOnError<Maybe<IAddressInfo<Family, Type, Proto, Flag>[]>>
+    hints?: Maybe<PartialNullable<TAddressInfoHints<Family, Type, Proto, Flag>>>,
+  ): NullOnError<Maybe<IAddressInfo<Family, Type, Proto, Flag>[]>>
 
   /**
    * Polls a number of sockets for state changes.
@@ -2026,7 +2026,7 @@ declare module 'socket' {
    * print(events); // [ [ "<socket 0x7>", 4, "This is example.org" ],
    *                //   [ "<socket 0x8>", 4, "This is example.com" ] ]
    */
-  export function poll(timeout: number, ...sockets: Array<ISocket | TPollSpec>): MaybeOnError<TPollSpec[]>
+  export function poll(timeout: number, ...sockets: Array<ISocket | TPollSpec>): NullOnError<TPollSpec[]>
 
   /**
    * Represents a poll state serving as input parameter and return value type for
@@ -2098,9 +2098,9 @@ declare module 'socket' {
   export function connect(
     host: Path,
     service?: Maybe<number>,
-    hints?: Maybe<FixOptionals<TAddressInfoHints<typeof AddressFamily.AF_UNIX>>>,
+    hints?: Maybe<PartialNullable<TAddressInfoHints<typeof AddressFamily.AF_UNIX>>>,
     timeout?: Maybe<number>,
-  ): MaybeOnError<ISocket>
+  ): NullOnError<ISocket>
 
   // for string hosts (resolve needed)
   export function connect<
@@ -2111,9 +2111,9 @@ declare module 'socket' {
   >(
     host: string,
     service?: Maybe<string | number>,
-    hints?: Maybe<FixOptionals<TAddressInfoHints<Family, Type, Proto, Flag>>>,
+    hints?: Maybe<PartialNullable<TAddressInfoHints<Family, Type, Proto, Flag>>>,
     timeout?: Maybe<number>,
-  ): MaybeOnError<ISocket>
+  ): NullOnError<ISocket>
 
   // common
   export function connect<
@@ -2124,9 +2124,9 @@ declare module 'socket' {
   >(
     host: TSocketAddressRaw,
     service?: Maybe<string | number>,
-    hints?: Maybe<FixOptionals<TAddressInfoHints<Family, Type, Proto, Flag>>>,
+    hints?: Maybe<PartialNullable<TAddressInfoHints<Family, Type, Proto, Flag>>>,
     timeout?: Maybe<number>,
-  ): MaybeOnError<ISocket>
+  ): NullOnError<ISocket>
 
   /**
    * Binds a listening network socket to the specified host and service.
@@ -2182,10 +2182,10 @@ declare module 'socket' {
   export function listen(
     host: Path,
     service?: Maybe<number>,
-    hints?: Maybe<FixOptionals<TAddressInfoHints<typeof AddressFamily.AF_UNIX>>>,
+    hints?: Maybe<PartialNullable<TAddressInfoHints<typeof AddressFamily.AF_UNIX>>>,
     backlog?: Maybe<number>,
     reuseaddr?: Maybe<boolean>,
-  ): MaybeOnError<ISocket>
+  ): NullOnError<ISocket>
 
   // for string hosts (resolve needed)
   export function listen<
@@ -2196,10 +2196,10 @@ declare module 'socket' {
   >(
     host: string,
     service?: Maybe<string | number>,
-    hints?: Maybe<FixOptionals<TAddressInfoHints<Family, Type, Proto, Flag>>>,
+    hints?: Maybe<PartialNullable<TAddressInfoHints<Family, Type, Proto, Flag>>>,
     backlog?: Maybe<number>,
     reuseaddr?: Maybe<boolean>,
-  ): MaybeOnError<ISocket>
+  ): NullOnError<ISocket>
 
   // common
   export function listen<
@@ -2210,10 +2210,10 @@ declare module 'socket' {
   >(
     host: TSocketAddressRaw,
     service?: Maybe<string | number>,
-    hints?: Maybe<FixOptionals<TAddressInfoHints<Family, Type, Proto, Flag>>>,
+    hints?: Maybe<PartialNullable<TAddressInfoHints<Family, Type, Proto, Flag>>>,
     backlog?: Maybe<number>,
     reuseaddr?: Maybe<boolean>,
-  ): MaybeOnError<ISocket>
+  ): NullOnError<ISocket>
 
   /**
    * Creates a network socket instance.
@@ -2265,7 +2265,7 @@ declare module 'socket' {
     domain?: Maybe<ValueOf<typeof AddressFamily>>,
     type?: Maybe<ValueOf<typeof SocketType> | ESocketTypeOr>,
     protocol?: Maybe<ValueOf<typeof IpProto>>,
-  ): MaybeOnError<ISocket>
+  ): NullOnError<ISocket>
 
   /**
    * Types mapping

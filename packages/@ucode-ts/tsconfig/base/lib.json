@@ -8,7 +8,7 @@
 
     // emit
     "noEmit": false,
-    "emitDeclarationOnly": true,
+    "emitDeclarationOnly": false,
     "sourceMap": true,
     "declaration": true,
     "declarationMap": true

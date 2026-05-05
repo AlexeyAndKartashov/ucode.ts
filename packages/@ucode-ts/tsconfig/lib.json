@@ -2,7 +2,7 @@
   "extends": ["./base/ucode.json", "./base/lib.json"],
   "compilerOptions": {
     "rootDir": "${configDir}/src",
-    "outDir": "${configDir}/dts"
+    "outDir": "${configDir}/dist"
   },
   "include": ["${configDir}/src"]
 }

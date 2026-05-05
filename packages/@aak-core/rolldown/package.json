@@ -39,7 +39,8 @@
     "@aak-core/types": "workspace:*",
     "remeda": "catalog:",
     "rolldown-plugin-dts": "catalog:",
-    "rollup-plugin-shebang-bin": "catalog:"
+    "rollup-plugin-shebang-bin": "catalog:",
+    "vite-bundle-analyzer": "catalog:"
   },
   "devDependencies": {
     "tsconfig.node": "workspace:*",

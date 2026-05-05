@@ -1,21 +1,20 @@
 /// <reference types="@types-owrt/owrt" />
 /// <reference path="./globals.d.ts" />
-
 import type {
-  TUnknownObject,
+  Expects,
   ExplicitKeys,
-  UnionToIntersection,
+  IsExtends,
+  LiteralUnion,
+  MatchStringByWildcard,
+  PartialNullable,
   Prettify,
   StringWithWildcardVariants,
-  MatchStringByWildcard,
-  Expects,
-  IsExtends,
-  FixOptionals,
-  LiteralUnion,
+  TUnknownObject,
+  UnionToIntersection,
 } from '@aak-core/types'
+import type { TJsonScript } from '@types-owrt/libubox20240329/json-script'
 import type { TSignalCode } from '@types-owrt/owrt/types'
 import type { DeclareHandler, NormalizeHandlerArgs, TUnknownArgs } from '@types-ubus/ubus/types'
-import type { TJsonScript } from '@types-owrt/libubox20240329/json-script'
 
 export interface IUbusMethodsService {
   /**
@@ -24,9 +23,9 @@ export interface IUbusMethodsService {
    * https://git.openwrt.org/?p=project/procd.git;a=blob;f=service/instance.c;h=b611c0f68b04c7bc66f029947ff34c4e745abf05;hb=HEAD
    */
   service: {
-    set: DeclareHandler<TServiceConfig, null>
+    set: DeclareHandler<TProcdServiceConfig, null>
 
-    add: DeclareHandler<TServiceConfig, null>
+    add: DeclareHandler<TProcdServiceConfig, null>
 
     list: DeclareHandler<
       {
@@ -125,13 +124,13 @@ export interface IUbusMethodsService {
       {
         name: ISystem['services']
         instance: ISystem['serviceInstances']
-        mode?: TServiceWatchdogMode
+        mode?: TProcdServiceWatchdogMode
         timeout?: number
       },
       {
         name: ISystem['services']
         instance: ISystem['serviceInstances']
-        mode: TServiceWatchdogMode
+        mode: TProcdServiceWatchdogMode
         timeout: number
       }
     >
@@ -190,7 +189,7 @@ type IUbusServiceEventsTest = Expects<
 export type TUbusMethodServiceEventArgs =
   keyof IUbusProcdServiceEvents extends infer K
     ? K extends keyof IUbusProcdServiceEvents
-      ? FixOptionals<{
+      ? PartialNullable<{
           type: K
           data: IUbusProcdServiceEvents[K]
         }>
@@ -266,7 +265,7 @@ export type TUbusServiceDump = {
   autostart?: false
   data?: IUbusProcdServiceData
   instances?: {
-    [instanceName: ISystem['serviceInstances']]: TServiceInstanceDump
+    [instanceName: ISystem['serviceInstances']]: TProcdServiceInstanceDump
   }
 }
 
@@ -302,26 +301,28 @@ export type TUbusServiceValidate = {
  */
 export type TUbusServiceValidateRules = Record<string, string>
 
-export type TServiceInstanceDump = Prettify<
-  Pick<
-    IServiceInstanceConfigBase,
-    | 'env'
-    | 'data'
-    | 'limits'
-    | 'netdev'
-    | 'reload_signal'
-    | 'capabilities'
-    | 'pidfile'
-    | 'user'
-    | 'group'
-    | 'extroot'
-    | 'overlaydir'
-    | 'tmpoverlaysize'
-  > & {
-    errors?: IServiceInstanceConfigBase['error']
+// prettier-ignore
+export type TProcdServiceInstanceDump = Prettify<
+  & Pick<
+      IProcdServiceInstanceConfigBase,
+      | 'env'
+      | 'data'
+      | 'limits'
+      | 'netdev'
+      | 'reload_signal'
+      | 'capabilities'
+      | 'pidfile'
+      | 'user'
+      | 'group'
+      | 'extroot'
+      | 'overlaydir'
+      | 'tmpoverlaysize'
+    >
+  & {
+    errors?: IProcdServiceInstanceConfigBase['error']
     /** on `verbose: true` */
-    triggers?: IServiceInstanceConfigBase['triggers']
-    seccomp?: TServiceInstanceConfig['seccomp']
+    triggers?: IProcdServiceInstanceConfigBase['triggers']
+    seccomp?: TProcdServiceInstanceConfig['seccomp']
     term_timeout: number
     trace?: true
     no_new_privs?: true
@@ -334,7 +335,8 @@ export type TServiceInstanceDump = Prettify<
       mode: number
       timeout: number
     }
-  } & (
+  }
+  & (
       | {
           running: true
           pid: number
@@ -345,26 +347,32 @@ export type TServiceInstanceDump = Prettify<
           pid?: undefined
           exit_code: number
         }
-    ) &
-    (
-      | ({
+    )
+  & (
+    | (
+        & {
           command: string[]
           bundle?: undefined
-          jail?: Pick<TServiceInstanceConfigJail, 'name' | 'console' /*  | 'mount' | 'setns' */> &
-            Pick<TServiceInstanceConfigJail, 'hostname' | 'procfs' | 'sysfs' | 'ubus' | 'log' | 'ronly' | 'netns' | 'userns' | 'cgroupsns'>
+          jail?: Pick<TProcdServiceInstanceConfigJail, 'name' | 'console' /*  | 'mount' | 'setns' */> &
+            Pick<TProcdServiceInstanceConfigJail, 'hostname' | 'procfs' | 'sysfs' | 'ubus' | 'log' | 'ronly' | 'netns' | 'userns' | 'cgroupsns'>
           // https://github.com/openwrt/procd/pull/23
-        } & Pick<TServiceInstanceConfigJail, 'mount' | 'setns'>)
-      | ({
+        }
+        & Pick<TProcdServiceInstanceConfigJail, 'mount' | 'setns'>
+      )
+    | (
+        & {
           command?: undefined
           bundle: string
-          jail?: Pick<TServiceInstanceConfigJail, 'name' | 'console' /*  | 'mount' | 'setns' */> &
-            Pick<TServiceInstanceConfigJail, 'pidfile' | 'immediately'>
+          jail?: Pick<TProcdServiceInstanceConfigJail, 'name' | 'console' /*  | 'mount' | 'setns' */> &
+            Pick<TProcdServiceInstanceConfigJail, 'pidfile' | 'immediately'>
           // https://github.com/openwrt/procd/pull/23
-        } & Pick<TServiceInstanceConfigJail, 'mount' | 'setns'>)
+        }
+        & Pick<TProcdServiceInstanceConfigJail, 'mount' | 'setns'>
+      )
     )
 >
 
-export type TServiceConfig = FixOptionals<{
+export type TProcdServiceConfig = PartialNullable<{
   name: ISystem['services']
   // script?: string // not using
   /** `true` by default */
@@ -372,7 +380,7 @@ export type TServiceConfig = FixOptionals<{
   triggers?: TProcdTrigger[]
   validate?: TUbusServiceValidate[]
   instances?: {
-    [instanceName: ISystem['serviceInstances']]: TServiceInstanceConfig
+    [instanceName: ISystem['serviceInstances']]: TProcdServiceInstanceConfig
   }
   data?: IUbusProcdServiceData
 }>
@@ -380,53 +388,55 @@ export type TServiceConfig = FixOptionals<{
 /**
  * @link https://openwrt.org/docs/guide-developer/procd-init-scripts#service_parameters
  */
-export type TServiceInstanceConfig = FixOptionals<
-  IServiceInstanceConfigBase &
-    (
-      | {
-          /**
-           * Sets the command vector (`argv`) used to execute the process.
-           *
-           * Trigger restart if changed
-           */
-          command: string[]
-          bundle?: undefined
-        }
-      | {
-          command?: undefined
-          /** Trigger restart if changed */
-          bundle: string // for jail mode
-        }
-    ) &
-    (
-      | {
-          trace?: false
-          /**
-           * @link https://openwrt.org/docs/guide-developer/procd-init-scripts#service_jails
-           *
-           * Trigger restart if changed (set or unset)
-           */
-          jail?: TServiceInstanceConfigJail
-          /**
-           * Specifies file path to read seccomp filter rules from, the file should be JSON formatted like the [seccomp object of the OCI run-time spec](https://github.com/opencontainers/runtime-spec/blob/master/config-linux.md#seccomp)
-           *
-           * Trigger restart if changed
-           */
-          seccomp?: string
-        }
-      | {
-          /** Trigger restart if changed */
-          trace: true
-          jail?: undefined
-          seccomp?: undefined
-        }
-    )
+// prettier-ignore
+export type TProcdServiceInstanceConfig = PartialNullable<
+  & IProcdServiceInstanceConfigBase
+  & (
+    | {
+        /**
+         * Sets the command vector (`argv`) used to execute the process.
+         *
+         * Trigger restart if changed
+         */
+        command: string[]
+        bundle?: undefined
+      }
+    | {
+        command?: undefined
+        /** Trigger restart if changed */
+        bundle: string // for jail mode
+      }
+  )
+  & (
+    | {
+        trace?: false
+        /**
+         * @link https://openwrt.org/docs/guide-developer/procd-init-scripts#service_jails
+         *
+         * Trigger restart if changed (set or unset)
+         */
+        jail?: TProcdServiceInstanceConfigJail
+        /**
+         * Specifies file path to read seccomp filter rules from, the file should be JSON formatted like the [seccomp object of the OCI run-time spec](https://github.com/opencontainers/runtime-spec/blob/master/config-linux.md#seccomp)
+         *
+         * Trigger restart if changed
+         */
+        seccomp?: string
+      }
+    | {
+        /** Trigger restart if changed */
+        trace: true
+        jail?: undefined
+        seccomp?: undefined
+      }
+  )
 >
+
 /**
  * @link https://openwrt.org/docs/guide-developer/procd-init-scripts#service_jails
  *
  */
-export interface TServiceInstanceConfigJail {
+export interface TProcdServiceInstanceConfigJail {
   /** Trigger restart if changed */
   name?: string
   /** Trigger restart if changed */
@@ -474,7 +484,7 @@ export interface TServiceInstanceConfigJail {
   }>
 }
 
-export interface IServiceInstanceConfigBase {
+export interface IProcdServiceInstanceConfigBase {
   /**
    * Sets a number of environment variables in `key=value` notation exported to the spawned process.
    *
@@ -535,7 +545,7 @@ export interface IServiceInstanceConfigBase {
    *
    * @default [3600, 5, 5]
    */
-  respawn?: TServiceRespawnConfig
+  respawn?: TProcdServiceRespawnConfig
 
   /**
    * Set the scheduling priority of the spawned process.
@@ -715,14 +725,14 @@ export interface IServiceInstanceConfigBase {
    *
    * @default [0, 30]
    */
-  watchdog?: TServiceWatchdogConfig
+  watchdog?: TProcdServiceWatchdogConfig
 }
 
-export type TServiceRespawnConfig = [threshold: number, timeout: number, retry: number]
+export type TProcdServiceRespawnConfig = [threshold: number, timeout: number, retry: number]
 
-export type TServiceWatchdogConfig = [mode: TServiceWatchdogMode, timeout?: number]
+export type TProcdServiceWatchdogConfig = [mode: TProcdServiceWatchdogMode, timeout?: number]
 
-export type TServiceWatchdogMode =
+export type TProcdServiceWatchdogMode =
   | 0 // INSTANCE_WATCHDOG_MODE_DISABLED
   | 1 // INSTANCE_WATCHDOG_MODE_PASSIVE
   | 2 // INSTANCE_WATCHDOG_MODE_ACTIVE

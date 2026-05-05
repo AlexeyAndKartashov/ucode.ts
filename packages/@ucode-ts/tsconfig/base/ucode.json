@@ -24,6 +24,7 @@
     "declarationMap": false,
 
     "lib": [],
+    "libReplacement": false,
     "typeRoots": [
       // "${configDir}/node_modules/@types",
       "${configDir}/node_modules/@types-ubus",

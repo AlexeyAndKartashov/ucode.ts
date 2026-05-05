@@ -1,5 +1,5 @@
 import type { LiteralUnion, MaybeArray } from '@aak-core/types'
-import { resolveHostPackageJsonSync, type PackageJson } from '@aak-utils/pkg'
+import { type PackageJson, resolveHostPackageJsonSync } from '@aak-utils/pkg'
 import { makeRe } from 'minimatch'
 
 export const PATTERN_AUTO = '[:auto:]'
@@ -12,14 +12,21 @@ const relativeModulesRe = /^\./
 const relativeModulesResolvedRe = /^(?:\/|[a-zA-Z]:[\\\/])/ // absolute posix and windows
 const RELATIVE_MODULES_RE_SOURCES = [relativeModulesRe.source, relativeModulesResolvedRe.source]
 
+// prettier-ignore
 type LiteralPatterns =
   | typeof PATTERN_AUTO
   | LiteralPattern<
-      typeof PATTERN_DEPENDENCIES | typeof PATTERN_DEV_DEPENDENCIES | typeof PATTERN_PEER_DEPENDENCIES | typeof PATTERN_RELATIVES
+      | typeof PATTERN_DEPENDENCIES
+      | typeof PATTERN_DEV_DEPENDENCIES
+      | typeof PATTERN_PEER_DEPENDENCIES
+      | typeof PATTERN_RELATIVES
     >
 
 type LiteralPattern<P extends string> = P | `!${P}`
 
+/**
+ * @see Glob patterns https://github.com/isaacs/minimatch
+ */
 export function internal(
   patterns?: MaybeArray<LiteralUnion<LiteralPatterns>>,
   options?: {
@@ -92,11 +99,5 @@ export function internal(
 }
 
 export function internalExpandAutoPattern(): Exclude<LiteralPatterns, LiteralPattern<typeof PATTERN_AUTO>>[] {
-  return [
-    '[:relatives:]',
-    '[:devDependencies:]',
-    // todo
-    // '![:dependencies:]',
-    // '![:peerDependencies:]'
-  ]
+  return ['![:dependencies:]', '![:peerDependencies:]']
 }

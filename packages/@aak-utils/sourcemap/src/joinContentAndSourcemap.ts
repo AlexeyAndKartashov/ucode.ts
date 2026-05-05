@@ -1,5 +1,5 @@
-import { isThenable } from '@aak-core/_'
 import type { IsNever, IsUnknown, Maybe, MaybePromise, TUnknownObject } from '@aak-core/types'
+import { isThenable } from '@aak-core/_'
 import convert from 'convert-source-map'
 
 type SourceMap = TUnknownObject

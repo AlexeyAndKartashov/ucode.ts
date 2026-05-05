@@ -1,6 +1,6 @@
 import type { MaybeArray } from '@aak-core/types'
-import { isNonNullable } from '@aak-core/_'
 import type { OutputOptions } from 'rolldown'
+import { isNonNullable } from '@aak-core/_'
 import { type Options as DtsOptions } from 'rolldown-plugin-dts'
 
 export function getOutputAsNonEmptyArray(output?: MaybeArray<OutputOptions>): OutputOptions[] {

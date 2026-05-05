@@ -1,5 +1,4 @@
 /// <reference types="@types-owrt/owrt" />
-
 import type { TSignalCode } from '@types-owrt/owrt/types'
 import type { DeclareHandler } from '@types-ubus/ubus/types'
 

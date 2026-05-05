@@ -1,6 +1,5 @@
 /// <reference types="@types-owrt/owrt" />
-
-import type { TUnknownObject, Prettify } from '@aak-core/types'
+import type { Prettify, TUnknownObject } from '@aak-core/types'
 import type { DeclareHandler } from '@types-ubus/ubus/types'
 
 export interface IUbusMethodsNetworkInterface {
@@ -68,11 +67,10 @@ export type TUbusNetworkInterface<
   set_data: DeclareHandler<IFaceArg & TUnknownObject, null>
 }
 
+// prettier-ignore
 export type TIfaceStatusDump = Prettify<
-  (
-    | {
-        up: false
-      }
+  & (
+    | { up: false }
     | {
         up: true
         uptime: number
@@ -101,7 +99,8 @@ export type TIfaceStatusDump = Prettify<
           neighbors: IIfaceNeighbor[]
         }
       }
-  ) & {
+  )
+  & {
     pending: boolean
     available: boolean
     autostart: boolean
@@ -112,9 +111,8 @@ export type TIfaceStatusDump = Prettify<
     jail_device?: string
     tags?: unknown
     data: Prettify<
-      TUnknownObject & {
-        zone?: string
-      }
+      & TUnknownObject
+      & { zone?: string }
     >
     errors?: Array<{
       subsystem: string
@@ -147,7 +145,7 @@ export interface IIfaceIp6Prefix {
 }
 
 export interface IIfaceIp6PrefixAssigment {
-  address: number
+  address: string
   mask: number
   preferred?: number
   valid?: number

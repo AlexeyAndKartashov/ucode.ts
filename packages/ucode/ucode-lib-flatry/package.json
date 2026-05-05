@@ -4,7 +4,15 @@
   "keywords": [
     "openwrt",
     "typescript",
-    "ucode"
+    "ucode",
+    "fs",
+    "io",
+    "resolv",
+    "rtnl",
+    "socket",
+    "ubus",
+    "uci",
+    "uloop"
   ],
   "repository": {
     "type": "git",
@@ -16,22 +24,54 @@
   "type": "module",
   "exports": {
     ".": {
-      "types": "./src/flatry.uc.ts",
-      "default": "./src/flatry.uc.ts"
-    },
-    "./ucode": {
       "types": "./dist/flatry.uc.d.ts",
-      "default": "./dist/flatry.uc"
+      "default": "./dist/flatry.uc.js"
+    },
+    "./create": {
+      "types": "./dist/createFlatry.uc.d.ts",
+      "default": "./dist/createFlatry.uc.js"
+    },
+    "./fs": {
+      "types": "./dist/fs.uc.d.ts",
+      "default": "./dist/fs.uc.js"
+    },
+    "./io": {
+      "types": "./dist/io.uc.d.ts",
+      "default": "./dist/io.uc.js"
+    },
+    "./resolv": {
+      "types": "./dist/resolv.uc.d.ts",
+      "default": "./dist/resolv.uc.js"
+    },
+    "./rtnl": {
+      "types": "./dist/rtnl.uc.d.ts",
+      "default": "./dist/rtnl.uc.js"
+    },
+    "./socket": {
+      "types": "./dist/socket.uc.d.ts",
+      "default": "./dist/socket.uc.js"
+    },
+    "./ubus": {
+      "types": "./dist/ubus.uc.d.ts",
+      "default": "./dist/ubus.uc.js"
+    },
+    "./uci": {
+      "types": "./dist/uci.uc.d.ts",
+      "default": "./dist/uci.uc.js"
+    },
+    "./uloop": {
+      "types": "./dist/uloop.uc.d.ts",
+      "default": "./dist/uloop.uc.js"
     }
   },
   "files": [
-    "src",
-    "dist"
+    "dist",
+    "!dist/**/*.map"
   ],
   "scripts": {
-    "build": "rolldown -c rolldown.config.ts",
+    "build": "tsc --build",
     "check": "tsc --build",
-    "cleanup": "rolldown-clean-dir && tsc-clean",
+    "cleanup": "tsc-clean",
     "prepublishOnly": "node --run cleanup && node --run check && node --run build"
   },
   "dependencies": {
@@ -40,11 +80,14 @@
     "ucode-lib-loudash": "workspace:*"
   },
   "devDependencies": {
-    "@ucode-ts/rolldown": "workspace:*",
-    "rolldown": "catalog:",
-    "rolldown-clean-dir": "workspace:*",
+    "@types-ucode/ucode-mod-fs": "workspace:*",
+    "@types-ucode/ucode-mod-resolv": "workspace:*",
+    "@types-ucode/ucode-mod-rtnl": "workspace:*",
+    "@types-ucode/ucode-mod-socket": "workspace:*",
+    "@types-ucode/ucode-mod-ubus": "workspace:*",
+    "@types-ucode/ucode-mod-uci": "workspace:*",
+    "@types-ucode/ucode-mod-uloop": "workspace:*",
     "tsc-clean": "workspace:*",
-    "tsconfig.node": "workspace:*",
     "tsconfig.ucode": "workspace:*",
     "typescript": "catalog:"
   },

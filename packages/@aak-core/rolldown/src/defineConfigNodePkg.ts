@@ -1,15 +1,23 @@
 import type { MaybeArray } from '@aak-core/types'
-import { guardObjectKeys, isNonNullable, isNullable } from '@aak-core/_'
-import { defineConfig, type RolldownOptions } from 'rolldown'
-import { dts, type Options as DtsOptions } from 'rolldown-plugin-dts'
+import { isNonNullable, isNullable, objectKeysGuard } from '@aak-core/_'
 import { isPlainObject, omit } from 'remeda'
+import { type RolldownOptions, defineConfig } from 'rolldown'
+import { type Options as DtsOptions, dts } from 'rolldown-plugin-dts'
+import { type AnalyzerPluginOptions, analyzer, unstableRolldownAdapter } from 'vite-bundle-analyzer'
 import { getDtsOptions, getOutputAsNonEmptyArray } from './utils.ts'
 
 const DEFAULT_INPUT = 'src/index.ts'
 const DEFAULT_OUTPUT_DIR = 'dist'
 
 export type RolldownNodePkgOptionsBase = {
+  /**
+   * @see https://github.com/sxzz/rolldown-plugin-dts
+   */
   dts?: boolean | DtsOptions
+  /**
+   * @see https://github.com/nonzzz/vite-bundle-analyzer
+   */
+  analyzer?: boolean | AnalyzerPluginOptions
 }
 
 export type RolldownNodePkgOptions = RolldownNodePkgOptionsBase & Omit<RolldownOptions, keyof RolldownNodePkgOptionsBase>
@@ -25,7 +33,7 @@ export function defineConfigNodePkg(options?: MaybeArray<RolldownNodePkgOptions>
         platform: 'node',
         tsconfig: true,
         treeshake: true,
-        ...omit(opts, guardObjectKeys<RolldownNodePkgOptionsBase>(['dts'])),
+        ...omit(opts, objectKeysGuard<RolldownNodePkgOptionsBase>()(['dts', 'analyzer'])),
 
         input: (() => {
           if (isPlainObject(opts.input)) {
@@ -45,7 +53,13 @@ export function defineConfigNodePkg(options?: MaybeArray<RolldownNodePkgOptions>
           dir: item.dir || (isNullable(item.file) ? DEFAULT_OUTPUT_DIR : undefined),
         })),
 
-        plugins: [opts.dts && dts(getDtsOptions(opts.dts)), ...[opts.plugins].flat()],
+        plugins: [
+          opts.analyzer && unstableRolldownAdapter(analyzer(typeof opts.analyzer === 'boolean' ? {} : opts.analyzer)),
+
+          opts.dts && dts(getDtsOptions(opts.dts)),
+
+          ...[opts.plugins].flat(),
+        ],
       })
     })
 

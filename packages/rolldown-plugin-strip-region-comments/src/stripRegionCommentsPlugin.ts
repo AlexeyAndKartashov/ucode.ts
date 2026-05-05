@@ -1,5 +1,5 @@
 import type { Plugin } from 'rolldown'
-import { createFilter, type FilterPattern } from 'unplugin-utils'
+import { type FilterPattern, createFilter } from 'unplugin-utils'
 import { stripRegionComments } from './stripRegionComments.ts'
 
 export type StripRegionCommentsPluginOptions = {

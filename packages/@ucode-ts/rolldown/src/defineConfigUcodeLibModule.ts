@@ -1,14 +1,17 @@
-import type { OutputOptions, RolldownOptions } from 'rolldown'
-import { guardObjectKeys } from '@aak-core/_'
-import { omit } from 'remeda'
 import type { KeyofUnion, MaybeArray } from '@aak-core/types'
-import { dts, type Options as DtsOptions } from 'rolldown-plugin-dts'
-import { defineConfigUcode, type RolldownOptionsUcodeBase } from './defineConfigUcode.ts'
+import type { OutputOptions, RolldownOptions } from 'rolldown'
+import { objectKeysGuard } from '@aak-core/_'
+import { omit } from 'remeda'
+import { type Options as DtsOptions, dts } from 'rolldown-plugin-dts'
+import { type Dts4UcmPluginOptions, dts4ucm } from 'rolldown-plugin-dts4ucm'
+import { type RolldownOptionsUcodeBase, defineConfigUcode } from './defineConfigUcode.ts'
 import { getDtsOptions, getOutputAsNonEmptyArray } from './utils.ts'
-import { dts4ucm, type Dts4UcmPluginOptions } from 'rolldown-plugin-dts4ucm'
 
 export type RolldownOptionsUcodeLibModuleBase = {
   output?: MaybeArray<Omit<OutputOptions, 'format'>>
+  /**
+   * @see https://github.com/sxzz/rolldown-plugin-dts
+   */
   dts?: Omit<DtsOptions, 'emitDtsOnly'>
   /** @default false */
   dts4ucm?: boolean | Dts4UcmPluginOptions
@@ -26,7 +29,7 @@ export function defineConfigUcodeLibModule(options: RolldownOptionsUcodeLibModul
 export function defineConfigUcodeLibModule(options: MaybeArray<RolldownOptionsUcodeLibModule>): MaybeArray<RolldownOptions> {
   const configs = [options].flat().map((opts) => {
     return defineConfigUcode({
-      ...omit(opts, guardObjectKeys<RolldownOptionsUcodeLibModuleBase>(['output', 'dts', 'dts4ucm'])),
+      ...omit(opts, objectKeysGuard<RolldownOptionsUcodeLibModuleBase>()(['output', 'dts', 'dts4ucm'])),
 
       output: getOutputAsNonEmptyArray(opts.output).map((output) => ({
         ...output,

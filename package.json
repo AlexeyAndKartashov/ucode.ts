@@ -30,7 +30,7 @@
     "sync-packages-json": "node ./tools/sync-package-json.ts",
     "telemetry:off": "turbo telemetry disable",
     "typesync": "typesync && pnpm install",
-    "wipe": "node --run wipe:cache && node --run wipe:ignored",
+    "wipe": "node --run wipe:cache && node --run wipe:artifacts",
     "wipe:artifacts": "searchfiles --delete '**/dist/' '**/dts/' '**/*.tsbuildinfo' '*/**/.turbo' '!node_modules'",
     "wipe:cache": "rm -rf node_modules/.cache && rm -rf .turbo"
   },

@@ -16,7 +16,7 @@
   "type": "commonjs",
   "exports": {
     ".": "./index.d.ts",
-    "./block": "./block.d.ts",
+    "./luci": "./luci.d.ts",
     "./package.json": "./package.json"
   },
   "main": "",

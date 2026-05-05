@@ -1,17 +1,17 @@
-import { isNonNullable } from '@aak-core/_'
 import type { Plugin } from 'rolldown'
+import { isNonNullable } from '@aak-core/_'
+import { renameFileWithSourcemap } from '@aak-utils/rolldown'
+import { declare } from '@babel/helper-plugin-utils'
+import types from '@babel/types'
 import {
+  type BabelTransformOptions as BabelTransformOptionsBase,
+  type TransformOptions,
+  getOptionsWithDefaults,
   js2uc,
   stripSourceScriptExtensions,
-  type TransformOptions,
-  type BabelTransformOptions as BabelTransformOptionsBase,
-  getOptionsWithDefaults,
 } from '@ucode-ts/js2uc'
-import { createFilter } from 'unplugin-utils'
-import { renameFileWithSourcemap } from '@aak-utils/rolldown'
 import MagicString from 'magic-string'
-import types from '@babel/types'
-import { declare } from '@babel/helper-plugin-utils'
+import { createFilter } from 'unplugin-utils'
 
 const emptyExportRE = /export \{\s*\};?\n?/
 

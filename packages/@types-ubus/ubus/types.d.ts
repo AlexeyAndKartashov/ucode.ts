@@ -1,15 +1,14 @@
 /// <reference path="./globals.d.ts" />
-
 import type {
-  TUnknownObject,
-  Maybe,
-  TStrictEmptyObject,
-  IsUnknown,
-  IsStrictEmptyObject,
-  IsUnknownObject,
-  IsRealObject,
   HasRequiredKeys,
-  FixOptionals,
+  IsRealObject,
+  IsStrictEmptyObject,
+  IsUnknown,
+  IsUnknownObject,
+  Maybe,
+  PartialNullable,
+  TStrictEmptyObject,
+  TUnknownObject,
 } from '@aak-core/types'
 
 export type TEmptyArgs = Maybe<TStrictEmptyObject>
@@ -76,7 +75,7 @@ export type UbusHandler<
   : never
 
 // prettier-ignore
-export type NormalizeHandlerArgs<Args> = FixOptionals<
+export type NormalizeHandlerArgs<Args> = PartialNullable<
   IsUnknown<Args> extends true
     ? TUnknownArgs
     : null extends Args
@@ -95,7 +94,7 @@ export type NormalizeHandlerArgs<Args> = FixOptionals<
 >
 
 // prettier-ignore
-export type NormalizeHandlerRes<Res> = FixOptionals<
+export type NormalizeHandlerRes<Res> = PartialNullable<
   IsUnknown<Res> extends true
     ? TUnknownRes
     : null extends Res
