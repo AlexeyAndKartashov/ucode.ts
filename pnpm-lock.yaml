@@ -196,6 +196,9 @@ patchedDependencies:
   '@babel/plugin-transform-parameters':
     hash: 5bed44e512fb668ef16dc519d098c80e68eb0174f838d7ba0719b94f4eeb4187
     path: patches/@babel__plugin-transform-parameters.patch
+  '@babel/traverse':
+    hash: 7e1d0e031022e89933a6ff77a0cefd92d210ccd8f648ed8b207bd74fd53d900b
+    path: patches/@babel__traverse.patch
   json-schema-to-typescript:
     hash: af889d43c7072b83e385e0298ed2d8aaf76ca2558a6e439acf8c4dcc75de7860
     path: patches/json-schema-to-typescript.patch
@@ -297,30 +300,27 @@ importers:
       tsconfig.ucode:
         specifier: workspace:*
         version: link:../../tsconfig.ucode
+      ucode-lib:
+        specifier: workspace:*
+        version: link:../../packages/ucode/ucode-lib
       ucode-lib-addr:
         specifier: workspace:*
         version: link:../../packages/ucode/ucode-lib-addr
       ucode-lib-angie:
         specifier: workspace:*
         version: link:../../packages/ucode/ucode-lib-angie
-      ucode-lib-fixerr:
-        specifier: workspace:*
-        version: link:../../packages/ucode/ucode-lib-fixerr
       ucode-lib-flatry:
         specifier: workspace:*
         version: link:../../packages/ucode/ucode-lib-flatry
-      ucode-lib-loudash:
-        specifier: workspace:*
-        version: link:../../packages/ucode/ucode-lib-loudash
       ucode-lib-ocserv:
         specifier: workspace:*
         version: link:../../packages/ucode/ucode-lib-ocserv
       ucode-lib-openwrt:
         specifier: workspace:*
         version: link:../../packages/ucode/ucode-lib-openwrt
-      ucode-lib-sys:
+      ucode-loudash:
         specifier: workspace:*
-        version: link:../../packages/ucode/ucode-lib-sys
+        version: link:../../packages/ucode/ucode-loudash
       ucode-mod:
         specifier: workspace:*
         version: link:../../packages/ucode/ucode-mod
@@ -1672,7 +1672,7 @@ importers:
         version: 7.27.1(@babel/core@7.28.6)
       '@babel/traverse':
         specifier: 'catalog:'
-        version: 7.29.0
+        version: 7.29.0(patch_hash=7e1d0e031022e89933a6ff77a0cefd92d210ccd8f648ed8b207bd74fd53d900b)
       '@types/babel__core':
         specifier: 'catalog:'
         version: 7.20.5
@@ -2065,6 +2065,34 @@ importers:
         specifier: 'catalog:'
         version: 5.9.3
 
+  packages/ucode/ucode-lib:
+    dependencies:
+      '@types-owrt/owrt':
+        specifier: workspace:*
+        version: link:../../@types-owrt/owrt
+      '@types-ucode/ucode':
+        specifier: workspace:*
+        version: link:../../@types-ucode/ucode
+      '@types-ucode/ucode-mod-fs':
+        specifier: workspace:*
+        version: link:../../@types-ucode/ucode-mod-fs
+      '@ucode-ts/types':
+        specifier: workspace:*
+        version: link:../../@ucode-ts/types
+      ucode-loudash:
+        specifier: workspace:*
+        version: link:../ucode-loudash
+    devDependencies:
+      tsc-clean:
+        specifier: workspace:*
+        version: link:../../tsc-clean
+      tsconfig.ucode:
+        specifier: workspace:*
+        version: link:../../../tsconfig.ucode
+      typescript:
+        specifier: 'catalog:'
+        version: 5.9.3
+
   packages/ucode/ucode-lib-addr:
     dependencies:
       '@types-ucode/ucode':
@@ -2073,9 +2101,9 @@ importers:
       '@ucode-ts/types':
         specifier: workspace:*
         version: link:../../@ucode-ts/types
-      ucode-lib-loudash:
+      ucode-loudash:
         specifier: workspace:*
-        version: link:../ucode-lib-loudash
+        version: link:../ucode-loudash
     devDependencies:
       tsc-clean:
         specifier: workspace:*
@@ -2098,28 +2126,9 @@ importers:
       ucode-lib-addr:
         specifier: workspace:*
         version: link:../ucode-lib-addr
-      ucode-lib-loudash:
+      ucode-loudash:
         specifier: workspace:*
-        version: link:../ucode-lib-loudash
-    devDependencies:
-      tsc-clean:
-        specifier: workspace:*
-        version: link:../../tsc-clean
-      tsconfig.ucode:
-        specifier: workspace:*
-        version: link:../../../tsconfig.ucode
-      typescript:
-        specifier: 'catalog:'
-        version: 5.9.3
-
-  packages/ucode/ucode-lib-fixerr:
-    dependencies:
-      '@types-ucode/ucode':
-        specifier: workspace:*
-        version: link:../../@types-ucode/ucode
-      ucode-lib-loudash:
-        specifier: workspace:*
-        version: link:../ucode-lib-loudash
+        version: link:../ucode-loudash
     devDependencies:
       tsc-clean:
         specifier: workspace:*
@@ -2136,52 +2145,12 @@ importers:
       '@types-ucode/ucode':
         specifier: workspace:*
         version: link:../../@types-ucode/ucode
-      ucode-lib-fixerr:
+      ucode-lib:
         specifier: workspace:*
-        version: link:../ucode-lib-fixerr
-      ucode-lib-loudash:
+        version: link:../ucode-lib
+      ucode-loudash:
         specifier: workspace:*
-        version: link:../ucode-lib-loudash
-    devDependencies:
-      '@types-ucode/ucode-mod-fs':
-        specifier: workspace:*
-        version: link:../../@types-ucode/ucode-mod-fs
-      '@types-ucode/ucode-mod-resolv':
-        specifier: workspace:*
-        version: link:../../@types-ucode/ucode-mod-resolv
-      '@types-ucode/ucode-mod-rtnl':
-        specifier: workspace:*
-        version: link:../../@types-ucode/ucode-mod-rtnl
-      '@types-ucode/ucode-mod-socket':
-        specifier: workspace:*
-        version: link:../../@types-ucode/ucode-mod-socket
-      '@types-ucode/ucode-mod-ubus':
-        specifier: workspace:*
-        version: link:../../@types-ucode/ucode-mod-ubus
-      '@types-ucode/ucode-mod-uci':
-        specifier: workspace:*
-        version: link:../../@types-ucode/ucode-mod-uci
-      '@types-ucode/ucode-mod-uloop':
-        specifier: workspace:*
-        version: link:../../@types-ucode/ucode-mod-uloop
-      tsc-clean:
-        specifier: workspace:*
-        version: link:../../tsc-clean
-      tsconfig.ucode:
-        specifier: workspace:*
-        version: link:../../../tsconfig.ucode
-      typescript:
-        specifier: 'catalog:'
-        version: 5.9.3
-
-  packages/ucode/ucode-lib-loudash:
-    dependencies:
-      '@types-ucode/ucode':
-        specifier: workspace:*
-        version: link:../../@types-ucode/ucode
-      '@ucode-ts/types':
-        specifier: workspace:*
-        version: link:../../@ucode-ts/types
+        version: link:../ucode-loudash
     devDependencies:
       tsc-clean:
         specifier: workspace:*
@@ -2204,9 +2173,9 @@ importers:
       ucode-lib-addr:
         specifier: workspace:*
         version: link:../ucode-lib-addr
-      ucode-lib-loudash:
+      ucode-loudash:
         specifier: workspace:*
-        version: link:../ucode-lib-loudash
+        version: link:../ucode-loudash
     devDependencies:
       tsc-clean:
         specifier: workspace:*
@@ -2253,24 +2222,18 @@ importers:
       '@ucode-ts/types':
         specifier: workspace:*
         version: link:../../@ucode-ts/types
+      ucode-lib:
+        specifier: workspace:*
+        version: link:../ucode-lib
       ucode-lib-addr:
         specifier: workspace:*
         version: link:../ucode-lib-addr
-      ucode-lib-fixerr:
-        specifier: workspace:*
-        version: link:../ucode-lib-fixerr
-      ucode-lib-flatry:
-        specifier: workspace:*
-        version: link:../ucode-lib-flatry
-      ucode-lib-loudash:
-        specifier: workspace:*
-        version: link:../ucode-lib-loudash
       ucode-lib-path:
         specifier: workspace:*
         version: link:../ucode-lib-path
-      ucode-lib-sys:
+      ucode-loudash:
         specifier: workspace:*
-        version: link:../ucode-lib-sys
+        version: link:../ucode-loudash
       ucode-mod:
         specifier: workspace:*
         version: link:../ucode-mod
@@ -2296,9 +2259,9 @@ importers:
       '@ucode-ts/types':
         specifier: workspace:*
         version: link:../../@ucode-ts/types
-      ucode-lib-loudash:
+      ucode-loudash:
         specifier: workspace:*
-        version: link:../ucode-lib-loudash
+        version: link:../ucode-loudash
     devDependencies:
       '@ucode-ts/rolldown':
         specifier: workspace:*
@@ -2316,26 +2279,14 @@ importers:
         specifier: 'catalog:'
         version: 5.9.3
 
-  packages/ucode/ucode-lib-sys:
+  packages/ucode/ucode-loudash:
     dependencies:
-      '@types-owrt/owrt':
-        specifier: workspace:*
-        version: link:../../@types-owrt/owrt
       '@types-ucode/ucode':
         specifier: workspace:*
         version: link:../../@types-ucode/ucode
-      '@types-ucode/ucode-mod-fs':
-        specifier: workspace:*
-        version: link:../../@types-ucode/ucode-mod-fs
       '@ucode-ts/types':
         specifier: workspace:*
         version: link:../../@ucode-ts/types
-      ucode-lib-fixerr:
-        specifier: workspace:*
-        version: link:../ucode-lib-fixerr
-      ucode-lib-loudash:
-        specifier: workspace:*
-        version: link:../ucode-lib-loudash
     devDependencies:
       tsc-clean:
         specifier: workspace:*
@@ -2376,12 +2327,15 @@ importers:
       '@ucode-ts/types':
         specifier: workspace:*
         version: link:../../@ucode-ts/types
-      ucode-lib-fixerr:
+      ucode-lib:
         specifier: workspace:*
-        version: link:../ucode-lib-fixerr
-      ucode-lib-loudash:
+        version: link:../ucode-lib
+      ucode-lib-flatry:
         specifier: workspace:*
-        version: link:../ucode-lib-loudash
+        version: link:../ucode-lib-flatry
+      ucode-loudash:
+        specifier: workspace:*
+        version: link:../ucode-loudash
     devDependencies:
       tsc-clean:
         specifier: workspace:*
@@ -6568,7 +6522,7 @@ snapshots:
       '@babel/helpers': 7.28.6(patch_hash=e7c71d1b5c9717e05aa1d82dedc3453b4acfdd77ee0bcbb931e54cfca92bc6e7)
       '@babel/parser': 7.28.6
       '@babel/template': 7.28.6
-      '@babel/traverse': 7.29.0
+      '@babel/traverse': 7.29.0(patch_hash=7e1d0e031022e89933a6ff77a0cefd92d210ccd8f648ed8b207bd74fd53d900b)
       '@babel/types': 7.29.0
       '@jridgewell/remapping': 2.3.5
       convert-source-map: 2.0.0
@@ -6627,7 +6581,7 @@ snapshots:
 
   '@babel/helper-module-imports@7.28.6':
     dependencies:
-      '@babel/traverse': 7.29.0
+      '@babel/traverse': 7.29.0(patch_hash=7e1d0e031022e89933a6ff77a0cefd92d210ccd8f648ed8b207bd74fd53d900b)
       '@babel/types': 7.29.0
     transitivePeerDependencies:
       - supports-color
@@ -6637,7 +6591,7 @@ snapshots:
       '@babel/core': 7.28.6
       '@babel/helper-module-imports': 7.28.6
       '@babel/helper-validator-identifier': 7.28.5
-      '@babel/traverse': 7.29.0
+      '@babel/traverse': 7.29.0(patch_hash=7e1d0e031022e89933a6ff77a0cefd92d210ccd8f648ed8b207bd74fd53d900b)
     transitivePeerDependencies:
       - supports-color
 
@@ -6645,7 +6599,7 @@ snapshots:
 
   '@babel/helper-skip-transparent-expression-wrappers@7.27.1':
     dependencies:
-      '@babel/traverse': 7.29.0
+      '@babel/traverse': 7.29.0(patch_hash=7e1d0e031022e89933a6ff77a0cefd92d210ccd8f648ed8b207bd74fd53d900b)
       '@babel/types': 7.29.0
     transitivePeerDependencies:
       - supports-color
@@ -6681,7 +6635,7 @@ snapshots:
     dependencies:
       '@babel/core': 7.28.6
       '@babel/helper-plugin-utils': 7.28.6
-      '@babel/traverse': 7.29.0
+      '@babel/traverse': 7.29.0(patch_hash=7e1d0e031022e89933a6ff77a0cefd92d210ccd8f648ed8b207bd74fd53d900b)
     transitivePeerDependencies:
       - supports-color
 
@@ -6737,7 +6691,7 @@ snapshots:
       '@babel/parser': 7.28.6
       '@babel/types': 7.29.0
 
-  '@babel/traverse@7.29.0':
+  '@babel/traverse@7.29.0(patch_hash=7e1d0e031022e89933a6ff77a0cefd92d210ccd8f648ed8b207bd74fd53d900b)':
     dependencies:
       '@babel/code-frame': 7.29.0
       '@babel/generator': 7.29.1
@@ -8074,7 +8028,7 @@ snapshots:
     dependencies:
       '@babel/generator': 7.29.1
       '@babel/parser': 7.29.2
-      '@babel/traverse': 7.29.0
+      '@babel/traverse': 7.29.0(patch_hash=7e1d0e031022e89933a6ff77a0cefd92d210ccd8f648ed8b207bd74fd53d900b)
       '@babel/types': 7.29.0
       javascript-natural-sort: 0.7.1
       lodash-es: 4.18.1

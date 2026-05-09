@@ -1,4 +1,4 @@
-import { includes, isString, preallocArray } from 'ucode-lib-loudash'
+import { includes, isString, preallocArray } from 'ucode-loudash'
 
 function prepareArgs(args: unknown[]): unknown[] {
   const [firstArg, ...rest] = args

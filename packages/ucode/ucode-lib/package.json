@@ -1,5 +1,5 @@
 {
-  "name": "ucode-lib-sys",
+  "name": "ucode-lib",
   "version": "1.0.0",
   "keywords": [
     "openwrt",
@@ -9,7 +9,7 @@
   "repository": {
     "type": "git",
     "url": "git+https://github.com/alexeyandkartashov/openwrt-typescript.git",
-    "directory": "packages/ucode/ucode-lib-sys"
+    "directory": "packages/ucode/ucode-lib"
   },
   "license": "Apache-2.0",
   "sideEffects": false,
@@ -35,8 +35,7 @@
     "@types-ucode/ucode": "workspace:*",
     "@types-ucode/ucode-mod-fs": "workspace:*",
     "@ucode-ts/types": "workspace:*",
-    "ucode-lib-fixerr": "workspace:*",
-    "ucode-lib-loudash": "workspace:*"
+    "ucode-loudash": "workspace:*"
   },
   "devDependencies": {
     "tsc-clean": "workspace:*",

@@ -1,6 +1,6 @@
 import { glob, lstat, symlink, unlink } from 'fs'
-import { arrayItemsGuard, assign, isInteger, omit, padStart } from 'ucode-lib-loudash'
-import { getSignalNum } from 'ucode-lib-sys'
+import { getSignalNum } from 'ucode-lib'
+import { arrayItemsGuard, assign, isInteger, omit, padStart } from 'ucode-loudash'
 import { getInstRoot } from '../functions.uc.ts'
 import { resolveServiceName } from './resolveServiceName.ts'
 import type { CommandsHelp, ServiceCommand, TServiceMeta } from './types.ts'

@@ -1,5 +1,5 @@
 import type { Brand, LiteralUnion, Maybe, ParseInt } from '@ucode-ts/types'
-import { UINT32_MAX, isNaN, isNonNullable, isNumber, isUint32, parseInt } from 'ucode-lib-loudash'
+import { UINT32_MAX, isNaN, isNonNullable, isNumber, isUint32, parseInt } from 'ucode-loudash'
 import { IP4_END, IP4_START, ip4ToNum, isUint32Contiguous, numToIp4 } from './ip.uc.ts'
 
 // raw-types

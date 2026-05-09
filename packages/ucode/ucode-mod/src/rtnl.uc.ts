@@ -1,5 +1,9 @@
 /// <reference types="@types-ucode/ucode-mod-rtnl" preserve="true" />
+import { Error } from 'ucode-lib'
+import { type Result, fail, ok } from 'ucode-lib-flatry'
+import { assign, isNonNullable } from 'ucode-loudash'
 import { errorCleanify } from './utils/errorCleanify.uc.ts'
+import { clearErrors, createError } from './utils/errors.uc.ts'
 
 import rtnl = require('rtnl')
 
@@ -14,7 +18,20 @@ import rtnl = require('rtnl')
  *
  * {@link https://github.com/freifunk-berlin/falter-packages/blob/1f502de3f1405746748508fbe7e3266c71955ff0/packages/tunspace/tunspace.uc example}
  */
-const wrapped = errorCleanify(rtnl, 'rtnl')
+export const rtnlMod = assign(errorCleanify(rtnl), {
+  flatry: <RetVal>(cb: () => RetVal): Result<RetVal> => {
+    clearErrors(rtnl.error)
 
-export default wrapped
-export { wrapped as rtnl }
+    try {
+      const res = cb()
+      if (isNonNullable(res)) return ok(res)
+
+      const err = createError(rtnl.error())
+      return err ? fail(err) : ok(res)
+    } catch (err) {
+      return fail(Error(err, { cause: createError(rtnl.error()) }))
+    }
+  },
+})
+
+export { rtnlMod as rtnl }

@@ -33,7 +33,6 @@
  * Additionally, the uci module namespace may also be imported by invoking
  * the `ucode` interpreter with the `-luci` switch.
  */
-
 declare module 'uci' {
   import type { Maybe, MaybeArray } from '@ucode-ts/types'
   import type { ErrorReturnType } from '@types-owrt/owrt/types'

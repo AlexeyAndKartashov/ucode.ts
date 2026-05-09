@@ -1,5 +1,4 @@
-import { flatryUbus } from 'ucode-lib-flatry/ubus'
-import { arrayItemsGuard, assign, isFunction, omit } from 'ucode-lib-loudash'
+import { arrayItemsGuard, assign, isFunction, omit } from 'ucode-loudash'
 import { ubus } from 'ucode-mod/ubus'
 import { type TProcdServiceConfigLoose, defineProcdServiceConfig } from './procd/configs.uc.ts'
 import { procdLock } from './procd/locks.uc.ts'
@@ -82,8 +81,8 @@ export const getProcdService = (
         const method = instance ? 'add' : 'set'
         const req = defineProcdServiceConfig({ ...serviceData, name: this.NAME }, { TRACE_SYSCALLS })
 
-        const [isError, res] = flatryUbus(() => ubus.connect()?.call('service', method, req))
-        if (isError) die(res)
+        const [err] = ubus.flatry(() => ubus.connect()?.call('service', method, req))
+        if (err) die(err)
       }
 
       return this.serviceStarted?.()
@@ -120,14 +119,14 @@ export const getProcdService = (
     },
 
     info() {
-      const [isError, res] = flatryUbus(() =>
+      const [err, res] = ubus.flatry(() =>
         ubus.connect()?.call('service', 'list', {
           name: this.NAME,
           verbose: true,
         }),
       )
 
-      if (isError) die(res)
+      if (err) die(err)
 
       sprintf('%.J\n', res)
     },

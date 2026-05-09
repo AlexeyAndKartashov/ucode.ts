@@ -16,10 +16,10 @@ declare const global: {
   REQUIRE_SEARCH_PATH: typeof REQUIRE_SEARCH_PATH
   modules: typeof modules
   global: null
-} & IGLobal
+} & IGlobal
 //  & Record<string, unknown>
 
-interface IGLobal {}
+interface IGlobal {}
 type FdOrHandle = number | { fileno: () => number | null }
 
 /**
@@ -1449,7 +1449,7 @@ declare function replace(
 declare function json(input: string | Readable): null | import('@aak-core/types').Json
 
 interface Readable {
-  read(length?: number): null | string
+  read(length: 1024): null | string
 }
 
 /**
@@ -1599,7 +1599,7 @@ declare function warn(...values: unknown[]): number
  * // returns -9
  * system("sleep 3 && echo 'Success'", 1000);
  */
-declare function system(command: string | ReadonlyArray<string>, timeout?: null | number): number | null
+declare function system(command: string | ReadonlyArray<string>, timeout?: null | number): number
 
 /**
  * Enables or disables VM opcode tracing.

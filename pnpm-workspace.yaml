@@ -89,6 +89,7 @@ patchedDependencies:
   '@babel/plugin-transform-destructuring': patches/@babel__plugin-transform-destructuring.patch
   '@babel/plugin-transform-for-of': patches/@babel__plugin-transform-for-of.patch
   '@babel/plugin-transform-parameters': patches/@babel__plugin-transform-parameters.patch
+  '@babel/traverse': patches/@babel__traverse.patch
   json-schema-to-typescript: patches/json-schema-to-typescript.patch
   rollup-plugin-shebang-bin: patches/rollup-plugin-shebang-bin.patch
 

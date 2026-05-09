@@ -1,9 +1,8 @@
 import type { TUbusServiceValidate, TUbusServiceValidateRules } from '@types-ubus/procd/service'
 import type { Expects, IsExtends, Maybe, MaybeArray } from '@ucode-ts/types'
-import * as uci from 'uci'
-import { flatryUci } from 'ucode-lib-flatry/uci'
-import { forEach, forEachObject, isArray, isEmpty, isNonNullable, reduce } from 'ucode-lib-loudash'
-import { exec } from 'ucode-lib-sys'
+import { exec } from 'ucode-lib'
+import { forEach, forEachObject, isArray, isEmpty, isNonNullable, reduce } from 'ucode-loudash'
+import { uci } from 'ucode-mod/uci'
 
 type TValidationRuleString = `${string}:${string}`
 type TValidationRuleTuple = [property: string, rule: string, defaultValue?: string]
@@ -155,6 +154,8 @@ function parseRulesString2Tuples<const Rules extends TValidationRuleString>(rule
   )
 }
 
+const invalidLineRE = /with false$/
+
 function validateSection<
   const ConfigName extends ISystem['configs'],
   const SectionName extends string,
@@ -190,7 +191,7 @@ function validateSection<
   const messages: string[] = []
 
   forEach(split(stderr ?? '', '\n'), (line) => {
-    const isLineInvalid = !!match(line, /with false$/)
+    const isLineInvalid = !!match(line, invalidLineRE)
 
     if (isLineInvalid) {
       push(errors, line)
@@ -288,53 +289,49 @@ export function uciLoadValidate<const C extends TRulesConfig>(
     }
   }
 
-  const [isError, res] = flatryUci(() => {
-    const cursor = uci.cursor()
+  const cursor = uci.cursor()
 
-    forEachObject(config, (key, rulesBySectionType) => {
-      const configName = key as ISystem['configs']
+  forEachObject(config, (key, rulesBySectionType) => {
+    const configName = key as ISystem['configs']
 
-      forEachObject(rulesBySectionType, (key, sectionRules) => {
-        const sectionType = key as string
+    forEachObject(rulesBySectionType, (key, sectionRules) => {
+      const sectionType = key as string
 
-        const ubusValidate: TUbusServiceValidate = {
-          package: configName,
-          type: sectionType,
-          rules: reduce(
-            parseRulesString2Tuples(sectionRules),
-            (acc, tuple) => ({ ...acc, [tuple[0]]: tuple[1] }),
-            {} as TUbusServiceValidateRules,
-          ),
-        }
+      const ubusValidate: TUbusServiceValidate = {
+        package: configName,
+        type: sectionType,
+        rules: reduce(
+          parseRulesString2Tuples(sectionRules),
+          (acc, tuple) => ({ ...acc, [tuple[0]]: tuple[1] }),
+          {} as TUbusServiceValidateRules,
+        ),
+      }
 
-        push(ubusValidates, ubusValidate)
+      push(ubusValidates, ubusValidate)
 
-        cursor?.foreach(configName, sectionType, (section) => {
-          const sectionName = section['.name']
+      cursor?.foreach(configName, sectionType, (section) => {
+        const sectionName = section['.name']
 
-          const {
-            isValid: isSectionValid,
-            data: sectionData,
-            errors: sectionErrors,
-            messages: sectionMessages,
-          } = validateSection(configName, sectionName, sectionRules)
+        const {
+          isValid: isSectionValid,
+          data: sectionData,
+          errors: sectionErrors,
+          messages: sectionMessages,
+        } = validateSection(configName, sectionName, sectionRules)
 
-          isValid = !isValid ? isValid : isSectionValid
+        isValid = !isValid ? isValid : isSectionValid
 
-          data[configName] ??= {}
-          data[configName][sectionName] ??= sectionData
+        data[configName] ??= {}
+        data[configName][sectionName] ??= sectionData
 
-          errors[configName] ??= {}
-          errors[configName][sectionName] ??= sectionErrors
+        errors[configName] ??= {}
+        errors[configName][sectionName] ??= sectionErrors
 
-          messages[configName] ??= {}
-          messages[configName][sectionName] ??= sectionMessages
-        })
+        messages[configName] ??= {}
+        messages[configName][sectionName] ??= sectionMessages
       })
     })
   })
-
-  if (isError) die(res)
 
   return {
     isValid,

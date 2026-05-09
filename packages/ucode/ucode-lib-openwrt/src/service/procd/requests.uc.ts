@@ -1,30 +1,29 @@
-import * as ubus from 'ubus'
-import { flatryUbus } from 'ucode-lib-flatry/ubus'
-import { filterObject } from 'ucode-lib-loudash'
-import { type TSignal, getSignalNum } from 'ucode-lib-sys'
+import { type TSignal, getSignalNum } from 'ucode-lib'
+import { filterObject } from 'ucode-loudash'
+import { ubus } from 'ucode-mod/ubus'
 
 export function procdSetConfigChanged(packageName: ISystem['packages']): void {
-  const [isError, res] = flatryUbus(() =>
+  const [err] = ubus.flatry(() =>
     ubus.connect()?.call('service', 'event', {
       type: 'config.change',
       data: { package: packageName },
     }),
   )
 
-  if (isError) die(res)
+  if (err) die(err)
 }
 
 export function procdGetStatus(
   serviceName: ISystem['services'],
   instanceName?: ISystem['serviceInstances'],
 ): { status: string; exitCode: number } {
-  const [isError, res] = flatryUbus(() =>
+  const [err, res] = ubus.flatry(() =>
     ubus.connect()?.call('service', 'list', {
       name: serviceName,
     }),
   )
 
-  if (isError) die(res)
+  if (err) die(err)
 
   let status: string
   let exitCode = 0
@@ -80,13 +79,13 @@ export function procdGetStatus(
 }
 
 export function procdGetRunning(serviceName: ISystem['services'], instanceName?: ISystem['serviceInstances']): boolean {
-  const [isError, res] = flatryUbus(() =>
+  const [err, res] = ubus.flatry(() =>
     ubus.connect()?.call('service', 'list', {
       name: serviceName,
     }),
   )
 
-  if (isError) die(res)
+  if (err) die(err)
 
   const serviceData = res?.[serviceName]
   const instances = serviceData?.instances ?? {}
@@ -97,7 +96,7 @@ export function procdGetRunning(serviceName: ISystem['services'], instanceName?:
 }
 
 export function procdSendSignal(service: ISystem['services'], instance?: ISystem['serviceInstances'], signal: TSignal = 'SIGHUP'): void {
-  const [isError, res] = flatryUbus(() =>
+  const [err] = ubus.flatry(() =>
     ubus.connect()?.call('service', 'signal', {
       name: service,
       instance,
@@ -105,16 +104,16 @@ export function procdSendSignal(service: ISystem['services'], instance?: ISystem
     }),
   )
 
-  if (isError) die(res)
+  if (err) die(err)
 }
 
 export function procdSendKill(service: ISystem['services'], instance?: ISystem['serviceInstances']): void {
-  const [isError, res] = flatryUbus(() =>
+  const [err] = ubus.flatry(() =>
     ubus.connect()?.call('service', 'delete', {
       name: service,
       instance,
     }),
   )
 
-  if (isError) die(res)
+  if (err) die(err)
 }

@@ -1,5 +1,5 @@
 // @ts-nocheck
-import { flow, isNumber } from 'ucode-lib-loudash'
+import { flow, isNumber } from 'ucode-loudash'
 import { type Cidr4, type Cidr4Arr, getCidrArr } from '../base/cidr.uc.ts'
 import { ip4ToNum, numToIp4 } from '../base/ip.uc.ts'
 import { netmask2prefix } from '../base/ipPrefix.uc.ts'

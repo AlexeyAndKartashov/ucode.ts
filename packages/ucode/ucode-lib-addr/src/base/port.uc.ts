@@ -1,5 +1,5 @@
 import type { Brand, LiteralUnion, Maybe, ParseInt } from '@ucode-ts/types'
-import { isInteger, parseInt } from 'ucode-lib-loudash'
+import { isInteger, parseInt } from 'ucode-loudash'
 
 /**
  * Port

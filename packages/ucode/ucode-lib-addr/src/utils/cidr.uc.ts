@@ -1,5 +1,5 @@
 import type { Maybe } from '@ucode-ts/types'
-import { UINT32_MAX, UINT64_MAX, fill, forEachObject, isArray, isNumber, preallocArray } from 'ucode-lib-loudash'
+import { UINT32_MAX, UINT64_MAX, fill, forEachObject, isArray, isNumber, preallocArray } from 'ucode-loudash'
 import {
   type Cidr4,
   type Cidr4Arr,

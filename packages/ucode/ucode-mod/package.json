@@ -76,8 +76,9 @@
     "@types-ucode/ucode-mod-uci": "workspace:*",
     "@types-ucode/ucode-mod-uloop": "workspace:*",
     "@ucode-ts/types": "workspace:*",
-    "ucode-lib-fixerr": "workspace:*",
-    "ucode-lib-loudash": "workspace:*"
+    "ucode-lib": "workspace:*",
+    "ucode-lib-flatry": "workspace:*",
+    "ucode-loudash": "workspace:*"
   },
   "devDependencies": {
     "tsc-clean": "workspace:*",

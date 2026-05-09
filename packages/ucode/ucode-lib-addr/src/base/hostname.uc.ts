@@ -1,5 +1,5 @@
 import type { Brand, LiteralUnion, Maybe } from '@ucode-ts/types'
-import { endsWith, isString, startsWith } from 'ucode-lib-loudash'
+import { endsWith, isString, startsWith } from 'ucode-loudash'
 
 /**
  * Hostname

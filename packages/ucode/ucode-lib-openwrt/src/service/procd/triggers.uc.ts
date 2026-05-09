@@ -1,8 +1,7 @@
 import type { TProcdJsonScript, TProcdTrigger, TProcdTriggerEventNamesWildcard } from '@types-ubus/procd/service'
 import type { MatchStringByWildcard, Maybe, MaybeArray } from '@ucode-ts/types'
-import * as uci from 'uci'
-import { flatryUci } from 'ucode-lib-flatry/uci'
-import { forEach, isArray, isNonNullable, isString, parseInt, startsWith, toArray } from 'ucode-lib-loudash'
+import { forEach, isArray, isNonNullable, isString, parseInt, startsWith, toArray } from 'ucode-loudash'
+import { uci } from 'ucode-mod/uci'
 
 const PROCD_RELOAD_DELAY = parseInt(getenv('PROCD_RELOAD_DELAY') ?? 0) || 1000
 
@@ -122,10 +121,7 @@ export function procdTriggerByMount<MountEvent extends TMountEventNamesWildcard>
 function procdGetMountpoints(paths: MaybeArray<string>): string[] {
   const result: string[] = []
 
-  const [isError, res] = flatryUci(() => uci.cursor())
-  if (isError) die(res)
-
-  const cursor = res
+  const cursor = uci.cursor()
 
   forEach(toArray(paths), (p) => {
     const path = `${rtrim(p, '/')}/`

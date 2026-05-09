@@ -33,3 +33,5 @@ const o = {
 - loop labels
 
 - assign named function to variable - `let fn = function fn() {}`
+
+- set property to function/closure - `function fn() {}; fn.prop = null;`

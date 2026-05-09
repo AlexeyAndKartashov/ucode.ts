@@ -1,5 +1,5 @@
 import type { JoinBrand, Maybe } from '@ucode-ts/types'
-import { UINT32_MAX, type Uint32, includes, isArray, isNumber, isString, isUint32 } from 'ucode-lib-loudash'
+import { UINT32_MAX, type Uint32, includes, isArray, isNumber, isString, isUint32 } from 'ucode-loudash'
 
 export type ParseIp<T extends IpRaw | IpArrRaw | null | undefined> =
   T extends null | undefined ? null

@@ -1,5 +1,5 @@
 import type { TSignal, TSignalCode, TSignalCodeByName, TSignalName } from '@types-owrt/owrt/types'
-import { isNumber, startsWith } from 'ucode-lib-loudash'
+import { isNumber, startsWith } from 'ucode-loudash'
 
 export type { TSignal, TSignalName, TSignalCode, TSignalCodeByName } from '@types-owrt/owrt/types'
 

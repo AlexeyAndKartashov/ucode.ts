@@ -1,6 +1,5 @@
 import type { Maybe, PartialDeep, TUnknownObject } from '@ucode-ts/types'
 import { readfile } from 'fs'
-import { isNonEmpty } from 'ucode-lib-loudash'
 
 type Board = PartialDeep<{
   model: {
@@ -32,19 +31,11 @@ export function getBoard(): Maybe<Board> {
   return content ? (json(content) as Board) : null
 }
 
-/**
- * Аналог board_name() но с использованием board.json, если /tmp/sysinfo нет
- */
+/** `board_name` */
 export function getBoardName(): string {
-  const sysinfoName = trim(readfile('/tmp/sysinfo/board_name') ?? '')
-  if (isNonEmpty(sysinfoName)) return sysinfoName
-
-  return getBoard()?.model?.id ?? 'generic'
+  return trim(readfile('/tmp/sysinfo/board_name')) ?? 'generic'
 }
 
-/**
- * Возвращает конфигурацию конкретной сетевой роли (например, 'lan')
- */
 export function getBoardNetwork(name: string): Maybe<TUnknownObject> {
   return getBoard()?.network?.[name] ?? null
 }

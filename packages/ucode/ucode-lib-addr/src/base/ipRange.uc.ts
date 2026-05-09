@@ -1,5 +1,5 @@
 import type { LiteralUnion, Maybe, Pretty, SplitBrand, UnwrapTpl } from '@ucode-ts/types'
-import { every, isArray, isString } from 'ucode-lib-loudash'
+import { every, isArray, isString } from 'ucode-loudash'
 import { compareIps } from '../utils/ip.uc.ts'
 import { type ParseIp, isIp4Arr, isIp4Like, isIp6Arr, isIp6Like, parseIp } from './ip.uc.ts'
 

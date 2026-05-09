@@ -1,5 +1,5 @@
 import type { LiteralUnion, Maybe } from '@ucode-ts/types'
-import { isArray, isString, parseInt } from 'ucode-lib-loudash'
+import { isArray, isString, parseInt } from 'ucode-loudash'
 import { type Hostname, type HostnameExample, type HostnameRaw, isHostname } from './hostname.uc.ts'
 import { type Port, type PortExample, type PortRaw, isPort } from './port.uc.ts'
 

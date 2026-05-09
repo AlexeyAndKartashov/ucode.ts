@@ -1,5 +1,6 @@
 import type { InferenceSatisfies } from '@ucode-ts/types'
-import { entries, isBoolean, isFunction, isNumber, mapJoinNonEmpty } from 'ucode-lib-loudash'
+import { console } from 'ucode-lib'
+import { entries, isBoolean, isFunction, isNumber, mapJoinNonEmpty } from 'ucode-loudash'
 import {
   type TProcdService,
   type TProcdServiceConfigLooseUnnamed,
@@ -79,7 +80,7 @@ ${commandsHelp}
       // @ts-expect-error
       result = service[command](...args)
     } else {
-      warn(`${command}: not found`)
+      console.warn(`${command}: not found`)
       result = 127
     }
   } else {

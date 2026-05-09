@@ -1,22 +1,29 @@
 import type { Brand, Maybe } from '@ucode-ts/types'
 import { sha256_file } from 'digest'
-import { type Uint32, find, includes, isNonEmpty, isNonNullable, isNullable, isString, mapJoin, preallocArray } from 'ucode-lib-loudash'
-import { exec, hasBin } from 'ucode-lib-sys'
+import { console, exec, isExecutable } from 'ucode-lib'
+import { type Uint32, find, includes, isNonEmpty, isNonNullable, isNullable, isString, mapJoin, preallocArray } from 'ucode-loudash'
 import { fs } from 'ucode-mod/fs'
 import { getBoard } from './board.uc.ts'
 import { findMmcPart, findMtdIndex, findMtdPart } from './storage.uc.ts'
 
 export type MacAddr = Brand<string, 'MacAddr'>
 
+/** `get_mac_binary` */
 export function getMacBinary(path: Maybe<undefined | string>, offset = 0): Maybe<MacAddr> {
   if (!path || offset < 0) return null
 
-  const file = fs.open(path, 'r')
-  if (!file) return null
+  let buf: Maybe<string> = null
 
-  file.seek(offset)
-  const buf = file.read(6)
-  file.close()
+  const file = fs.open(path, 'r')
+  if (!file) {
+    console.warn(`get_mac_binary: file ${path} not found!`)
+    return null
+  }
+
+  if (file.seek(offset)) {
+    buf = file.read(6)
+    file.close()
+  }
 
   if (!buf || length(buf) < 6) return null
 
@@ -24,6 +31,8 @@ export function getMacBinary(path: Maybe<undefined | string>, offset = 0): Maybe
 }
 
 /**
+ * `get_mac_label_dt`
+ *
  * Extract MAC-address from Device Tree
  */
 export function getMacLabelDt(): Maybe<MacAddr> {
@@ -36,6 +45,8 @@ export function getMacLabelDt(): Maybe<MacAddr> {
 }
 
 /**
+ * `get_mac_label_json`
+ *
  * Read MAC-address from board.json
  */
 export function getMacLabelJson(): Maybe<MacAddr> {
@@ -44,6 +55,8 @@ export function getMacLabelJson(): Maybe<MacAddr> {
 }
 
 /**
+ * `get_mac_label`
+ *
  * Get MAC-address
  */
 export function getMacLabel(): Maybe<MacAddr> {
@@ -54,6 +67,8 @@ const macStripCharsRe = /["\s\.:-]/g
 const macInvalidCharsRe = /[^a-fA-F0-9]/
 
 /**
+ * `macaddr_canonicalize`
+ *
  * `aabbccddeeff`, `aa.bb.cc.dd.ee.ff`, `aa-bb-cc-dd-ee-ff` => `00:11:22:aa:bb:cc`
  */
 export function macAddrCanonicalize(mac: Maybe<undefined | string>): Maybe<MacAddr> {
@@ -67,17 +82,20 @@ export function macAddrCanonicalize(mac: Maybe<undefined | string>): Maybe<MacAd
 }
 
 /**
+ * `dt_is_enabled`
+ *
  * Check device status in Device Tree
  */
 export function dtIsEnabled<T extends Maybe<undefined | string>>(path: T): T extends null | undefined ? false : boolean
 export function dtIsEnabled(path: Maybe<undefined | string>): boolean {
   if (!path) return false
 
-  const status = trim(fs.readfile(`/proc/device-tree/${path}/status`))
-  return includes(status, 'okay')
+  return includes(trim(fs.readfile(`/proc/device-tree/${path}/status`)), 'okay')
 }
 
 /**
+ * `find_mtd_chardev`
+ *
  * Find path to char device by MTD part name
  */
 export function findMtdCharDev(name: Maybe<undefined | string>): Maybe<string> {
@@ -86,28 +104,29 @@ export function findMtdCharDev(name: Maybe<undefined | string>): Maybe<string> {
   const index = findMtdIndex(name)
   if (index === null) return null
 
-  const prefix = fs.stat('/dev/mtd')?.type === 'directory' ? '/dev/mtd/' : '/dev/mtd'
-  return `${prefix}${index}`
+  const prefix = '/dev/mtd'
+  const isDir = fs.stat('/dev/mtd')?.type === 'directory'
+
+  return isDir ? `${prefix}/${index}` : `${prefix}${index}`
 }
 
 const lineWhiteSpacesRe = /[\s\t\n]/g
 
 /**
+ * `get_mac_ascii`
+ *
  * Extract MAC from MTD char device
  */
 export function getMacAscii(part: Maybe<undefined | string>, key: string): Maybe<MacAddr> {
   if (!part || !key) return null
 
-  const devPath = findMtdCharDev(part)
-  if (!devPath) return null
-
-  const file = fs.open(devPath, 'r')
-  if (!file) return null
+  const fd = fs.open(part, 'r')
+  if (!fd) die(fs.error())
 
   let macDirty = null
   let line: Maybe<string> = null
 
-  while (isNullable(macDirty) && isNonNullable((line = file.read('line')))) {
+  while (isNullable(macDirty) && isNonNullable((line = fd.read('line')))) {
     // prettier-ignore
     macDirty = match(
       replace(line, lineWhiteSpacesRe, ''),
@@ -115,18 +134,19 @@ export function getMacAscii(part: Maybe<undefined | string>, key: string): Maybe
     )?.[1] ?? null
   }
 
-  file.close()
+  fd.close()
 
   return isString(macDirty) ? macAddrCanonicalize(macDirty) : null
 }
 
+/** `mtd_get_mac_ascii` */
 export function mtdGetMacAscii(mtdName: Maybe<undefined | string>, key: string): Maybe<MacAddr> {
   if (!mtdName || !key) return null
 
   const part = findMtdPart(mtdName)
 
   if (!part) {
-    warn(`mtdGetMacAscii: partition ${mtdName} not found!`)
+    console.warn(`mtdGetMacAscii: partition ${mtdName} not found!`)
     return null
   }
 
@@ -139,8 +159,10 @@ export function mtdGetMacAscii(mtdName: Maybe<undefined | string>, key: string):
  */
 function readUint32(path: string, offset: number): Maybe<Uint32> {
   const file = fs.open(path, 'r')
-  if (!file) return null
-  file.seek(offset)
+  if (!file) die(fs.error())
+
+  if (!file.seek(offset)) die(fs.error())
+
   const buf = file.read(4)
   file.close()
 
@@ -150,12 +172,13 @@ function readUint32(path: string, offset: number): Maybe<Uint32> {
   return (ord(buf, 0)! | (ord(buf, 1)! << 8) | (ord(buf, 2)! << 16) | (ord(buf, 3)! << 24)) as Uint32
 }
 
+/** `mtd_get_mac_encrypted_arcadyan` */
 export function mtdGetMacEncryptedArcadyan(mtdName: Maybe<undefined | string>): Maybe<MacAddr> {
   if (!mtdName) return null
 
   const part = findMtdPart(mtdName)
   if (!part) {
-    warn(`mtdGetMacEncryptedArcadyan: partition ${mtdName} not found!`)
+    console.warn(`mtdGetMacEncryptedArcadyan: partition ${mtdName} not found!`)
     return null
   }
 
@@ -166,12 +189,12 @@ export function mtdGetMacEncryptedArcadyan(mtdName: Maybe<undefined | string>): 
   const key = '2A4B303D7644395C3B2B7053553C5200'
 
   let decryptCmd = ''
-  if (hasBin('uencrypt')) {
+  if (isExecutable('uencrypt')) {
     decryptCmd = `uencrypt -d -n -k ${key} -i ${iv}`
-  } else if (hasBin('openssl')) {
+  } else if (isExecutable('openssl')) {
     decryptCmd = `openssl aes-128-cbc -d -nopad -K ${key} -iv ${iv}`
   } else {
-    warn('mtdGetMacEncryptedArcadyan: Neither uencrypt nor openssl found!')
+    console.warn('mtdGetMacEncryptedArcadyan: Neither uencrypt nor openssl found!')
     return null
   }
 
@@ -191,13 +214,15 @@ export function mtdGetMacEncryptedArcadyan(mtdName: Maybe<undefined | string>): 
 }
 
 /**
+ * `mtd_get_mac_encrypted_deco`
+ *
  * TP-Link Deco
  */
 export function mtdGetMacEncryptedDeco(mtdName: Maybe<undefined | string>): Maybe<MacAddr> {
   if (!mtdName) return null
 
   if (!fs.stat(mtdName)) {
-    warn(`mtdGetMacEncryptedDeco: file ${mtdName} not found!`)
+    console.warn(`mtdGetMacEncryptedDeco: file ${mtdName} not found!`)
     return null
   }
 
@@ -219,21 +244,25 @@ export function mtdGetMacEncryptedDeco(mtdName: Maybe<undefined | string>): Mayb
   return macAddr ? (macAddr as MacAddr) : null
 }
 
+/** `mtd_get_mac_uci_config_ubi` */
 export function mtdGetMacUciConfigUbi(): never {
   die('mtdGetMacUciConfigUbi: not implemented')
 }
+/** `mtd_get_mac_binary_ubi` */
 export function mtdGetMacBinaryUbi(): never {
   die('mtdGetMacBinaryUbi: not implemented')
 }
 
 /**
+ * `mtd_get_part_size`
+ *
  * Size of MTD part in bytes
  */
 export function mtdGetPartSize(partName: Maybe<undefined | string>): Maybe<number> {
   if (!partName) return null
 
   const file = fs.open('/proc/mtd', 'r')
-  if (!file) return null
+  if (!file) die(fs.error())
 
   let result: Maybe<number> = null
 
@@ -251,21 +280,23 @@ export function mtdGetPartSize(partName: Maybe<undefined | string>): Maybe<numbe
 }
 
 /**
+ * `mtd_get_mac_text`
+ *
  * Read MAC as string from MTD part by offset
  */
 export function mtdGetMacText(mtdName: Maybe<undefined | string>, offset = 0, len = 17): Maybe<MacAddr> {
   if (!mtdName || offset < 0 || len < 0) return null
 
-  const partPath = findMtdPart(mtdName)
-  if (!partPath) {
-    warn(`mtdGetMacText: partition ${mtdName} not found!`)
+  const part = findMtdPart(mtdName)
+  if (!part) {
+    console.warn(`mtdGetMacText: partition ${mtdName} not found!`)
     return null
   }
 
   const size = mtdGetPartSize(mtdName)
   if (!size || offset + len > size) return null
 
-  const file = fs.open(partPath, 'r')
+  const file = fs.open(part, 'r')
   if (!file) return null
 
   file.seek(offset)
@@ -275,6 +306,7 @@ export function mtdGetMacText(mtdName: Maybe<undefined | string>, offset = 0, le
   return macAddrCanonicalize(macDirty)
 }
 
+/** `mtd_get_mac_binary` */
 export function mtdGetMacBinary(mtdName: Maybe<undefined | string>, offset = 0): Maybe<MacAddr> {
   if (!mtdName || offset < 0) return null
 
@@ -282,17 +314,19 @@ export function mtdGetMacBinary(mtdName: Maybe<undefined | string>, offset = 0):
   return getMacBinary(part, offset)
 }
 
+/** `mmc_get_mac_ascii` */
 export function mmcGetMacAscii(partName: Maybe<undefined | string>, key: string): Maybe<MacAddr> {
   if (!partName || !key) return null
 
   const part = findMmcPart(partName)
   if (!part) {
-    warn(`mmcGetMacAscii: partition ${partName} not found!`)
+    console.warn(`mmcGetMacAscii: partition ${partName} not found!`)
     return null
   }
   return getMacAscii(part, key)
 }
 
+/** `mmc_get_mac_binary` */
 export function mmcGetMacBinary(partName: Maybe<undefined | string>, offset = 0): Maybe<MacAddr> {
   if (!partName || offset < 0) return null
 
@@ -316,6 +350,8 @@ export function numToMac(num: number): MacAddr {
 }
 
 /**
+ * `macaddr_add`
+ *
  * Sum MAC with number.
  * Useful for determine MAC for different interfaces (LAN, WAN, Wi-Fi)
  */
@@ -331,6 +367,24 @@ export function macAddrAdd(mac: Maybe<undefined | MacAddr>, val: number): Maybe<
   return numToMac(oui | (nic & 0xffffff))
 }
 
+/**
+ * `macaddr_geteui`
+ *
+ * Извлекает последние 3 байта MAC-адреса с заданным разделителем.
+ * Пример: "aa:bb:cc:dd:ee:ff" -> "dd:ee:ff"
+ */
+export function macAddrGetEui<T extends Maybe<undefined | string>>(mac: T, sep?: string): T extends null | undefined ? null : string
+export function macAddrGetEui(mac: Maybe<undefined | string>, sep: string = ':'): Maybe<string> {
+  if (!isString(mac)) return null
+
+  const dd = substr(mac, 9, 11)
+  const ee = substr(mac, 12, 14)
+  const ff = substr(mac, 15, 17)
+
+  return `${dd}${sep}${ee}${sep}${ff}`
+}
+
+/** `macaddr_setbit` */
 export function macAddrSetBit(mac: Maybe<undefined | MacAddr>, bit = 0): Maybe<MacAddr> {
   if (!mac || bit < 0) return null
 
@@ -340,6 +394,7 @@ export function macAddrSetBit(mac: Maybe<undefined | MacAddr>, bit = 0): Maybe<M
   return numToMac(num | mask)
 }
 
+/** `macaddr_unsetbit` */
 export function macAddrUnsetBit(mac: Maybe<undefined | MacAddr>, bit = 0): Maybe<MacAddr> {
   if (!mac || bit <= 0 || bit > 48) return null
 
@@ -349,6 +404,8 @@ export function macAddrUnsetBit(mac: Maybe<undefined | MacAddr>, bit = 0): Maybe
 }
 
 /**
+ * `macaddr_setbit_la`
+ *
  * Set Locally Administered (LAA) bit (7th bit of 1st byte)
  */
 export function macAddrSetBitLa<T extends Maybe<undefined | MacAddr>>(mac: T): T extends null | undefined ? null : MacAddr
@@ -358,6 +415,8 @@ export function macAddrSetBitLa(mac: Maybe<undefined | MacAddr>): Maybe<MacAddr>
 }
 
 /**
+ * `macaddr_unsetbit_mc`
+ *
  * Unset Multicast (MC) bit (1st bit of 1st byte)
  */
 export function macAddrUnsetBitMc<T extends Maybe<undefined | MacAddr>>(mac: T): T extends null | undefined ? null : MacAddr
@@ -366,6 +425,7 @@ export function macAddrUnsetBitMc(mac: Maybe<undefined | MacAddr>): Maybe<MacAdd
   return macAddrUnsetBit(mac, 8)!
 }
 
+/** `macaddr_generate_from_mmc_cid` */
 export function macAddrGenerateFromMmcCid<T extends Maybe<undefined | string>>(mmcDev: T): T extends null | undefined ? null : string
 export function macAddrGenerateFromMmcCid(mmcDev: Maybe<undefined | string>): Maybe<string> {
   if (!mmcDev) return null

@@ -1,5 +1,9 @@
 /// <reference types="@types-ucode/ucode-mod-uloop" preserve="true" />
+import { Error } from 'ucode-lib'
+import { type Result, fail, ok } from 'ucode-lib-flatry'
+import { assign, isNonNullable } from 'ucode-loudash'
 import { errorCleanify } from './utils/errorCleanify.uc.ts'
+import { clearErrors, createError } from './utils/errors.uc.ts'
 
 import uloop = require('uloop')
 
@@ -53,7 +57,20 @@ import uloop = require('uloop')
  *
  * @module uloop
  */
-const wrapped = errorCleanify(uloop, 'uloop')
+const uloopMod = assign(errorCleanify(uloop), {
+  flatry: <RetVal>(cb: () => RetVal): Result<RetVal> => {
+    clearErrors(uloop.error)
 
-export default wrapped
-export { wrapped as uloop }
+    try {
+      const res = cb()
+      if (isNonNullable(res)) return ok(res)
+
+      const err = createError(uloop.error())
+      return err ? fail(err) : ok(res)
+    } catch (err) {
+      return fail(Error(err, { cause: createError(uloop.error()) }))
+    }
+  },
+})
+
+export { uloopMod as uloop }

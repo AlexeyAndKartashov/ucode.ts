@@ -1,5 +1,5 @@
 import type { Maybe } from '@ucode-ts/types'
-import { isArray, isString, preallocArray } from 'ucode-lib-loudash'
+import { isArray, isString, preallocArray } from 'ucode-loudash'
 import { type Hostname, IP6_ARR_LENGTH, isIp4Arr } from '../index.uc.ts'
 
 type SortResult = -1 | 0 | 1

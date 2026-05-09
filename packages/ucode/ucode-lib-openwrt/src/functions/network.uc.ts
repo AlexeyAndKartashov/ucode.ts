@@ -1,15 +1,17 @@
 import type { TIfaceStatusDump, TUbusNetworkInterface } from '@types-ubus/netifd/network.interface'
 import type { Maybe } from '@ucode-ts/types'
 import { type Cidr4Prefix, type Cidr6Prefix, type Hostname, IP4_START, IP6_START, cidr2arr, isIp6LinkLocal, isIp6Ula } from 'ucode-lib-addr'
-import { flatryUbus } from 'ucode-lib-flatry/ubus'
-import { find, findMap, isNonNullable } from 'ucode-lib-loudash'
+import { find, findMap, isNonNullable } from 'ucode-loudash'
 import { ubus } from 'ucode-mod/ubus'
 
 let __NETWORK_CACHE: TUbusNetworkInterface['dump']['res'] | null = null
 
 function getNetworkDump() {
   if (!__NETWORK_CACHE) {
-    __NETWORK_CACHE = ubus.connect()?.call('network.interface', 'dump', {}) ?? null
+    const [err, cache] = ubus.flatry(() => ubus.connect()?.call('network.interface', 'dump', {}) ?? null)
+    if (err) die(err)
+
+    __NETWORK_CACHE = cache
   }
   return __NETWORK_CACHE?.interface ?? []
 }
@@ -382,8 +384,10 @@ export function networkGetPhysdev(ifname: Maybe<undefined | string>): Maybe<stri
 function setDeviceState(devName: Maybe<undefined | string>, defer: boolean): boolean {
   if (!devName) return false
 
-  const [isError] = flatryUbus(() => ubus.connect()?.call('network.device', 'set_state', { name: devName, defer }))
-  return !isError
+  const [err] = ubus.flatry(() => ubus.connect()?.call('network.device', 'set_state', { name: devName, defer }))
+  if (err) die(err)
+
+  return true
 }
 
 /**

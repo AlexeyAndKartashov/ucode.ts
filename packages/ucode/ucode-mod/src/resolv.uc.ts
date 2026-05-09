@@ -1,5 +1,9 @@
 /// <reference types="@types-ucode/ucode-mod-resolv" preserve="true" />
+import { Error } from 'ucode-lib'
+import { type Result, fail, ok } from 'ucode-lib-flatry'
+import { assign, isNonNullable } from 'ucode-loudash'
 import { errorCleanify } from './utils/errorCleanify.uc.ts'
+import { clearErrors, createError } from './utils/errors.uc.ts'
 
 import resolv = require('resolv')
 
@@ -202,7 +206,20 @@ import resolv = require('resolv')
  *
  * @module resolv
  */
-const wrapped = errorCleanify(resolv, 'resolv')
+export const resolvMod = assign(errorCleanify(resolv), {
+  flatry: <RetVal>(cb: () => RetVal): Result<RetVal> => {
+    clearErrors(resolv.error)
 
-export default wrapped
-export { wrapped as resolv }
+    try {
+      const res = cb()
+      if (isNonNullable(res)) return ok(res)
+
+      const err = createError(resolv.error())
+      return err ? fail(err) : ok(res)
+    } catch (err) {
+      return fail(Error(err, { cause: createError(resolv.error()) }))
+    }
+  },
+})
+
+export { resolvMod as resolv }

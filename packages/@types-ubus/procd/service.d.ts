@@ -201,7 +201,7 @@ type BuildUbusMethodFromServiceEvents<T extends TUnknownArgs> = T extends any
   ? DeclareHandler<T, null>
   : never
 
-export type TUbusMethodServiceEventMethods = BuildUbusMethodFromServiceEvents<TUbusMethodServiceEventArgs>
+export type TUbusMethodServiceEventMethods = BuildUbusMethodFromServiceEvents<TUbusMethodServiceEventArgs> // todo never!!!
 
 // prettier-ignore
 export type TUbusServiceEventsFromUbusNotifications =

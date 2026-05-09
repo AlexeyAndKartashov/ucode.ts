@@ -1,4 +1,4 @@
-import { isNonEmpty } from 'ucode-lib-loudash'
+import { isNonEmpty } from 'ucode-loudash'
 
 export function procdMdnsService(serviceName: string, proto: string, port: number, ...txt: string[]): IUbusProcdServiceData['mdns'] {
   return {

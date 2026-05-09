@@ -1,5 +1,5 @@
 import { getcwd } from 'fs'
-import { endsWith, isEmpty, startsWith } from 'ucode-lib-loudash'
+import { endsWith, isEmpty, startsWith } from 'ucode-loudash'
 
 export function isAbsolute(p: string): boolean {
   return startsWith(p, '/')

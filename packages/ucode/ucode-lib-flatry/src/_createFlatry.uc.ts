@@ -1,5 +1,5 @@
-import { Error } from 'ucode-lib-fixerr'
-import { isNonNullable } from 'ucode-lib-loudash'
+import { Error } from 'ucode-lib'
+import { isNonNullable } from 'ucode-loudash'
 
 export function createFlatry<
   ErrFn extends (numeric?: TErrorAsNumeric) => string | number | null,
@@ -32,7 +32,7 @@ export function createFlatry<
         return result as FlatryReturnTypeByNumeric<ReturnType, ErrAsNum>
       }
 
-      die(Error(err as string))
+      die(Error(err))
     }
   }
 }

@@ -1,5 +1,10 @@
 /// <reference types="@types-ucode/ucode-mod-socket" preserve="true" />
+import type { Maybe } from '@aak-core/types'
+import { Error } from 'ucode-lib'
+import { type Result, fail, ok } from 'ucode-lib-flatry'
+import { assign, isNonNullable } from 'ucode-loudash'
 import { errorCleanify } from './utils/errorCleanify.uc.ts'
+import { clearErrors, createError } from './utils/errors.uc.ts'
 
 import socket = require('socket')
 
@@ -42,7 +47,20 @@ import socket = require('socket')
  *
  * @module socket
  */
-const wrapped = errorCleanify(socket, 'socket')
+export const socketMod = assign(errorCleanify(socket), {
+  flatry: <RetVal>(cb: () => RetVal, errorAsNum?: Maybe<undefined | boolean>): Result<RetVal> => {
+    clearErrors(socket.error)
 
-export default wrapped
-export { wrapped as socket }
+    try {
+      const res = cb()
+      if (isNonNullable(res)) return ok(res)
+
+      const err = createError(socket.error(errorAsNum), errorAsNum)
+      return err ? fail(err) : ok(res)
+    } catch (err) {
+      return fail(Error(err, { cause: createError(socket.error(errorAsNum), errorAsNum) }))
+    }
+  },
+})
+
+export { socketMod as socket }

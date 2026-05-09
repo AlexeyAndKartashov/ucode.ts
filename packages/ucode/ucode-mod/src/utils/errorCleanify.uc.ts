@@ -1,12 +1,11 @@
-// import { Error } from 'ucode-lib-fixerr'
-import { includes, isFunction, isPlainObject, isResource } from 'ucode-lib-loudash'
+import { includes, isFunction, isPlainObject, isResource } from 'ucode-loudash'
 
 const ORIGINAL_SYMBOL = '\x00__ucode_ts_original__\x00'
 
-type SUPPORTED_MODULES = 'fs' | 'io' | 'resolv' | 'rtnl' | 'socket' | 'ubus' | 'uci' | 'uloop'
+// type SUPPORTED_MODULES = 'fs' | 'io' | 'resolv' | 'rtnl' | 'socket' | 'ubus' | 'uci' | 'uloop'
 
-function wrap<T>(arg: T, moduleName?: SUPPORTED_MODULES): T
-function wrap(original: unknown, _moduleName?: SUPPORTED_MODULES): unknown {
+export function errorCleanify<T>(arg: T): T
+export function errorCleanify(original: unknown): unknown {
   if ((!isPlainObject(original) && !isResource(original)) || ORIGINAL_SYMBOL in original) return original
 
   const properties = isResource(original) ? proto(original) : original
@@ -67,14 +66,10 @@ function wrap(original: unknown, _moduleName?: SUPPORTED_MODULES): unknown {
           //   die(Error(errMsg, { cause }))
           // }
 
-          return wrap(result)
+          return errorCleanify(result)
         })(name)
     }
   }
 
   return wrapper
-}
-
-export function errorCleanify<T>(module: T, moduleName: SUPPORTED_MODULES): T {
-  return wrap(module, moduleName)
 }

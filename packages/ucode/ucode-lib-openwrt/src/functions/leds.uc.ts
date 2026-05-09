@@ -1,14 +1,16 @@
 import type { Maybe } from '@ucode-ts/types'
 import { open, readfile } from 'fs'
-import { cursor } from 'uci'
-import { isEmpty, isNonEmpty, isNonNullable, isNullable, parseBoolean } from 'ucode-lib-loudash'
 import { basename, join } from 'ucode-lib-path'
+import { isEmpty, isNonEmpty, isNonNullable, isNullable, parseBoolean } from 'ucode-loudash'
+import { uci } from 'ucode-mod/uci'
 import { getBoard } from './board.uc.ts'
 
 /**
  * Read binary 32-bit number from Device Tree (big-endian)
  */
-function readDtInt(path: string): Maybe<number> {
+export function readDtInt(path: Maybe<undefined | string>): Maybe<number> {
+  if (isNullable(path)) return null
+
   const data = readfile(path)
   if (!data || length(data) < 4) {
     return null
@@ -28,16 +30,20 @@ function readDtInt(path: string): Maybe<number> {
 
 const DT_BASE = '/proc/device-tree'
 
-export function getDtLedPath(id: string): Maybe<string> {
+/** `get_dt_led_path` */
+export function getDtLedPath(id: Maybe<undefined | string>): Maybe<string> {
+  if (isNullable(id)) return null
+
   const nodePath = join(DT_BASE, 'aliases', `led-${id}`)
   const ledPath = readfile(nodePath)
 
   return ledPath ? join(DT_BASE, trim(ledPath, '\0')) : null
 }
 
+/** `get_dt_led_color_func` */
 export function getDtLedColorFunc(ledPath: string): Maybe<string> {
   const func = trim(readfile(join(ledPath, 'function')) ?? '', '\0')
-  let idx = readDtInt(join(ledPath, 'color'))
+  const idx = readDtInt(join(ledPath, 'color'))
   const enumVal = readDtInt(join(ledPath, 'function-enumerator'))
 
   if (isEmpty(idx) && isEmpty(func)) {
@@ -72,11 +78,10 @@ export function getDtLedColorFunc(ledPath: string): Maybe<string> {
   return label
 }
 
+/** `get_dt_led` */
 export function getDtLed(id: string): Maybe<string> {
   const ledPath = getDtLedPath(id)
-  if (isEmpty(ledPath)) {
-    return null
-  }
+  if (isEmpty(ledPath)) return null
 
   return (
     trim(readfile(join(ledPath, 'label')) ?? '', '\0') ||
@@ -86,19 +91,22 @@ export function getDtLed(id: string): Maybe<string> {
   )
 }
 
-export function ledSetAttr(led: Maybe<string>, attr: string, value: string | number): boolean {
+/** `led_set_attr` */
+export function ledSetAttr(led: Maybe<undefined | string>, attr: string, value: string | number): boolean {
   if (isNullable(led)) return false
 
   const path = `/sys/class/leds/${led}/${attr}`
   const fd = open(path, 'w')
 
-  const res = !!fd?.write(value)
-  fd?.close()
+  if (!fd?.write(value)) return false
 
-  return res
+  fd.close()
+
+  return true
 }
 
-export function ledTimer(led: Maybe<string>, delayOn: number, delayOff: number): void {
+/** `led_timer` */
+export function ledTimer(led: Maybe<undefined | string>, delayOn: number, delayOff: number): void {
   if (isNullable(led)) return
 
   ledSetAttr(led, 'trigger', 'timer')
@@ -106,51 +114,52 @@ export function ledTimer(led: Maybe<string>, delayOn: number, delayOff: number):
   ledSetAttr(led, 'delay_off', delayOff)
 }
 
-export function ledOn(led: Maybe<string>): void {
+/** `led_on` */
+export function ledOn(led: Maybe<undefined | string>): void {
   if (isNullable(led)) return
 
   ledSetAttr(led, 'trigger', 'none')
   ledSetAttr(led, 'brightness', 255)
 }
 
-export function ledOff(led: Maybe<string>): void {
+/** `led_off` */
+export function ledOff(led: Maybe<undefined | string>): void {
   if (isNullable(led)) return
 
   ledSetAttr(led, 'trigger', 'none')
   ledSetAttr(led, 'brightness', 0)
 }
 
-export function statusLedRestoreTrigger(led: Maybe<string>): boolean {
+/** `status_led_restore_trigger` */
+export function statusLedRestoreTrigger(led: Maybe<undefined | string>): boolean {
   if (isNullable(led)) return false
 
   const ledPath = getDtLedPath(led)
   const trigger = ledPath ? trim(readfile(join(ledPath, 'linux,default-trigger')) ?? '', '\0') : null
   const ledName = getDtLed(led)
 
-  if (!ledName || !trigger) {
-    return false
-  }
+  if (!ledName || !trigger) return false
 
   return ledSetAttr(ledName, 'trigger', trigger)
 }
 
-export function getStatusLed(): Maybe<string> {
-  const uci = cursor()
-  if (uci) {
-    const systemLeds = uci.get_all('system')
+/** `get_status_led` from `/etc/diag.sh` */
+export function getStatusLed(): Maybe<undefined | string> {
+  const cursor = uci.cursor()
+  if (!cursor) die(uci.error())
 
-    for (const section in systemLeds) {
-      const config = systemLeds[section]
+  const systemLeds = cursor.get_all('system')
 
-      if (
-        config &&
-        config['.type'] === 'led' &&
-        config['name'] === 'DIAG' &&
-        parseBoolean(config['default'] as string) &&
-        isNonEmpty(config['sysfs'])
-      ) {
-        return config['sysfs'] as string
-      }
+  for (const section in systemLeds) {
+    const config = systemLeds[section]
+    if (
+      config &&
+      config['.type'] === 'led' &&
+      config['name'] === 'DIAG' &&
+      parseBoolean(config['default'] as string) &&
+      isNonEmpty(config['sysfs'])
+    ) {
+      return config['sysfs'] as string
     }
   }
 
@@ -169,42 +178,52 @@ export function getStatusLed(): Maybe<string> {
   return getDtLed('status')
 }
 
+/** `status_led_set_timer` */
 export function statusLedSetTimer(delayOn: number, delayOff: number): void {
   ledTimer(getStatusLed(), delayOn, delayOff)
 }
 
+/** `status_led_set_heartbeat` */
 export function statusLedSetHeartbeat(): void {
   ledSetAttr(getStatusLed(), 'trigger', 'heartbeat')
 }
 
+/** `status_led_on` */
 export function statusLedOn(): void {
   ledOn(getStatusLed())
 }
 
+/** `status_led_off` */
 export function statusLedOff(): void {
   ledOff(getStatusLed())
 }
 
+/** `status_led_blink_slow` */
 export function statusLedBlinkSlow(): void {
   ledTimer(getStatusLed(), 1000, 1000)
 }
 
+/** `status_led_blink_fast` */
 export function statusLedBlinkFast(): void {
   ledTimer(getStatusLed(), 100, 100)
 }
 
+/** `status_led_blink_preinit` */
 export function statusLedBlinkPreinit(): void {
   ledTimer(getStatusLed(), 100, 100)
 }
 
+/** `status_led_blink_failsafe` */
 export function statusLedBlinkFailsafe(): void {
   ledTimer(getStatusLed(), 50, 50)
 }
 
+/** `status_led_blink_preinit_regular` */
 export function statusLedBlinkPreinitRegular(): void {
   ledTimer(getStatusLed(), 200, 200)
 }
 
+/** `set_state` from `/etc/diag.sh` */
 export function setSystemState(state: 'preinit' | 'failsafe' | 'preinit_regular' | 'upgrade' | 'done'): void {
   switch (state) {
     case 'preinit':

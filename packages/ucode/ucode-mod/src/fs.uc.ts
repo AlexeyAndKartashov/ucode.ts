@@ -1,5 +1,9 @@
 /// <reference types="@types-ucode/ucode-mod-fs" preserve="true" />
+import { Error } from 'ucode-lib'
+import { type Result, fail, ok } from 'ucode-lib-flatry'
+import { assign, isNonNullable } from 'ucode-loudash'
 import { errorCleanify } from './utils/errorCleanify.uc.ts'
+import { clearErrors, createError } from './utils/errors.uc.ts'
 
 import fs = require('fs')
 
@@ -36,7 +40,20 @@ import fs = require('fs')
  *
  * @module fs
  */
-const wrapped = errorCleanify(fs, 'fs')
+export const fsMod = assign(errorCleanify(fs), {
+  flatry: <RetVal>(cb: () => RetVal): Result<RetVal> => {
+    clearErrors(fs.error)
 
-export default wrapped
-export { wrapped as fs }
+    try {
+      const res = cb()
+      if (isNonNullable(res)) return ok(res)
+
+      const err = createError(fs.error())
+      return err ? fail(err) : ok(res)
+    } catch (err) {
+      return fail(Error(err, { cause: createError(fs.error()) }))
+    }
+  },
+})
+
+export { fsMod as fs }

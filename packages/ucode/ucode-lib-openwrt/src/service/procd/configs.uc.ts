@@ -1,7 +1,6 @@
 import type { TProcdServiceConfig, TProcdServiceInstanceConfig, TProcdServiceRespawnConfig } from '@types-ubus/procd/service'
-import { flatryUci } from 'ucode-lib-flatry/uci'
-import { entries, forEach, forEachObject, isArray, isNullable, isString, parseBoolean, parseInt } from 'ucode-lib-loudash'
-import { uci } from 'ucode-mod/uci'
+import * as uci from 'uci'
+import { entries, forEach, forEachObject, isArray, isNullable, isString, parseBoolean, parseInt } from 'ucode-loudash'
 
 export function defineProcdServiceInstanceConfig<T extends TProcdServiceInstanceConfig>(config: T): T {
   return config
@@ -31,10 +30,7 @@ export function defineProcdServiceConfig<T extends TProcdServiceConfigLoose>(
     })
   }
 
-  const [isError, res] = flatryUci(() => uci.cursor())
-  if (isError) die(res)
-
-  const cursor = res
+  const cursor = uci.cursor()
   const respawn = map(
     entries({
       respawn_threshold: 3600,

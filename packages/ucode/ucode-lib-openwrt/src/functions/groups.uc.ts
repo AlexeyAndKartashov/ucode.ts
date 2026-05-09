@@ -1,8 +1,8 @@
 import type { Maybe, RequiredAtLeastOneProperty } from '@ucode-ts/types'
-import { access, open, readfile } from 'fs'
-import { includes, isEmpty, isNonEmpty, isNonNullable, mapJoinNonEmpty, parseInt } from 'ucode-lib-loudash'
-import { exec } from 'ucode-lib-sys'
-import { getInstRoot, withSystemLock } from './sys.uc.ts'
+import { exec } from 'ucode-lib'
+import { includes, isEmpty, isNonEmpty, isNonNullable, isNullable, mapJoinNonEmpty, parseInt } from 'ucode-loudash'
+import { fs } from 'ucode-mod/fs'
+import { getInstRoot, withSystemLock } from './misc.uc.ts'
 
 export type Group = {
   name: string
@@ -37,18 +37,20 @@ export function serializeGroup(group: Partial<Group>): string {
 }
 
 export function everyGroup(iteratee: (group: Group) => boolean): boolean {
-  let line = ''
-  const fd = open(`${getInstRoot()}/etc/group`, 'r')
+  const fd = fs.open(`${getInstRoot()}/etc/group`, 'r')
+  if (!fd) return die(fs.error())
 
   let retVal = true
-  while (length((line = fd?.read('line') ?? ''))) {
+
+  let line: Maybe<string> = ''
+  while (isNonNullable((line = fd.read('line')))) {
     if (!iteratee(parseGroupLine(line))) {
       retVal = false
       break
     }
   }
 
-  fd?.close()
+  fd.close()
 
   return retVal
 }
@@ -78,15 +80,16 @@ export function findGroup(filter: GroupFilter): Maybe<Group> {
   return res
 }
 
+/** `group_exists` */
 export function isGroupExists(name: string): boolean {
   return !!findGroup({ name })
 }
 
-export function groupAdd(group: Partial<Group> & Pick<Group, 'name'>): Maybe<number> {
+/** `group_add` */
+export function groupAdd(group: Partial<Group> & Pick<Group, 'name'>): number {
   const groupFile = `${getInstRoot()}/etc/group`
-  if (!access(groupFile, 'w')) {
-    return null
-  }
+
+  if (!fs.access(groupFile, 'w')) die(fs.error())
 
   return withSystemLock('/var/lock/group', () => {
     let gidExisted: Maybe<number> = null
@@ -112,55 +115,60 @@ export function groupAdd(group: Partial<Group> & Pick<Group, 'name'>): Maybe<num
       nextGid++
     }
 
-    const fd = open(groupFile, 'a')
-    fd?.write(sprintf('%s\n', serializeGroup(defineGroup({ ...group, gid: nextGid }))))
-    fd?.close()
+    const fd = fs.open(groupFile, 'a')
+
+    if (!fd?.write(sprintf('%s\n', serializeGroup(defineGroup({ ...group, gid: nextGid }))))) {
+      die(fs.error())
+    }
+
+    fd.close()
 
     return nextGid
   })
 }
 
-export function groupSave(filter: GroupFilter, data: Maybe<Group>): boolean {
+export function groupSave(filter: GroupFilter, data: Maybe<Group>): void {
   const root = getInstRoot()
   const groupFile = `${root}/etc/group`
 
-  const content = readfile(groupFile)
-  if (isEmpty(content)) return false
-
-  const result =
-    mapJoinNonEmpty(
-      split(content, '\n'),
-      (line) => {
-        const group = parseGroupLine(line)
-
-        if (!isGroupMatched(filter, group)) return line
-
-        return data ? serializeGroup(data) : null
-      },
-      '\n',
-    ) + '\n'
-
-  if (content == result) {
-    return true
-  }
+  if (!fs.access(groupFile, 'w')) die(fs.error())
 
   return withSystemLock('/var/lock/passwd', () => {
-    const fd = open(groupFile, 'w')
-    const isSuccess = !!fd?.write(result)
-    fd?.close()
+    const content = fs.readfile(groupFile)
+    if (isNullable(content)) die(fs.error())
 
-    if (isEmpty(root) && access('/usr/sbin/selinuxenabled', 'x') && exec(['/usr/sbin/selinuxenabled']).code === 0) {
+    const result =
+      mapJoinNonEmpty(
+        split(content, '\n'),
+        (line) => {
+          const group = parseGroupLine(line)
+
+          if (!isGroupMatched(filter, group)) return line
+
+          return data ? serializeGroup(data) : null
+        },
+        '\n',
+      ) + '\n'
+
+    if (content == result) return
+
+    const fd = fs.open(groupFile, 'w')
+
+    if (!fd?.write(result)) die(fs.error())
+
+    fd.close()
+
+    if (isEmpty(root) && fs.access('/usr/sbin/selinuxenabled', 'x') && exec(['/usr/sbin/selinuxenabled']).code === 0) {
       exec(['restorecon', '/etc/group'])
     }
-
-    return isSuccess
   })
 }
 
-export function groupRemove(filter: GroupFilter): boolean {
-  return groupSave(filter, null)
+export function groupRemove(filter: GroupFilter): void {
+  groupSave(filter, null)
 }
 
+/** `group_add_user` */
 export function groupAddUser(groupName: string, userName: string): boolean {
   const group = findGroup({ name: groupName })
   if (!group) {
@@ -173,7 +181,9 @@ export function groupAddUser(groupName: string, userName: string): boolean {
 
   push(group.users, userName)
 
-  return groupSave(group, group)
+  groupSave(group, group)
+
+  return true
 }
 
 export function groupRemoveUser(groupName: string, userName: string): boolean {
@@ -188,5 +198,7 @@ export function groupRemoveUser(groupName: string, userName: string): boolean {
 
   group.users = filter(group.users, (user) => user !== userName)
 
-  return groupSave(group, group)
+  groupSave(group, group)
+
+  return true
 }

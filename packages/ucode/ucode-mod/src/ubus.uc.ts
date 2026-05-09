@@ -1,5 +1,10 @@
 /// <reference types="@types-ucode/ucode-mod-ubus" preserve="true" />
+import type { Maybe } from '@aak-core/types'
+import { Error } from 'ucode-lib'
+import { type Result, fail, ok } from 'ucode-lib-flatry'
+import { assign, isNonNullable } from 'ucode-loudash'
 import { errorCleanify } from './utils/errorCleanify.uc.ts'
+import { clearErrors, createError } from './utils/errors.uc.ts'
 
 import ubus = require('ubus')
 
@@ -13,7 +18,20 @@ import ubus = require('ubus')
  * {@link https://github.com/jow-/ucode/blob/61679aa81ba0fe8f035d8a6ff1cbc3e129e1cf61/lib/ubus.c source}
  *
  */
-const wrapped = errorCleanify(ubus, 'ubus')
+const ubusMod = assign(errorCleanify(ubus), {
+  flatry: <RetVal>(cb: () => RetVal, errorAsNum?: Maybe<undefined | boolean>): Result<RetVal> => {
+    clearErrors(ubus.error)
 
-export default wrapped
-export { wrapped as ubus }
+    try {
+      const res = cb()
+      if (isNonNullable(res)) return ok(res)
+
+      const err = createError(ubus.error(errorAsNum), errorAsNum)
+      return err ? fail(err) : ok(res)
+    } catch (err) {
+      return fail(Error(err, { cause: createError(ubus.error(errorAsNum), errorAsNum) }))
+    }
+  },
+})
+
+export { ubusMod as ubus }

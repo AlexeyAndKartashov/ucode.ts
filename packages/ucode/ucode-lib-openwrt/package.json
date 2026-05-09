@@ -13,7 +13,7 @@
   },
   "license": "Apache-2.0",
   "sideEffects": [
-    "./src/service/procd/locks.uc.ts"
+    "./dist/service/procd/locks.uc.js"
   ],
   "type": "module",
   "exports": {
@@ -45,11 +45,9 @@
     "@types-ucode/ucode-mod-uci": "workspace:*",
     "@ucode-ts/types": "workspace:*",
     "ucode-lib-addr": "workspace:*",
-    "ucode-lib-fixerr": "workspace:*",
-    "ucode-lib-flatry": "workspace:*",
-    "ucode-lib-loudash": "workspace:*",
+    "ucode-lib": "workspace:*",
+    "ucode-loudash": "workspace:*",
     "ucode-lib-path": "workspace:*",
-    "ucode-lib-sys": "workspace:*",
     "ucode-mod": "workspace:*"
   },
   "devDependencies": {

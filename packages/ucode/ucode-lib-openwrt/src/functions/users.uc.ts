@@ -1,8 +1,8 @@
 import type { Maybe, RequiredAtLeastOneProperty } from '@ucode-ts/types'
-import { access, open, readfile } from 'fs'
-import { includes, isEmpty, isNonNullable, mapJoinNonEmpty, parseInt, startsWith } from 'ucode-lib-loudash'
-import { exec } from 'ucode-lib-sys'
-import { getInstRoot, withSystemLock } from './sys.uc.ts'
+import { exec } from 'ucode-lib'
+import { includes, isEmpty, isNonNullable, isNullable, mapJoinNonEmpty, parseInt, startsWith } from 'ucode-loudash'
+import { fs } from 'ucode-mod/fs'
+import { getInstRoot, withSystemLock } from './misc.uc.ts'
 
 export type User = {
   name: string
@@ -45,21 +45,22 @@ export function serializeUser(user: Partial<User>): string {
 }
 
 export function everyUser(iteratee: (user: User) => boolean): boolean {
-  let line = ''
-  const fd = open(`${getInstRoot()}/etc/passwd`, 'r')
-  if (!fd) return false
+  const fd = fs.open(`${getInstRoot()}/etc/passwd`, 'r')
+  if (!fd) die(fs.error())
 
-  let retVal = true
-  while (length((line = fd.read('line') ?? ''))) {
+  let res = true
+
+  let line: Maybe<string> = ''
+  while (isNonNullable((line = fd.read('line')))) {
     if (!iteratee(parsePasswdLine(line))) {
-      retVal = false
+      res = false
       break
     }
   }
 
   fd.close()
 
-  return retVal
+  return res
 }
 
 export type UserFilter = RequiredAtLeastOneProperty<UserFilterMatch>
@@ -87,55 +88,18 @@ export function findUser(filter: UserFilter): Maybe<User> {
   return res
 }
 
+/** `user_exists` */
 export function isUserExists(name: string): boolean {
   return !!findUser({ name })
 }
 
-export function userSave(filter: UserFilter, data: Maybe<User>): boolean {
-  const root = getInstRoot()
-  const passwdFile = `${root}/etc/passwd`
-
-  const content = readfile(passwdFile)
-  if (isEmpty(content)) return false
-
-  const result =
-    mapJoinNonEmpty(
-      split(content, '\n'),
-      (line) => {
-        const user = parsePasswdLine(line)
-
-        if (!isUserMatched(filter, user)) return line
-
-        return data ? serializeUser(data) : null
-      },
-      '\n',
-    ) + '\n'
-
-  if (content == result) {
-    return true
-  }
-
-  return withSystemLock('passwd', () => {
-    const fd = open(passwdFile, 'w')
-    const isSuccess = !!fd?.write(result)
-    fd?.close()
-
-    if (isEmpty(root) && access('/usr/sbin/selinuxenabled', 'x') && exec(['/usr/sbin/selinuxenabled']).code === 0) {
-      exec(['restorecon', '/etc/passwd'])
-    }
-
-    return isSuccess
-  })
-}
-
-export function userAdd(user: Partial<User> & Pick<User, 'name'>): Maybe<number> {
+/** `user_add` */
+export function userAdd(user: Partial<User> & Pick<User, 'name'>): number {
   const root = getInstRoot()
   const passwdFile = `${root}/etc/passwd`
   const shadowFile = `${root}/etc/shadow`
 
-  if (!access(passwdFile, 'w')) {
-    return null
-  }
+  if (!fs.access(passwdFile, 'w') || !fs.access(shadowFile, 'w')) die(fs.error())
 
   return withSystemLock('passwd', () => {
     let uidExisted: Maybe<number> = null
@@ -161,33 +125,71 @@ export function userAdd(user: Partial<User> & Pick<User, 'name'>): Maybe<number>
       nextUid++
     }
 
-    const fdP = open(passwdFile, 'a')
-    fdP?.write(sprintf('%s\n', serializeUser(defineUser({ ...user, uid: nextUid }))))
-    fdP?.close()
+    const fdP = fs.open(passwdFile, 'a')
 
-    const fdS = open(shadowFile, 'a')
-    fdS?.write(`${user.name}:x:0:0:99999:7:::\n`)
-    fdS?.close()
+    if (!fdP?.write(sprintf('%s\n', serializeUser(defineUser({ ...user, uid: nextUid }))))) {
+      die(fs.error())
+    }
 
-    return uidExisted
+    fdP.close()
+
+    const fdS = fs.open(shadowFile, 'a')
+    if (!fdS?.write(`${user.name}:x:0:0:99999:7:::\n`)) {
+      die(fs.error())
+    }
+
+    fdS.close()
+
+    return nextUid
   })
 }
 
-export function userRemove(filter: UserFilter): boolean {
-  const user = findUser(filter)
-  if (!user) {
-    return true
-  }
+export function userSave(filter: UserFilter, data: Maybe<User>): void {
+  const root = getInstRoot()
+  const passwdFile = `${root}/etc/passwd`
 
-  if (!userSave(filter, null)) {
-    return false
-  }
+  if (!fs.access(passwdFile, 'w')) die(fs.error())
+
+  return withSystemLock('passwd', () => {
+    const content = fs.readfile(passwdFile)
+    if (isNullable(content)) die(fs.error())
+
+    const result =
+      mapJoinNonEmpty(
+        split(content, '\n'),
+        (line) => {
+          const user = parsePasswdLine(line)
+
+          if (!isUserMatched(filter, user)) return line
+
+          return data ? serializeUser(data) : null
+        },
+        '\n',
+      ) + '\n'
+
+    if (content == result) return
+
+    const fd = fs.open(passwdFile, 'w')
+
+    if (!fd?.write(result)) die(fs.error())
+
+    fd.close()
+
+    if (isEmpty(root) && fs.access('/usr/sbin/selinuxenabled', 'x') && exec(['/usr/sbin/selinuxenabled']).code === 0) {
+      exec(['restorecon', '/etc/passwd'])
+    }
+  })
+}
+
+export function userRemove(filter: UserFilter): void {
+  const user = findUser(filter)
+  if (!user) return
+
+  userSave(filter, null)
 
   const shadowFile = `${getInstRoot()}/etc/shadow`
-  const content = readfile(shadowFile)
-  if (isEmpty(content)) {
-    return true
-  }
+  const content = fs.readfile(shadowFile)
+  if (isNullable(content)) die(fs.error())
 
   const result =
     mapJoinNonEmpty(
@@ -198,9 +200,9 @@ export function userRemove(filter: UserFilter): boolean {
       '\n',
     ) + '\n'
 
-  const fd = open(shadowFile, 'w')
-  fd?.write(result)
-  fd?.close()
+  const fd = fs.open(shadowFile, 'w')
 
-  return true
+  if (!fd?.write(result)) die(fs.error())
+
+  fd.close()
 }

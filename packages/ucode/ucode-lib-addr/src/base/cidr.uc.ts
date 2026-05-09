@@ -1,5 +1,5 @@
 import type { IsNever, LiteralUnion, Maybe, ParseInt, Pretty, SplitBrand, UnwrapTpl } from '@ucode-ts/types'
-import { UINT32_MAX, isArray, isNullable, isNumber, isString } from 'ucode-lib-loudash'
+import { UINT32_MAX, isArray, isNullable, isNumber, isString } from 'ucode-loudash'
 import { compareIps } from '../utils/ip.uc.ts'
 import {
   IP6_ARR_LENGTH,

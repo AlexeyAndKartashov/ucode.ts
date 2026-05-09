@@ -1,9 +1,8 @@
 import type { Maybe, MaybeArray } from '@ucode-ts/types'
-import { type IFsFile, error as fsError, mkstemp } from 'fs'
-import { isArray, isNumber } from 'ucode-lib-loudash'
+import * as fs from 'fs'
+import { type IFsFile } from 'fs'
+import { isArray, isNumber } from 'ucode-loudash'
 import { shellquote } from './shellquote.uc.ts'
-
-export const EXEC_ERROR_CODE = -1
 
 type Command = MaybeArray<string>
 
@@ -52,29 +51,30 @@ export function exec<const Cb extends Maybe<ExecCallback | undefined>, const CbR
     const code = system(command, timeout)
     return {
       command,
-      code: code ?? EXEC_ERROR_CODE,
+      code,
     }
   }
 
-  const stdout = mkstemp()
-  if (!stdout) die(fsError())
+  const stdout = fs.mkstemp()
+  if (!stdout) die(fs.error())
 
-  const stderr = mkstemp()
-  if (!stderr) die(fsError())
+  const stderr = fs.mkstemp()
+  if (!stderr) die(fs.error())
 
   // prettier-ignore
   const cmd = isArray(command)
-    ? join(' ', map(command, shellquote))
-    : command
+  ? join(' ', map(command, shellquote))
+  : command
 
   const code = system(`${cmd} >&${stdout.fileno()} 2>&${stderr.fileno()}`, timeout)
   const res: ExecReturnType<string> = {
     command: cmd,
-    code: code ?? EXEC_ERROR_CODE,
+    code,
   }
 
-  stdout.seek(0)
-  stderr.seek(0)
+  if (!stdout.seek(0) || !stderr.seek(0)) {
+    die(fs.error())
+  }
 
   const retVal = cb({ ...res, stdout, stderr })
 

@@ -34,7 +34,7 @@
     "@types-ucode/ucode": "workspace:*",
     "@types-ucode/ucode-mod-fs": "workspace:*",
     "@ucode-ts/types": "workspace:*",
-    "ucode-lib-loudash": "workspace:*"
+    "ucode-loudash": "workspace:*"
   },
   "devDependencies": {
     "@ucode-ts/rolldown": "workspace:*",

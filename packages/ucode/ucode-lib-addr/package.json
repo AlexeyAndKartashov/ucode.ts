@@ -33,7 +33,7 @@
   "dependencies": {
     "@types-ucode/ucode": "workspace:*",
     "@ucode-ts/types": "workspace:*",
-    "ucode-lib-loudash": "workspace:*"
+    "ucode-loudash": "workspace:*"
   },
   "devDependencies": {
     "tsc-clean": "workspace:*",

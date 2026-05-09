@@ -1,9 +1,9 @@
 import { type IFsFile, open } from 'fs'
-import { isNonNullable } from 'ucode-lib-loudash'
+import { isNonNullable } from 'ucode-loudash'
 import { getInstRoot } from '../../functions.uc.ts'
 
 declare global {
-  interface IGLobal {
+  interface IGlobal {
     procdLocks: Record<string, IFsFile>
   }
 }

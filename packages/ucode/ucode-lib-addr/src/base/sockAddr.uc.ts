@@ -1,5 +1,5 @@
 import type { LiteralUnion, Maybe, ParseInt, Pretty, SplitBrand } from '@ucode-ts/types'
-import { includes, isArray, isString, parseInt, startsWith } from 'ucode-lib-loudash'
+import { includes, isArray, isString, parseInt, startsWith } from 'ucode-loudash'
 import { isIp4Arr, isIp4Like, isIp6Arr, isIp6Like, isIpArr, isIpStart } from './ip.uc.ts'
 import { type ParsePort, type Port, type PortBase, type PortExample, type PortRaw, isPort } from './port.uc.ts'
 

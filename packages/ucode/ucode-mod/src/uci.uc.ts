@@ -1,7 +1,13 @@
 /// <reference types="@types-ucode/ucode-mod-uci" preserve="true" />
+import { Error } from 'ucode-lib'
+import { type Result, fail, ok } from 'ucode-lib-flatry'
+import { assign, isNonNullable, startsWith } from 'ucode-loudash'
 import { errorCleanify } from './utils/errorCleanify.uc.ts'
+import { clearErrors, createError } from './utils/errors.uc.ts'
 
 import uci = require('uci')
+
+const NOT_FOUND_ERROR_MESSAGE = 'Entry not found'
 
 /**
  * # OpenWrt UCI configuration
@@ -36,23 +42,42 @@ import uci = require('uci')
  * Additionally, the uci module namespace may also be imported by invoking
  * the `ucode` interpreter with the `-luci` switch.
  */
-const wrapped = errorCleanify(uci, 'uci')
+const uciMod = assign(errorCleanify(uci), {
+  flatry: <RetVal>(cb: () => RetVal): Result<RetVal> => {
+    clearErrors(uci.error)
 
-export default wrapped
-export { wrapped as uci }
+    try {
+      const res = cb()
+      if (isNonNullable(res)) return ok(res)
 
-export const UciErrorCode = {
-  UCI_ERR_MEM: 1,
-  UCI_ERR_INVAL: 2,
-  UCI_ERR_NOTFOUND: 3,
-  UCI_ERR_IO: 4,
-  UCI_ERR_PARSE: 5,
-  UCI_ERR_DUPLICATE: 6,
-  UCI_ERR_UNKNOWN: 7,
-} as const
+      const err = createError(uci.error())
+      // return err ? fail(err) : ok(res)
+
+      if (!err || startsWith(err.message, NOT_FOUND_ERROR_MESSAGE)) {
+        return ok(res)
+      }
+
+      return fail(err)
+    } catch (err) {
+      return fail(Error(err, { cause: createError(uci.error()) }))
+    }
+  },
+})
+
+export { uciMod as uci }
+
+// export const UciErrorCode = {
+//   UCI_ERR_MEM: 1,
+//   UCI_ERR_INVAL: 2,
+//   UCI_ERR_NOTFOUND: 3,
+//   UCI_ERR_IO: 4,
+//   UCI_ERR_PARSE: 5,
+//   UCI_ERR_DUPLICATE: 6,
+//   UCI_ERR_UNKNOWN: 7,
+// } as const
 
 // import { Error } from 'ucode-lib-fixerr'
-// import { includes, isFunction, isPlainObject, isResource, startsWith } from 'ucode-lib-loudash'
+// import { includes, isFunction, isPlainObject, isResource, startsWith } from 'ucode-loudash'
 
 // const NOT_FOUND_ERROR_MESSAGE = 'Entry not found'
 

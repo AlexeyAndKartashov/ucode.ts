@@ -1,8 +1,10 @@
-import { isArray, isPlainObject, toString } from 'ucode-lib-loudash'
+import type { Maybe } from '@aak-core/types'
+import { isArray, isNonNullable, isPlainObject, toString } from 'ucode-loudash'
 
 declare global {
   interface Error {
-    cause?: unknown
+    cause?: Maybe<Error>
+    code?: Maybe<number>
   }
 }
 
@@ -47,8 +49,14 @@ function fixupError(arg: object) {
   // arg.stacktrace = arg.stacktrace
 }
 
-export function Error(arg: unknown /* string | Error | IStringable */, opts?: { cause?: unknown /* Error | IStringable */ }): Error {
-  const { cause } = opts ?? {}
+type ErrorOpts = {
+  cause?: unknown /* Error | IStringable */
+  type?: Error['type']
+  code?: Maybe<number>
+}
+
+export function Error(arg?: unknown /* string | Error | IStringable */, opts?: ErrorOpts): Error {
+  const { cause, type, code = null } = opts ?? {}
 
   if (isError(arg)) {
     fixupError(arg)
@@ -67,8 +75,9 @@ export function Error(arg: unknown /* string | Error | IStringable */, opts?: { 
 
   const error: Error = proto(
     {
-      message: toString(arg),
-      type: 'Error' as Error['type'],
+      message: isNonNullable(arg) ? toString(arg) : '',
+      type: type ?? 'Error',
+      code,
       stacktrace,
       [ERROR_SYMBOL]: true,
     },

@@ -13,6 +13,7 @@ import type {
   ObjectsUnion2ObjectValuesUnion,
   OmitUnion,
   PickUnion,
+  Prettify,
   PrettifyDeep,
   StrictArrayItems,
   StrictObjectKeys,
@@ -633,7 +634,6 @@ export function flatten<T>(array: ReadonlyArray<MaybeArray<T>>, depth?: number):
     }
   }
 
-  // const result: T[] = []
   const result: T[] = preallocArray(preallocLen)
   let resultIdx = 0
 
@@ -1013,7 +1013,7 @@ export function omit<const T extends object>(object: T, omitKeys: PropertyKey[])
 // }
 
 export function assign<const T extends object>(target: T): T
-export function assign<const T extends object, const U extends object>(target: T, ...sources: U[]): PrettifyDeep<Assign<T, U>>
+export function assign<const T extends object, const U extends object>(target: T, ...sources: U[]): Prettify<Assign<T, U>>
 export function assign<const T extends object, const U extends object>(target: T, ...sources: U[]): T | Assign<T, U> {
   if (!length(sources)) {
     return target

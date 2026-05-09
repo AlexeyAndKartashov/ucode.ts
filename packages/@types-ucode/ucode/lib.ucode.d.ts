@@ -108,7 +108,7 @@ type ErrorPrototype = {
 
 interface Error extends ErrorPrototype {
   /** https://github.com/jow-/ucode/blob/54fce497e262d5807f337c831a7e82bc35c5cf1b/vm.c#L83-L90 */
-  type: 'Syntax error' | 'Runtime error' | 'Type error' | 'Reference error' | 'Error' | 'Exit'
+  type: import('@aak-core/types').LiteralUnion<'Syntax error' | 'Runtime error' | 'Type error' | 'Reference error' | 'Error' | 'Exit'>
   message: string
   stacktrace: ReadonlyArray<{
     filename: string
