@@ -19,5 +19,5 @@ declare module 'luci.sys' {
 
   export function init_enabled(serviceName: string): boolean
 
-  export function init_action(serviceName: string): false | number
+  export function init_action(serviceName: string, action: string): false | number
 }
