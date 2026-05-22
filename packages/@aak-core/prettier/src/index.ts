@@ -1,6 +1,11 @@
+/*
+ * Copyright 2026 Your Name
+ * Licensed under the Apache License, Version 2.0
+ * apache.org
+ */
 import type { PluginConfig as SortImportsConfig } from '@trivago/prettier-plugin-sort-imports'
 import type { Config } from 'prettier'
-import { type ShOptions } from 'sh-syntax'
+import type { ShOptions } from 'sh-syntax'
 
 export type { Config, ShOptions, SortImportsConfig }
 
@@ -20,6 +25,8 @@ const base: Config = {
     },
   ],
   plugins: [
+    // import.meta.resolve('./plugin-license.js'),
+    // import.meta.resolve('prettier-plugin-package'),
     import.meta.resolve('prettier-plugin-sh'),
     // todo: https://github.com/trivago/prettier-plugin-sort-imports/pull/398
     // import.meta.resolve('@prettier/plugin-oxc'),

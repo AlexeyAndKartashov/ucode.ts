@@ -49,6 +49,11 @@ export function defineConfigNodePkg(options?: MaybeArray<RolldownNodePkgOptions>
           sourcemap: true,
           minify: 'dce-only',
           comments: true,
+          //     banner: `/*
+          //  * Copyright 2026 John Doe
+          //  * Licensed under the Apache License, Version 2.0
+          //  * apache.org
+          //  */`,
           ...item,
           dir: item.dir || (isNullable(item.file) ? DEFAULT_OUTPUT_DIR : undefined),
         })),
