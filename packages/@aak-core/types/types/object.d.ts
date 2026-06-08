@@ -248,6 +248,33 @@ type AssignTest = Expects<
   >
 >
 
+// type BuiltInTypes = Date | RegExp | Map<any, any> | Set<any> | Function | any[];
+
+// export type AssignDeep<A, B> =
+//   // 1. Если B — встроенный тип или массив, он просто заменяет A (рантайм-поведение)
+//   B extends BuiltInTypes
+//     ? B
+//     : // 2. Если A — встроенный тип, а B — обычный объект, B заменяет A
+//     A extends BuiltInTypes
+//     ? B
+//     : // 3. Проверяем, являются ли оба значения объектами (ваша идея)
+//     [A, B] extends [TUnknownObject, TUnknownObject]
+//     ? {
+//         // Проходим по всем ключам из обоих объектов
+//         [K in keyof A | keyof B]: K extends keyof B
+//           ? K extends keyof A
+//             ? // Ключ есть в обоих: рекурсивно мержим значения
+//               AssignDeep<A[K], B[K]>
+//             : // Ключ есть только в B
+//               B[K]
+//           : K extends keyof A
+//           ? // Ключ есть только в A
+//             A[K]
+//           : never;
+//       }
+//     : // 4. Если это примитивы, B просто заменяет A
+//       B;
+
 // prettier-ignore
 export type AssignDeep<A, B> =
   (A|B) extends TUnknownObject

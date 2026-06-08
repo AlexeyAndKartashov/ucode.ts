@@ -68,10 +68,10 @@ export async function* search(
           return fasGlob.globStream(escapePathForGlob(normalize(pattern)), globOpts)
         } else if (stat.isDirectory()) {
           /*
-        1. Remove trailing `/`, `fast-glob` can't find files for `src//*.js` pattern
-        2. Cleanup dirname, when glob `src/../*.js` pattern with `fast-glob`,
-          it returns files like 'src/../index.js'
-        */
+            1. Remove trailing `/`, `fast-glob` can't find files for `src//*.js` pattern
+            2. Cleanup dirname, when glob `src/../*.js` pattern with `fast-glob`,
+               it returns files like 'src/../index.js'
+          */
           const prefix = escapePathForGlob(
             formatPath(absolutePath, {
               cwd,

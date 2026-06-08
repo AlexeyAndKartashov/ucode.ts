@@ -1051,8 +1051,7 @@ declare module 'socket' {
 
   export type TSocketAddressRaw =
     | string
-    | IpArr
-    | IpArrLike
+    | IpArrRaw
     | Prettify<
         // prettier-ignore
         | (& { family?: typeof AddressFamily.AF_UNSPEC }

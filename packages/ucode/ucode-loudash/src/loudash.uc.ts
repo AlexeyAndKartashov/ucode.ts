@@ -159,8 +159,8 @@ export const UINT64_MAX = 0xffffffffffffffff
 // 4294967296
 
 export function isNaN(arg: number): boolean {
+  return isNumber(arg) && arg - arg === 0 // arg !== arg // `${arg}` === 'NaN';
   // return isnan(arg)
-  return isNumber(arg) && arg !== arg // `${arg}` === 'NaN';
 }
 
 export function isFinite(arg: number): boolean {
