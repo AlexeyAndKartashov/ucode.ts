@@ -48,5 +48,6 @@
       "version": "^24.16.0",
       "onFail": "download"
     }
-  }
+  },
+  "dependencies": {}
 }

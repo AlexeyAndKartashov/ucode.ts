@@ -108,3 +108,8 @@ patchedDependencies:
 preferWorkspacePackages: true
 
 shellEmulator: true
+
+nodeDownloadMirrors:
+  release: https://npmmirror.com/mirrors/node/
+  rc: https://npmmirror.com/mirrors/node-rc/
+  nightly: https://npmmirror.com/mirrors/node-nightly/

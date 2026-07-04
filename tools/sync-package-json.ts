@@ -62,8 +62,8 @@ function setupPackage(data: PackageJson, relativePkgDir: string): PackageJson | 
   data['sideEffects'] = data['sideEffects'] || false
 
   if (data.private) {
-    data['engines'] = undefined
     if (!isRootPkg) {
+      data['engines'] = undefined
       data.packageManager = undefined
     }
   } else {
