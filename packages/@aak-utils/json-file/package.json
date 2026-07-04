@@ -1,13 +1,13 @@
 {
-  "name": "@aak-utils/sets",
+  "name": "@aak-utils/json-file",
   "version": "1.0.0",
   "keywords": [],
   "repository": {
     "type": "git",
     "url": "git+https://github.com/alexeyandkartashov/openwrt-typescript.git",
-    "directory": "packages/@aak-utils/sets"
+    "directory": "packages/@aak-utils/json-file"
   },
-  "license": "MIT",
+  "license": "Apache-2.0",
   "sideEffects": false,
   "type": "module",
   "exports": {
@@ -29,13 +29,12 @@
     "cleanup": "rm -rf ./dist && tsc --build --clean",
     "prepublishOnly": "node --run cleanup && node --run check && node --run build"
   },
-  "dependencies": {},
+  "dependencies": {
+    "pathe": "catalog:"
+  },
   "devDependencies": {
     "tsconfig.node": "workspace:*",
     "typescript": "catalog:"
-  },
-  "engines": {
-    "node": ">=22.18"
   },
   "publishConfig": {
     "access": "public"

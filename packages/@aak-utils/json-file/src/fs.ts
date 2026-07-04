@@ -1,0 +1,98 @@
+import type { ReadableStream } from 'stream/web'
+import fs from 'node:fs'
+import fsp from 'node:fs/promises'
+import { PassThrough, Readable } from 'node:stream'
+import { pipeline } from 'node:stream/promises'
+import { constants, createZstdCompress, createZstdDecompress } from 'node:zlib'
+import path from 'pathe'
+
+export const ZST_EXT = '.zst'
+
+export function isCompressedFilePath(filePath: string): boolean {
+  return path.extname(filePath) === ZST_EXT
+}
+
+export function getSourceFilePath(filePath: string): string {
+  return path.join(path.dirname(filePath), path.basename(filePath, ZST_EXT))
+}
+
+export function getCompressedFilePath(filePath: string): string {
+  return `${getSourceFilePath(filePath)}${ZST_EXT}`
+}
+
+export function ensureFileDir(filePath: string): void {
+  const fileDir = path.dirname(filePath)
+
+  if (!fs.existsSync(fileDir)) {
+    fs.mkdirSync(fileDir, { recursive: true })
+  }
+}
+
+export function unlinkFile(filePath: string): void {
+  return fs.unlinkSync(filePath)
+}
+
+export async function saveFile(
+  filePath: string,
+  content: string | Buffer | Readable | ReadableStream,
+  opts?: {
+    compress?: boolean
+  },
+): Promise<void> {
+  // prettier-ignore
+  const sourceStream = typeof content === 'string' || Buffer.isBuffer(content)
+    ? Readable.from(content)
+    : content instanceof Readable
+      ? content
+      : Readable.fromWeb(content)
+
+  const isCompressNeeded = opts?.compress || isCompressedFilePath(filePath)
+
+  const targetFilePath = isCompressNeeded ? getCompressedFilePath(filePath) : filePath
+  const transformStream =
+    isCompressNeeded ?
+      createZstdCompress({
+        params: {
+          [constants.ZSTD_c_compressionLevel]: 7,
+        },
+      })
+    : new PassThrough()
+
+  try {
+    ensureFileDir(targetFilePath)
+    await pipeline(sourceStream, transformStream, fs.createWriteStream(targetFilePath))
+  } catch (err) {
+    if (fs.existsSync(targetFilePath)) {
+      fs.unlinkSync(targetFilePath)
+    }
+
+    throw err
+  }
+}
+
+export function existsFileSync(filePath: string): boolean {
+  return fs.existsSync(filePath)
+}
+
+export async function readFile(filePath: string): Promise<string | null> {
+  if (isCompressedFilePath(filePath)) {
+    if (existsFileSync(filePath)) {
+      const decompressedStream = fs.createReadStream(filePath).pipe(createZstdDecompress())
+
+      const chunks: Buffer[] = []
+      for await (const chunk of decompressedStream) {
+        chunks.push(Buffer.from(chunk))
+      }
+
+      return Buffer.concat(chunks).toString('utf-8')
+    } else {
+      // throw new Error(`File not found: ${filePath}`)
+      return null
+    }
+  } else if (existsFileSync(filePath)) {
+    return await fsp.readFile(filePath, 'utf-8')
+  } else {
+    // throw new Error(`File not found:\n\t${filePath}`)
+    return null
+  }
+}

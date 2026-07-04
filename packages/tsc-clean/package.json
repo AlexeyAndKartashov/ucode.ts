@@ -45,12 +45,11 @@
     "prepublishOnly": "node --run cleanup && node --run check && node --run build"
   },
   "dependencies": {
+    "@aak-core/_": "workspace:*",
     "@aak-utils/path": "workspace:*",
-    "@aak-utils/sets": "workspace:*",
     "yargs": "catalog:"
   },
   "devDependencies": {
-    "@aak-core/_": "workspace:*",
     "@aak-core/rolldown": "workspace:*",
     "@aak-core/types": "workspace:*",
     "@aak-utils/cli-yargs": "workspace:*",

@@ -1,5 +1,17 @@
 {
   "name": "wizard",
+  "devEngines": {
+    "runtime": {
+      "name": "node",
+      "version": "^24.16.0",
+      "onFail": "download"
+    },
+    "packageManager": {
+      "name": "pnpm",
+      "version": "^11.0.0",
+      "onFail": "download"
+    }
+  },
   "version": "1.0.0",
   "private": true,
   "description": "",
@@ -25,7 +37,7 @@
     "format": "node --run format:prettier --",
     "format:prettier": "prettier --write --cache --config prettier.config.ts --ignore-path .gitignore --ignore-path .prettierignore --ignore-unknown --no-error-on-unmatched-pattern",
     "monograph": "pnpm-workspace-graph",
-    "packages": "node ./tools/print-packages.ts",
+    "monopackages": "node ./tools/monopackages.ts",
     "publish": "node --run sync-packages-json && node --run build && pnpm -r publish",
     "sync-packages-json": "node ./tools/sync-package-json.ts",
     "telemetry:off": "turbo telemetry disable",
@@ -37,10 +49,14 @@
   "devDependencies": {
     "@aak-core/_": "workspace:*",
     "@aak-core/prettier": "workspace:*",
+    "@aak-core/tsconfig": "workspace:*",
     "@aak-core/types": "workspace:*",
+    "@aak-utils/path": "workspace:*",
     "@changesets/cli": "catalog:",
     "@manypkg/get-packages": "catalog:",
     "@types/node": "catalog:",
+    "@types/semver": "catalog:",
+    "chalk": "catalog:",
     "lefthook": "catalog:",
     "pathe": "catalog:",
     "pkg-types": "catalog:",
@@ -50,7 +66,7 @@
     "tsconfig.node": "workspace:*",
     "turbo": "catalog:",
     "typescript": "catalog:",
-    "typesync": "^0.14.3"
-  },
-  "packageManager": "pnpm@10.30.3"
+    "typesync": "^0.14.3",
+    "vitest": "catalog:"
+  }
 }

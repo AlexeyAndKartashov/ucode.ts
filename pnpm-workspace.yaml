@@ -5,6 +5,10 @@ packages:
   - feed/**
   - '!**/__fixtures__/**'
 
+allowBuilds:
+  esbuild: false
+  lefthook: false
+
 catalog:
   '@babel/core': ^7.28.6
   '@babel/generator': ^7.28.6
@@ -32,23 +36,31 @@ catalog:
   '@types/babel__helper-plugin-utils': ~7.10.3
   '@types/babel__traverse': ^7.28.0
   '@types/convert-source-map': ^2.0.3
-  '@types/node': ^25.0.10
+  '@types/jsdom': ^28.0.3
+  '@types/node': ^25.9.4
+  '@types/semver': ^7.7.1
   '@types/write-file-atomic': ^4.0.3
   '@types/yargs': ^17.0.35
+  chalk: ^5.6.2
   convert-source-map: ^2.0.0
+  es-toolkit: ^1.49.0
   escape-string-regexp: ^5.0.0
   fast-equals: ^6.0.0
   fast-glob: ^3.3.3
   fast-json-stable-stringify: ^2.1.0
   file-entry-cache: ^11.1.2
   find-cache-directory: ^6.0.0
+  get-stdin: ^10.0.0
+  got: ^15.0.7
   ignore: ^7.0.5
+  jsdom: ^29.1.1
   json-schema-to-typescript: ^15.0.4
   lefthook: ^2.1.4
   magic-string: ^0.30.21
   memfs: ^4.56.10
   minimatch: ^10.2.2
   p-map: ^7.0.4
+  p-queue: ^9.3.0
   package-up: ^5.0.0
   pathe: ^2.0.3
   pkg-types: ^2.3.0
@@ -61,6 +73,7 @@ catalog:
   rollup-plugin-shebang-bin: ^0.1.0
   safe-stable-stringify: ^2.5.0
   sdbm: ^3.0.0
+  semver: ^7.8.5
   sh-syntax: ^0.5.8
   tsconfig: ^7.0.0
   turbo: ^2.9.16
@@ -95,5 +108,3 @@ patchedDependencies:
 preferWorkspacePackages: true
 
 shellEmulator: true
-
-useNodeVersion: 24.13.1
