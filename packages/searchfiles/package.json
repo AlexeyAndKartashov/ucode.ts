@@ -41,5 +41,12 @@
     "tsconfig.node": "workspace:*",
     "typescript": "catalog:",
     "yargs": "catalog:"
+  },
+  "engines": {
+    "runtime": {
+      "name": "node",
+      "version": "^24.16.0",
+      "onFail": "download"
+    }
   }
 }

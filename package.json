@@ -1,17 +1,5 @@
 {
   "name": "wizard",
-  "devEngines": {
-    "runtime": {
-      "name": "node",
-      "version": "^24.16.0",
-      "onFail": "download"
-    },
-    "packageManager": {
-      "name": "pnpm",
-      "version": "^11.0.0",
-      "onFail": "download"
-    }
-  },
   "version": "1.0.0",
   "private": true,
   "description": "",
@@ -46,6 +34,7 @@
     "wipe:artifacts": "searchfiles --delete '**/dist/' '**/dts/' '**/*.tsbuildinfo' '*/**/.turbo' '!node_modules'",
     "wipe:cache": "rm -rf node_modules/.cache && rm -rf .turbo"
   },
+  "dependencies": {},
   "devDependencies": {
     "@aak-core/_": "workspace:*",
     "@aak-core/prettier": "workspace:*",
@@ -68,5 +57,17 @@
     "typescript": "catalog:",
     "typesync": "^0.14.3",
     "vitest": "catalog:"
+  },
+  "devEngines": {
+    "runtime": {
+      "name": "node",
+      "version": "^24.16.0",
+      "onFail": "download"
+    },
+    "packageManager": {
+      "name": "pnpm",
+      "version": "^11.0.0",
+      "onFail": "download"
+    }
   }
 }

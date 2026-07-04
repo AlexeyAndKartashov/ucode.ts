@@ -48,7 +48,7 @@ function setupPackage(data: PackageJson, relativePkgDir: string): PackageJson | 
 
   if (data.name.startsWith('@')) {
     data.publishConfig = {
-      access: !data.private ? 'public' : 'restricted',
+      access: !data.private && data.publishConfig?.access !== 'restricted' ? 'public' : 'restricted',
       ...data.publishConfig,
     }
   }

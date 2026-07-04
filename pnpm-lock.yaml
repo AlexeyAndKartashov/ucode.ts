@@ -426,6 +426,13 @@ patchedDependencies:
 importers:
 
   .:
+    dependencies:
+      '@types/node':
+        specifier: 'catalog:'
+        version: 25.9.4
+      node:
+        specifier: runtime:^24.16.0
+        version: runtime:24.16.0
     devDependencies:
       '@aak-core/_':
         specifier: workspace:*
@@ -448,9 +455,6 @@ importers:
       '@manypkg/get-packages':
         specifier: 'catalog:'
         version: 3.1.0
-      '@types/node':
-        specifier: 'catalog:'
-        version: 25.9.4
       '@types/semver':
         specifier: 'catalog:'
         version: 7.7.1
@@ -460,9 +464,6 @@ importers:
       lefthook:
         specifier: 'catalog:'
         version: 2.1.4
-      node:
-        specifier: runtime:^24.16.0
-        version: runtime:24.16.0
       pathe:
         specifier: 'catalog:'
         version: 2.0.3
