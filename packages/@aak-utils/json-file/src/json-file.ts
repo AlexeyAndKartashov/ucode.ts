@@ -96,7 +96,7 @@ export class JsonFile<T extends Json> {
     this.#data = typeof dataForSave === 'string' ? JSON.parse(stringData) : dataForSave
     this.#isLoaded = true
 
-    if (targetFile !== originFile && existsFileSync(originFile)) {
+    if (targetFile !== originFile) {
       unlinkFile(originFile)
     }
   }

@@ -333,6 +333,9 @@ catalogs:
     '@types/node':
       specifier: ^25.9.4
       version: 25.9.4
+    '@types/proper-lockfile':
+      specifier: ^4.1.4
+      version: 4.1.4
     '@types/semver':
       specifier: ^7.7.1
       version: 7.7.1
@@ -405,6 +408,9 @@ catalogs:
     prettier-plugin-sh:
       specifier: ^0.18.0
       version: 0.18.0
+    proper-lockfile:
+      specifier: ^4.1.2
+      version: 4.1.2
     read-pkg:
       specifier: ^10.1.0
       version: 10.1.0
@@ -768,22 +774,6 @@ importers:
         specifier: 'catalog:'
         version: 5.9.3
 
-  packages/@aak-utils/fs-exists:
-    dependencies:
-      '@aak-utils/node':
-        specifier: workspace:*
-        version: link:../node
-    devDependencies:
-      '@types/node':
-        specifier: 'catalog:'
-        version: 25.9.4
-      tsconfig.node:
-        specifier: workspace:*
-        version: link:../../../tsconfig.node
-      typescript:
-        specifier: 'catalog:'
-        version: 5.9.3
-
   packages/@aak-utils/fs-search:
     dependencies:
       '@aak-core/_':
@@ -817,22 +807,6 @@ importers:
       '@types/node':
         specifier: 'catalog:'
         version: 25.9.4
-      tsconfig.node:
-        specifier: workspace:*
-        version: link:../../../tsconfig.node
-      typescript:
-        specifier: 'catalog:'
-        version: 5.9.3
-
-  packages/@aak-utils/fs-write-file-atomic:
-    dependencies:
-      '@types/write-file-atomic':
-        specifier: 'catalog:'
-        version: 4.0.3
-      write-file-atomic:
-        specifier: 'catalog:'
-        version: 7.0.0
-    devDependencies:
       tsconfig.node:
         specifier: workspace:*
         version: link:../../../tsconfig.node
@@ -885,10 +859,26 @@ importers:
         version: 5.9.3
 
   packages/@aak-utils/node:
-    devDependencies:
+    dependencies:
+      '@aak-core/types':
+        specifier: workspace:*
+        version: link:../../@aak-core/types
       '@types/node':
         specifier: 'catalog:'
         version: 25.9.4
+      '@types/proper-lockfile':
+        specifier: 'catalog:'
+        version: 4.1.4
+      '@types/write-file-atomic':
+        specifier: 'catalog:'
+        version: 4.0.3
+      proper-lockfile:
+        specifier: 'catalog:'
+        version: 4.1.2
+      write-file-atomic:
+        specifier: 'catalog:'
+        version: 7.0.0
+    devDependencies:
       tsconfig.node:
         specifier: workspace:*
         version: link:../../../tsconfig.node
@@ -4459,6 +4449,9 @@ packages:
   '@types/promise-retry@1.1.6':
     resolution: {integrity: sha512-EC1+OMXV0PZb0pf+cmyxc43MEP2CDumZe4AfuxWboxxEixztIebknpJPZAX5XlodGF1OY+C1E/RAeNGzxf+bJA==}
 
+  '@types/proper-lockfile@4.1.4':
+    resolution: {integrity: sha512-uo2ABllncSqg9F1D4nugVl9v93RmjxF6LJzQLMLDdPaXCUIDPeOJ21Gbqi43xNKzBi/WQ0Q0dICqufzQbMjipQ==}
+
   '@types/ramda@0.28.14':
     resolution: {integrity: sha512-hLgAeKxS5MpIEROaIRHscFqWf+V04CB+A0Kq+OjnTs1fEGHXEs4aeOhXIRovAPe6PfWYKHEwEkVIYWf98OjxnA==}
 
@@ -7142,6 +7135,9 @@ packages:
   promise-share@1.0.0:
     resolution: {integrity: sha512-lpABypysb42MdCZjMJAdapxt+uTU9F0BZW0YeYVlPD/Gv390c43CdFwBSC9YM3siAgyAjLV94WDuDnwHIJjxiw==}
     engines: {node: '>=8'}
+
+  proper-lockfile@4.1.2:
+    resolution: {integrity: sha512-TjNPblN4BwAWMXU8s9AEz4JmQxnD1NNL7bNOY/AKUzyamc379FWASUhc/K1pL2noVb+XmZKLL68cjzLsiOAMaA==}
 
   proto-list@1.2.4:
     resolution: {integrity: sha512-vtK/94akxsTMhe0/cbfpR+syPuszcuwhqVjJq26CuNDgFGj682oRBXOP5MJpv2r7JtE8MsiepGIqvvOTBwn2vA==}
@@ -10478,6 +10474,10 @@ snapshots:
     dependencies:
       '@types/retry': 0.12.5
 
+  '@types/proper-lockfile@4.1.4':
+    dependencies:
+      '@types/retry': 0.12.5
+
   '@types/ramda@0.28.14':
     dependencies:
       ts-toolbelt: 6.15.5
@@ -13191,6 +13191,12 @@ snapshots:
   promise-share@1.0.0:
     dependencies:
       p-reflect: 2.1.0
+
+  proper-lockfile@4.1.2:
+    dependencies:
+      graceful-fs: 4.2.11
+      retry: 0.12.0
+      signal-exit: 3.0.7
 
   proto-list@1.2.4: {}
 

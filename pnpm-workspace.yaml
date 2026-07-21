@@ -53,6 +53,7 @@ catalog:
   '@types/convert-source-map': ^2.0.3
   '@types/jsdom': ^28.0.3
   '@types/node': ^25.9.4
+  '@types/proper-lockfile': ^4.1.4
   '@types/semver': ^7.7.1
   '@types/write-file-atomic': ^4.0.3
   '@types/yargs': ^17.0.35
@@ -81,6 +82,7 @@ catalog:
   pkg-types: ^2.3.0
   prettier: ^3.8.1
   prettier-plugin-sh: ^0.18.0
+  proper-lockfile: ^4.1.2
   read-pkg: ^10.1.0
   remeda: ^2.33.6
   rolldown: 1.0.0-rc.18

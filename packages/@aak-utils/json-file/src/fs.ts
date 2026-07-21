@@ -20,7 +20,7 @@ export function getCompressedFilePath(filePath: string): string {
   return `${getSourceFilePath(filePath)}${ZST_EXT}`
 }
 
-export function ensureFileDir(filePath: string): void {
+export function ensureFileDirSync(filePath: string): void {
   const fileDir = path.dirname(filePath)
 
   if (!fs.existsSync(fileDir)) {
@@ -29,7 +29,13 @@ export function ensureFileDir(filePath: string): void {
 }
 
 export function unlinkFile(filePath: string): void {
-  return fs.unlinkSync(filePath)
+  try {
+    fs.unlinkSync(filePath)
+  } catch {}
+}
+
+export function existsFileSync(filePath: string): boolean {
+  return fs.existsSync(filePath)
 }
 
 export async function saveFile(
@@ -59,19 +65,13 @@ export async function saveFile(
     : new PassThrough()
 
   try {
-    ensureFileDir(targetFilePath)
+    ensureFileDirSync(targetFilePath)
     await pipeline(sourceStream, transformStream, fs.createWriteStream(targetFilePath))
   } catch (err) {
-    if (fs.existsSync(targetFilePath)) {
-      fs.unlinkSync(targetFilePath)
-    }
+    unlinkFile(targetFilePath)
 
     throw err
   }
-}
-
-export function existsFileSync(filePath: string): boolean {
-  return fs.existsSync(filePath)
 }
 
 export async function readFile(filePath: string): Promise<string | null> {
