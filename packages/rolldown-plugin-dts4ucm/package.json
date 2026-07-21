@@ -14,7 +14,7 @@
     "url": "git+https://github.com/alexeyandkartashov/openwrt-typescript.git",
     "directory": "packages/rolldown-plugin-dts4ucm"
   },
-  "license": "MIT",
+  "license": "Apache-2.0",
   "sideEffects": false,
   "type": "module",
   "exports": {

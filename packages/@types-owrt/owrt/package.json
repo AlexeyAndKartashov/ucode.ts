@@ -10,7 +10,7 @@
     "url": "git+https://github.com/alexeyandkartashov/openwrt-typescript.git",
     "directory": "packages/@types-owrt/owrt"
   },
-  "license": "MIT",
+  "license": "Apache-2.0",
   "sideEffects": false,
   "type": "commonjs",
   "exports": {

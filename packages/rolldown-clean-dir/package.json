@@ -12,7 +12,7 @@
     "url": "git+https://github.com/alexeyandkartashov/openwrt-typescript.git",
     "directory": "packages/rolldown-clean-dir"
   },
-  "license": "MIT",
+  "license": "Apache-2.0",
   "author": {
     "name": "Alexey Kartashov",
     "email": "alexey.and.kartashov@gmail.com",

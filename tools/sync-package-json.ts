@@ -70,7 +70,7 @@ function setupPackage(data: PackageJson, relativePkgDir: string): PackageJson | 
     data['engines'] = data['engines'] || PKG_DEFAULTS['engines']
 
     // Repo
-    data.license = data.license || PKG_DEFAULTS['license']
+    data.license = !data.license || data.license === 'MIT' ? PKG_DEFAULTS['license'] : data.license
     data.repository = {
       type: 'git',
       url: PKG_DEFAULTS.repository?.url ?? (typeof data.repository === 'string' ? data.repository : data.repository?.url) ?? '',

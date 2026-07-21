@@ -14,7 +14,7 @@
     "url": "git+https://github.com/alexeyandkartashov/openwrt-typescript.git",
     "directory": "packages/tsc-clean"
   },
-  "license": "MIT",
+  "license": "Apache-2.0",
   "author": {
     "name": "Alexey Kartashov",
     "email": "alexey.and.kartashov@gmail.com",
