@@ -9,3 +9,4 @@ pnpm-workspace.yaml
 package.json
 *.uc
 *.ucode
+**/downloads-openwrt-json/releases/*.json

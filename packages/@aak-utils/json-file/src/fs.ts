@@ -46,11 +46,26 @@ export async function saveFile(
   },
 ): Promise<void> {
   // prettier-ignore
-  const sourceStream = typeof content === 'string' || Buffer.isBuffer(content)
-    ? Readable.from(content)
-    : content instanceof Readable
-      ? content
-      : Readable.fromWeb(content)
+  // const sourceStream = typeof content === 'string' || Buffer.isBuffer(content)
+  //   ? Readable.from(content)
+  //   : content instanceof Readable
+  //     ? content
+  //     : Readable.fromWeb(content)
+  let sourceStream: Readable
+
+  if (typeof content === 'string' || Buffer.isBuffer(content)) {
+    sourceStream = new Readable({
+      read() {
+        const buffer = Buffer.isBuffer(content) ? content : Buffer.from(content, 'utf-8')
+        this.push(buffer)
+        this.push(null)
+      },
+    })
+  } else if (content instanceof Readable) {
+    sourceStream = content
+  } else {
+    sourceStream = Readable.fromWeb(content)
+  }
 
   const isCompressNeeded = opts?.compress || isCompressedFilePath(filePath)
 
@@ -58,6 +73,7 @@ export async function saveFile(
   const transformStream =
     isCompressNeeded ?
       createZstdCompress({
+        chunkSize: 1024 * 1024 * 128,
         params: {
           [constants.ZSTD_c_compressionLevel]: 7,
         },

@@ -1,3 +1,4 @@
+export * from './arrays.ts'
 export * from './equals.ts'
 export * from './guards.ts'
 export * from './isJson.ts'
