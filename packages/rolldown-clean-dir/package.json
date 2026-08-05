@@ -69,6 +69,10 @@
     }
   },
   "engines": {
-    "node": ">=16.0.0"
+    "runtime": {
+      "name": "node",
+      "version": "~24.16.0",
+      "onFail": "download"
+    }
   }
 }

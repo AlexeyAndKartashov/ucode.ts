@@ -42,7 +42,11 @@
     "vitest": "catalog:"
   },
   "engines": {
-    "node": ">=22.18"
+    "runtime": {
+      "name": "node",
+      "version": "~24.16.0",
+      "onFail": "download"
+    }
   },
   "publishConfig": {
     "access": "public"

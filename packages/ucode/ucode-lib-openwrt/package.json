@@ -44,10 +44,10 @@
     "@types-ucode/ucode-mod-ubus": "workspace:*",
     "@types-ucode/ucode-mod-uci": "workspace:*",
     "@ucode-ts/types": "workspace:*",
-    "ucode-lib-addr": "workspace:*",
     "ucode-lib": "workspace:*",
-    "ucode-loudash": "workspace:*",
+    "ucode-lib-addr": "workspace:*",
     "ucode-lib-path": "workspace:*",
+    "ucode-loudash": "workspace:*",
     "ucode-mod": "workspace:*"
   },
   "devDependencies": {
@@ -56,7 +56,11 @@
     "typescript": "catalog:"
   },
   "engines": {
-    "node": ">=22.18"
+    "runtime": {
+      "name": "node",
+      "version": "~24.16.0",
+      "onFail": "download"
+    }
   },
   "publishConfig": {
     "access": "public"
