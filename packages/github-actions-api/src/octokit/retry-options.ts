@@ -1,6 +1,6 @@
 import type { OctokitOptions } from '@octokit/core'
 import type { RequestRequestOptions } from '@octokit/types'
-import * as core from '@actions/core'
+import * as core from '../core.ts'
 
 export type RetryOptions = {
   doNotRetry?: number[]
@@ -11,9 +11,12 @@ export function getRetryOptions(
   retries: number,
   exemptStatusCodes: number[],
   defaultOptions: OctokitOptions,
-): [RetryOptions, RequestRequestOptions | undefined] {
+): { retry: RetryOptions; request: RequestRequestOptions | undefined } {
   if (retries <= 0) {
-    return [{ enabled: false }, defaultOptions.request]
+    return {
+      retry: { enabled: false },
+      request: defaultOptions.request,
+    }
   }
 
   const retryOptions: RetryOptions = {
@@ -38,14 +41,5 @@ export function getRetryOptions(
     })`,
   )
 
-  return [retryOptions, requestOptions]
-}
-
-export function parseNumberArray(listString: string): number[] {
-  if (!listString) {
-    return []
-  }
-
-  const split = listString.trim().split(',')
-  return split.map((x) => parseInt(x))
+  return { retry: retryOptions, request: requestOptions }
 }

@@ -13,6 +13,6 @@ type ContextEventPayload =
       }
     }[keyof WebhookEventMap]
 
-type ContextTyped = Omit<typeof ctx, 'payload' | 'eventName'> & ContextEventPayload
+export type Context = Omit<typeof ctx, 'payload' | 'eventName'> & ContextEventPayload
 
-export const context: Readonly<ContextTyped> = Object.create(ctx, Object.getOwnPropertyDescriptors(ctx))
+export const context: Readonly<Context> = Object.create(ctx, Object.getOwnPropertyDescriptors(ctx))

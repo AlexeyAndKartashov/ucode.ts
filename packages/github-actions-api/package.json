@@ -1,0 +1,119 @@
+{
+  "name": "github-actions-api",
+  "version": "9.0.0",
+  "keywords": [
+    "github",
+    "actions",
+    "typescript"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/alexeyandkartashov/openwrt-typescript.git",
+    "directory": "packages/github-actions-api"
+  },
+  "license": "Apache-2.0",
+  "sideEffects": false,
+  "type": "module",
+  "exports": {
+    "./action": {
+      "types": "./dist/action/index.d.ts",
+      "default": "./dist/action/index.js"
+    },
+    "./env": {
+      "types": "./dist/env/index.d.ts",
+      "default": "./dist/env/index.js"
+    },
+    "./env/globals": {
+      "types": "./dist/env/globals.d.ts"
+    },
+    "./octokit": {
+      "types": "./dist/octokit/index.d.ts",
+      "default": "./dist/octokit/index.js"
+    },
+    "./github": {
+      "types": "./dist/octokit/index.d.ts",
+      "default": "./dist/octokit/index.js"
+    },
+    "./artifact": {
+      "types": "./dist/artifact.d.ts",
+      "default": "./dist/artifact.js"
+    },
+    "./attest": {
+      "types": "./dist/attest.d.ts",
+      "default": "./dist/attest.js"
+    },
+    "./cache": {
+      "types": "./dist/cache.d.ts",
+      "default": "./dist/cache.js"
+    },
+    "./context": {
+      "types": "./dist/context.d.ts",
+      "default": "./dist/context.js"
+    },
+    "./core": {
+      "types": "./dist/core.d.ts",
+      "default": "./dist/core.js"
+    },
+    "./exec": {
+      "types": "./dist/exec.d.ts",
+      "default": "./dist/exec.js"
+    },
+    "./glob": {
+      "types": "./dist/glob.d.ts",
+      "default": "./dist/glob.js"
+    },
+    "./http-client": {
+      "types": "./dist/http-client.d.ts",
+      "default": "./dist/http-client.js"
+    },
+    "./io": {
+      "types": "./dist/io.d.ts",
+      "default": "./dist/io.js"
+    },
+    "./tool-cache": {
+      "types": "./dist/tool-cache.d.ts",
+      "default": "./dist/tool-cache.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist",
+    "!**/*.map"
+  ],
+  "scripts": {
+    "build": "tsc --build",
+    "check": "tsc --build",
+    "cleanup": "tsc-clean",
+    "prepublishOnly": "node --run cleanup && node --run check && node --run build"
+  },
+  "dependencies": {
+    "@actions/artifact": "catalog:",
+    "@actions/attest": "catalog:",
+    "@actions/cache": "catalog:",
+    "@actions/core": "catalog:",
+    "@actions/exec": "catalog:",
+    "@actions/github": "catalog:",
+    "@actions/glob": "catalog:",
+    "@actions/http-client": "catalog:",
+    "@actions/io": "catalog:",
+    "@actions/tool-cache": "catalog:",
+    "@octokit/core": "catalog:",
+    "@octokit/plugin-request-log": "catalog:",
+    "@octokit/plugin-retry": "catalog:",
+    "@octokit/types": "catalog:",
+    "@octokit/webhooks-types": "catalog:"
+  },
+  "devDependencies": {
+    "@types/node": "catalog:",
+    "tsc-clean": "workspace:*",
+    "tsconfig.node": "workspace:*",
+    "typescript": "catalog:"
+  },
+  "engines": {
+    "runtime": {
+      "name": "node",
+      "version": ">=24.16.0",
+      "onFail": "download"
+    }
+  }
+}

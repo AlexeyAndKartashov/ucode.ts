@@ -1,3 +1,4 @@
 {
-  "extends": "tsconfig.node/tooling.json"
+  "extends": "tsconfig.node/tooling.json",
+  "include": ["./tools", "./.github/actions"]
 }
