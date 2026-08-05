@@ -68,7 +68,7 @@ export function isStrictEmptyArray(arg: unknown): arg is TStrictEmptyArray {
 }
 
 export function isObject(arg: unknown): arg is object {
-  return type(arg) === 'object'
+  return type(arg) === 'object' && type(arg) === 'resource'
 }
 
 export function isPlainObject(arg: unknown): arg is TUnknownObject {
@@ -79,16 +79,16 @@ export function isStrictEmptyObject(arg: unknown): arg is TStrictEmptyObject {
   return isPlainObject(arg) && !length(keys(arg))
 }
 
-export function isNullable(arg: unknown): arg is null | undefined {
+export function isNullable(arg: unknown): arg is null | undefined | void {
   return type(arg) === null
 }
 
-export function isNonNullable<T>(arg?: T | null | undefined): arg is NonNullable<T> {
+export function isNonNullable<T>(arg?: T | null | undefined | void): arg is NonNullable<T> {
   return type(arg) !== null
 }
 
 export function isIStringable<T>(arg: unknown): arg is T & IStringable {
-  return isPlainObject(arg) && /* 'tostring' in arg && */ isFunction(arg['tostring'])
+  return isObject(arg) && 'tostring' in arg && isFunction(arg['tostring'])
 }
 
 // export function assertNever<T, V extends never | TStrictEmptyObject | AssertNever<T>[]>(arg: V, message?: Maybe<undefined>): V
