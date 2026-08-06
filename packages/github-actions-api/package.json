@@ -12,7 +12,9 @@
     "directory": "packages/github-actions-api"
   },
   "license": "Apache-2.0",
-  "sideEffects": false,
+  "sideEffects": [
+    "./dist/core.js"
+  ],
   "type": "module",
   "exports": {
     "./action": {

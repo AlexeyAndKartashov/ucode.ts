@@ -1,39 +1,40 @@
 import * as core from '../core.ts'
 
-const isActionPostKey = '__isActionPost__'
+const IS_POST_KEY = '__IS_ACTION_POST__'
+const STATE_KEY = '__ACTION_STATE__'
 
-export const IS_ACTION_POST: boolean = core.getState(isActionPostKey) === 'true'
-!IS_ACTION_POST && core.saveState(isActionPostKey, 'true')
+export const IS_POST: boolean = core.getState(IS_POST_KEY) === 'true'
+!IS_POST && core.saveState(IS_POST_KEY, 'true')
 
-type Json = string | number | boolean | { [k: string]: Json } | readonly Json[]
+type Json = string | number | boolean | { [k: string | number]: Json } | readonly Json[]
 type MaybePromise<T> = T | Promise<T>
 
-type ActionFn = () => MaybePromise<Json | void>
-type PostActionFn = () => MaybePromise<void>
+type MainFn = (arg: { setResult: typeof setResult }) => MaybePromise<unknown>
+type PostFn<S = void> = (state: S) => MaybePromise<void>
 
-export function action<A extends ActionFn, PA extends PostActionFn>(
-  actionFn: A,
-  postFn?: PA,
-): ReturnType<A> extends Promise<any> ? Promise<void>
-: ReturnType<PA> extends Promise<any> ? Promise<void>
+export function action<M extends MainFn, const State extends Awaited<ReturnType<M>>, P extends PostFn<State>>(
+  mainFn: M,
+  postFn?: P,
+): ReturnType<M> extends Promise<any> ? Promise<void>
+: ReturnType<P> extends Promise<any> ? Promise<void>
 : void
-export function action(actionFn: ActionFn, postFn?: PostActionFn): MaybePromise<void> {
-  if (!IS_ACTION_POST) {
+export function action(mainFn: MainFn, postFn?: PostFn): MaybePromise<void> {
+  if (!IS_POST) {
     const errMsgPrefix = 'Unhandled error:'
 
     try {
-      const result = actionFn()
+      const result = mainFn({ setResult })
 
       // prettier-ignore
       return isThenable(result)
-        ? result.then(onSuccess, (err) => onError(err, errMsgPrefix))
-        : onSuccess(result)
+        ? result.then(savePostActionState, (err) => onError(err, errMsgPrefix))
+        : savePostActionState(result)
     } catch (err) {
       return onError(err, errMsgPrefix)
     }
   } else if (postFn) {
     const isPostCleanupDoneKey = 'isPostCleanupDone'
-    const alreadyRunInState = !!core.getState(isPostCleanupDoneKey)
+    const alreadyRunInState = core.getState(isPostCleanupDoneKey) === 'true'
 
     if (alreadyRunInState) {
       core.debug('Post action skipped: already executed in a previous process.')
@@ -43,7 +44,7 @@ export function action(actionFn: ActionFn, postFn?: PostActionFn): MaybePromise<
     const errMsgPrefix = 'Post cleanup failed:'
 
     try {
-      const result = postFn()
+      const result = postFn(loadPostActionState())
 
       // prettier-ignore
       return isThenable(result)
@@ -55,10 +56,35 @@ export function action(actionFn: ActionFn, postFn?: PostActionFn): MaybePromise<
   }
 }
 
-function onSuccess(result: Json | void): void {
-  if (typeof result !== 'undefined') {
-    const output = typeof result === 'string' ? result : JSON.stringify(result)
-    core.setOutput('result', output)
+function setResult(result: Record<string, Json>): void
+function setResult(key: string, value: Json): void
+function setResult(arg1: Record<string, Json> | string, arg2?: Json): void {
+  // prettier-ignore
+  const result = typeof arg1 === 'string' && typeof arg2 !== 'undefined'
+    ? { [arg1] : arg2 }
+    : arg1 && typeof arg1 === 'object' && !Array.isArray(arg1)
+      ? arg1
+      : {}
+
+  for (const [key, val] of Object.entries(result)) {
+    core.setOutput(key, val)
+  }
+}
+
+function savePostActionState(state: unknown): void {
+  if (typeof state !== 'undefined') {
+    core.saveState(STATE_KEY, JSON.stringify(state))
+  }
+}
+
+function loadPostActionState(): any {
+  const rawState = core.getState(STATE_KEY)
+  if (!rawState) return
+
+  try {
+    return JSON.parse(rawState)
+  } catch (err) {
+    core.warning(err instanceof Error ? err : `${err}`)
   }
 }
 

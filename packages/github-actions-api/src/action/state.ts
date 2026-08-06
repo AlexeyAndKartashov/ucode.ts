@@ -13,7 +13,7 @@ type IsGlobalActionState<S> =
     : false
 
 export class State<T extends ActionState = ActionState> {
-  #stateKey = '__GITHUB_ACTION_STATE__'
+  #stateKey = '__ACTION_CUSTOM_STATE__'
   #state: Partial<T> | null = null
 
   constructor(...args: IsGlobalActionState<T> extends true ? [] : [stateKey: string])

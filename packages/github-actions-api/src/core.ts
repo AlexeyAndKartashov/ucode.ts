@@ -1,3 +1,5 @@
+import './env/globals.ts'
+
 export * from '@actions/core'
 
 /**
@@ -9,6 +11,9 @@ export * from '@actions/core'
  * ```
  *
  * and add `ACTIONS_STEP_DEBUG=true` to your act's `.vars`-file
+ *
+ * @see https://github.com/nektos/act
+ * @see https://github.com/SanjulaGanepola/github-local-actions
  */
 export function isAct(): boolean {
   return process.env['ACT'] === 'true'
