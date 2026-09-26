@@ -348,12 +348,11 @@ export function arr2cidr(arg: unknown): Maybe<Cidr> {
 export function parseCidr<const T extends Maybe<undefined | CidrRaw | CidrArrRaw>>(arg: T): ParseCidr<T>
 export function parseCidr(arg: unknown): Maybe<Cidr | CidrArr>
 export function parseCidr(arg: unknown): Maybe<Cidr | CidrArr> {
-  if (isString(arg)) {
-    return arr2cidr(cidr2arr(arg))
-  } else if (isArray(arg)) {
-    return cidr2arr(arr2cidr(arg))
-  }
-  return null
+  return (
+    isString(arg) ? arr2cidr(cidr2arr(arg))
+    : isArray(arg) ? cidr2arr(arr2cidr(arg))
+    : null
+  )
 }
 
 export function getCidrArr<T extends Maybe<undefined | CidrRaw | CidrArrRaw>>(
@@ -374,12 +373,11 @@ export function isCidr(arg: Maybe<undefined | CidrRaw>): arg is Cidr
 export function isCidr(arg: Maybe<undefined | CidrArrRaw>): arg is CidrArr
 export function isCidr(arg: unknown): arg is Cidr | CidrArr
 export function isCidr(arg: unknown): arg is Cidr | CidrArr {
-  if (isString(arg)) {
-    return !!cidr2arr(arg)
-  } else if (isArray(arg)) {
-    return !!arr2cidr(arg)
-  }
-  return false
+  return (
+    isString(arg) ? !!cidr2arr(arg)
+    : isArray(arg) ? !!arr2cidr(arg)
+    : false
+  )
 }
 
 // Guards
