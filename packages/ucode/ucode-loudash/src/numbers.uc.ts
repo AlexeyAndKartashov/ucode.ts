@@ -58,55 +58,6 @@ export function toJsNumber(arg: number): JsNumber | null {
   )
 }
 
-/*
-console.log(
-  JSON.stringify(
-    [
-      '',
-      '-',
-      ' ',
-      ' 0 ',
-      ' -0 ',
-      ' -0.0 ',
-      ' 0.1 ',
-      ' -0.1 ',
-      ' 001. ',
-      ' 001.100 ',
-      ' .1 ',
-      ' -.1 ',
-      ' - 0.1 ',
-      ' -1.2 ',
-      ' -1.2.3 ',
-      ' -1.2a ',
-      ' -+1.2 ',
-      ' +-1.2 ',
-      'InfInity',
-      'Infinity',
-      '-Infinity',
-      ' Infinity',
-      'Infinity qwe',
-      ' -Infinity',
-      '+-Infinity',
-      '-+Infinity',
-      12,
-      12.34,
-    ].map((src) => ({
-      src,
-      parseInt: {
-        val: `${parseInt(src, 10)}`,
-        json: `parseInt`(src, 10)
-      },
-      parseFloat: {
-        val: `${parseFloat(src)}`,
-        json: parseFloat(src)
-      }
-    })),
-    null,
-    2,
-  ),
-)
-*/
-
 export function parseInt(arg: unknown, base?: number | null): Int | NaN {
   // prettier-ignore
   return isNumber(arg) ? int(arg, base) as Int
@@ -234,3 +185,394 @@ export function max(a: number, b: number): number {
 
 //   return floatInt2int(result)
 // }
+
+/*
+```js
+console.log(
+  JSON.stringify(
+    [
+      '',
+      '-',
+      ' ',
+      ' 0 ',
+      ' -0 ',
+      ' -0.0 ',
+      ' 0.1 ',
+      ' -0.1 ',
+      ' 001. ',
+      ' 001.100 ',
+      ' .1 ',
+      ' -.1 ',
+      ' - 0.1 ',
+      ' -1.2 ',
+      ' -1.2.3 ',
+      ' -1.2a ',
+      ' -+1.2 ',
+      ' +-1.2 ',
+      'InfInity',
+      'Infinity',
+      '-Infinity',
+      ' Infinity',
+      'Infinity qwe',
+      ' -Infinity',
+      '+-Infinity',
+      '-+Infinity',
+      12,
+      12.34,
+    ].map((src) => ({
+      src,
+      parseInt: {
+        val: `${parseInt(src, 10)}`,
+        json: `parseInt`(src, 10)
+      },
+      parseFloat: {
+        val: `${parseFloat(src)}`,
+        json: parseFloat(src)
+      }
+    })),
+    null,
+    2,
+  ),
+)
+```
+```ucode
+const jsResult = [
+  {
+    src: '',
+    parseInt: {
+      val: 'NaN',
+      json: null,
+    },
+    parseFloat: {
+      val: 'NaN',
+      json: null,
+    },
+  },
+  {
+    src: '-',
+    parseInt: {
+      val: 'NaN',
+      json: null,
+    },
+    parseFloat: {
+      val: 'NaN',
+      json: null,
+    },
+  },
+  {
+    src: ' ',
+    parseInt: {
+      val: 'NaN',
+      json: null,
+    },
+    parseFloat: {
+      val: 'NaN',
+      json: null,
+    },
+  },
+  {
+    src: ' 0 ',
+    parseInt: {
+      val: '0',
+      json: 0,
+    },
+    parseFloat: {
+      val: '0',
+      json: 0,
+    },
+  },
+  {
+    src: ' -0 ',
+    parseInt: {
+      val: '0',
+      json: 0,
+    },
+    parseFloat: {
+      val: '0',
+      json: 0,
+    },
+  },
+  {
+    src: ' -0.0 ',
+    parseInt: {
+      val: '0',
+      json: 0,
+    },
+    parseFloat: {
+      val: '0',
+      json: 0,
+    },
+  },
+  {
+    src: ' 0.1 ',
+    parseInt: {
+      val: '0',
+      json: 0,
+    },
+    parseFloat: {
+      val: '0.1',
+      json: 0.1,
+    },
+  },
+  {
+    src: ' -0.1 ',
+    parseInt: {
+      val: '0',
+      json: 0,
+    },
+    parseFloat: {
+      val: '-0.1',
+      json: -0.1,
+    },
+  },
+  {
+    src: ' 001. ',
+    parseInt: {
+      val: '1',
+      json: 1,
+    },
+    parseFloat: {
+      val: '1',
+      json: 1,
+    },
+  },
+  {
+    src: ' 001.100 ',
+    parseInt: {
+      val: '1',
+      json: 1,
+    },
+    parseFloat: {
+      val: '1.1',
+      json: 1.1,
+    },
+  },
+  {
+    src: ' .1 ',
+    parseInt: {
+      val: 'NaN',
+      json: null,
+    },
+    parseFloat: {
+      val: '0.1',
+      json: 0.1,
+    },
+  },
+  {
+    src: ' -.1 ',
+    parseInt: {
+      val: 'NaN',
+      json: null,
+    },
+    parseFloat: {
+      val: '-0.1',
+      json: -0.1,
+    },
+  },
+  {
+    src: ' - 0.1 ',
+    parseInt: {
+      val: 'NaN',
+      json: null,
+    },
+    parseFloat: {
+      val: 'NaN',
+      json: null,
+    },
+  },
+  {
+    src: ' -1.2 ',
+    parseInt: {
+      val: '-1',
+      json: -1,
+    },
+    parseFloat: {
+      val: '-1.2',
+      json: -1.2,
+    },
+  },
+  {
+    src: ' -1.2.3 ',
+    parseInt: {
+      val: '-1',
+      json: -1,
+    },
+    parseFloat: {
+      val: '-1.2',
+      json: -1.2,
+    },
+  },
+  {
+    src: ' -1.2a ',
+    parseInt: {
+      val: '-1',
+      json: -1,
+    },
+    parseFloat: {
+      val: '-1.2',
+      json: -1.2,
+    },
+  },
+  {
+    src: ' -+1.2 ',
+    parseInt: {
+      val: 'NaN',
+      json: null,
+    },
+    parseFloat: {
+      val: 'NaN',
+      json: null,
+    },
+  },
+  {
+    src: ' +-1.2 ',
+    parseInt: {
+      val: 'NaN',
+      json: null,
+    },
+    parseFloat: {
+      val: 'NaN',
+      json: null,
+    },
+  },
+  {
+    src: 'InfInity',
+    parseInt: {
+      val: 'NaN',
+      json: null,
+    },
+    parseFloat: {
+      val: 'NaN',
+      json: null,
+    },
+  },
+  {
+    src: 'Infinity',
+    parseInt: {
+      val: 'NaN',
+      json: null,
+    },
+    parseFloat: {
+      val: 'Infinity',
+      json: null,
+    },
+  },
+  {
+    src: '-Infinity',
+    parseInt: {
+      val: 'NaN',
+      json: null,
+    },
+    parseFloat: {
+      val: '-Infinity',
+      json: null,
+    },
+  },
+  {
+    src: ' Infinity',
+    parseInt: {
+      val: 'NaN',
+      json: null,
+    },
+    parseFloat: {
+      val: 'Infinity',
+      json: null,
+    },
+  },
+  {
+    src: 'Infinity qwe',
+    parseInt: {
+      val: 'NaN',
+      json: null,
+    },
+    parseFloat: {
+      val: 'Infinity',
+      json: null,
+    },
+  },
+  {
+    src: ' -Infinity',
+    parseInt: {
+      val: 'NaN',
+      json: null,
+    },
+    parseFloat: {
+      val: '-Infinity',
+      json: null,
+    },
+  },
+  {
+    src: '+-Infinity',
+    parseInt: {
+      val: 'NaN',
+      json: null,
+    },
+    parseFloat: {
+      val: 'NaN',
+      json: null,
+    },
+  },
+  {
+    src: '-+Infinity',
+    parseInt: {
+      val: 'NaN',
+      json: null,
+    },
+    parseFloat: {
+      val: 'NaN',
+      json: null,
+    },
+  },
+  {
+    src: 12,
+    parseInt: {
+      val: '12',
+      json: 12,
+    },
+    parseFloat: {
+      val: '12',
+      json: 12,
+    },
+  },
+  {
+    src: 12.34,
+    parseInt: {
+      val: '12',
+      json: 12,
+    },
+    parseFloat: {
+      val: '12.34',
+      json: 12.34,
+    },
+  },
+] as const
+
+const cases = map(jsResult, ({ src, ...js }) => ({
+  src,
+  int: int(src, 10),
+  parseInt: {
+    val: {
+      js: js.parseInt.val,
+      uc: `${parseInt(src, 10)}`,
+    },
+    json: {
+      js: js.parseInt.json,
+      uc: parseInt(src, 10),
+    },
+  },
+  '+': +src,
+  parseFloat: {
+    val: {
+      js: js.parseFloat.val,
+      uc: `${parseFloat(src)}`,
+    },
+    json: {
+      js: js.parseFloat.json,
+      uc: parseFloat(src),
+    },
+  },
+}))
+
+console.log(cases)
+```
+*/
