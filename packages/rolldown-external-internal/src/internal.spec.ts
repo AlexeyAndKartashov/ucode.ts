@@ -11,16 +11,16 @@ import {
 } from './internal.ts'
 
 describe('internal', () => {
-  it('should match all as external with no pattern', () => {
-    const isExternalRE = internal()
+  // it('should match all as external with no pattern', () => {
+  //   const isExternalRE = internal()
 
-    expect.soft(isExternalRE?.test('a.js')).toBeUndefined()
-    expect.soft(isExternalRE?.test('./a.js')).toBeUndefined()
-    expect.soft(isExternalRE?.test('../a.js')).toBeUndefined()
-    expect.soft(isExternalRE?.test('module')).toBeUndefined()
-    expect.soft(isExternalRE?.test('@ns/module')).toBeUndefined()
-    expect.soft(isExternalRE?.test('@ns/module/nested')).toBeUndefined()
-  })
+  //   expect.soft(isExternalRE?.test('a.js')).toBeUndefined()
+  //   expect.soft(isExternalRE?.test('./a.js')).toBeUndefined()
+  //   expect.soft(isExternalRE?.test('../a.js')).toBeUndefined()
+  //   expect.soft(isExternalRE?.test('module')).toBeUndefined()
+  //   expect.soft(isExternalRE?.test('@ns/module')).toBeUndefined()
+  //   expect.soft(isExternalRE?.test('@ns/module/nested')).toBeUndefined()
+  // })
 
   it('should match by exact pattern', () => {
     const isExternalRE = internal(['module1', 'module2'])
@@ -237,6 +237,7 @@ describe('internal', () => {
   it(`should match by ${PATTERN_AUTO}`, () => {
     const packageJsonCwd = join(import.meta.dirname, '__fixtures__')
 
+    const isExternalByNoPatternRE = internal(null, { packageJsonCwd })
     const isExternalByAutoPatternRE = internal('[:auto:]', { packageJsonCwd })
     const isExternalByAutoExpandedRE = internal(internalExpandAutoPattern(), {
       packageJsonCwd,
@@ -260,6 +261,7 @@ describe('internal', () => {
       'peerDep-b',
       'peerDep-c',
     ].forEach((mod) => {
+      expect.soft(isExternalByNoPatternRE?.test(mod)).toBe(isExternalByAutoPatternRE?.test(mod))
       expect.soft(isExternalByAutoPatternRE?.test(mod)).toBe(isExternalByAutoExpandedRE?.test(mod))
     })
   })

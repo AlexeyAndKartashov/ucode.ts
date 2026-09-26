@@ -1,4 +1,5 @@
 import type { LiteralUnion, MaybeArray } from '@aak-core/types'
+import { isNonNullable } from '@aak-core/_'
 import { type PackageJson, resolveHostPackageJsonSync } from '@aak-utils/pkg'
 import { makeRe } from 'minimatch'
 
@@ -28,7 +29,7 @@ type LiteralPattern<P extends string> = P | `!${P}`
  * @see Glob patterns https://github.com/isaacs/minimatch
  */
 export function internal(
-  patterns?: MaybeArray<LiteralUnion<LiteralPatterns>>,
+  patterns?: MaybeArray<LiteralUnion<LiteralPatterns>> | null,
   options?: {
     ignoreCase?: boolean
     packageJsonCwd?: string
@@ -46,8 +47,13 @@ export function internal(
     return hostPackageJson[prop] ?? null
   }
 
-  ;[patterns]
-    .flat()
+  const pattern = [patterns].flat().filter(isNonNullable)
+
+  if (!pattern.length) {
+    pattern.push(PATTERN_AUTO)
+  }
+
+  pattern
     .flatMap((p) => (p === PATTERN_AUTO ? internalExpandAutoPattern() : p))
     .forEach((ptrn) => {
       if (!ptrn?.length) return
@@ -92,7 +98,7 @@ export function internal(
     internals.length ? `^(?!(?:${internals.join('|')}))` : null,
     externals.length ? `^(?:${externals.join('|')})` : null,
   ]
-    .filter(Boolean)
+    .filter(isNonNullable)
     .join('|')
 
   return patternsReSource.length ? new RegExp(patternsReSource, ignoreCase ? 'i' : undefined) : undefined

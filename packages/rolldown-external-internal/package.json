@@ -32,6 +32,7 @@
     "prepublishOnly": "node --run cleanup && node --run check && node --run build"
   },
   "dependencies": {
+    "@aak-core/_": "workspace:*",
     "@aak-core/types": "workspace:*",
     "@aak-utils/pkg": "workspace:*",
     "minimatch": "catalog:"

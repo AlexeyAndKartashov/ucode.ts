@@ -550,10 +550,6 @@ importers:
         version: 4.0.18(@types/jsdom@28.0.3)(@types/node@25.9.4)(happy-dom@20.10.6)(jsdom@29.1.1)(yaml@2.8.2)
 
   feed/wizard:
-    dependencies:
-      ucode-lib-addr:
-        specifier: workspace:*
-        version: link:../../packages/ucode/ucode-lib-addr
     devDependencies:
       '@aak-core/tsconfig':
         specifier: workspace:*
@@ -597,6 +593,9 @@ importers:
       ucode-lib:
         specifier: workspace:*
         version: link:../../packages/ucode/ucode-lib
+      ucode-lib-addr:
+        specifier: workspace:*
+        version: link:../../packages/ucode/ucode-lib-addr
       ucode-loudash:
         specifier: workspace:*
         version: link:../../packages/ucode/ucode-loudash
@@ -2427,6 +2426,9 @@ importers:
 
   packages/rolldown-external-internal:
     dependencies:
+      '@aak-core/_':
+        specifier: workspace:*
+        version: link:../@aak-core/_
       '@aak-core/types':
         specifier: workspace:*
         version: link:../@aak-core/types
