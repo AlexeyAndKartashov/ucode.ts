@@ -5,6 +5,6 @@ export default defineConfigNodePkg({
   output: {
     minify: true,
   },
-  dts: true,
+  // dts: true,
   external: internal('[:auto:]'),
 })

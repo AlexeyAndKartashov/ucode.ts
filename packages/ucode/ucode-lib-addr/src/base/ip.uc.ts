@@ -1,5 +1,5 @@
 import type { JoinBrand, Maybe } from '@ucode-ts/types'
-import { UINT32_MAX, type Uint32, includes, isArray, isNumber, isString, isUint32 } from 'ucode-loudash'
+import { UINT32_MAX, includes, isArray, isNumber, isString, isUint32 } from 'ucode-loudash'
 
 export type ParseIp<T extends IpRaw | IpArrRaw | null | undefined> =
   T extends null | undefined ? null
@@ -10,12 +10,11 @@ export type ParseIp<T extends IpRaw | IpArrRaw | null | undefined> =
 export function parseIp<const T extends Maybe<undefined | IpRaw | IpArrRaw>>(arg: T): ParseIp<T>
 export function parseIp(arg: unknown): Maybe<Ip | IpArr>
 export function parseIp(arg: unknown): Maybe<Ip | IpArr> {
-  if (isString(arg)) {
-    return arrtoip(iptoarr(arg))
-  } else if (isArray(arg)) {
-    return iptoarr(arrtoip(arg))
-  }
-  return null
+  return (
+    isString(arg) ? arrtoip(iptoarr(arg))
+    : isArray(arg) ? iptoarr(arrtoip(arg))
+    : null
+  )
 }
 
 export function getIpArr<T extends Maybe<undefined | IpRaw | IpArrRaw>>(
@@ -39,12 +38,11 @@ export function isIp(arg: Maybe<undefined | IpRaw>): arg is Ip
 export function isIp(arg: Maybe<undefined | IpArrRaw>): arg is IpArr
 export function isIp(arg: unknown): arg is Ip | IpArr
 export function isIp(arg: unknown): arg is Ip | IpArr {
-  if (isString(arg)) {
-    return !!iptoarr(arg)
-  } else if (isArray(arg)) {
-    return !!arrtoip(arg)
-  }
-  return false
+  return (
+    isString(arg) ? !!iptoarr(arg)
+    : isArray(arg) ? !!arrtoip(arg)
+    : false
+  )
 }
 
 export function isIpArr(arg: Maybe<undefined | IpArrRaw>, checkLength?: Maybe<typeof IP4_ARR_LENGTH | typeof IP6_ARR_LENGTH>): arg is IpArr
@@ -84,12 +82,11 @@ export function isIp4Like(arg: Maybe<undefined | Ip4Raw>): arg is Ip4Like
 export function isIp4Like(arg: Maybe<undefined | IpArrRaw>): arg is Ip4Arr
 export function isIp4Like(arg: unknown): arg is Ip4Like | Ip4Arr
 export function isIp4Like(arg: unknown): arg is Ip4Like | Ip4Arr {
-  if (isString(arg)) {
-    return !!match(arg, ip4LikeRe)
-  } else if (isArray(arg)) {
-    return isIp4Arr(arg)
-  }
-  return false
+  return (
+    isString(arg) ? !!match(arg, ip4LikeRe)
+    : isArray(arg) ? isIp4Arr(arg)
+    : false
+  )
 }
 
 const ip6LikeRe = /^([0-9a-fA-F]{0,4}:){1,7}[0-9a-fA-F]{0,4}((:[0-9a-fA-F]{1,4})|(\.[0-9.]{7,15}))?$/
@@ -98,12 +95,11 @@ export function isIp6Like(arg: Maybe<undefined | Ip6Raw>): arg is Ip6Like
 export function isIp6Like(arg: Maybe<undefined | IpArrRaw>): arg is Ip6Arr
 export function isIp6Like(arg: unknown): arg is Ip6Like | Ip6Arr
 export function isIp6Like(arg: unknown): arg is Ip6Like | Ip6Arr {
-  if (isString(arg)) {
-    return !!match(arg, ip6LikeRe)
-  } else if (isArray(arg)) {
-    return isIp6Arr(arg)
-  }
-  return false
+  return (
+    isString(arg) ? !!match(arg, ip6LikeRe)
+    : isArray(arg) ? isIp6Arr(arg)
+    : false
+  )
 }
 
 export function isIpLike(arg: Maybe<undefined | Ip4Raw>): arg is Ip4Like
@@ -111,12 +107,10 @@ export function isIpLike(arg: Maybe<undefined | Ip6Raw>): arg is Ip6Like
 export function isIpLike(arg: Maybe<undefined | IpArrRaw>): arg is IpArr
 export function isIpLike(arg: unknown): arg is Ip4Like | Ip6Like | IpArr
 export function isIpLike(arg: unknown): arg is Ip4Like | Ip6Like | IpArr {
-  if (isString(arg)) {
-    return includes(arg, ':') ? isIp6Like(arg) : isIp4Like(arg)
-  } else if (isArray(arg)) {
-    return isIpArr(arg)
-  }
-  return false
+  // prettier-ignore
+  return isString(arg) ? (includes(arg, ':') ? isIp6Like(arg) : isIp4Like(arg))
+    : isArray(arg) ? isIpArr(arg)
+    : false
 }
 
 // Start/End
@@ -192,9 +186,9 @@ export function isUint32Contiguous(num: number): boolean {
  */
 export function ip4ToNum<const T extends Maybe<undefined | Ip4Raw | IpArrRaw | number>>(
   ip: T,
-): T extends Ip4 | Ip4Arr | Uint32 ? Uint32
+): T extends Ip4 | Ip4Arr | UInt32 ? UInt32
 : T extends null | undefined ? null
-: Maybe<Uint32>
+: Maybe<UInt32>
 export function ip4ToNum(ip: unknown): Maybe<number>
 export function ip4ToNum(ip: unknown): Maybe<number> {
   if (!ip) return null
@@ -220,14 +214,15 @@ export function ip4ToNum(ip: unknown): Maybe<number> {
  */
 export function numToIp4Arr<const T extends Maybe<undefined | number>>(
   arg: T,
-): T extends Uint32 ? Ip4Arr
+): T extends UInt32 ? Ip4Arr
 : T extends null | undefined ? null
 : Maybe<Ip4Arr>
 export function numToIp4Arr(arg: unknown): Maybe<Ip4Arr>
 export function numToIp4Arr(arg: unknown): Maybe<Ip4Arr> {
-  if (!isUint32(arg)) return null
-
-  return [(arg >> 24) & 0xff, (arg >> 16) & 0xff, (arg >> 8) & 0xff, arg & 0xff] as Ip4Arr
+  // prettier-ignore
+  return isUint32(arg)
+    ? [(arg >> 24) & 0xff, (arg >> 16) & 0xff, (arg >> 8) & 0xff, arg & 0xff] as Ip4Arr
+    : null
 }
 
 /**
@@ -235,7 +230,7 @@ export function numToIp4Arr(arg: unknown): Maybe<Ip4Arr> {
  */
 export function numToIp4<const T extends Maybe<undefined | number>>(
   arg: T,
-): T extends Uint32 ? Ip4
+): T extends UInt32 ? Ip4
 : T extends null | undefined ? null
 : Maybe<Ip4>
 export function numToIp4(arg: unknown): Maybe<Ip4>
@@ -349,7 +344,7 @@ const D_127_0_0_0 = 0x7f000000
 const D_127_255_255_255 = 0x7fffffff
 
 export type Ip4Loopback = __Ip4<`127.${number}.${number}.${number}`, { readonly __ip4Loopback: true }>
-export type Ip4LoopbackArr = __Ip4<readonly [127, number, number, number], { readonly __ip4Loopback: true }>
+export type Ip4LoopbackArr = __Ip4<[127, number, number, number], { readonly __ip4Loopback: true }>
 
 export function isIp4Loopback(ip: Maybe<undefined | Ip4Raw>): ip is Ip4Loopback
 export function isIp4Loopback(ip: Maybe<undefined | IpArrRaw>): ip is Ip4LoopbackArr
@@ -386,9 +381,8 @@ export function isIp6LinkLocal(ip: Maybe<undefined | IpArrRaw>): ip is Ip6LinkLo
 export function isIp6LinkLocal(ip: unknown): ip is Ip6LinkLocal | Ip6LinkLocalArr
 export function isIp6LinkLocal(ip: unknown): ip is Ip6LinkLocal | Ip6LinkLocalArr {
   const ipArr = getIpArr(ip)
-  if (!ipArr) return false
 
-  return ipArr[0] === 0xfe && (ipArr[1] & 0xc0) === 0x80
+  return !!ipArr && ipArr[0] === 0xfe && (ipArr[1] & 0xc0) === 0x80
 }
 
 export type Ip6Ula = __Ip6<Ip6Base, { readonly __ip6Ula: true }>
@@ -400,7 +394,6 @@ export function isIp6Ula(ip: Maybe<undefined | IpArrRaw>): ip is Ip6UlaArr
 export function isIp6Ula(ip: unknown): ip is Ip6Ula | Ip6UlaArr
 export function isIp6Ula(ip: unknown): ip is Ip6Ula | Ip6UlaArr {
   const ipArr = getIpArr(ip)
-  if (!ipArr) return false
 
-  return (ipArr[0] & 0xfe) === 0xfc
+  return !!ipArr && (ipArr[0] & 0xfe) === 0xfc
 }

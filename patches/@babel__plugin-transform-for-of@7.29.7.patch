@@ -1,0 +1,47 @@
+diff --git a/lib/index.js b/lib/index.js
+index 862f273512e0c9f27e3a6fc627025d8951b25d49..3cfc25b55790076e8f793728c270f44b08e2a1f2 100644
+--- a/lib/index.js
++++ b/lib/index.js
+@@ -62,6 +62,7 @@ var _default = exports.default = (0, _helperPluginUtils.declare)((api, options)
+           }
+           const right = (0, _helperSkipTransparentExpressionWrappers.skipTransparentExprWrapperNodes)(path.node.right);
+           const i = scope.generateUidIdentifier("i");
++          const len = scope.generateUidIdentifier("len");
+           let array = scope.maybeGenerateMemoised(right, true);
+           if (!array && _core.types.isIdentifier(right) && path.get("body").scope.hasOwnBinding(right.name)) {
+             array = scope.generateUidIdentifier("arr");
+@@ -72,6 +73,7 @@ var _default = exports.default = (0, _helperPluginUtils.declare)((api, options)
+           } else {
+             array = right;
+           }
++          inits.push(_core.types.variableDeclarator(len, _core.types.callExpression(_core.types.identifier('length'), [_core.types.cloneNode(array)])))
+           const item = _core.types.memberExpression(_core.types.cloneNode(array), _core.types.cloneNode(i), true);
+           let assignment;
+           if (_core.types.isVariableDeclaration(left)) {
+@@ -80,13 +82,24 @@ var _default = exports.default = (0, _helperPluginUtils.declare)((api, options)
+           } else {
+             assignment = _core.types.expressionStatement(_core.types.assignmentExpression("=", left, item));
+           }
+-          path.replaceWith(_core.types.forStatement(_core.types.variableDeclaration("let", inits), _core.types.binaryExpression("<", _core.types.cloneNode(i), _core.types.memberExpression(_core.types.cloneNode(array), _core.types.identifier("length"))), _core.types.updateExpression("++", _core.types.cloneNode(i)), buildLoopBody(path, assignment)));
++          // path.replaceWith(_core.types.forStatement(_core.types.variableDeclaration("let", inits), _core.types.binaryExpression("<", _core.types.cloneNode(i), _core.types.memberExpression(_core.types.cloneNode(array), _core.types.identifier("length"))), _core.types.updateExpression("++", _core.types.cloneNode(i)), buildLoopBody(path, assignment)));
++          path.replaceWith(
++            _core.types.forStatement(
++              _core.types.variableDeclaration("let", inits),
++              _core.types.binaryExpression("<", _core.types.cloneNode(i), _core.types.cloneNode(len)),
++              _core.types.updateExpression("++", _core.types.cloneNode(i)),
++              buildLoopBody(path, assignment)
++            )
++          );
+         }
+       }
+     };
+   }
++  // const buildForOfArray = (0, _core.template)`
++  //   for (var KEY = 0, NAME = ARR; KEY < NAME.length; KEY++) BODY;
++  // `;
+   const buildForOfArray = (0, _core.template)`
+-    for (var KEY = 0, NAME = ARR; KEY < NAME.length; KEY++) BODY;
++    for (var KEY = 0, NAME = ARR; KEY < length(len); KEY++) BODY;
+   `;
+   const buildForOfNoIteratorClosing = _core.template.statements`
+     for (var ITERATOR_HELPER = CREATE_ITERATOR_HELPER(OBJECT, ARRAY_LIKE_IS_ITERABLE), STEP_KEY;

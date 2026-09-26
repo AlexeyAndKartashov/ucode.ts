@@ -1,5 +1,5 @@
 import type { Brand, LiteralUnion, Maybe, ParseInt } from '@ucode-ts/types'
-import { UINT32_MAX, isNaN, isNonNullable, isNumber, isUint32, parseInt } from 'ucode-loudash'
+import { UINT32_MAX, isInteger, isNaN, isNonNullable, isUint32, parseInt } from 'ucode-loudash'
 import { IP4_END, IP4_START, ip4ToNum, isUint32Contiguous, numToIp4 } from './ip.uc.ts'
 
 // raw-types
@@ -17,14 +17,14 @@ export type IpPrefixRaw = IpPrefixBase | LiteralUnion<`${Ip4Prefix4Example}`>
 // types
 
 export type IpPrefix = Ip4Prefix | Ip6Prefix
-export type Ip4Prefix = Brand<number, 'Ip4Prefix' | 'IpPrefixMin'>
-export type Ip6Prefix = Brand<number, 'Ip6Prefix' | 'Ip4Prefix' | 'IpPrefixMin'>
+export type Ip4Prefix = Brand<UInt32, 'Ip4Prefix' | 'IpPrefixMin'>
+export type Ip6Prefix = Brand<UInt32, 'Ip6Prefix' | 'Ip4Prefix' | 'IpPrefixMin'>
 export type IpPrefixMinBase = 0
-export type IpPrefixMin = Brand<IpPrefixMinBase, 'IpPrefixMin'>
+export type IpPrefixMin = Brand<IpPrefixMinBase & UInt32, 'IpPrefixMin'>
 export type Ip4PrefixMaxBase = 32
-export type Ip4PrefixMax = Brand<Ip4PrefixMaxBase, 'Ip4Prefix'>
+export type Ip4PrefixMax = Brand<Ip4PrefixMaxBase & UInt32, 'Ip4Prefix'>
 export type Ip6PrefixMaxBase = 128
-export type Ip6PrefixMax = Brand<Ip6PrefixMaxBase, 'Ip6Prefix'>
+export type Ip6PrefixMax = Brand<Ip6PrefixMaxBase & UInt32, 'Ip6Prefix'>
 
 // prettier-ignore
 type ParseIpPrefixNum<T extends IpPrefixBase, IpVersion extends 4 | 6 = 4 | 6> =
@@ -61,7 +61,7 @@ export const IP4_PREFIX_MAX = 32 as Ip4PrefixMax
 export const IP6_PREFIX_MAX = 128 as Ip6PrefixMax
 
 export function isIpPrefix(arg: Maybe<undefined | IpPrefixRaw>): arg is IpPrefix {
-  return isNumber(arg) && arg >= IP_PREFIX_MIN && arg <= IP6_PREFIX_MAX
+  return isInteger(arg) && arg >= IP_PREFIX_MIN && arg <= IP6_PREFIX_MAX
 }
 
 export function isIpPrefixLike(arg: Maybe<undefined | IpPrefixRaw>): arg is IpPrefixLike
@@ -73,13 +73,13 @@ export function isIpPrefixLike(arg: unknown): arg is IpPrefixLike {
 export function isIp4Prefix(arg: Maybe<undefined | IpPrefixRaw>): arg is Ip4Prefix
 export function isIp4Prefix(arg: unknown): arg is Ip4Prefix
 export function isIp4Prefix(arg: unknown): arg is Ip4Prefix {
-  return isNumber(arg) && arg >= IP_PREFIX_MIN && arg <= IP4_PREFIX_MAX
+  return isInteger(arg) && arg >= IP_PREFIX_MIN && arg <= IP4_PREFIX_MAX
 }
 
 export function isIp6Prefix(arg: Maybe<undefined | IpPrefixRaw>): arg is Ip6Prefix
 export function isIp6Prefix(arg: unknown): arg is Ip6Prefix
 export function isIp6Prefix(arg: unknown): arg is Ip6Prefix {
-  return isNumber(arg) && arg >= IP_PREFIX_MIN && arg <= IP6_PREFIX_MAX
+  return isInteger(arg) && arg >= IP_PREFIX_MIN && arg <= IP6_PREFIX_MAX
 }
 
 export function isIpPrefixMin(arg: Maybe<undefined | IpPrefixRaw>): arg is IpPrefixMin
@@ -125,9 +125,10 @@ export function parseIpPrefix(arg: Maybe<undefined | IpPrefixRaw>, ipVersion?: M
 export function prefix2netmaskNum<T extends Maybe<undefined | IpPrefixRaw>>(prefix: T): T extends IpPrefixBase ? number : Maybe<number>
 export function prefix2netmaskNum(arg: unknown): Maybe<number>
 export function prefix2netmaskNum(arg: unknown): Maybe<number> {
-  if (!isNumber(arg)) return null
-
-  return (UINT32_MAX << (IP4_PREFIX_MAX - arg)) & UINT32_MAX
+  // prettier-ignore
+  return isUint32(arg)
+    ? (UINT32_MAX << (IP4_PREFIX_MAX - arg)) & UINT32_MAX
+    : null
 }
 
 // prettier-ignore
@@ -198,8 +199,11 @@ export function netmask2prefix<T extends Maybe<undefined | Ip4Raw | IpArrRaw | n
 export function netmask2prefix(arg: unknown): Maybe<Ip4Prefix>
 export function netmask2prefix(arg: unknown): Maybe<Ip4Prefix> {
   const num = ip4ToNum(arg)
-
   if (!isUint32(num) || !isUint32Contiguous(num)) return null
 
   return bitcount(num)
+
+  // return ((num: number | null) => {
+  //   return !isUint32(num) || !isUint32Contiguous(num) ? null : bitcount(num)
+  // })(ip4ToNum(arg))
 }

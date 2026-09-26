@@ -10,10 +10,10 @@ export type PortRangeExample = '12345-23456'
 export type PortRangeRaw = LiteralUnion<PortRangeExample>
 export type PortRangeArrRaw = readonly PortBase[]
 
-export type PortrangeArrBase = readonly [PortBase, PortBase]
+export type PortrangeArrBase = [PortBase, PortBase]
 
 export type PortRange = Brand<`${Port}-${Port}`, 'PortRange'>
-export type PortRangeArr = Brand<readonly [Port, Port], 'PortRange'>
+export type PortRangeArr = Brand<[Port, Port], 'PortRange'>
 
 // converters
 
@@ -29,8 +29,8 @@ type ExtractPortRangeParts<T extends string> =
 export type PortRange2Arr<T extends PortRangeRaw | null | undefined> =
   T extends null | undefined ? null
   : T extends PortRangeRaw
-    ? ExtractPortRangeParts<T> extends readonly [infer Start extends PortBase, infer End extends PortBase]
-      ? Brand<readonly [NonNullable<ParsePort<Start>>, NonNullable<ParsePort<End>>], 'PortRange'> | (T extends PortRange ? never : null)
+    ? ExtractPortRangeParts<T> extends [infer Start extends PortBase, infer End extends PortBase]
+      ? Brand<[NonNullable<ParsePort<Start>>, NonNullable<ParsePort<End>>], 'PortRange'> | (T extends PortRange ? never : null)
       : PortRangeArr | null
   : never
 
@@ -39,7 +39,7 @@ export type Arr2PortRange<T extends PortRangeArrRaw | null | undefined> =
   T extends null | undefined ? null
   : T extends PortRangeArrRaw
     ? SplitBrand<T, PortrangeArrBase> extends [
-        readonly [infer Start extends PortBase, infer End extends PortBase],
+        [infer Start extends PortBase, infer End extends PortBase],
         infer _Brand
       ]
       ? Brand<`${NonNullable<ParsePort<Start>>}-${NonNullable<ParsePort<End>>}`, 'PortRange'> | (T extends PortRangeArr ? never : null)
@@ -92,13 +92,11 @@ export function arr2PortRange(arg: unknown, normalize?: boolean): Maybe<PortRang
 export function parsePortRange<const T extends Maybe<undefined | PortRangeRaw | PortRangeArrRaw>>(arg: T): ParsePortRange<T>
 export function parsePortRange(arg: unknown): Maybe<PortRange | PortRangeArr>
 export function parsePortRange(arg: unknown): Maybe<PortRange | PortRangeArr> {
-  if (isString(arg)) {
-    return arr2PortRange(portRange2arr(arg, true))
-  } else if (isArray(arg)) {
-    return portRange2arr(arr2PortRange(arg, true))
-  }
-
-  return null
+  return (
+    isString(arg) ? arr2PortRange(portRange2arr(arg, true))
+    : isArray(arg) ? portRange2arr(arr2PortRange(arg, true))
+    : null
+  )
 }
 
 // guards
@@ -107,11 +105,9 @@ export function isPortRange(arg: Maybe<undefined | PortRangeRaw>): arg is PortRa
 export function isPortRange(arg: Maybe<undefined | PortRangeArrRaw>): arg is PortRangeArr
 export function isPortRange(arg: unknown): arg is PortRange | PortRangeArr
 export function isPortRange(arg: unknown): arg is PortRange | PortRangeArr {
-  if (isString(arg)) {
-    return !!portRange2arr(arg)
-  } else if (isArray(arg)) {
-    return !!arr2PortRange(arg)
-  }
-
-  return false
+  return (
+    isString(arg) ? !!portRange2arr(arg)
+    : isArray(arg) ? !!arr2PortRange(arg)
+    : false
+  )
 }

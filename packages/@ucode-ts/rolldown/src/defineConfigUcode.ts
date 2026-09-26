@@ -1,8 +1,8 @@
 import type { MaybeArray } from '@aak-core/types'
 import { isNullable, objectKeysGuard } from '@aak-core/_'
-import { omit } from 'remeda'
+import { omit } from 'es-toolkit'
 import { type RolldownOptions, defineConfig } from 'rolldown'
-import { type Js2UcPluginOptions, js2uc } from 'rolldown-plugin-js2uc'
+import { type Js2UcOptions, js2uc } from 'rolldown-plugin-js2uc'
 import { type StripRegionCommentsPluginOptions, stripRegionComments } from 'rolldown-plugin-strip-region-comments'
 import { type AnalyzerPluginOptions, analyzer, unstableRolldownAdapter } from 'vite-bundle-analyzer'
 import { AMBIENT_UCODE_MODULES_RE } from './consts.ts'
@@ -18,7 +18,7 @@ import { getOutputAsNonEmptyArray } from './utils.ts'
 const DEFAULT_OUTPUT_DIR = 'dist'
 
 export type RolldownOptionsUcodeBase = {
-  js2uc?: Js2UcPluginOptions
+  js2uc?: Js2UcOptions
   /** @default true */
   stripRegionComments?: boolean | StripRegionCommentsPluginOptions
   /**
@@ -83,11 +83,11 @@ export function defineConfigUcode(options: MaybeArray<RolldownOptionsUcode>): Ma
       output: getOutputAsNonEmptyArray(opts.output).map((output) => ({
         minify: 'dce-only',
         minifyInternalExports: false,
-        sourcemap: 'hidden',
-        // strictExecutionOrder: true,
+        // sourcemap: 'hidden',
+        sourcemap: false,
         ...output,
+        // strictExecutionOrder: true,
         esModule: false,
-        comments: false,
         polyfillRequire: false,
         externalLiveBindings: false,
         generatedCode: {

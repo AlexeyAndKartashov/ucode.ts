@@ -1,82 +1,156 @@
-import type { TSignal, TSignalCode, TSignalCodeByName, TSignalName } from '@types-owrt/owrt/types'
-import { isNumber, startsWith } from 'ucode-loudash'
+import type { TSig, TSigCode, TSigName, TSignal, TSignalArg, TSignalCode, TSignalName } from '@types-owrt/owrt/types'
+import type { Pretty, UnionToTuple } from '@ucode-ts/types'
+import { assertNever, findMap, isNullable, isNumber, isString, startsWith } from 'ucode-loudash'
 
-export type { TSignal, TSignalName, TSignalCode, TSignalCodeByName } from '@types-owrt/owrt/types'
+export type { TSig, TSigCode, TSigName, TSignal, TSignalArg, TSignalCode, TSignalName } from '@types-owrt/owrt/types'
 
-export const SIGNUM_BY_NAME: TSignalCodeByName = {
-  /** Hangup */
-  HUP: 1,
-  /** Interactive attention signal */
+const SIGNALS: TSig = {
   INT: 2,
-  /** Quit */
-  QUIT: 3,
-  /** Illegal instruction */
   ILL: 4,
-  /** Trace/breakpoint trap */
-  TRAP: 5,
-  /** Abnormal termination */
   ABRT: 6,
-  /** Bus error */
-  BUS: 7,
-  /** Erroneous arithmetic operation */
   FPE: 8,
-  /** Killed */
-  KILL: 9,
-  /** User-defined signal 1 */
-  USR1: 10,
-  /** Invalid access to storage */
   SEGV: 11,
-  /** User-defined signal 2 */
-  USR2: 12,
-  /** Broken pipe */
-  PIPE: 13,
-  /** Alarm clock */
-  ALRM: 14,
-  /** Termination request */
   TERM: 15,
-  /** Stack fault (obsolete) */
+  HUP: 1,
+  QUIT: 3,
+  TRAP: 5,
+  KILL: 9,
+  PIPE: 13,
+  ALRM: 14,
   STKFLT: 16,
-  /** Child terminated or stopped */
-  CHLD: 17,
-  /** Power failure imminent */
-  CONT: 18,
-  /** Background read from control terminal */
-  STOP: 19,
-  /** Keyboard stop */
-  TSTP: 20,
-  /** Continue */
-  TTIN: 21,
-  /** Background write to control terminal */
-  TTOU: 22,
-  /** Pollable event occurred (System V) */
-  URG: 23,
-  /** CPU time limit exceeded */
-  XCPU: 24,
-  /** File size limit exceeded */
-  XFSZ: 25,
-  /** Virtual timer expired */
-  VTALRM: 26,
-  /** Profiling timer expired */
-  PROF: 27,
-  /** Urgent data is available at a socket */
-  POLL: 29,
-  /** Stop, unblockable */
   PWR: 30,
-  /** Bad system call */
+  BUS: 7,
   SYS: 31,
+  URG: 23,
+  STOP: 19,
+  TSTP: 20,
+  CONT: 18,
+  CHLD: 17,
+  TTIN: 21,
+  TTOU: 22,
+  POLL: 29,
+  XFSZ: 25,
+  XCPU: 24,
+  VTALRM: 26,
+  PROF: 27,
+  USR1: 10,
+  USR2: 12,
 }
 
-export function getSignalNum(signal: TSignal): TSignalCode {
-  if (isNumber(signal)) {
-    return signal
+const SigPrefix = 'SIG'
+const SigPrefixLen = length(SigPrefix)
+
+export function signal(s?: null | undefined): Readonly<TSig>
+export function signal<const T extends TSignalArg>(
+  s?: T,
+): T extends TSignalName ? Pretty<TSignal & { name: NormalizeSigName<T> }>
+: T extends TSignalCode ? Pretty<TSignal & { code: T }>
+: T extends string | number ? TSignal | null
+: null
+export function signal(s?: TSignalArg | null | undefined): TSig | TSignal | null {
+  const signals = { ...SIGNALS }
+
+  switch (true) {
+    case isNullable(s):
+      return signals
+
+    case isString(s): {
+      let name = uc(s)
+
+      if (startsWith(name, SigPrefix)) {
+        name = substr(name, SigPrefixLen)
+      }
+
+      // prettier-ignore
+      return name in signals
+        ? { name, code: signals[name as TSigName] } as TSignal
+        : null
+    }
+
+    case isNumber(s): {
+      const name = findMap(keys(signals), (name) => (signals[name] === s ? name : null))
+      // prettier-ignore
+      return name
+        ? { name, code: s } as TSignal
+        : null
+    }
+
+    default:
+      assertNever(s)
   }
-
-  let signame = uc(signal)
-
-  const prefix = 'SIG'
-  if (startsWith(signame, prefix)) {
-    signame = substr(signame, length(prefix)) as TSignalName<false, false>
-  }
-
-  return SIGNUM_BY_NAME[signame as TSignalName<false, false>]
 }
+
+type TSigNameTuple = UnionToTuple<TSigName>
+
+export function signalName(s?: null | undefined): Readonly<TSigNameTuple>
+export function signalName<const T extends TSignalArg>(
+  s: T,
+): T extends TSignalName ? (TSignal & { name: NormalizeSigName<T> })['name']
+: T extends TSignalCode ? (TSignal & { code: T })['name']
+: T extends string | number ? TSignal['name'] | null
+: null
+export function signalName(s?: TSignalArg | null | undefined): Readonly<TSigNameTuple> | TSignal['name'] | null {
+  // prettier-ignore
+  return isNullable(s)
+    ? keys(signal()) as TSigNameTuple
+    : signal(s)?.name ?? null
+}
+
+type TSigCodeTuple = UnionToTuple<TSigCode>
+
+export function signalCode(s?: null | undefined): Readonly<TSigCodeTuple>
+export function signalCode<const T extends TSignalArg>(
+  s: T,
+): T extends TSignalName ? (TSignal & { name: NormalizeSigName<T> })['code']
+: T extends TSignalCode ? (TSignal & { code: T })['code']
+: T extends string | number ? TSignal['code'] | null
+: null
+export function signalCode(s?: TSignalArg | null | undefined): Readonly<TSigCodeTuple> | TSignal['code'] | null {
+  // prettier-ignore
+  return isNullable(s)
+    ? values(signal()) as TSigCodeTuple
+    : signal(s)?.code ?? null
+}
+
+/**
+ * Actions:
+ * - `term` (termination) - the process immediately terminates;
+ * - `core` (core dump) - same as `term` and the OS creates a core dump (memory dump) for debugging;
+ * - `ign` (ignore) - the signal is completely ignored by the operating system, the process does not notice it;
+ * - `stop` - process execution is suspended (it is frozen in memory but not terminated);
+ * - `cont` (continue) - the process resumes execution if it was previously frozen by a `stop` signal.
+ *
+ * @see https://github.com/jow-/ucode/blob/73ffef75c653dc901c69678a27c67842d291e79e/platform.c#L21-L112
+ * @see https://man7.org/linux/man-pages/man7/signal.7.html
+ */
+export const SIG: Readonly<TSig> = signal()
+
+// prettier-ignore
+type NormalizeSigName<S extends string> =
+  S extends TSigName | Lowercase<TSigName>
+    ? Uppercase<S>
+    : S extends `${'SIG' | 'sig'}${infer N}`
+      ? NormalizeSigName<N>
+      : TSigName | null
+
+// // prettier-ignore
+// export type GetSigName<S extends string | number | null> =
+//   S extends null ? null
+//   : S extends string ? NormalizeSigName<S>
+//   : S extends TSigCode ? { [K in TSigName]: TSig[K] extends S ? K : never }[TSigName]
+//   : TSigName | null
+
+// // prettier-ignore
+// export type GetSigCode<S extends string | number | null> =
+//   S extends null ? null
+//   : S extends string
+//     ? (
+//       GetSigName<S> extends infer N
+//         ? N extends TSigName
+//           ? TSig[N]
+//           : TSigCode | null
+//         : never
+//     )
+//     : S extends TSigCode
+//       ? S
+//       : TSigCode | null

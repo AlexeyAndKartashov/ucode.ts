@@ -1,1 +1,1 @@
-export type Json = string | number | boolean | { [k: string | number]: Json } | readonly Json[]
+export type Json = null | string | number | boolean | { [k: string | number]: Json } | readonly Json[]

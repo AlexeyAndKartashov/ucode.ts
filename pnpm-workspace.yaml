@@ -20,21 +20,20 @@ catalog:
   '@actions/http-client': ^4.0.1
   '@actions/io': ^3.0.2
   '@actions/tool-cache': ^4.0.0
-  '@babel/core': ^7.28.6
-  '@babel/generator': ^7.28.6
-  '@babel/helper-plugin-utils': ^7.28.6
-  '@babel/helpers': ^7.28.6
-  '@babel/plugin-transform-destructuring': ^7.28.5
-  '@babel/plugin-transform-for-of': ^7.27.1
-  '@babel/plugin-transform-literals': ^7.27.1
-  '@babel/plugin-transform-member-expression-literals': ^7.27.1
-  '@babel/plugin-transform-optional-catch-binding': ^7.28.6
-  '@babel/plugin-transform-parameters': ^7.27.7
-  '@babel/plugin-transform-regexp-modifiers': ^7.28.6
-  '@babel/plugin-transform-shorthand-properties': ^7.27.1
-  '@babel/plugin-transform-strict-mode': ^7.27.1
-  '@babel/traverse': ^7.29.0
-  '@babel/types': ^7.29.0
+  '@babel/core': ^7.29.7
+  '@babel/helper-plugin-utils': ^7.29.7
+  '@babel/plugin-syntax-typescript': ^7.29.7
+  '@babel/plugin-transform-destructuring': ^7.29.7
+  '@babel/plugin-transform-for-of': ^7.29.7
+  '@babel/plugin-transform-literals': ^7.29.7
+  '@babel/plugin-transform-member-expression-literals': ^7.29.7
+  '@babel/plugin-transform-optional-catch-binding': ^7.29.7
+  '@babel/plugin-transform-parameters': ^7.29.7
+  '@babel/plugin-transform-regexp-modifiers': ^7.29.7
+  '@babel/plugin-transform-shorthand-properties': ^7.29.7
+  '@babel/plugin-transform-strict-mode': ^7.29.7
+  '@babel/template': ^7.29.7
+  '@babel/traverse': ^7.29.8
   '@changesets/cli': ^2.29.8
   '@jridgewell/remapping': ^2.3.5
   '@manypkg/get-packages': ^3.1.0
@@ -46,9 +45,9 @@ catalog:
   '@prettier/plugin-oxc': ^0.1.3
   '@sindresorhus/merge-streams': ^4.0.0
   '@trivago/prettier-plugin-sort-imports': ^6.0.2
-  '@types/babel__core': ~7.20.5
-  '@types/babel__generator': ~7.27.0
-  '@types/babel__helper-plugin-utils': ~7.10.3
+  '@types/babel__core': ^7.20.5
+  '@types/babel__helper-plugin-utils': ^7.10.3
+  '@types/babel__template': ^7.4.4
   '@types/babel__traverse': ^7.28.0
   '@types/convert-source-map': ^2.0.3
   '@types/jsdom': ^28.0.3
@@ -85,7 +84,7 @@ catalog:
   proper-lockfile: ^4.1.2
   read-pkg: ^10.1.0
   remeda: ^2.33.6
-  rolldown: 1.0.0-rc.18
+  rolldown: ^1.2.7
   rolldown-plugin-dts: ^0.22.5
   rollup-plugin-shebang-bin: ^0.1.0
   safe-stable-stringify: ^2.5.0
@@ -114,11 +113,11 @@ ignorePatchFailures: true
 includeWorkspaceRoot: true
 
 patchedDependencies:
-  '@babel/helpers': patches/@babel__helpers.patch
-  '@babel/plugin-transform-destructuring': patches/@babel__plugin-transform-destructuring.patch
-  '@babel/plugin-transform-for-of': patches/@babel__plugin-transform-for-of.patch
-  '@babel/plugin-transform-parameters': patches/@babel__plugin-transform-parameters.patch
-  '@babel/traverse': patches/@babel__traverse.patch
+  '@babel/helpers@7.29.7': patches/@babel__helpers@7.29.7.patch
+  '@babel/plugin-transform-destructuring@7.29.7': patches/@babel__plugin-transform-destructuring@7.29.7.patch
+  '@babel/plugin-transform-for-of@7.29.7': patches/@babel__plugin-transform-for-of@7.29.7.patch
+  '@babel/plugin-transform-parameters@7.29.7': patches/@babel__plugin-transform-parameters@7.29.7.patch
+  '@babel/traverse@7.29.8': patches/@babel__traverse@7.29.8.patch
   json-schema-to-typescript: patches/json-schema-to-typescript.patch
   rollup-plugin-shebang-bin: patches/rollup-plugin-shebang-bin.patch
 
@@ -130,3 +129,21 @@ nodeDownloadMirrors:
   release: https://npmmirror.com/mirrors/node/
   rc: https://npmmirror.com/mirrors/node-rc/
   nightly: https://npmmirror.com/mirrors/node-nightly/
+
+minimumReleaseAgeExclude:
+  - '@rolldown/binding-android-arm-eabi@1.2.7'
+  - '@rolldown/binding-android-arm64@1.2.7'
+  - '@rolldown/binding-darwin-arm64@1.2.7'
+  - '@rolldown/binding-darwin-x64@1.2.7'
+  - '@rolldown/binding-freebsd-x64@1.2.7'
+  - '@rolldown/binding-linux-arm-gnueabihf@1.2.7'
+  - '@rolldown/binding-linux-arm64-gnu@1.2.7'
+  - '@rolldown/binding-linux-arm64-musl@1.2.7'
+  - '@rolldown/binding-linux-ppc64-gnu@1.2.7'
+  - '@rolldown/binding-linux-s390x-gnu@1.2.7'
+  - '@rolldown/binding-linux-x64-gnu@1.2.7'
+  - '@rolldown/binding-linux-x64-musl@1.2.7'
+  - '@rolldown/binding-openharmony-arm64@1.2.7'
+  - '@rolldown/binding-win32-arm64-msvc@1.2.7'
+  - '@rolldown/binding-win32-x64-msvc@1.2.7'
+  - rolldown@1.2.7

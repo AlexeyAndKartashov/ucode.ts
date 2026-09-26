@@ -32,20 +32,24 @@
   ],
   "scripts": {
     "build": "tsc --build",
-    "check": "tsc --build",
+    "check": "tsc --build && vitest run",
     "cleanup": "tsc-clean",
     "prepublishOnly": "node --run cleanup && node --run check && node --run build"
   },
   "dependencies": {
     "@aak-core/_": "workspace:*",
+    "@aak-utils/node": "workspace:*",
     "@aak-utils/rolldown": "workspace:*",
+    "@babel/core": "catalog:",
     "@babel/helper-plugin-utils": "catalog:",
-    "@babel/types": "catalog:",
+    "@babel/plugin-syntax-typescript": "catalog:",
     "@ucode-ts/js2uc": "workspace:*",
+    "es-toolkit": "catalog:",
     "magic-string": "catalog:",
     "unplugin-utils": "catalog:"
   },
   "devDependencies": {
+    "@types/babel__core": "catalog:",
     "@types/babel__helper-plugin-utils": "catalog:",
     "tsc-clean": "workspace:*",
     "tsconfig.node": "workspace:*",

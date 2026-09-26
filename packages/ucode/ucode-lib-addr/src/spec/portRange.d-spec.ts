@@ -28,7 +28,7 @@ type PortRangeTest =
     IsEqual<
       PortRange2Arr<`${PortSystem}-123`>,
       Satisfies<
-        Brand<readonly [PortSystem, Port], 'PortRange'>,
+        Brand<[PortSystem, Port], 'PortRange'>,
         PortRangeArr
       > | null
     >,
@@ -49,7 +49,7 @@ type PortRangeTest =
     IsEqual<
       ParsePortRange<[PortSystem, 123]>,
       Satisfies<
-        Brand<readonly [PortSystem, Port], 'PortRange'>,
+        Brand<[PortSystem, Port], 'PortRange'>,
         PortRangeArr
       > | null
     >,
@@ -59,8 +59,8 @@ type PortRangeTest =
     IsEqual<Arr2PortRange<PortRangeArr>, PortRange>,
     IsEqual<ParsePortRange<PortRangeArr>, PortRangeArr>,
 
-    IsEqual<PortRange2Arr<Brand<`${PortSystem}-${Port}`, 'PortRange'>>, Brand<readonly [PortSystem, Port], 'PortRange'>>,
+    IsEqual<PortRange2Arr<Brand<`${PortSystem}-${Port}`, 'PortRange'>>, Brand<[PortSystem, Port], 'PortRange'>>,
     IsEqual<ParsePortRange<Brand<`${PortSystem}-${Port}`, 'PortRange'>>, Brand<`${PortSystem}-${Port}`, 'PortRange'>>,
-    IsEqual<Arr2PortRange<Brand<readonly [PortSystem, Port], 'PortRange'>>, Brand<`${PortSystem}-${Port}`, 'PortRange'>>,
-    IsEqual<ParsePortRange<Brand<readonly [PortSystem, Port], 'PortRange'>>, Brand<readonly [PortSystem, Port], 'PortRange'>>
+    IsEqual<Arr2PortRange<Brand<[PortSystem, Port], 'PortRange'>>, Brand<`${PortSystem}-${Port}`, 'PortRange'>>,
+    IsEqual<ParsePortRange<Brand<[PortSystem, Port], 'PortRange'>>, Brand<[PortSystem, Port], 'PortRange'>>
   >

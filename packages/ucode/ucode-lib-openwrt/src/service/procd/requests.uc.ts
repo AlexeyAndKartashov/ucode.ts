@@ -1,4 +1,4 @@
-import { type TSignal, getSignalNum } from 'ucode-lib'
+import { type TSignalArg, signalCode } from 'ucode-lib'
 import { filterObject } from 'ucode-loudash'
 import { ubus } from 'ucode-mod/ubus'
 
@@ -95,12 +95,12 @@ export function procdGetRunning(serviceName: ISystem['services'], instanceName?:
   return !!instanceName && !!instances[instanceName]?.running
 }
 
-export function procdSendSignal(service: ISystem['services'], instance?: ISystem['serviceInstances'], signal: TSignal = 'SIGHUP'): void {
+export function procdSendSignal(service: ISystem['services'], instance?: ISystem['serviceInstances'], signal: TSignalArg = 'SIGHUP'): void {
   const [err] = ubus.flatry(() =>
     ubus.connect()?.call('service', 'signal', {
       name: service,
       instance,
-      signal: signal ? getSignalNum(signal) : null,
+      signal: signal ? signalCode(signal) : null,
     }),
   )
 

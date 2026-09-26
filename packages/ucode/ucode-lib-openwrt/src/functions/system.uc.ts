@@ -1,7 +1,7 @@
 import type { Brand, Maybe } from '@ucode-ts/types'
 import { sha256_file } from 'digest'
 import { console, exec, isExecutable } from 'ucode-lib'
-import { type Uint32, find, includes, isNonEmpty, isNonNullable, isNullable, isString, mapJoin, preallocArray } from 'ucode-loudash'
+import { find, includes, isNonEmpty, isNonNullable, isNullable, isString, mapJoin, preallocArray } from 'ucode-loudash'
 import { fs } from 'ucode-mod/fs'
 import { getBoard } from './board.uc.ts'
 import { findMmcPart, findMtdIndex, findMtdPart } from './storage.uc.ts'
@@ -157,7 +157,7 @@ export function mtdGetMacAscii(mtdName: Maybe<undefined | string>, key: string):
  * Read uint32 number from binary file by offset.
  * Is replace of dd + hexdump
  */
-function readUint32(path: string, offset: number): Maybe<Uint32> {
+function readUint32(path: string, offset: number): Maybe<UInt32> {
   const file = fs.open(path, 'r')
   if (!file) die(fs.error())
 
@@ -169,7 +169,7 @@ function readUint32(path: string, offset: number): Maybe<Uint32> {
   if (!buf || length(buf) < 4) return null
 
   // Little Endian
-  return (ord(buf, 0)! | (ord(buf, 1)! << 8) | (ord(buf, 2)! << 16) | (ord(buf, 3)! << 24)) as Uint32
+  return (ord(buf, 0)! | (ord(buf, 1)! << 8) | (ord(buf, 2)! << 16) | (ord(buf, 3)! << 24)) as UInt32
 }
 
 /** `mtd_get_mac_encrypted_arcadyan` */

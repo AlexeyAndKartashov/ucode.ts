@@ -1,7 +1,7 @@
 import type { KeyofUnion, MaybeArray } from '@aak-core/types'
 import type { OutputOptions, RolldownOptions } from 'rolldown'
 import { isNonNullable, objectKeysGuard } from '@aak-core/_'
-import { isPlainObject, omit } from 'remeda'
+import { isPlainObject, omit } from 'es-toolkit'
 import shebang, { type ShebangOptions } from 'rollup-plugin-shebang-bin'
 import { type RolldownOptionsUcodeBase, defineConfigUcode } from './defineConfigUcode.ts'
 import { getOutputAsNonEmptyArray } from './utils.ts'

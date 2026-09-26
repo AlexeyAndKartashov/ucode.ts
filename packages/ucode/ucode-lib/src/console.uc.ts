@@ -1,6 +1,6 @@
 import { includes, isString, preallocArray } from 'ucode-loudash'
 
-function prepareArgs(args: unknown[]): unknown[] {
+function consoleArgs(args: unknown[]): unknown[] {
   const [firstArg, ...rest] = args
 
   if (isString(firstArg) && length(rest) && includes(firstArg, '%')) {
@@ -24,10 +24,10 @@ function prepareArgs(args: unknown[]): unknown[] {
 }
 
 export const console = {
-  log: (...args: unknown[]): number => print(...prepareArgs(args)),
-  info: (...args: unknown[]): number => print(...prepareArgs(args)),
-  debug: (...args: unknown[]): number => print(...prepareArgs(args)),
+  log: (...args: unknown[]): number => print(...consoleArgs(args)),
+  info: (...args: unknown[]): number => print(...consoleArgs(args)),
+  debug: (...args: unknown[]): number => print(...consoleArgs(args)),
 
-  warn: (...args: unknown[]): number => warn(...prepareArgs(args)),
-  error: (...args: unknown[]): number => warn(...prepareArgs(args)),
+  warn: (...args: unknown[]): number => warn(...consoleArgs(args)),
+  error: (...args: unknown[]): number => warn(...consoleArgs(args)),
 }

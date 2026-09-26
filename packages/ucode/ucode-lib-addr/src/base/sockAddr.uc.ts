@@ -44,8 +44,8 @@ type SockAddr6Str<I extends Ip6Base = Ip6Base, P extends PortBase = PortBase> = 
 export type SockAddr4Like = SockAddr4Str<Ip4Like, PortBase> & __SockAddr4Like
 export type SockAddr6Like = SockAddr6Str<Ip6Like, PortBase> & __SockAddr6Like
 
-type SockAddr4ArrBase = readonly [Ip4ArrBase, PortBase]
-type SockAddr6ArrBase = readonly [Ip6ArrBase, PortBase]
+type SockAddr4ArrBase = [Ip4ArrBase, PortBase]
+type SockAddr6ArrBase = [Ip6ArrBase, PortBase]
 
 export type SockAddr = SockAddr4 | SockAddr6
 export type SockAddrAny = SockAddr4Any | SockAddr6Any
@@ -58,10 +58,10 @@ export type SockAddr6Any = __SockAddr6<SockAddr6Str<Ip6Start, Port>>
 export type SockAddrArr = SockAddr4Arr | SockAddr6Arr
 export type SockAddrAnyArr = SockAddr4AnyArr | SockAddr6AnyArr
 
-export type SockAddr4Arr = __SockAddr4<readonly [Ip4Arr, Port]>
-export type SockAddr4AnyArr = __SockAddr4<readonly [Ip4StartArr, Port]>
-export type SockAddr6Arr = __SockAddr6<readonly [Ip6Arr, Port]>
-export type SockAddr6AnyArr = __SockAddr6<readonly [Ip6StartArr, Port]>
+export type SockAddr4Arr = __SockAddr4<[Ip4Arr, Port]>
+export type SockAddr4AnyArr = __SockAddr4<[Ip4StartArr, Port]>
+export type SockAddr6Arr = __SockAddr6<[Ip6Arr, Port]>
+export type SockAddr6AnyArr = __SockAddr6<[Ip6StartArr, Port]>
 
 // prettier-ignore
 type ExtractSockAddrParts<T extends string> =
@@ -78,12 +78,12 @@ export type SockAddr2Arr<T extends SockAddrRaw | null | undefined> =
     ? ExtractSockAddrParts<T> extends infer Addr
       ? Addr extends [infer I extends Ip4Base, infer P extends PortBase]
         ? | __SockAddr4<
-              readonly [NonNullable<IpToArr<I>>, NonNullable<ParsePort<P>>]
+              [NonNullable<IpToArr<I>>, NonNullable<ParsePort<P>>]
             >
           | (T extends SockAddr ? never : null)
       : Addr extends [infer I extends Ip6Base, infer P extends PortBase]
         ? | __SockAddr6<
-              readonly [NonNullable<IpToArr<I>>, NonNullable<ParsePort<P>>]
+              [NonNullable<IpToArr<I>>, NonNullable<ParsePort<P>>]
             >
           | (T extends SockAddr ? never : null)
       : SockAddrArr | null
@@ -174,12 +174,11 @@ export function arr2sockAddr(arg: unknown): Maybe<SockAddr> {
 export function parseSockAddr<const T extends SockAddrRaw | SockAddrArrRaw | null | undefined>(arg: T): ParseSockAddr<T>
 export function parseSockAddr(arg: unknown): Maybe<SockAddr | SockAddrArr>
 export function parseSockAddr(arg: unknown): Maybe<SockAddr | SockAddrArr> {
-  if (isString(arg)) {
-    return arr2sockAddr(sockAddr2arr(arg))
-  } else if (isArray(arg)) {
-    return sockAddr2arr(arr2sockAddr(arg))
-  }
-  return null
+  return (
+    isString(arg) ? arr2sockAddr(sockAddr2arr(arg))
+    : isArray(arg) ? sockAddr2arr(arr2sockAddr(arg))
+    : null
+  )
 }
 
 // guards
@@ -188,12 +187,11 @@ export function isSockAddr(arg: Maybe<undefined | SockAddrRaw>): arg is SockAddr
 export function isSockAddr(arg: Maybe<undefined | SockAddrArrRaw>): arg is SockAddrArr
 export function isSockAddr(arg: unknown): arg is SockAddr | SockAddrArr
 export function isSockAddr(arg: unknown): arg is SockAddr | SockAddrArr {
-  if (isString(arg)) {
-    return !!sockAddr2arr(arg)
-  } else if (isArray(arg)) {
-    return !!arr2sockAddr(arg)
-  }
-  return false
+  return (
+    isString(arg) ? !!sockAddr2arr(arg)
+    : isArray(arg) ? !!arr2sockAddr(arg)
+    : false
+  )
 }
 
 export function isSockAddr4Like(arg: Maybe<undefined | SockAddrRaw>): arg is SockAddr4Like

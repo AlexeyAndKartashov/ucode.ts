@@ -13,10 +13,10 @@ export type PortRaw<E extends string | number = PortExample> = PortBase | Litera
 
 // types
 
-export type Port = Brand<PortBase, 'PortSystem' | 'PortUser' | 'PortDynamic'>
-export type PortSystem = Brand<PortBase, 'PortSystem'>
-export type PortUser = Brand<PortBase, 'PortUser'>
-export type PortDynamic = Brand<PortBase, 'PortDynamic'>
+export type Port = Brand<UInt32, 'PortSystem' | 'PortUser' | 'PortDynamic'>
+export type PortSystem = Brand<UInt32, 'PortSystem'>
+export type PortUser = Brand<UInt32, 'PortUser'>
+export type PortDynamic = Brand<UInt32, 'PortDynamic'>
 
 type ParsePortNum<T extends PortBase> = T extends Port ? T : Port | null
 

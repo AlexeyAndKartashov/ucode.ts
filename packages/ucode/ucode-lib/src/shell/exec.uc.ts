@@ -1,6 +1,6 @@
 import type { Maybe, MaybeArray } from '@ucode-ts/types'
+import type { IFsFile } from 'fs'
 import * as fs from 'fs'
-import { type IFsFile } from 'fs'
 import { isArray, isNumber } from 'ucode-loudash'
 import { shellquote } from './shellquote.uc.ts'
 

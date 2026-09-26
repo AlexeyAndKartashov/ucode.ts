@@ -1,0 +1,23 @@
+diff --git a/lib/scope/index.js b/lib/scope/index.js
+index a6074711f05161519c46687ce005754d8195cd8a..123280d5f8e0040553e3198a360f18362142b999 100644
+--- a/lib/scope/index.js
++++ b/lib/scope/index.js
+@@ -390,7 +390,8 @@ class Scope {
+   generateUidBasedOnNode(node, defaultName) {
+     const parts = [];
+     gatherNodeParts(node, parts);
+-    let id = parts.join("$");
++    // let id = parts.join("$");
++    let id = parts.join("__");
+     id = id.replace(/^_/, "") || defaultName || "ref";
+     return this.generateUid(id.slice(0, 20));
+   }
+@@ -727,7 +728,7 @@ class Scope {
+     const {
+       init,
+       unique,
+-      kind = "var",
++      kind = "let",
+       id
+     } = opts;
+     if (!init && !unique && (kind === "var" || kind === "let") && isAnonymousFunctionExpression(path) && isCallExpression(path.parent, {

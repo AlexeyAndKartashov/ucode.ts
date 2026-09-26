@@ -55,7 +55,7 @@ type _IpRangeTest =
     IsEqual<
       IpRange2Arr<`${Ip4Start}-255.255.255.255` & { brand: 'brand' }>,
       Satisfies<
-        __Ip4Range<readonly [Ip4StartArr, Ip4EndArr]>,
+        __Ip4Range<[Ip4StartArr, Ip4EndArr]>,
         Ip4RangeArr
       > | null
     >,
@@ -76,7 +76,7 @@ type _IpRangeTest =
     IsEqual<
       ParseIpRange<[Ip4StartArr, [255, 255, 255, 255]] & { brand: 'brand' }>,
       Satisfies<
-        __Ip4Range<readonly [Ip4StartArr, Ip4EndArr]>,
+        __Ip4Range<[Ip4StartArr, Ip4EndArr]>,
         Ip4RangeArr
       > | null
     >,
@@ -84,7 +84,7 @@ type _IpRangeTest =
     IsEqual<
       IpRange2Arr<`${Ip4StartBase}-1.2.3.4` & { brand: 'brand' }>,
       Satisfies<
-        __Ip4Range<readonly [Ip4StartArr, Ip4Arr]>,
+        __Ip4Range<[Ip4StartArr, Ip4Arr]>,
         Ip4RangeArr
       > | null
     >,
@@ -105,7 +105,7 @@ type _IpRangeTest =
     IsEqual<
       ParseIpRange<[Ip4StartArrBase, [1, 2, 3, 4]] & { brand: 'brand' }>,
       Satisfies<
-        __Ip4Range<readonly [Ip4StartArr, Ip4Arr]>,
+        __Ip4Range<[Ip4StartArr, Ip4Arr]>,
         Ip4RangeArr
       > | null
     >,

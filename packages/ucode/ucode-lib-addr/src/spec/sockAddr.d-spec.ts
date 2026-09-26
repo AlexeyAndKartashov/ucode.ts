@@ -81,7 +81,7 @@ type SockAddrTest =
     IsEqual<
       SockAddr2Arr<`0.0.0.0:${PortDynamic}`>,
       Satisfies<
-        __SockAddr4<readonly [Ip4StartArr, PortDynamic]>,
+        __SockAddr4<[Ip4StartArr, PortDynamic]>,
         SockAddr4AnyArr
       > | null
     >,
@@ -102,7 +102,7 @@ type SockAddrTest =
     IsEqual<
       ParseSockAddr<[[0, 0, 0, 0], PortDynamic]>,
       Satisfies<
-        __SockAddr4<readonly [Ip4StartArr, PortDynamic]>,
+        __SockAddr4<[Ip4StartArr, PortDynamic]>,
         SockAddr4AnyArr
       > | null
     >,
@@ -110,7 +110,7 @@ type SockAddrTest =
     IsEqual<
       SockAddr2Arr<`[::]:${PortDynamic}`>,
       Satisfies<
-        __SockAddr6<readonly [Ip6StartArr, PortDynamic]>,
+        __SockAddr6<[Ip6StartArr, PortDynamic]>,
         SockAddr6AnyArr
       > | null
     >,
@@ -131,7 +131,7 @@ type SockAddrTest =
     IsEqual<
       ParseSockAddr<[[0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], PortDynamic]>,
       Satisfies<
-        __SockAddr6<readonly [Ip6StartArr, PortDynamic]>,
+        __SockAddr6<[Ip6StartArr, PortDynamic]>,
         SockAddr6AnyArr
       > | null
     >,
@@ -173,7 +173,7 @@ type SockAddrTest =
     IsEqual<
       SockAddr2Arr<`${Ip4Start}:${PortDynamic}`>,
       Satisfies<
-        __SockAddr4<readonly [Ip4StartArr, PortDynamic]>,
+        __SockAddr4<[Ip4StartArr, PortDynamic]>,
         SockAddr4AnyArr
       > | null
     >,
@@ -194,7 +194,7 @@ type SockAddrTest =
     IsEqual<
       ParseSockAddr<[Ip4StartArr, PortDynamic]>,
       Satisfies<
-        __SockAddr4<readonly [Ip4StartArr, PortDynamic]>,
+        __SockAddr4<[Ip4StartArr, PortDynamic]>,
         SockAddr4AnyArr
       > | null
     >,
@@ -202,7 +202,7 @@ type SockAddrTest =
     IsEqual<
       SockAddr2Arr<`[${Ip6Start}]:${PortDynamic}`>,
       Satisfies<
-        __SockAddr6<readonly [Ip6StartArr, PortDynamic]>,
+        __SockAddr6<[Ip6StartArr, PortDynamic]>,
         SockAddr6AnyArr
       > | null
     >,
@@ -223,7 +223,7 @@ type SockAddrTest =
     IsEqual<
       ParseSockAddr<[Ip6StartArr, PortDynamic]>,
       Satisfies<
-        __SockAddr6<readonly [Ip6StartArr, PortDynamic]>,
+        __SockAddr6<[Ip6StartArr, PortDynamic]>,
         SockAddr6AnyArr
       > | null
     >

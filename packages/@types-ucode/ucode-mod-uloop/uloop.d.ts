@@ -52,7 +52,7 @@
  */
 declare module 'uloop' {
   import type { Maybe } from '@ucode-ts/types'
-  import type { ErrorReturnType, TSignal, TSignalCode } from '@types-owrt/owrt/types'
+  import type { ErrorReturnType, TSignalArg, TSignalCode } from '@types-owrt/owrt/types'
 
   /**
    * Sets or gets the exception handler for uloop callbacks.
@@ -1053,5 +1053,5 @@ declare module 'uloop' {
    *     printf("SIGINT caught!\n");
    * });
    */
-  export function signal<Signal extends ILoopSignal>(signal: TSignal, callback: (this: Signal) => void): Signal
+  export function signal<Signal extends ILoopSignal>(signal: TSignalArg, callback: (this: Signal) => void): Signal
 }

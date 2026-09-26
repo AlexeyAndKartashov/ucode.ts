@@ -1,5 +1,5 @@
-import fs from 'fs'
-import os from 'os'
+import fs from 'node:fs'
+import os from 'node:os'
 import { isNodeError } from '../isNodeError.ts'
 
 export async function detectFileLineEnding(filePath: string): Promise<typeof os.EOL | null> {

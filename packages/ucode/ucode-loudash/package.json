@@ -16,8 +16,12 @@
   "type": "module",
   "exports": {
     ".": {
-      "types": "./dist/loudash.uc.d.ts",
-      "default": "./dist/loudash.uc.js"
+      "types": "./dist/index.uc.d.ts",
+      "default": "./dist/index.uc.js"
+    },
+    "./globals": {
+      "types": "./dist/globals.uc.d.ts",
+      "default": "./dist/globals.uc.js"
     }
   },
   "files": [

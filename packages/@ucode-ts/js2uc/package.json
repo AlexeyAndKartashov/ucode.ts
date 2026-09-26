@@ -16,23 +16,25 @@
   "type": "module",
   "exports": {
     ".": {
-      "types": "./dist/index.d.ts",
+      "types": "./dts/index.d.ts",
       "default": "./dist/index.js"
     }
   },
   "main": "./dist/index.js",
-  "types": "./dist/index.d.ts",
+  "types": "./dts/index.d.ts",
   "files": [
     "dist",
+    "dts",
     "!**/*.map"
   ],
   "scripts": {
-    "build": "rolldown -c rolldown.config.ts",
+    "build": "rolldown -c rolldown.config.ts && tsc --build",
     "check": "tsc --build && vitest run",
     "cleanup": "rolldown-clean-dir && tsc-clean",
     "prepublishOnly": "node --run cleanup && node --run check && node --run build"
   },
   "dependencies": {
+    "@babel/traverse": "catalog:",
     "@ucode-ts/dts4ucm": "workspace:*"
   },
   "devDependencies": {
@@ -49,12 +51,12 @@
     "@babel/plugin-transform-regexp-modifiers": "catalog:",
     "@babel/plugin-transform-shorthand-properties": "catalog:",
     "@babel/plugin-transform-strict-mode": "catalog:",
-    "@babel/traverse": "catalog:",
+    "@babel/template": "catalog:",
     "@types/babel__core": "catalog:",
-    "@types/babel__generator": "catalog:",
     "@types/babel__helper-plugin-utils": "catalog:",
+    "@types/babel__template": "catalog:",
     "@types/babel__traverse": "catalog:",
-    "remeda": "catalog:",
+    "es-toolkit": "catalog:",
     "rolldown": "catalog:",
     "rolldown-clean-dir": "workspace:*",
     "rolldown-external-internal": "workspace:*",

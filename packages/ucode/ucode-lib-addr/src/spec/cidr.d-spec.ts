@@ -132,8 +132,8 @@ type CidrTest =
 
     IsEqual<Cidr2Arr<`${Ip4}/${IpNetmask}`>, CidrMaskArr>,
     IsEqual<ParseCidr<`${Ip4}/${IpNetmask}`>, CidrMask>,
-    IsEqual<Arr2Cidr<readonly [Ip4Arr, IpNetmaskArr]>, CidrMask>,
-    IsEqual<ParseCidr<readonly [Ip4Arr, IpNetmaskArr]>, CidrMaskArr>,
+    IsEqual<Arr2Cidr<[Ip4Arr, IpNetmaskArr]>, CidrMask>,
+    IsEqual<ParseCidr<[Ip4Arr, IpNetmaskArr]>, CidrMaskArr>,
 
     IsEqual<ParseCidr<`1.2.3.4.5/24`>, Cidr4Prefix | null>,
     IsEqual<ParseCidr<`1.2.3.4/99`>, Cidr4Prefix | null>,

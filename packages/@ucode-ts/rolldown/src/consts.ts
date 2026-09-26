@@ -1,4 +1,4 @@
-export const AMBIENT_UCODE_MODULES: string[] = [
+export const AMBIENT_UCODE_MODULES: ReadonlyArray<string> = [
   'lucihttp',
   'luci.core',
   // 'luci.dispatcher',
@@ -12,6 +12,7 @@ export const AMBIENT_UCODE_MODULES: string[] = [
   'digest',
   'fs',
   'html',
+  'io',
   'log',
   'lua',
   'math',

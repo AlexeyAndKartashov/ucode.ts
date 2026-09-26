@@ -1,7 +1,7 @@
 import type { KeyofUnion, MaybeArray } from '@aak-core/types'
 import type { OutputOptions, RolldownOptions } from 'rolldown'
 import { objectKeysGuard } from '@aak-core/_'
-import { omit } from 'remeda'
+import { omit } from 'es-toolkit'
 import { type RolldownOptionsUcodeBase, defineConfigUcode } from './defineConfigUcode.ts'
 import { getOutputAsNonEmptyArray } from './utils.ts'
 

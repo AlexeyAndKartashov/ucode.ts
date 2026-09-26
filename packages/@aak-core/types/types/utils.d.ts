@@ -1,4 +1,5 @@
 import type { Brand } from './brand'
+import type { IsNever } from './is'
 import type { Expects, IsEqual } from './tests'
 
 /**
@@ -25,3 +26,28 @@ type IntersectUnionsTest = Expects<
 >
 
 export type ReportError<Msg extends string> = Brand<Msg, 'Error'>
+
+export type UniqUnion<T> = UnionToTuple<T>[number]
+
+/**
+ * @see https://github.com/sindresorhus/type-fest/blob/3fe02d33596f8afa167bc465d9d9ac9ab81b497e/source/union-to-tuple.d.ts#L41
+ */
+// prettier-ignore
+export type UnionToTuple<Union> =
+  _UnionToTuple<Union> extends infer Result extends ReadonlyArray<unknown>
+    ? Result
+    : never
+
+// prettier-ignore
+type _UnionToTuple<Union, Accumulator extends ReadonlyArray<unknown> = [], Member = UnionMember<Union>> =
+  IsNever<Union> extends true
+    ? Accumulator
+    : _UnionToTuple<Exclude<Union, Member>, [Member, ...Accumulator]>
+
+// prettier-ignore
+export type UnionMember<T> =
+  IsNever<T> extends true
+    ? never
+    : UnionToIntersection<T extends any ? () => T : never> extends () => infer R
+      ? R
+      : never

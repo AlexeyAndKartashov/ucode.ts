@@ -1,7 +1,7 @@
+/// <reference path="./globals.d.ts" />
 import type {
   Assign,
   AssignDeep,
-  Brand,
   GuardedType,
   IntersectUnions,
   KeyofUnion,
@@ -23,6 +23,7 @@ import type {
   TUnknownObject,
   UnwrapArray,
 } from '@ucode-ts/types'
+import { ceil, floor, isInfinite, isInteger, isNumber, parseInt } from './numbers.uc.ts'
 
 /**
  * ==========
@@ -30,49 +31,53 @@ import type {
  * ==========
  */
 /***/
-
 export function isString(arg: unknown): arg is string {
   return type(arg) === 'string'
 }
 
-export function isNumber(arg: unknown): arg is number {
-  return type(arg) === 'int' || type(arg) === 'double'
+export const SymbolPrefix = '\x01\x01-symbol-\x01\x01-'
+
+let symbolsCount = 0
+
+// @ts-expect-error
+global.Symbol = (description?: string | number): symbol => {
+  return `${SymbolPrefix}${description || ''}${symbolsCount++}` as unknown as symbol
 }
 
-export function isInteger(arg: unknown): arg is number {
-  return type(arg) === 'int'
+export function isSymbol(arg: unknown): arg is symbol {
+  return isString(arg) && index(arg as string, SymbolPrefix) === 0
 }
 
 export function isBoolean(arg: unknown): arg is boolean {
   return type(arg) === 'bool'
 }
 
-export function isFunction(arg: unknown): arg is (...args: unknown[]) => unknown {
+export function isFunction(arg: unknown): arg is (...args: any[]) => any {
   return type(arg) === 'function'
-}
-
-export function isResource(arg: unknown): arg is TUnknownObject {
-  return type(arg) === 'resource'
 }
 
 export function isRegExp(arg: unknown): arg is RegExp {
   return type(arg) === 'regexp'
 }
 
-export function isArray(arg: unknown): arg is unknown[] {
+export function isArray(arg: unknown): arg is unknown[] | readonly unknown[] {
   return type(arg) === 'array'
 }
 
 export function isStrictEmptyArray(arg: unknown): arg is TStrictEmptyArray {
-  return isArray(arg) && !length(arg)
-}
-
-export function isObject(arg: unknown): arg is object {
-  return type(arg) === 'object' && type(arg) === 'resource'
+  return type(arg) === 'array' && !length(arg as unknown[])
 }
 
 export function isPlainObject(arg: unknown): arg is TUnknownObject {
   return type(arg) === 'object'
+}
+
+export function isResource(arg: unknown): arg is TUnknownObject {
+  return type(arg) === 'resource'
+}
+
+export function isObject(arg: unknown): arg is object {
+  return isPlainObject(arg) || isResource(arg)
 }
 
 export function isStrictEmptyObject(arg: unknown): arg is TStrictEmptyObject {
@@ -80,32 +85,23 @@ export function isStrictEmptyObject(arg: unknown): arg is TStrictEmptyObject {
 }
 
 export function isNullable(arg: unknown): arg is null | undefined | void {
-  return type(arg) === null
+  return arg === null
 }
 
 export function isNonNullable<T>(arg?: T | null | undefined | void): arg is NonNullable<T> {
-  return type(arg) !== null
+  return arg !== null
 }
 
 export function isIStringable<T>(arg: unknown): arg is T & IStringable {
   return isObject(arg) && 'tostring' in arg && isFunction(arg['tostring'])
 }
 
-// export function assertNever<T, V extends never | TStrictEmptyObject | AssertNever<T>[]>(arg: V, message?: Maybe<undefined>): V
-// export function assertNever<T, V extends never | TStrictEmptyObject | AssertNever<T>[]>(arg: V, message: string): never
-// export function assertNever<T, V extends never | TStrictEmptyObject | AssertNever<T>[]>(
-//   arg: V,
-//   message?: Maybe<string | undefined>,
-// ): V | never {
-//   if (isNonNullable(message)) {
-//     die(sprintf(message, arg))
-//   }
-
-//   return arg
-// }
-
 export function guardNever<T extends never>(arg: T): T {
   return arg
+}
+
+export function assertNever<T extends never>(arg: T, msg?: string | null): never {
+  die(msg || `Expected "assertNever" should be never calls with arg: "${arg}"`)
 }
 
 export function guardEmptyObject<T extends TStrictEmptyObject>(arg: T): T {
@@ -114,12 +110,7 @@ export function guardEmptyObject<T extends TStrictEmptyObject>(arg: T): T {
 
 export function assertEmptyObject(obj: TStrictEmptyObject, message?: Maybe<string>): asserts obj is TStrictEmptyObject {
   for (const _key in obj) {
-    // prettier-ignore
-    const msg = isNonNullable(message)
-      ? message
-      : 'Expected empty object, given: `%J`'
-
-    die(sprintf(msg, obj))
+    die(sprintf(message ?? 'Expected empty object, given: `%J`', obj))
   }
 }
 
@@ -130,74 +121,15 @@ export function guardEmptyArray<T extends TStrictEmptyArray>(arg: T): T {
 export function assertEmptyArray(arr: TStrictEmptyArray, message?: Maybe<string>): asserts arr is TStrictEmptyArray {
   if (!length(arr)) return
 
-  // prettier-ignore
-  const msg = isNonNullable(message)
-    ? message
-    : 'Expected empty array, given: `%J`'
-
-  die(sprintf(msg, arr))
+  die(sprintf(message ?? 'Expected empty array, given: `%J`', arr))
 }
 
 export function objectKeysGuard<const O extends object>(_obj?: O) {
-  return <const A extends ReadonlyArray<KeyofUnion<O>>>(arr: A & StrictObjectKeys<O, A>): A => arr
+  return <A extends ReadonlyArray<KeyofUnion<O>>>(arr: A & StrictObjectKeys<O, A>): A => arr
 }
 
 export function arrayItemsGuard<const I>() {
-  return <const A extends ReadonlyArray<I>>(arr: A & StrictArrayItems<I, A>): A => arr
-}
-
-/**
- * ============
- * Number utils
- * ============
- */
-/***/
-
-export const UINT32_MAX = 0xffffffff
-export const UINT64_MAX = 0xffffffffffffffff
-
-// 4294967296
-
-export function isNaN(arg: number): boolean {
-  return isNumber(arg) && arg - arg === 0 // arg !== arg // `${arg}` === 'NaN';
-  // return isnan(arg)
-}
-
-export function isFinite(arg: number): boolean {
-  return isNumber(arg) && !isNaN(arg) && arg !== Infinity && arg !== -Infinity
-}
-
-export type Uint32 = Brand<number, 'Uint32'>
-
-export function isUint32(arg: unknown): arg is Uint32 {
-  return isInteger(arg) && arg >= 0 && arg <= UINT32_MAX
-}
-
-export function parseInt(x: unknown, base?: number | null): number {
-  if (isNullable(x)) return NaN
-  return int(x, base ?? 10)
-}
-
-export function round(x: number): number {
-  return x >= 0 ? parseInt(x + 0.5) : parseInt(x - 0.5)
-}
-
-export function floor(x: number): number {
-  const i = parseInt(x)
-  return x < i ? i - 1 : i
-}
-
-export function ceil(x: number): number {
-  const i = parseInt(x)
-  return x > i ? i + 1 : i
-}
-
-export function min(a: number, b: number): number {
-  return a < b ? a : b
-}
-
-export function max(a: number, b: number): number {
-  return a > b ? a : b
+  return <A extends ReadonlyArray<I>>(arr: A & StrictArrayItems<I, A>): A => arr
 }
 
 /**
@@ -242,25 +174,25 @@ export function parseBoolean(arg: Maybe<undefined | boolean | number | LiteralUn
  */
 /***/
 
-export function toString(arg: any, format = '%s'): string {
-  return isIStringable(arg) ? arg.tostring() : sprintf(format, arg)
+export function toString(arg: any): string {
+  return isIStringable(arg) ? arg.tostring() : sprintf('%s', arg)
 }
 
-export function startsWith(string: string, searchString: string): boolean {
-  return index(string, searchString) === 0
+export function startsWith(str: string, searchString: string): boolean {
+  return index(str, searchString) === 0
 }
 
-export function endsWith(string: string, searchString: string): boolean {
-  const pos = rindex(string, searchString)
-  return pos !== -1 && pos + length(searchString) === length(string)
+export function endsWith(str: string, searchString: string): boolean {
+  const pos = rindex(str, searchString)
+  return pos !== -1 && pos + length(searchString) === length(str)
 }
 
 export function repeat(str: string, count: number): string {
-  assert(count >= 0, '`count` should be >= 0')
-
   const n = parseInt(count)
 
-  if (n <= 0 || isNaN(n)) return ''
+  assert(isInteger(n), '`count` should be integer')
+  assert(n >= 0, '`count` should be >= 0')
+
   if (n === 1) return str
 
   // O(n)
@@ -285,7 +217,7 @@ export function repeat(str: string, count: number): string {
     if (remaining > 1) {
       p += p
     }
-    remaining = parseInt(remaining / 2)
+    remaining = floor(remaining / 2)
   }
 
   return res
@@ -294,7 +226,7 @@ export function repeat(str: string, count: number): string {
 function getPadding(currentLen: number, targetLength: number, fillStr: string): string {
   const targetLen = parseInt(targetLength)
 
-  if (targetLen <= currentLen || !isFinite(targetLen)) return ''
+  if (targetLen <= currentLen || isInfinite(targetLen)) return ''
 
   fillStr = isNullable(fillStr) || !fillStr ? ' ' : fillStr
   const padLen = targetLen - currentLen
@@ -413,63 +345,21 @@ export function hash(str: string): number {
   return hash
 }
 
-// /**
-//  * @param {?(string|Object|Array)} arg
-//  * @returns {?Object|Array}
-//  */
-// export function parseJSON(arg) {
-//   if (!isString(arg) || isNullable(arg)) {
-//     return arg;
-//   }
-//
-//   const argProto = proto(arg);
-//
-//   print(`argProto: ${argProto}\n`);
-//
-//   try {
-//     const parsed = json(arg);
-//     print(`parsed: ${parsed}\n`);
-//
-//     if (isNullable(parsed)) {
-//       const argProto = proto(arg);
-//
-//       if (!isFunction(argProto.read)) {
-//         const argWithProto = proto(
-//           [json],
-//           { read: function() { return shift(this) } }
-//         );
-//
-//         return parseJSON(argWithProto);
-//       }
-//     }
-//
-//     return parsed;
-//   } catch (err) {
-//     const argProto = proto(arg);
-//
-//     if (!isFunction(argProto.read)) {
-//       const argWithProto = proto(
-//         [json],
-//         { read: function() { return shift(this) } }
-//       );
-//
-//       return parseJSON(argWithProto);
-//     }
-//   }
-//
-//   return null;
-// }
-
 /**
  * ===========
  * Array utils
  * ===========
  */
+/***/
 
-export function toArray<T>(arg: MaybeArray<T>): T[] {
-  return isArray(arg) ? arg : [arg]
-  // return flatten([arg])
+// export function toArray<A extends ReadonlyArray<T>, T>(arg: A | T): T[]
+// export function toArray<T>(arg: T): [T] extends [ReadonlyArray<unknown>] ? T[number][] : T[]
+export function toArray<T>(arg: T): Array<T extends ReadonlyArray<unknown> ? T[number] : T>
+export function toArray(arg: MaybeArray<unknown>): unknown[] {
+  return isArray(arg) ? [...arg] : [arg]
 }
+
+cloneDeep
 
 export function preallocArray<T>(count: number, arr?: T[]): T[] {
   if (count <= 0) return []
@@ -541,7 +431,7 @@ export function findIndex<T>(array: ReadonlyArray<T>, iteratee: (item: T, index:
  */
 export function findMap<T, U>(
   array: ReadonlyArray<T>,
-  iteratee: (item: T, index: number, array: ReadonlyArray<T>) => U | null | undefined,
+  iteratee: (item: T, index: number, array: ReadonlyArray<T>) => U | null | undefined | void,
 ): U | null {
   for (let idx = 0, len = length(array); idx < len; idx++) {
     const item = array[idx]!
@@ -605,17 +495,23 @@ export function includes<S extends Maybe<undefined | string>>(
 : boolean
 export function includes<T>(arg: ReadonlyArray<T>, item: T): boolean
 export function includes<T>(arg: ReadonlyArray<T> | string, item: T | string): boolean {
-  if (isString(arg) && isString(item)) {
-    return index(arg, item) >= 0
-  }
-  if (isArray(arg)) {
-    return index(arg, item) >= 0
-  }
+  return (
+    isString(arg) && isString(item) ? index(arg, item) >= 0
+    : isArray(arg) ? index(arg, item) >= 0
+    : false
+  )
 
-  return false
+  // if (isString(arg) && isString(item)) {
+  //   return index(arg, item) >= 0
+  // }
+  // if (isArray(arg)) {
+  //   return index(arg, item) >= 0
+  // }
+
+  // return false
 }
 
-export function fill<A extends ReadonlyArray<I>, I>(array: A, value: I): A {
+export function fill<A extends Array<I>, I>(array: A, value: I): A {
   for (let i = 0, len = length(array); i < len; i++) {
     array[i] = value
   }
@@ -634,7 +530,7 @@ export function flatten<T>(array: ReadonlyArray<MaybeArray<T>>, depth?: number):
     }
   }
 
-  const result: T[] = preallocArray(preallocLen)
+  const result = preallocArray(preallocLen)
   let resultIdx = 0
 
   for (const item of array) {
@@ -648,7 +544,6 @@ export function flatten<T>(array: ReadonlyArray<MaybeArray<T>>, depth?: number):
         resultIdx += 1
       }
     } else {
-      // @ts-expect-error
       result[resultIdx] = item
       resultIdx += 1
     }
@@ -662,7 +557,7 @@ export function flatten<T>(array: ReadonlyArray<MaybeArray<T>>, depth?: number):
   //   }
   // })
 
-  return result
+  return result as T[]
 }
 
 export function flattenDeep<T>(array: ReadonlyArray<MaybeArray<T>>): T[] {
@@ -696,7 +591,7 @@ export function intersect<T>(...arrays: T[][]): T[] {
   return uniq(result)
 }
 
-export function difference<T>(array: T[], ...others: T[][]): T[] {
+export function difference<T>(array: ReadonlyArray<T>, ...others: ReadonlyArray<T>[]): T[] {
   return filter(array, (item) => {
     for (const other of others) {
       if (includes(other, item)) {
@@ -758,6 +653,7 @@ export function concat<T>(...args: ReadonlyArray<MaybeArray<T>>): T[]
 export function concat<T>(...args: ReadonlyArray<MaybeArray<T> | string | number>): T[] | string {
   let isConcatArrays = false
   let preallocLen = 0
+
   for (let idx = 0, len = length(args); idx < len; idx++) {
     const arg = args[idx]
     if (isArray(arg)) {
@@ -769,7 +665,7 @@ export function concat<T>(...args: ReadonlyArray<MaybeArray<T> | string | number
   }
 
   if (isConcatArrays) {
-    const result = preallocArray(preallocLen) as T[]
+    const result = preallocArray(preallocLen)
     let resultIdx = 0
 
     for (let idx = 0, len = length(args); idx < len; idx++) {
@@ -781,13 +677,12 @@ export function concat<T>(...args: ReadonlyArray<MaybeArray<T> | string | number
           resultIdx += 1
         }
       } else {
-        // @ts-expect-error
         result[resultIdx] = arg
         resultIdx += 1
       }
     }
 
-    return result
+    return result as T[]
   }
 
   return join('', args)
@@ -922,9 +817,9 @@ export function fromEntries<const E extends TObjectEntries>(entries: E): ObjectF
   return result
 }
 
-export function pick<const T extends object, const K extends KeyofUnion<T>>(object: T, keys: K[]): PickUnion<T, K>
-export function pick<const T extends object>(object: T, keys: PropertyKey[]): T
-export function pick<const T extends object>(object: T, keys: PropertyKey[]): T {
+export function pick<const T extends object, const K extends KeyofUnion<T>>(object: T, keys: ReadonlyArray<K>): PickUnion<T, K>
+export function pick<const T extends object>(object: T, keys: ReadonlyArray<PropertyKey>): T
+export function pick<const T extends object>(object: T, keys: ReadonlyArray<PropertyKey>): T {
   const result = {} as T
 
   for (const key of keys) {
@@ -936,9 +831,9 @@ export function pick<const T extends object>(object: T, keys: PropertyKey[]): T 
   return result
 }
 
-export function omit<const T extends object, const K extends KeyofUnion<T>>(object: T, omitKeys: K[]): OmitUnion<T, K>
-export function omit<const T extends object>(object: T, omitKeys: PropertyKey[]): T
-export function omit<const T extends object>(object: T, omitKeys: PropertyKey[]): T {
+export function omit<const T extends object, const K extends KeyofUnion<T>>(object: T, omitKeys: ReadonlyArray<K>): OmitUnion<T, K>
+export function omit<const T extends object>(object: T, omitKeys: ReadonlyArray<PropertyKey>): T
+export function omit<const T extends object>(object: T, omitKeys: ReadonlyArray<PropertyKey>): T {
   const result = {} as T
 
   for (const key in object) {
@@ -1097,46 +992,58 @@ export function cloneDeep<const T>(arg: T): T {
   return clone as T
 }
 
-export function isEqual(val1: unknown, val2: unknown): boolean {
-  if (type(val1) != type(val2)) {
+export function isEqual(a: unknown, b: unknown): boolean {
+  // js2uc-ignore
+  if (a === b) return true
+
+  if (isNumber(a) && isNumber(b)) {
+    // prettier-ignore
+    // js2uc-ignore
+    return a !== a && b !== b // NaN && NaN
+      ? true
+      : a == b
+  }
+
+  if (type(a) !== type(b)) {
     return false
   }
 
-  if (isArray(val1) && isArray(val2)) {
-    if (length(val1) != length(val2)) {
+  if (isArray(a) && isArray(b)) {
+    const lenA = length(a)
+    if (lenA != length(b)) {
       return false
     }
 
-    for (let idx = 0, len = length(val1); idx < len; idx++) {
-      if (!isEqual(val1[idx], val2[idx])) {
+    for (let idx = 0; idx < lenA; idx++) {
+      if (!isEqual(a[idx], b[idx])) {
+        return false
+      }
+    }
+
+    return true
+  } else if (isPlainObject(a) && isPlainObject(b)) {
+    const keys1 = keys(a)
+    const keys2 = keys(b)
+
+    if (keys1 !== keys2) {
+      return false
+    }
+
+    for (const key of keys1) {
+      if (!exists(b, key) || !isEqual(a[key], b[key])) {
+        return false
+      }
+    }
+
+    for (const key of keys2) {
+      if (!exists(a, key)) {
         return false
       }
     }
     return true
-    // return every(val1, (val, idx) => isEqual(val, val2[idx]))
-  } else if (isPlainObject(val1) && isPlainObject(val2)) {
-    if (length(keys(val1)) !== length(keys(val2))) {
-      return false
-    }
-
-    for (const key in val1) {
-      if (!exists(val2, key) || !isEqual(val1[key], val2[key])) {
-        return false
-      }
-    }
-
-    for (const key in val2) {
-      if (!exists(val1, key)) {
-        return false
-      }
-    }
-    return true
-    // return (
-    //   every(keys(val1), (key) => isEqual(val1[key], val2[key])) && every(keys(val2), (key) => key in val1 /* isNonNullable(val1[key]) */)
-    // )
-  } else {
-    return val1 === val2
   }
+
+  return false
 }
 
 /**
@@ -1218,13 +1125,11 @@ type TEmptyValue = null | undefined | ''
  * //- object is empty or every value is empty (recursively)
  */
 export function isEmpty(arg: unknown): arg is TEmptyValue /*| [] | TEmptyValue[] | Record<PropertyKey, TEmptyValue> */ {
-  if (isNullable(arg)) {
-    return true
-  }
-
-  if (isString(arg)) {
-    return !length(trim(arg))
-  }
+  return (
+    isNullable(arg) ? true
+    : isString(arg) ? !length(trim(arg))
+    : false
+  )
 
   // if (isArray(arg)) {
   //   return !length(filter(arg, isEmpty))
@@ -1233,8 +1138,6 @@ export function isEmpty(arg: unknown): arg is TEmptyValue /*| [] | TEmptyValue[]
   // if (isObject(arg)) {
   //   return !length(filterObject(arg, (_, value) => isEmpty(value)))
   // }
-
-  return false
 }
 
 export function isNonEmpty<T>(arg?: T | null | undefined): arg is NonNullable<T> {
@@ -1248,17 +1151,13 @@ export function isNonEmpty<T>(arg?: T | null | undefined): arg is NonNullable<T>
  *
  * @returns {boolean} `true` if `num` is within `min` (inclusive) and max (exclusive)
  */
-export function inRange(num: number, min: number, max?: number): boolean {
+export function inRange(num: number, min: number, max?: number | null): boolean {
   if (isNullable(max)) {
     max = min
     min = 0
   } else if (min > max) {
     ;[min, max] = [max, min]
   }
-
-  assert(!isNaN(num), '`num` is NaN')
-  assert(!isNaN(min), '`min` is NaN')
-  assert(!isNaN(max), '`max` is NaN')
 
   return num >= min && num < max
 }
@@ -1281,8 +1180,10 @@ export function mapJoin<T>(
   iteratee: (item: T, idx: number) => Maybe<TRenderable | undefined>,
   sep: string,
 ): string {
-  const mapped = map(data, (item, idx) => iteratee(item, idx))
-  return join(sep, mapped)
+  return join(
+    sep,
+    map(data, (item, idx) => iteratee(item, idx)),
+  )
 }
 
 export function mapJoinNonEmpty<T>(
@@ -1290,7 +1191,13 @@ export function mapJoinNonEmpty<T>(
   iteratee: (item: T, idx: number) => Maybe<TRenderable | undefined>,
   sep: string,
 ): string {
-  const mapped = map(data, (item, idx) => iteratee(item, idx))
-  const filtered = filter(mapped, isNonEmpty)
-  return join(sep, filtered)
+  // const mapped = map(data, (item, idx) => iteratee(item, idx))
+  // const filtered = filter(mapped, isNonEmpty)
+  return join(
+    sep,
+    filter(
+      map(data, (item, idx) => iteratee(item, idx)),
+      isNonEmpty,
+    ),
+  )
 }

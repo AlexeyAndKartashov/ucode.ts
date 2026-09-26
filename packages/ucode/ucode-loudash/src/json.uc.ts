@@ -1,0 +1,249 @@
+import type { Json, TUnknownObject } from '@ucode-ts/types'
+import { every, isArray, isFunction, isNullable, isPlainObject, isString, isSymbol } from './loudash.uc.ts'
+import { isInfinite, isNaN, isNumber, toJsNumber } from './numbers.uc.ts'
+
+export const undefined: unique symbol = Symbol('undefined')
+
+const isUndefined = (arg: unknown): arg is typeof undefined => arg === undefined
+
+const literalTypes = [null, 'bool', 'object', 'int', 'string'] as const satisfies TType[]
+
+export function isLiteralType(arg: unknown): arg is Exclude<Json, object> {
+  return index(literalTypes, type(arg)) >= 0
+}
+
+const jsonTypes = [...literalTypes, 'array', 'object'] as const satisfies TType[]
+
+export function isJsonType(arg: unknown): arg is Exclude<Json, object> | TUnknownObject | ReadonlyArray<unknown> {
+  return index(jsonTypes, type(arg)) >= 0
+}
+
+export const JSON_MAX_DEPTH = 32
+
+export function isJson(arg: unknown, depth = 0): arg is Json {
+  if (depth > JSON_MAX_DEPTH || !isJsonType(arg)) return false
+
+  if (isArray(arg)) {
+    for (const item of arg) {
+      if (!isJson(item, depth + 1)) {
+        return false
+      }
+    }
+
+    return true
+  }
+
+  if (isPlainObject(arg)) {
+    const argKeys = keys(arg)
+
+    for (const key of argKeys) {
+      if (isSymbol(key)) return false
+    }
+
+    for (const key of argKeys) {
+      if (!isJson(arg[key], depth + 1)) {
+        return false
+      }
+    }
+
+    return true
+  }
+
+  return false
+}
+
+function serialize(
+  arg: any,
+  replacer?: ReadonlyArray<number | string> | ((this: any, key: string, value: any) => any) | null,
+  depth = 0,
+): any {
+  if (depth > JSON_MAX_DEPTH) {
+    die('TypeError: Converting circular structure or extreme nested JSON to string')
+  }
+
+  if (isArray(replacer)) {
+    if (isPlainObject(arg) && every(replacer, (key) => isString(key) || isNumber(key))) {
+      const result = {} as typeof arg
+
+      for (const key of replacer) {
+        if (!(key in arg) || isSymbol(key) || !isJsonType(arg[key])) continue
+
+        result[key] = serialize(arg[key], replacer, depth + 1)
+      }
+
+      return result
+    }
+
+    return arg
+  }
+
+  if (isNumber(arg)) {
+    if (isInfinite(arg) || isNaN(arg)) {
+      return null
+    }
+
+    const jsNum = toJsNumber(arg)
+
+    if (isNullable(jsNum)) {
+      die('TypeError: Do not know how to serialize a big number')
+    }
+
+    return `${jsNum}`
+  }
+
+  if (isArray(arg)) {
+    return map(arg, (item, idx) => {
+      // prettier-ignore
+      const newItem = serialize(
+        replacer ? call(replacer, arg, null, `${idx}`, item) : item,
+        replacer,
+        depth + 1
+      )
+
+      return isUndefined(newItem) ? null : newItem
+    })
+  }
+
+  if (isPlainObject(arg)) {
+    const result = {} as typeof arg
+
+    for (const key of keys(arg)) {
+      const value = arg[key]
+
+      if (isSymbol(key)) continue
+
+      // prettier-ignore
+      const newValue = serialize(
+        replacer ? call(replacer, arg, null, `${key}`, value) : value,
+        replacer,
+        depth + 1
+      )
+
+      if (isUndefined(newValue)) continue
+
+      result[key] = newValue
+    }
+
+    return result
+  }
+
+  return isJsonType(arg) ? arg : undefined
+}
+
+function deserialize(arg: any, reviver: (this: any, key: string, value: any) => any): any {
+  if (isArray(arg)) {
+    return map(arg, (item, idx) => {
+      // prettier-ignore
+      const newItem = call(
+        reviver,
+        arg,
+        null,
+        `${idx}`,
+        isPlainObject(item) || isArray(item) ? deserialize(item, reviver) : item,
+      )
+
+      return isUndefined(newItem) ? null : newItem
+    })
+  }
+
+  if (isPlainObject(arg)) {
+    const result = {} as any
+
+    for (const key of keys(arg)) {
+      if (isSymbol(key)) continue
+
+      const value = arg[key]
+
+      // prettier-ignore
+      const newValue = call(
+        reviver,
+        arg,
+        null,
+        key as string,
+        isPlainObject(value) || isArray(value) ? deserialize(value, reviver) : value,
+      )
+
+      if (isUndefined(newValue)) continue
+
+      result[key] = newValue
+    }
+
+    return result
+  }
+
+  return arg
+}
+
+export type JSON = {
+  /**
+   * Converts a JavaScript Object Notation (JSON) string into an object.
+   * @param text A valid JSON string.
+   * @param reviver A function that transforms the results. This function is called for each member of the object.
+   * If a member contains nested objects, the nested objects are transformed before the parent object is.
+   * @throws {Error} If `text` is not valid JSON.
+   */
+  parse(arg: string, reviver?: (this: any, key: string, value: any) => any): Json
+
+  /**
+   * Converts a JavaScript value to a JavaScript Object Notation (JSON) string.
+   * @param value A JavaScript value, usually an object or array, to be converted.
+   * @param replacer A function that transforms the results.
+   * @param space Adds indentation, white space, and line break characters to the return-value JSON text to make it easier to read.
+   * @throws {TypeError} If a circular reference or a BigInt value is found.
+   */
+  stringify(value: any, replacer?: (this: any, key: string, value: any) => any, space?: number | null): string | null
+  /**
+   * Converts a JavaScript value to a JavaScript Object Notation (JSON) string.
+   * @param value A JavaScript value, usually an object or array, to be converted.
+   * @param replacer An array of strings and numbers that acts as an approved list for selecting the object properties that will be stringified.
+   * @param space Adds indentation, white space, and line break characters to the return-value JSON text to make it easier to read.
+   * @throws {TypeError} If a circular reference or a BigInt value is found.
+   */
+  stringify(value: any, replacer?: ReadonlyArray<number | string> | null, space?: number | null): string | null
+}
+
+const ROOT_KEY = ''
+
+export const JSON: JSON = {
+  parse(arg: string, reviver?: (this: any, key: string, value: any) => any): Json {
+    let result = json(arg)
+
+    if (!isFunction(reviver)) {
+      return result
+    }
+
+    const ctx = { [ROOT_KEY]: result }
+
+    // prettier-ignore
+    result = call(
+      reviver,
+      ctx,
+      null,
+      ROOT_KEY,
+      isPlainObject(result) || isArray(result) ? deserialize(result, reviver) : result,
+    )
+
+    return isUndefined(result) ? null : result
+  },
+
+  stringify(
+    value: any,
+    replacer?: ReadonlyArray<number | string> | ((this: any, key: string, value: any) => any) | null,
+    space?: number | null,
+  ): string | null {
+    let result
+
+    if (isFunction(replacer)) {
+      result = serialize({ [ROOT_KEY]: value }, replacer)
+      result = isPlainObject(result) ? (result[ROOT_KEY] ?? null) : result
+    } else {
+      result = serialize(value, replacer)
+    }
+
+    if (isUndefined(result)) return null
+
+    const spaceSuffix = isNumber(space) && space >= 0 ? `.${space}` : ''
+
+    return sprintf(`%${spaceSuffix}J`, result)
+  },
+}

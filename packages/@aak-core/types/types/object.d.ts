@@ -789,16 +789,13 @@ type TEntriesDataMock = {
 type EntriesTest = Expects<IsEqual<TEntriesDataMock, ObjectFromEntries<ObjectEntries<TEntriesDataMock>>>>
 
 // prettier-ignore
-export type ObjectsUnion2ObjectValuesUnion<T extends TUnknownObject> =
-  IsUnion<T> extends true
-    ? {
-        [K in KeyofUnion<T>]: T extends any
-          ? K extends keyof T
-            ? T[K]
-            : never
-          : never
-      }
-    : T
+export type ObjectsUnion2ObjectValuesUnion<T extends TUnknownObject> = {
+  [K in KeyofUnion<T>]: T extends any
+    ? K extends keyof T
+      ? T[K]
+      : never
+    : never
+}
 
 // prettier-ignore
 type ObjectUnionWithValuesUnionTest = Expects<

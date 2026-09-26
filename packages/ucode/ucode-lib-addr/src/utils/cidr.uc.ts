@@ -1,5 +1,5 @@
 import type { Maybe } from '@ucode-ts/types'
-import { UINT32_MAX, UINT64_MAX, fill, forEachObject, isArray, isNumber, preallocArray } from 'ucode-loudash'
+import { UINT32_MAX, UINT64_MAX, fill, forEachObject, isArray, isInteger, preallocArray } from 'ucode-loudash'
 import {
   type Cidr4,
   type Cidr4Arr,
@@ -86,24 +86,28 @@ export type DisassembledCidr6 = {
   last: Ip6
 }
 
+// prettier-ignore
 type MakeDisassembledCidrArr<T> = {
-  [K in keyof T]: T[K] extends infer Val ?
-    Val extends Ip ?
-      IpToArr<Val>
-    : Val
-  : never
+  [K in keyof T]: T[K] extends infer Val
+    ? Val extends Ip
+      ? IpToArr<Val>
+      : Val
+    : never
 }
 
 export type DisassembledCidrArr = DisassembledCidr4Arr | DisassembledCidr6Arr
 export type DisassembledCidr4Arr = MakeDisassembledCidrArr<DisassembledCidr4>
 export type DisassembledCidr6Arr = MakeDisassembledCidrArr<DisassembledCidr6>
 
+// prettier-ignore
 type MakeDisassembledCidrRaw<T> = {
-  [K in keyof T]: T[K] extends infer Val ?
-    Val extends Ip ? Val | IpToArr<Val>
-    : Val extends IpArr ? Val | ArrToIp<Val>
-    : Val
-  : never
+  [K in keyof T]: T[K] extends infer Val
+    ? Val extends Ip
+      ? Val | IpToArr<Val>
+      : Val extends IpArr
+        ? Val | ArrToIp<Val>
+        : Val
+    : never
 }
 
 function disassembledCidr<AsArr extends boolean>(
@@ -126,6 +130,7 @@ function disassembledCidr(arg: MakeDisassembledCidrRaw<DisassembledCidr>, asArr:
       asArr && !isArray(val) ? iptoarr(val)
       : !asArr && isArray(val) ? arrtoip(val)
       : val
+
     // @ts-expect-error
     arg[key] = newVal
   })
@@ -152,7 +157,7 @@ export function disassembleCidr(arg: Maybe<undefined | CidrRaw | CidrArrRaw>): M
   if (isCidr6Like(cidrArr)) {
     const [ipArr, prefixOrNetmask] = cidrArr
     const range = getCidrRange(cidrArr)
-    const prefix = isNumber(prefixOrNetmask) ? prefixOrNetmask : netmask2prefix(prefixOrNetmask)
+    const prefix = isInteger(prefixOrNetmask) ? prefixOrNetmask : netmask2prefix(prefixOrNetmask)
 
     const hostsBits = IP6_PREFIX_MAX - prefix
     const total =
@@ -180,8 +185,8 @@ export function disassembleCidr(arg: Maybe<undefined | CidrRaw | CidrArrRaw>): M
 
   const [ipArr, prefixOrNetmask] = cidrArr
 
-  const netmask = isNumber(prefixOrNetmask) ? iptoarr(prefix2netmask(prefixOrNetmask)) : prefixOrNetmask
-  const prefix = isNumber(prefixOrNetmask) ? prefixOrNetmask : netmask2prefix(prefixOrNetmask)
+  const netmask = isInteger(prefixOrNetmask) ? iptoarr(prefix2netmask(prefixOrNetmask)) : prefixOrNetmask
+  const prefix = isInteger(prefixOrNetmask) ? prefixOrNetmask : netmask2prefix(prefixOrNetmask)
   const hostsBits = IP4_PREFIX_MAX - prefix
 
   const range = getCidrRange(cidrArr)

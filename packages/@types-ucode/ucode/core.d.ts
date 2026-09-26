@@ -20,7 +20,20 @@ declare const global: {
 //  & Record<string, unknown>
 
 interface IGlobal {}
+
 type FdOrHandle = number | { fileno: () => number | null }
+
+declare const __number: unique symbol
+
+type Int = number & { readonly [__number]: 'Int' | 'JsInt' | 'UInt32' }
+type Float = number & { readonly [__number]: 'Float' | 'NaN' }
+type NaN = number & { readonly [__number]: 'NaN' }
+
+type UInt32 = number & { readonly [__number]: 'UInt32' }
+type UInt64 = number & { readonly [__number]: 'UInt32' | 'UInt64' }
+
+type JsInt = number & { readonly [__number]: 'JsInt' | 'UInt32' }
+type JsNumber = JsInt | Float | NaN
 
 /**
  * Print any of the given values to stdout.
@@ -63,7 +76,7 @@ type FdOrHandle = number | { fileno: () => number | null }
  *
  * @returns {number}
  */
-declare function print(...values: any[]): number
+declare function print(...values: any[]): Int
 
 /**
  * Determine the length of the given object, array or string.
@@ -90,7 +103,7 @@ declare function print(...values: any[]): number
  * length(true)                               // null
  * length(10.0)                               // null
  */
-declare function length(x: string | object | ReadonlyArray<unknown>): number
+declare function length(x: string | object | ReadonlyArray<unknown>): Int
 
 /**
  * Finds the given value passed as the second argument within the array or
@@ -118,8 +131,8 @@ declare function length(x: string | object | ReadonlyArray<unknown>): number
  * index(["Red", "Blue", "Green"], "Brown")  // -1
  * index(123, 2)                             // null
  */
-declare function index(x: string, needle: string): number
-declare function index<T>(x: ReadonlyArray<T>, needle: T): number
+declare function index(x: string, needle: string): Int
+declare function index<T>(x: ReadonlyArray<T>, needle: T): Int
 
 /**
  * Finds the given value passed as the second argument within the array or
@@ -147,8 +160,8 @@ declare function index<T>(x: ReadonlyArray<T>, needle: T): number
  * rindex(["Red", "Blue", "Green"], "Brown")  // -1
  * rindex(123, 2)                             // null
  */
-declare function rindex(x: string, needle: string): number
-declare function rindex<T>(x: ReadonlyArray<T>, needle: T): number
+declare function rindex(x: string, needle: string): Int
+declare function rindex<T>(x: ReadonlyArray<T>, needle: T): Int
 
 /**
  * Pushes the given argument(s) to the given array.
@@ -170,7 +183,7 @@ declare function rindex<T>(x: ReadonlyArray<T>, needle: T): number
  * push(x, 4, 5, 6);    // 6
  * print(x, "\n");      // [ 1, 2, 3, 4, 5, 6 ]
  */
-declare function push<T, U>(arr: ReadonlyArray<T>, ...values: U[]): U
+declare function push<T, U>(arr: Array<T>, ...values: U[]): U
 
 /**
  * Pops the last item from the given array and returns it.
@@ -189,7 +202,7 @@ declare function push<T, U>(arr: ReadonlyArray<T>, ...values: U[]): U
  * pop(x);          // 3
  * print(x, "\n");  // [ 1, 2 ]
  */
-declare function pop<T>(arr: ReadonlyArray<T>): null | T
+declare function pop<T>(arr: Array<T>): T | null | undefined
 
 /**
  * Pops the first item from the given array and returns it.
@@ -208,7 +221,7 @@ declare function pop<T>(arr: ReadonlyArray<T>): null | T
  * shift(x);        // 1
  * print(x, "\n");  // [ 2, 3 ]
  */
-declare function shift<T>(arr: ReadonlyArray<T>): null | T
+declare function shift<T>(arr: Array<T>): T | null | undefined
 
 /**
  * Add the given values to the beginning of the array passed via first argument.
@@ -230,7 +243,7 @@ declare function shift<T>(arr: ReadonlyArray<T>): null | T
  * unshift(x, 1, 2);  // 2
  * print(x, "\n");    // [ 1, 2, 3, 4, 5 ]
  */
-declare function unshift<T, U>(arr: ReadonlyArray<T>, ...values: U[]): U
+declare function unshift<T, U>(arr: Array<T>, ...values: U[]): U
 
 /**
  * Converts each given numeric value to a byte and return the resulting string.
@@ -307,7 +320,7 @@ declare function exists<T extends object>(obj: T, key: PropertyKey): key is keyo
  * exit();
  * exit(5);
  */
-declare function exit(n?: null | number): never
+declare function exit(n?: number | null | undefined): never
 
 /**
  * Query an environment variable or then entire environment.
@@ -323,7 +336,7 @@ declare function exit(n?: null | number): never
  * @returns {string|Object<string, string>}
  */
 declare function getenv(name?: null | undefined): Record<string, string>
-declare function getenv(name: string): null | string
+declare function getenv(name: string): string | null
 
 /**
  * Filter the array passed as the first argument by invoking the function
@@ -364,8 +377,8 @@ declare function getenv(name: string): null | string
  * });
  * // a = [1, 2.2]
  */
-declare function filter<T, S extends T>(array: ReadonlyArray<T>, predicate: (value: T, index: number, array: T[]) => value is S): S[]
-declare function filter<T>(array: ReadonlyArray<T>, predicate: (value: T, index: number, array: T[]) => boolean): T[]
+declare function filter<T, S extends T>(array: ReadonlyArray<T>, predicate: (value: T, index: UInt32, array: T[]) => value is S): S[]
+declare function filter<T>(array: ReadonlyArray<T>, predicate: (value: T, index: UInt32, array: T[]) => boolean): T[]
 
 /**
  * Converts the given hexadecimal string into a number.
@@ -380,7 +393,7 @@ declare function filter<T>(array: ReadonlyArray<T>, predicate: (value: T, index:
  *
  * @returns {number}
  */
-declare function hex(x: string): number
+declare function hex(x: string): Int | NaN
 
 /**
  * Converts the given value to an integer, using an optional base.
@@ -410,7 +423,7 @@ declare function hex(x: string): number
  * int("xyz", 16)     // NaN, bad value
  * int("1010", "2")   // NaN, bad base
  */
-declare function int(x: unknown, base?: null | number): number
+declare function int(x: unknown, base?: number | null | undefined): Int | NaN
 
 /**
  * Joins the array passed as the second argument into a string, using the
@@ -461,7 +474,13 @@ declare function keys<T extends object>(obj: T): import('@aak-core/types').Keyof
  * @example
  * lc("HeLLo WoRLd!");  // "hello world!"
  */
-declare function lc<T extends string>(str: T): Lowercase<T>
+// prettier-ignore
+declare function lc<const T extends string>(str: T):
+  T extends any
+    ? string extends T
+      ? string
+      : Lowercase<T>
+    : never
 
 /**
  * Transform the array passed as the first argument by invoking the function
@@ -554,8 +573,7 @@ declare function map<const A extends ReadonlyArray<any>, const U>(arr: A, callba
  * ord("Abc", -10);    // null
  * ord("Abc", "nan");  // null
  */
-declare function ord(str: string, offset?: null | undefined): number
-declare function ord(str: string, offset: number): null | number
+declare function ord(str: string, offset?: number | null | undefined): Int | null
 
 /**
  * Query the type of the given value.
@@ -571,9 +589,9 @@ declare function ord(str: string, offset: number): null | number
  *
  * @returns {?('string'|'function'|'object'|'array'|'double'|'int'|'bool')}
  */
-declare function type(
-  x: unknown,
-):
+declare function type(x: unknown): TType
+
+type TType =
   | null
   | 'string'
   | 'function'
@@ -642,7 +660,7 @@ declare function reverse<const A extends ReadonlyArray<any>>(arr: A): A
  *    return length(a) - length(b);
  * }) // ["Bean", "Apple", "Orange"]
  */
-declare function sort<const A extends ReadonlyArray<any>, I extends A[number]>(arr: A, comparatorfn?: null | ((a: I, b: I) => number)): A
+declare function sort<const A extends any[], I extends A[number]>(arr: A, comparatorfn?: null | ((a: I, b: I) => number)): A
 declare function sort<const T extends object, O extends import('@aak-core/types').ObjectsUnion2ObjectValuesUnion<T>, K extends keyof O>(
   obj: T,
   comparatorfn?: null | ((keyA: K, keyB: K, valueA: O[K], ValueB: O[K]) => number),
@@ -677,7 +695,7 @@ declare function sort<const T extends object, O extends import('@aak-core/types'
  * splice(x, 1, 2, "a", "b", "c");  // [ 1, "a", "b", "c", 4 ]
  * print(x, "\n");                  // [ 1, "a", "b", "c", 4 ]
  */
-declare function splice<const A extends ReadonlyArray<any>, const U>(
+declare function splice<const A extends any[], const U>(
   arr: A,
   offset: number,
   len?: null | number,
@@ -782,11 +800,9 @@ declare function split(str: unknown, sep: string | RegExp, limit?: null | number
  */
 declare function substr<S extends string | null | undefined>(
   str: S,
-  offset?: null | number,
-  len?: null | number,
-): S extends string ? string
-: S extends null | undefined ? null
-: never
+  offset?: number | null | undefined,
+  len?: number | null | undefined,
+): S extends string ? string : null
 
 /**
  * Returns the current UNIX epoch.
@@ -798,7 +814,7 @@ declare function substr<S extends string | null | undefined>(
  * @example
  * time();     // 1598043054
  */
-declare function time(): number
+declare function time(): Int
 
 /**
  * Converts the given string to uppercase and returns the resulting string.
@@ -816,7 +832,13 @@ declare function time(): number
  * uc("hello");   // "HELLO"
  * uc(123);       // null
  */
-declare function uc<T extends string>(str: T): Uppercase<T>
+// prettier-ignore
+declare function uc<const T extends string>(str: T):
+  T extends any
+    ? string extends T
+      ? string
+      : Uppercase<T>
+    : never
 
 /**
  * Converts each given numeric value to an UTF-8 multibyte sequence and returns
@@ -875,12 +897,7 @@ declare function values<T extends Record<PropertyKey, unknown>>(obj: T): T exten
  *
  * @returns {string}
  */
-declare function trim<T extends string | null | undefined>(
-  str: T,
-  chr?: string | null | undefined,
-): T extends string ? string
-: T extends null | undefined ? null
-: T
+declare function trim<T extends string | null | undefined>(str: T, chr?: string | null | undefined): T extends string ? string : null
 
 /**
  * Trim any of the specified characters from the start of the string.
@@ -903,12 +920,7 @@ declare function trim<T extends string | null | undefined>(
  * ltrim("  foo  \n")     // "foo  \n"
  * ltrim("--bar--", "-")  // "bar--"
  */
-declare function ltrim<T extends string | null | undefined>(
-  str: T,
-  chr?: string | null | undefined,
-): T extends string ? string
-: T extends null | undefined ? null
-: T
+declare function ltrim<T extends string | null | undefined>(str: T, chr?: string | null | undefined): T extends string ? string : null
 
 /**
  * Trim any of the specified characters from the end of the string.
@@ -931,12 +943,7 @@ declare function ltrim<T extends string | null | undefined>(
  * rtrim("  foo  \n")     // "  foo"
  * rtrim("--bar--", "-")  // "--bar"
  */
-declare function rtrim<T extends string | null | undefined>(
-  str: T,
-  chr?: string | null | undefined,
-): T extends string ? string
-: T extends null | undefined ? null
-: T
+declare function rtrim<T extends string | null | undefined>(str: T, chr?: string | null | undefined): T extends string ? string : null
 
 /**
  * Formats the given arguments according to the given format string.
@@ -1022,7 +1029,7 @@ declare function sprintf(fmt: string, ...args: any[]): string
  *   // ]
  * %}
  */
-declare function printf(fmt: string, ...args: any[]): number
+declare function printf(fmt: string, ...args: any[]): Int
 
 /**
  * Load and evaluate ucode scripts or shared library extensions.
@@ -1126,9 +1133,9 @@ declare function require<M extends null | Record<string, unknown>>(name: string)
 
 type Ip4Base = `${number}.${number}.${number}.${number}`
 type Ip6Base = `${string}:${string}`
-type Ip4ArrBase = readonly [number, number, number, number]
+type Ip4ArrBase = [number, number, number, number]
 // prettier-ignore
-type Ip6ArrBase = readonly [number, number, number, number, number, number, number, number, number, number, number, number, number, number, number, number]
+type Ip6ArrBase = [number, number, number, number, number, number, number, number, number, number, number, number, number, number, number, number]
 
 type __Ip4Like = { readonly __ipVersionLike: 4 }
 type __Ip6Like = { readonly __ipVersionLike: 6 }
@@ -1179,10 +1186,10 @@ type Ip4StartBase = '0.0.0.0'
 type Ip6StartBase = '::'
 type Ip4EndBase = '255.255.255.255'
 type Ip6EndBase = 'ffff:ffff:ffff:ffff:ffff:ffff:ffff:ffff'
-type Ip4StartArrBase = readonly [0, 0, 0, 0]
-type Ip6StartArrBase = readonly [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
-type Ip4EndArrBase = readonly [255, 255, 255, 255]
-type Ip6EndArrBase = readonly [255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255]
+type Ip4StartArrBase = [0, 0, 0, 0]
+type Ip6StartArrBase = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+type Ip4EndArrBase = [255, 255, 255, 255]
+type Ip6EndArrBase = [255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255]
 
 type Ip4StartExample = Ip4StartBase
 type Ip6StartExample = Ip6StartBase
@@ -1350,7 +1357,7 @@ type ArrToIp<T extends IpArrRaw | null | undefined> =
  * match("foobarbaz", /b.(.)/)   // ["bar", "r"]
  * match("foobarbaz", /b.(.)/g)  // [["bar", "r"], ["baz", "z"]]
  */
-declare function match(str: string, pattern: RegExp): null | RegExpMatchedArray | RegExpMatchedArray[]
+declare function match(str: string, pattern: RegExp): RegExpMatchedArray | RegExpMatchedArray[] | null
 type RegExpMatchedArray = [all: string, ...group: string[]]
 
 /**
@@ -1446,10 +1453,10 @@ declare function replace(
  *                               // is empty incrementally parse each piece
  *
  */
-declare function json(input: string | Readable): null | import('@aak-core/types').Json
+declare function json(input: string | Readable): import('@aak-core/types').Json
 
 interface Readable {
-  read(length: 1024): null | string
+  read(length: 1024): string | null
 }
 
 /**
@@ -1494,7 +1501,7 @@ interface Readable {
  *   print: print
  * }, {}))
  */
-declare function include(path: string, scope?: null | object): null
+declare function include(path: string, scope?: object | null | undefined): null
 
 /**
  * When invoked with a string value as the first argument, the declare function acts
@@ -1554,7 +1561,7 @@ declare function render(path: string, scope?: null | object): string
  * warn("Hello", "world");  // Print "Helloworld" to stderr
  * warn({ key: "value" });  // Print JSON representation of the object to stderr
  */
-declare function warn(...values: unknown[]): number
+declare function warn(...values: unknown[]): Int
 
 /**
  * Executes the given command, waits for completion, and returns the resulting
@@ -1599,7 +1606,7 @@ declare function warn(...values: unknown[]): number
  * // returns -9
  * system("sleep 3 && echo 'Success'", 1000);
  */
-declare function system(command: string | ReadonlyArray<string>, timeout?: null | number): number
+declare function system(command: string | ReadonlyArray<string>, timeout?: number | null | undefined): Int
 
 /**
  * Enables or disables VM opcode tracing.
@@ -1623,7 +1630,7 @@ declare function system(command: string | ReadonlyArray<string>, timeout?: null 
  * trace(1);   // Enables opcode tracing
  * trace(0);   // Disables opcode tracing
  */
-declare function trace(level: number): number
+declare function trace(level: number): Int
 
 /**
  * Get or set the prototype of the array or object value `val`.
@@ -1652,8 +1659,12 @@ declare function trace(level: number): number
  * proto(arr);                 // Returns the current prototype of the array (null by default)
  * proto(arr, { foo: true });  // Sets the given object as the prototype of the array
  */
-declare function proto<T, P extends Record<PropertyKey, unknown>>(val: T, proto?: null | undefined): null | P
-declare function proto<T extends object, P extends Record<PropertyKey, unknown>>(val: T, proto: P): import('@aak-core/types').Defaults<T, P>
+declare function proto<const T, P extends Record<PropertyKey, unknown>>(val: T, proto?: null | undefined): P | null
+declare function proto<
+  const T extends object,
+  const P extends Record<string, unknown>,
+  This extends import('@aak-core/types').Defaults<T, P>,
+>(val: T & ThisType<This>, proto: P & ThisType<This>): This
 
 /**
  * Pause execution for the given amount of milliseconds.
@@ -1690,7 +1701,7 @@ declare function sleep(milliseconds: number): boolean
  * assert(true, "This is true");  // No exception is raised
  * assert(false);                 // Exception is raised with the default message "Assertion failed"
  */
-declare function assert(cond: unknown, message?: null | string): asserts cond
+declare function assert(cond: unknown, message?: string | null | undefined): asserts cond
 
 /**
  * Construct a regular expression instance from the given `source` pattern
@@ -1731,7 +1742,7 @@ declare function assert(cond: unknown, message?: null | string): asserts cond
  * // With 's' flag, . matches newlines (dotAll behavior)
  * match("hello\nworld", /hello.world/s);   // matches
  */
-declare function regexp(source: string, flags?: null | import('@aak-core/types').CombineStrings<'i' | 's' | 'g'>): RegExp
+declare function regexp(source: string, flags?: import('@aak-core/types').CombineStrings<'i' | 's' | 'g'> | null | undefined): RegExp
 
 /**
  * Match the given subject against the supplied wildcard (file glob) pattern.
@@ -1761,7 +1772,7 @@ declare function regexp(source: string, flags?: null | import('@aak-core/types')
  * wildcard("file.txt", "*.TXT", true);  // Returns true (case-insensitive match)
  * wildcard("file.txt", "*.jpg");        // Returns false
  */
-declare function wildcard(subject: unknown, pattern: string, nocase?: null | boolean): boolean
+declare function wildcard(subject: string, pattern: string, nocase?: boolean | null | undefined): boolean
 
 /**
  * Determine the path of the source file currently being executed by ucode.
@@ -1781,7 +1792,7 @@ declare function wildcard(subject: unknown, pattern: string, nocase?: null | boo
  * sourcepath(1);        // Returns the path of the parent source file
  * sourcepath(2, true);  // Returns the directory portion of the grandparent source file path
  */
-declare function sourcepath(depth?: null | number, dironly?: null | boolean): null | string
+declare function sourcepath(depth?: number | null | undefined, dironly?: boolean | null | undefined): string | null
 
 /**
  * Return the smallest value among all parameters passed to the function.
@@ -1844,7 +1855,7 @@ declare function max<T extends boolean>(...val: T[]): T
  * b64dec(123);                           // Returns null
  * b64dec("XXX");                         // Returns null
  */
-declare function b64dec(str: string): null | string
+declare function b64dec(str: string): string | null
 
 /**
  * Encodes the given string into base64 and returns the resulting string.
@@ -1949,7 +1960,7 @@ interface TimeSpec {
  * //     isdst: 0
  * // }
  */
-declare function localtime(epoch?: null | number): Required<TimeSpec>
+declare function localtime(epoch?: number | null | undefined): Required<TimeSpec>
 
 /**
  * Like `localtime()` but interpreting the given epoch value as UTC time.
@@ -1978,7 +1989,7 @@ declare function localtime(epoch?: null | number): Required<TimeSpec>
  * //     isdst: 0
  * // }
  */
-declare function gmtime(epoch?: null | number): Required<TimeSpec>
+declare function gmtime(epoch?: number | null | undefined): Required<TimeSpec>
 
 /**
  * Performs the inverse operation of {@link localtime|`localtime()`}
@@ -2004,7 +2015,7 @@ declare function gmtime(epoch?: null | number): Required<TimeSpec>
  * timelocal({ "sec": 42, "min": 51, "hour": 13, "mday": 22, "mon": 3, "year": 2022, "isdst": 0 });
  * // Returns 1647953502
  */
-declare function timelocal(datetimespec: import('@aak-core/types').PartialNullable<TimeSpec>): null | number
+declare function timelocal(datetimespec: import('@aak-core/types').PartialNullable<TimeSpec>): Int | null
 
 /**
  * Like `timelocal()` but interpreting the given date time specification as UTC
@@ -2023,7 +2034,7 @@ declare function timelocal(datetimespec: import('@aak-core/types').PartialNullab
  * timegm({ "sec": 42, "min": 51, "hour": 13, "mday": 22, "mon": 3, "year": 2022, "isdst": 0 });
  * // Returns 1647953502
  */
-declare function timegm(datetimespec: import('@aak-core/types').PartialNullable<TimeSpec>): null | number
+declare function timegm(datetimespec: import('@aak-core/types').PartialNullable<TimeSpec>): Int | null
 
 /**
  * Reads the current second and microsecond value of the system clock.
@@ -2051,7 +2062,7 @@ declare function timegm(datetimespec: import('@aak-core/types').PartialNullable<
  * clock();        // [ 1647954926, 798269464 ]
  * clock(true);    // [ 474751, 527959975 ]
  */
-declare function clock(monotonic?: null | boolean): null | [number, number]
+declare function clock(monotonic?: boolean | null | undefined): [Int, Int] | null
 
 /**
  * Encodes the given byte string into a hexadecimal digit string, converting
@@ -2094,7 +2105,7 @@ declare function hexenc(val: string): string
  * hexdec("48656c6c6f20776f726c64210a");  // "Hello world!\n"
  * hexdec("44:55:66:77:33:44", ":");      // "DUfw3D"
  */
-declare function hexdec(hexstring: string, skipchars?: null | string): null | string
+declare function hexdec(hexstring: string, skipchars?: string | null | undefined): string | null
 
 /**
  * Interacts with the mark and sweep garbage collector of the running ucode
@@ -2133,10 +2144,10 @@ declare function hexdec(hexstring: string, skipchars?: null | string): null | st
  * gc("start");  // true
  * gc("count");  // 42
  */
-declare function gc(operation: 'start', argument?: null | number): boolean
+declare function gc(operation: 'start', argument?: number | null | undefined): boolean
 declare function gc(operation: 'stop'): boolean
-declare function gc(operation: 'count'): number
-declare function gc(operation?: null | 'collect'): true
+declare function gc(operation: 'count'): Int
+declare function gc(operation?: 'collect' | null | undefined): true
 
 /**
  * A parse configuration is a plain object describing options to use when
@@ -2218,7 +2229,10 @@ interface ParseConfig {
  * let fn2 = loadstring("return 1 + 2;", { raw_mode: true });
  * fn2(); // 3
  */
-declare function loadstring(code: string, options?: null | import('@aak-core/types').PartialNullable<ParseConfig>): () => unknown
+declare function loadstring(
+  code: string,
+  options?: import('@aak-core/types').PartialNullable<ParseConfig> | null | undefined,
+): () => unknown
 
 /**
  * Compiles the given file into a ucode program and returns the resulting
@@ -2243,7 +2257,7 @@ declare function loadstring(code: string, options?: null | import('@aak-core/typ
  * @example
  * loadfile("./templates/example.uc");  // declare function main() { ... }
  */
-declare function loadfile<R>(path: string, options?: null | import('@aak-core/types').PartialNullable<ParseConfig>): () => R
+declare function loadfile<R>(path: string, options?: import('@aak-core/types').PartialNullable<ParseConfig> | null | undefined): () => R
 
 /**
  * Calls the given declare function value with a modified environment.
@@ -2315,7 +2329,12 @@ declare function loadfile<R>(path: string, options?: null | import('@aak-core/ty
  * // Forward arguments
  * x = call((x, y, z) => x * y * z, null, null, 2, 3, 4);   // x = 24
  */
-declare function call<T, A extends unknown[], R>(fn: (this: T, ...args: A) => R, ctx?: T | null, scope?: object | null, ...args: A): R
+declare function call<T, A extends unknown[], R>(
+  fn: (this: T, ...args: A) => R,
+  ctx?: T | null | undefined,
+  scope?: object | null | undefined,
+  ...args: A
+): R
 
 /**
  * Set or query process signal handler function.
@@ -2387,8 +2406,10 @@ declare function call<T, A extends unknown[], R>(fn: (this: T, ...args: A) => R,
  * signal('SIGINT', intexit);    // returns intexit
  * signal('SIGINT') == intexit;  // true
  */
-declare function signal(signal: import('@types-owrt/owrt/types').TSignal, handler?: null | undefined): null | TSignalHandler
-declare function signal(signal: import('@types-owrt/owrt/types').TSignal, handler: TSignalHandler): TSignalHandler
+declare function signal<H extends TSignalHandler>(
+  signal: import('@types-owrt/owrt/types').TSignalArg,
+  handler?: H | null | undefined,
+): H | null
 
 // prettier-ignore
 type TSignalHandler =

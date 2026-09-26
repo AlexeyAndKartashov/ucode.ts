@@ -1,0 +1,14 @@
+diff --git a/lib/index.js b/lib/index.js
+index 6f9be98d987df7bd94d780cac0c482e8de8b7843..70f4cac184615774f6363bed2be7c344b1e6c7f0 100644
+--- a/lib/index.js
++++ b/lib/index.js
+@@ -283,7 +283,8 @@ class DestructuringTransformer {
+       const elem = pattern.elements[i];
+       if (!elem) continue;
+       if (core.types.isRestElement(elem)) {
+-        this.push(elem.argument, core.types.callExpression(core.types.memberExpression(core.types.callExpression(this.scope.path.hub.addHelper("arrayLikeToArray"), [arrayRef]), core.types.identifier("slice")), [core.types.numericLiteral(i)]));
++        // this.push(elem.argument, core.types.callExpression(core.types.memberExpression(core.types.callExpression(this.scope.path.hub.addHelper("arrayLikeToArray"), [arrayRef]), core.types.identifier("slice")), [core.types.numericLiteral(i)]));
++        this.push(elem.argument, core.types.callExpression(core.types.identifier("slice"), [arrayRef, core.types.numericLiteral(i)]));
+       } else {
+         this.push(elem, core.types.memberExpression(arrayRef, core.types.numericLiteral(i), true));
+       }

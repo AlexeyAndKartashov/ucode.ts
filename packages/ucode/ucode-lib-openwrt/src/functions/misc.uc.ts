@@ -2,7 +2,7 @@ import type { Maybe } from '@ucode-ts/types'
 import { readfile } from 'fs'
 import { exec } from 'ucode-lib'
 import { type Cidr4, type Cidr4Pool, type Cidr4Raw, calculateCidr4Pool } from 'ucode-lib-addr'
-import { includes, isEmpty, isNonEmpty, isString } from 'ucode-loudash'
+import { includes, isEmpty, isNaN, isNonEmpty, isString } from 'ucode-loudash'
 import { forEach, joinNonEmpty, parseInt } from 'ucode-loudash'
 
 /**
@@ -13,9 +13,13 @@ import { forEach, joinNonEmpty, parseInt } from 'ucode-loudash'
 export function xor(first: string, ...others: string[]): string {
   const retlen = length(first)
   let ret = parseInt(first, 16)
+  assert(!isNaN(ret))
 
   forEach(others, (val) => {
-    ret = ret ^ parseInt(val, 16)
+    const valInt = parseInt(val, 16)
+    assert(!isNaN(valInt))
+
+    ret = (ret ^ valInt) as Int
   })
 
   // %0${len}x returns hex with needed length and leading zeros
@@ -30,6 +34,8 @@ export function data2bin(data: string): string {
   for (let i = 0; i < len; i += 2) {
     const hexByte = substr(data, i, 2)
     const code = parseInt(hexByte, 16)
+    assert(!isNaN(code))
+
     result += chr(code)
   }
 
@@ -69,8 +75,7 @@ export function getInstRoot(): string {
 }
 
 export function withSystemLock<T>(lockName: string, cb: () => T): T {
-  const root = getInstRoot()
-  if (isNonEmpty(root)) {
+  if (isNonEmpty(getInstRoot())) {
     return cb()
   }
 
@@ -88,9 +93,7 @@ export function withSystemLock<T>(lockName: string, cb: () => T): T {
 /** `cmdline_get_var` */
 export function getCmdlineVar(name: string): Maybe<string> {
   const cmdline = readfile('/proc/cmdline')
-  if (isEmpty(cmdline)) {
-    return null
-  }
+  if (isEmpty(cmdline)) return null
 
   const matched = match(cmdline, regexp(`\\b${name}(?:=([^\\s]+))?\\b`))?.[1]
 

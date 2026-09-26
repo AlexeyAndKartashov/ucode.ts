@@ -17,7 +17,7 @@ export type HostnamePortArrRaw = readonly (HostnameRaw | PortRaw)[]
 // types
 
 export type HostnamePort = `${Hostname}:${Port}`
-export type HostnamePortArr = readonly [Hostname, Port]
+export type HostnamePortArr = [Hostname, Port]
 
 // converters
 
@@ -26,7 +26,7 @@ export type HostnamePort2Arr<T extends Maybe<undefined | HostnamePortRaw>> =
   T extends null | undefined ? null
   : T extends HostnamePortRaw
     ? T extends `${infer H extends Hostname}:${infer P extends Port}`
-      ? readonly [H, P]
+      ? [H, P]
       : HostnamePortArr | null
   : never
 
@@ -34,7 +34,7 @@ export type HostnamePort2Arr<T extends Maybe<undefined | HostnamePortRaw>> =
 export type Arr2HostnamePort<T extends Maybe<undefined | HostnamePortArrRaw>> =
   T extends null | undefined ? null
   : T extends HostnamePortArrRaw
-    ? T extends readonly [infer H extends Hostname, infer P extends Port]
+    ? T extends [infer H extends Hostname, infer P extends Port]
       ? `${H}:${P}`
       : HostnamePort | null
   : never
@@ -80,12 +80,11 @@ export function arr2hostnamePort(arg: unknown): Maybe<HostnamePort> {
 export function parseHostnamePort<const T extends Maybe<undefined | HostnamePortRaw | HostnamePortArrRaw>>(arg: T): ParseHostnamePort<T>
 export function parseHostnamePort(arg: unknown): Maybe<HostnamePort | HostnamePortArr>
 export function parseHostnamePort(arg: unknown): Maybe<HostnamePort | HostnamePortArr> {
-  if (isString(arg)) {
-    return arr2hostnamePort(hostnamePort2arr(arg))
-  } else if (isArray(arg)) {
-    return hostnamePort2arr(arr2hostnamePort(arg))
-  }
-  return null
+  return (
+    isString(arg) ? arr2hostnamePort(hostnamePort2arr(arg))
+    : isArray(arg) ? hostnamePort2arr(arr2hostnamePort(arg))
+    : null
+  )
 }
 
 // guards
@@ -94,10 +93,9 @@ export function isHostnamePort(arg: Maybe<undefined | HostnamePortRaw>): arg is 
 export function isHostnamePort(arg: Maybe<undefined | HostnamePortArrRaw>): arg is HostnamePortArr
 export function isHostnamePort(arg: unknown): arg is HostnamePort | HostnamePortArr
 export function isHostnamePort(arg: unknown): arg is HostnamePort | HostnamePortArr {
-  if (isString(arg)) {
-    return !!hostnamePort2arr(arg)
-  } else if (isArray(arg)) {
-    return !!arr2hostnamePort(arg)
-  }
-  return false
+  return (
+    isString(arg) ? !!hostnamePort2arr(arg)
+    : isArray(arg) ? !!arr2hostnamePort(arg)
+    : false
+  )
 }

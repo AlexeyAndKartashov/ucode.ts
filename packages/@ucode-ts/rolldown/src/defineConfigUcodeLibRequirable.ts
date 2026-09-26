@@ -1,7 +1,7 @@
 import type { KeyofUnion, MaybeArray } from '@aak-core/types'
 import type { OutputOptions, RolldownOptions } from 'rolldown'
 import { objectKeysGuard } from '@aak-core/_'
-import { omit } from 'remeda'
+import { omit } from 'es-toolkit'
 import { type Options as DtsOptions, dts } from 'rolldown-plugin-dts'
 import { type Dts4UcmPluginOptions, dts4ucm } from 'rolldown-plugin-dts4ucm'
 import { type RolldownOptionsUcodeBase, defineConfigUcode } from './defineConfigUcode.ts'

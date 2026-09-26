@@ -1,5 +1,5 @@
 import { glob, lstat, symlink, unlink } from 'fs'
-import { getSignalNum } from 'ucode-lib'
+import { signalCode } from 'ucode-lib'
 import { arrayItemsGuard, assign, isInteger, omit, padStart } from 'ucode-loudash'
 import { getInstRoot } from '../functions.uc.ts'
 import { resolveServiceName } from './resolveServiceName.ts'
@@ -67,15 +67,16 @@ export const getSimpleService = (
         // prettier-ignore
         start: isInteger(this.START)
           ? (
-            assert(this.START >= 0 && this.START <= 99, 'START should be >= 0 and <= 99'),
-            `${IPKG_INSTROOT}/etc/rc.d/S${padStart(this.START, 2, '0')}${this.NAME}`
-          )
+              assert(this.START >= 0 && this.START <= 99, 'START should be >= 0 and <= 99'),
+              `${IPKG_INSTROOT}/etc/rc.d/S${padStart(this.START, 2, '0')}${this.NAME}`
+            )
           : null,
-        // prettiier-ignore
-        stop:
-          isInteger(this.STOP) ?
-            (assert(this.STOP >= 0 && this.STOP <= 99, 'STOP should be >= 0 and <= 99'),
-            `${IPKG_INSTROOT}/etc/rc.d/K${padStart(this.STOP, 2, '0')}${this.NAME}`)
+        // prettier-ignore
+        stop: isInteger(this.STOP)
+          ? (
+              assert(this.STOP >= 0 && this.STOP <= 99, 'STOP should be >= 0 and <= 99'),
+              `${IPKG_INSTROOT}/etc/rc.d/K${padStart(this.STOP, 2, '0')}${this.NAME}`
+            )
           : null,
       }
     },
@@ -129,12 +130,12 @@ export const getSimpleService = (
     },
 
     restart(...args) {
-      signal(getSignalNum('TERM'), 'ignore')
+      signal(signalCode('TERM'), 'ignore')
 
       try {
         this.stop(...args)
       } finally {
-        signal(getSignalNum('TERM'), 'default')
+        signal(signalCode('TERM'), 'default')
         return this.start(...args)
       }
     },

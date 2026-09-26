@@ -37,7 +37,7 @@
   "dependencies": {
     "@aak-core/_": "workspace:*",
     "@aak-core/types": "workspace:*",
-    "remeda": "catalog:",
+    "es-toolkit": "catalog:",
     "rolldown-plugin-dts": "catalog:",
     "rolldown-plugin-dts4ucm": "workspace:*",
     "rolldown-plugin-js2uc": "workspace:*",

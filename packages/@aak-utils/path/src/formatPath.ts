@@ -5,9 +5,13 @@ import pathe from 'pathe'
 import { isMarkedAsDirectory, markAsDirectory, removeDirectoryMark } from './directory-mark.ts'
 
 export interface IFormatPathOpts {
+  /** @default 'asis' */
   type?: Maybe<'asis' | 'relative' | 'absolute'>
+  /** @default 'portable' */
   compat?: Maybe<'portable' | 'system' | 'posix'>
+  /** @default true */
   saveDirectoryMark?: Maybe<boolean>
+  /** @default process.cwd() */
   cwd?: Maybe<string>
 }
 

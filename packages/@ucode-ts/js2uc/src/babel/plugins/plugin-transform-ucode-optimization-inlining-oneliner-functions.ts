@@ -1,0 +1,450 @@
+import { guardNever, isNonNullable } from '@aak-core/_'
+import { types as t, traverse } from '@babel/core'
+import { declare } from '@babel/helper-plugin-utils'
+import { NodePath } from '@babel/traverse'
+import assert from 'node:assert'
+import { isUcodeNode, ucodePlugin, ucodePluginVisitors } from '../babel.ts'
+
+export const pluginTransformUcodeOptimizationInliningOnelinerFunctions: ReturnType<typeof declare> = declare((api) => {
+  api.assertVersion(7)
+
+  return ucodePlugin({
+    name: 'transform-ucode-optimization-inlining-oneliner-functions',
+    visitor: {
+      Program: {
+        exit(programPath) {
+          programPath.scope.crawl()
+
+          programPath.traverse(
+            ucodePluginVisitors({
+              'CallExpression|OptionalCallExpression': {
+                exit(p) {
+                  const path = p as NodePath<t.CallExpression | t.OptionalCallExpression>
+
+                  let callee = path.get('callee')
+                  callee = callee.isParenthesizedExpression() ? callee.get('expression') : callee
+
+                  const inliningFn = getInliningFunction(callee)
+                  if (!inliningFn) return
+
+                  const args = path.node.arguments
+                  let idx = -1
+                  for (const param of inliningFn.params) {
+                    idx++
+                    if (!isUcodeNode(param)) return
+
+                    const arg = args[idx] ?? t.nullLiteral()
+                    if (!isUcodeNode(arg)) return
+
+                    switch (param.node.type) {
+                      case 'Identifier': {
+                        const paramBinding = param.scope.getBinding(param.node.name)
+                        if (!paramBinding || !paramBinding.constant) return
+
+                        if (!isArgSafeToInline(arg, paramBinding.references)) return
+
+                        paramBinding.referencePaths.forEach((p) => p.replaceWith(t.cloneNode(arg, true, true)))
+
+                        break
+                      }
+
+                      case 'ObjectPattern':
+                      case 'ArrayPattern':
+                      case 'RestElement':
+                        return
+
+                      default:
+                        return guardNever(param.node)
+                    }
+                  }
+
+                  const restArgs = args.slice(idx + 1).filter((node) => t.isExpression(node) /*  && isArgSafeToInline(node, 0) */)
+
+                  let newNode: t.Node
+                  if (restArgs.length) {
+                    // prettier-ignore
+                    newNode = inliningFn.body.isSequenceExpression()
+                      ? t.sequenceExpression([...inliningFn.body.node.expressions.slice(0, -1), ...restArgs, ...inliningFn.body.node.expressions.slice(-1)])
+                      : t.sequenceExpression([inliningFn.body.node, ...restArgs])
+                  } else {
+                    newNode = inliningFn.body.node
+                  }
+
+                  newNode = wrapToParenthesizedIfNeeded(newNode, path.parentPath.node)
+
+                  function nullsFilter<T extends t.Node>(node: T): T {
+                    if (t.isParenthesizedExpression(node)) {
+                      node.expression = nullsFilter(node.expression)
+                    } else if (t.isSequenceExpression(node)) {
+                      node.expressions = node.expressions.filter((expr, idx, exprs) => {
+                        if (t.isNullLiteral(expr)) {
+                          const isLastNull = idx + 1 === exprs.length
+                          // prettier-ignore
+                          return isLastNull
+                            ? path.parentPath.type !== 'ExpressionStatement'
+                            : false
+                        }
+
+                        return true
+                        // return !path.scope.isPure(expr)
+                      })
+
+                      if (!node.expressions.length) {
+                        node.expressions.push(t.nullLiteral())
+                      }
+                    }
+
+                    return node
+                  }
+
+                  path.replaceWith(nullsFilter(newNode))
+                },
+              },
+            }),
+          )
+
+          let wasRemoved
+          do {
+            wasRemoved = false
+            programPath.scope.crawl()
+
+            programPath.traverse(
+              ucodePluginVisitors({
+                FunctionDeclaration(path) {
+                  const { name } = path.node.id ?? {}
+                  const binding = name ? path.scope.parent.bindings[name] : null
+
+                  if (binding && !binding.references) {
+                    path.remove()
+                    wasRemoved = true
+                  }
+                },
+                'FunctionExpression|ArrowFunctionExpression'(p) {
+                  const path = p as NodePath<t.FunctionExpression | t.ArrowFunctionExpression>
+
+                  const decl = path.findParent((p) => p.isVariableDeclarator())
+                  if (!decl?.isVariableDeclarator() || !t.isIdentifier(decl.node.id)) return
+
+                  const { name } = decl.node.id ?? {}
+                  const binding = name ? path.scope.parent.bindings[name] : null
+
+                  if (binding && !binding.references) {
+                    decl.remove()
+                    wasRemoved = true
+                  }
+                },
+                ExpressionStatement(path) {
+                  if (path.get('expression').isPure()) {
+                    path.remove()
+                    wasRemoved = true
+                  }
+                },
+              }),
+            )
+          } while (wasRemoved)
+        },
+      },
+    },
+  })
+})
+
+function getInliningFunction(path: NodePath<t.Node | null | undefined>) {
+  switch (true) {
+    case path.isIdentifier(): {
+      const binding = path.scope.getBinding(path.node.name)
+      if (!binding?.constant) return null
+
+      switch (true) {
+        case binding.path.isVariableDeclarator(): {
+          const init = binding.path.get('init')
+          if (!init?.node) return null
+
+          return getInliningFunction(init)
+        }
+
+        case binding.path.isFunctionDeclaration(): {
+          return getInliningFunction(binding.path)
+        }
+
+        default:
+          return null
+      }
+    }
+
+    case path.isFunctionDeclaration():
+    case path.isArrowFunctionExpression():
+    case path.isFunctionExpression(): {
+      const { declaratorId, selfId } = getFunctionIds(path) ?? {}
+
+      const inlinePath = getInliningFunctionCloneNodePath(path.node)
+      const inlineParams = inlinePath.get('params')
+
+      const inlineBody = (() => {
+        const body = inlinePath.get('body')
+
+        if (body.isBlockStatement()) {
+          const blockBody = body.get('body')
+
+          if (!blockBody.length) {
+            return inlinePath.replaceWith(t.nullLiteral())[0]
+          }
+
+          const firstStmt = blockBody[0]
+          if (firstStmt?.isReturnStatement()) {
+            return firstStmt.replaceWith(firstStmt.node.argument ?? t.nullLiteral())[0]
+          } else if (blockBody.length === 1 && firstStmt?.isExpressionStatement()) {
+            return firstStmt.replaceWith(t.sequenceExpression([firstStmt.node.expression, t.nullLiteral()]))[0]
+          }
+        } else if (body.isExpression()) {
+          return body
+        }
+
+        return null
+      })()
+
+      if (!inlineBody) return null
+
+      inlinePath.scope.crawl()
+
+      const ids = [declaratorId, selfId].filter(isNonNullable).map((id) => id.node.name)
+
+      let isRecursive = false
+      let hasMultilineNestedFn = false
+
+      traverse(inlinePath.node, {
+        noScope: true,
+        'FunctionExpression|ArrowFunctionExpression'(p) {
+          if (hasMultilineNestedFn || isRecursive) return
+
+          const path = p as NodePath<t.FunctionExpression | t.ArrowFunctionExpression>
+          const fnBody = path.node.body
+
+          let isOneLinerFn = false
+          if (fnBody.type === 'BlockStatement') {
+            const blockBody = fnBody.body
+            isOneLinerFn =
+              !blockBody.length ||
+              blockBody[0]?.type === 'ReturnStatement' ||
+              (blockBody.length === 1 && blockBody[0]?.type === 'ExpressionStatement')
+          } else {
+            isOneLinerFn = t.isExpression(fnBody)
+          }
+
+          if (!isOneLinerFn) {
+            hasMultilineNestedFn = true
+            path.stop()
+          }
+        },
+
+        'CallExpression|OptionalCallExpression'(p) {
+          if (!ids.length || isRecursive || hasMultilineNestedFn) return
+
+          const path = p as NodePath<t.CallExpression | t.OptionalCallExpression>
+
+          if (path.node.callee.type === 'Identifier' && ids.includes(path.node.callee.name)) {
+            isRecursive = true
+            path.stop()
+          }
+        },
+      })
+
+      if (isRecursive || hasMultilineNestedFn) {
+        return null
+      }
+
+      const unwrappedBodyNode = (function unwrap(node) {
+        if (t.isParenthesizedExpression(node)) {
+          return unwrap(node.expression)
+        }
+
+        if (t.isSequenceExpression(node)) {
+          node.expressions = node.expressions.flatMap((expr) => {
+            const unwrapped = unwrap(expr)
+            return t.isSequenceExpression(unwrapped) ? unwrapped.expressions : unwrapped
+          })
+          return node
+        }
+
+        return node
+      })(inlineBody.node)
+
+      inlineBody.replaceWith(unwrappedBodyNode)
+      inlinePath.scope.crawl()
+
+      return {
+        id: declaratorId ?? selfId,
+        path: inlinePath,
+        params: inlineParams,
+        body: inlineBody,
+      }
+    }
+  }
+
+  return null
+}
+
+type TFunctionId = {
+  selfId: NodePath<t.Identifier> | null
+  declaratorId: NodePath<t.Identifier> | null
+}
+
+function getFunctionIds(path: NodePath<t.ArrowFunctionExpression | t.FunctionDeclaration | t.FunctionExpression>): TFunctionId | null {
+  if (path.isArrowFunctionExpression() || path.isFunctionExpression()) {
+    const selfId = path.isFunctionExpression() ? path.get('id') : null
+
+    return {
+      selfId: selfId?.isIdentifier() ? selfId : null,
+      declaratorId: (() => {
+        const decl = path.findParent((p) => p.isVariableDeclarator())
+        if (!decl?.isVariableDeclarator()) return null
+
+        const declaratorId = decl.get('id')
+        if (!declaratorId.isIdentifier()) return null
+
+        const binding = decl.scope.getBinding(declaratorId.node.name)
+        if (!binding?.constant) return null
+
+        return declaratorId
+      })(),
+    }
+  } else if (path.isFunctionDeclaration()) {
+    const selfId = path.get('id')
+
+    return {
+      selfId: selfId.isIdentifier() ? selfId : null,
+      declaratorId: null,
+    }
+  }
+
+  return null
+}
+
+function getInliningFunctionCloneNodePath<T extends t.FunctionDeclaration | t.FunctionExpression | t.ArrowFunctionExpression>(
+  node: T,
+): NodePath<T> {
+  const cloned = t.cloneNode(node, true, true)
+
+  if (cloned.body && 'body' in cloned.body) {
+    traverse.removeProperties(cloned)
+  }
+
+  let resultPath: NodePath<t.Node> | null = null
+
+  traverse(t.file(t.program([t.isFunctionDeclaration(cloned) ? cloned : t.expressionStatement(cloned)])), {
+    // noScope: true,
+    // Program(path) {
+    //   path.scope.crawl()
+    // },
+    'FunctionDeclaration|FunctionExpression|ArrowFunctionExpression'(path) {
+      resultPath = path
+      path.stop()
+    },
+  })
+
+  assert(resultPath && 'node' in resultPath)
+
+  return resultPath
+}
+
+const logicalBinaryOperators: ReadonlyArray<t.BinaryExpression['operator']> = ['!=', '!==', '<', '<=', '==', '===', '>', '>=', 'in']
+
+function isArgSafeToInline(arg: t.Node, references: number): boolean {
+  if (!isUcodeNode(arg)) return false
+
+  switch (arg.type) {
+    case 'Identifier':
+      // prettier-ignore
+      return arg.name === 'NaN'
+        ? references <= 1
+        : true
+    case 'NullLiteral':
+    case 'StringLiteral':
+    case 'BooleanLiteral':
+    case 'NumericLiteral':
+    case 'TemplateLiteral':
+    case 'ThisExpression':
+      return true
+
+    case 'UnaryExpression':
+      // prettier-ignore
+      return (['!', '+', '-', '~'] as (typeof arg.operator)[]).includes(arg.operator)
+        ? isArgSafeToInline(arg.argument, references)
+        : false
+
+    case 'ParenthesizedExpression':
+      return isArgSafeToInline(arg.expression, references)
+
+    case 'MemberExpression':
+    case 'OptionalMemberExpression':
+      return /* !arg.computed && */ references <= 1 && [arg.object, arg.property].every((node) => isArgSafeToInline(node, references))
+
+    case 'BinaryExpression':
+      return (
+        [arg.left, arg.right].every((node) => isArgSafeToInline(node, references)) &&
+        (logicalBinaryOperators.includes(arg.operator) || references <= 1)
+      )
+    case 'LogicalExpression':
+      return [arg.left, arg.right].every((node) => isArgSafeToInline(node, references))
+
+    case 'ConditionalExpression':
+      return [arg.test, arg.consequent, arg.alternate].every((node) => isArgSafeToInline(node, references))
+
+    case 'RegExpLiteral':
+    case 'ArrayExpression':
+    case 'ObjectExpression':
+    case 'FunctionExpression':
+    case 'CallExpression':
+    case 'OptionalCallExpression':
+    case 'UpdateExpression':
+      return references <= 1
+
+    case 'SequenceExpression':
+      return arg.expressions.every((expr) => isArgSafeToInline(expr, references))
+  }
+
+  return false
+}
+
+function wrapToParenthesizedIfNeeded(node: t.Node, parentNode: t.Node): t.Node {
+  if (isUcodeNode(node)) {
+    switch (node.type) {
+      case 'Identifier':
+      case 'NullLiteral':
+      case 'RegExpLiteral':
+      case 'StringLiteral':
+      case 'BooleanLiteral':
+      case 'NumericLiteral':
+      case 'TemplateLiteral':
+      case 'ThisExpression':
+      case 'UnaryExpression':
+      case 'MemberExpression':
+      case 'OptionalMemberExpression':
+      case 'CallExpression':
+      case 'OptionalCallExpression':
+      case 'ArrayExpression':
+      case 'ObjectExpression':
+        // case 'SequenceExpression':
+        return node
+
+      case 'ParenthesizedExpression':
+        return wrapToParenthesizedIfNeeded(node.expression, parentNode)
+    }
+  }
+
+  if (t.isExpression(node)) {
+    switch (parentNode.type) {
+      case 'IfStatement':
+      case 'ExpressionStatement':
+      case 'CallExpression':
+      case 'OptionalCallExpression':
+      case 'SwitchCase':
+      case 'SequenceExpression':
+      case 'AssignmentExpression':
+        return node
+    }
+
+    return t.parenthesizedExpression(node)
+  }
+
+  return node
+}

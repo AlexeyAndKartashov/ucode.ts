@@ -17,7 +17,7 @@ export type IpRangeRaw = LiteralUnion<IpRangeExample>
 export type Ip4RangeRaw = LiteralUnion<Ip4RangeExample>
 export type Ip6RangeRaw = LiteralUnion<Ip6RangeExample>
 
-export type IpRangeArrRaw = readonly IpArrRaw[]
+export type IpRangeArrRaw = IpArrRaw[]
 
 // types
 type __Ip4RangeLike = { readonly __ipRangeVersionLike: 4 }
@@ -28,8 +28,8 @@ export type __Ip4Range<Base /* , Brand extends object | unknown = unknown */> = 
 export type __Ip6Range<Base /* , Brand extends object | unknown = unknown */> = Base &
   Pretty<{ readonly __ipRangeVersion: 6 } & __Ip6RangeLike /*  & Brand */>
 
-export type Ip4RangeArrBase = readonly [Ip4ArrBase, Ip4ArrBase]
-export type Ip6RangeArrBase = readonly [Ip6ArrBase, Ip6ArrBase]
+export type Ip4RangeArrBase = [Ip4ArrBase, Ip4ArrBase]
+export type Ip6RangeArrBase = [Ip6ArrBase, Ip6ArrBase]
 
 export type Ip4RangeLike = `${Ip4Like}-${Ip4Like}` & __Ip4RangeLike
 export type Ip6RangeLike = `${Ip6Like}-${Ip6Like}` & __Ip6RangeLike
@@ -39,8 +39,8 @@ export type Ip4Range = __Ip4Range<`${Ip4}-${Ip4}`>
 export type Ip6Range = __Ip6Range<`${Ip6}-${Ip6}`>
 
 export type IpRangeArr = Ip4RangeArr | Ip6RangeArr
-export type Ip4RangeArr = __Ip4Range<readonly [Ip4Arr, Ip4Arr]>
-export type Ip6RangeArr = __Ip6Range<readonly [Ip6Arr, Ip6Arr]>
+export type Ip4RangeArr = __Ip4Range<[Ip4Arr, Ip4Arr]>
+export type Ip6RangeArr = __Ip6Range<[Ip6Arr, Ip6Arr]>
 
 // prettier-ignore
 type ExtractIpRangeParts<T extends string> =
@@ -55,13 +55,13 @@ export type IpRange2Arr<T extends IpRangeRaw | null | undefined> =
     ? ExtractIpRangeParts<T> extends [infer Start extends string, infer End extends string, infer _Brand]
       ? (Start | End) extends Ip4Base
         ? | __Ip4Range<
-              readonly [NonNullable<IpToArr<Start>>, NonNullable<IpToArr<End>>]
+              [NonNullable<IpToArr<Start>>, NonNullable<IpToArr<End>>]
               // ,(T extends IpRange ? Brand : unknown)
             >
           | (T extends IpRange ? never : null)
       : (Start | End) extends Ip6Base
         ? | __Ip6Range<
-              readonly [NonNullable<IpToArr<Start>>, NonNullable<IpToArr<End>>]
+              [NonNullable<IpToArr<Start>>, NonNullable<IpToArr<End>>]
               // ,(T extends IpRange ? Brand : unknown)
             >
           | (T extends IpRange ? never : null)
@@ -139,12 +139,11 @@ export function arr2ipRange(arg: unknown, normalize?: boolean): Maybe<IpRange> {
 export function parseIpRange<const T extends IpRangeRaw | IpRangeArrRaw | null | undefined>(arg: T): ParseIpRange<T>
 export function parseIpRange(arg: unknown): Maybe<IpRange | IpRangeArr>
 export function parseIpRange(arg: unknown): Maybe<IpRange | IpRangeArr> {
-  if (isString(arg)) {
-    return arr2ipRange(ipRange2arr(arg, true))
-  } else if (isArray(arg)) {
-    return ipRange2arr(arr2ipRange(arg, true))
-  }
-  return null
+  return (
+    isString(arg) ? arr2ipRange(ipRange2arr(arg, true))
+    : isArray(arg) ? ipRange2arr(arr2ipRange(arg, true))
+    : null
+  )
 }
 
 // guards
@@ -153,12 +152,11 @@ export function isIpRange(arg: Maybe<undefined | IpRangeRaw>): arg is IpRange
 export function isIpRange(arg: Maybe<undefined | IpRangeArrRaw>): arg is IpRangeArr
 export function isIpRange(arg: unknown): arg is IpRange | IpRangeArr
 export function isIpRange(arg: unknown): arg is IpRange | IpRangeArr {
-  if (isString(arg)) {
-    return !!ipRange2arr(arg)
-  } else if (isArray(arg)) {
-    return !!arr2ipRange(arg)
-  }
-  return false
+  return (
+    isString(arg) ? !!ipRange2arr(arg)
+    : isArray(arg) ? !!arr2ipRange(arg)
+    : false
+  )
 }
 
 export function isIp4RangeLike(arg: Maybe<undefined | Ip4RangeRaw>): arg is Ip4RangeLike
