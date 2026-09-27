@@ -40,4 +40,5 @@ export {
   ucodePluginVisitors,
   JS2UC_IGNORE_COMMENT,
   JS2UC_IGNORE_COMMENT_RE,
+  KNOWN_GLOBAL_IDS,
 } from './babel/babel.ts'

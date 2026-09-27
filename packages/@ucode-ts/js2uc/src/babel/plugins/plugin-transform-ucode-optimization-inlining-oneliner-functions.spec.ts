@@ -550,4 +550,48 @@ print(fnDecl(1, 2)(3, 4));
 print(fnDecl(1, 2)(3, 4)(5, 6));"
       `)
   })
+
+  it('rename top-level bindings that shadow global identifiers', async () => {
+    await expect.soft(
+      transform(`
+const someVar = '123'
+
+function oneLineFn(localArg) {
+  return type(localArg) + someVar
+}
+
+function fnDecl(arg) {
+  const { type } = arg
+
+  function fn() {
+    print(type)
+    if (someCond) {
+      const type = 'anotherVal'
+      oneLineFn(type)
+    }
+  }
+
+  fn()
+}
+
+fnDecl(123)
+      `),
+    ).resolves.toMatchInlineSnapshot(`
+"const someVar = '123';
+function fnDecl(arg) {
+  const {
+    type: _type2
+  } = arg;
+  function fn() {
+    print(_type2);
+    if (someCond) {
+      const _type = 'anotherVal';
+      type(_type) + someVar;
+    }
+  }
+  fn();
+}
+fnDecl(123);"
+      `)
+  })
 })

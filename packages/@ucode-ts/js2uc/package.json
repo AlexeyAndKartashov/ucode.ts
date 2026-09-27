@@ -34,7 +34,6 @@
     "prepublishOnly": "node --run cleanup && node --run check && node --run build"
   },
   "dependencies": {
-    "@babel/traverse": "catalog:",
     "@ucode-ts/dts4ucm": "workspace:*"
   },
   "devDependencies": {
@@ -55,7 +54,6 @@
     "@types/babel__core": "catalog:",
     "@types/babel__helper-plugin-utils": "catalog:",
     "@types/babel__template": "catalog:",
-    "@types/babel__traverse": "catalog:",
     "es-toolkit": "catalog:",
     "rolldown": "catalog:",
     "rolldown-clean-dir": "workspace:*",

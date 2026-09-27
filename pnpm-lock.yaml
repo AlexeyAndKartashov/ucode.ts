@@ -282,9 +282,6 @@ catalogs:
     '@babel/template':
       specifier: ^7.29.7
       version: 7.29.7
-    '@babel/traverse':
-      specifier: ^7.29.8
-      version: 7.29.8
     '@changesets/cli':
       specifier: ^2.29.8
       version: 2.29.8
@@ -324,9 +321,6 @@ catalogs:
     '@types/babel__template':
       specifier: ^7.4.4
       version: 7.4.4
-    '@types/babel__traverse':
-      specifier: ^7.28.0
-      version: 7.28.0
     '@types/convert-source-map':
       specifier: ^2.0.3
       version: 2.0.3
@@ -596,6 +590,12 @@ importers:
       ucode-lib-addr:
         specifier: workspace:*
         version: link:../../packages/ucode/ucode-lib-addr
+      ucode-lib-angie:
+        specifier: workspace:*
+        version: link:../../packages/ucode/ucode-lib-angie
+      ucode-lib-ocserv:
+        specifier: workspace:*
+        version: link:../../packages/ucode/ucode-lib-ocserv
       ucode-loudash:
         specifier: workspace:*
         version: link:../../packages/ucode/ucode-loudash
@@ -2083,9 +2083,6 @@ importers:
 
   packages/@ucode-ts/js2uc:
     dependencies:
-      '@babel/traverse':
-        specifier: 'catalog:'
-        version: 7.29.8(patch_hash=51f10d01099b35d108396e9172356d3dce609f9f71c969ba9e1149278f48c54f)
       '@ucode-ts/dts4ucm':
         specifier: workspace:*
         version: link:../dts4ucm
@@ -2144,9 +2141,6 @@ importers:
       '@types/babel__template':
         specifier: 'catalog:'
         version: 7.4.4
-      '@types/babel__traverse':
-        specifier: 'catalog:'
-        version: 7.28.0
       es-toolkit:
         specifier: 'catalog:'
         version: 1.49.0

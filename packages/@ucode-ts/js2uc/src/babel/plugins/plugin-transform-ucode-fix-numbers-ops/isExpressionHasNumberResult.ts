@@ -2,7 +2,7 @@ import { guardNever } from '@aak-core/_'
 import { NodePath, types as t } from '@babel/core'
 import { getGlobalHelperId } from '../utils/globalHelpers.ts'
 import { isUcodeNode } from '../utils/isUcodeNode.ts'
-import { GLOBAL_ID, HelperResultNumType, KNOWN_GLOBALS } from './consts.ts'
+import { GLOBAL_ID, HelperResultNumType, KNOWN_GLOBALS_RETURNS_NUM_TYPES } from './consts.ts'
 import { getMemberExpressionsPropertyName } from './getMemberExpressionsPropertyName.ts'
 import type { ExprResultNumType, PluginState } from './types.ts'
 
@@ -98,7 +98,7 @@ export function isExpressionHasNumberResult(
             return 'unknown'
           }
 
-          return getGlobalPropertyType(name, state, seenIds) ?? KNOWN_GLOBALS.get(name) ?? 'unknown'
+          return getGlobalPropertyType(name, state, seenIds) ?? KNOWN_GLOBALS_RETURNS_NUM_TYPES.get(name) ?? 'unknown'
         }
       }
     }

@@ -1,9 +1,11 @@
 import { guardNever, isNonNullable } from '@aak-core/_'
-import { types as t, traverse } from '@babel/core'
+import { type NodePath, types as t, traverse } from '@babel/core'
 import { declare } from '@babel/helper-plugin-utils'
-import { NodePath } from '@babel/traverse'
 import assert from 'node:assert'
 import { isUcodeNode, ucodePlugin, ucodePluginVisitors } from '../babel.ts'
+
+type Scope = NodePath['scope']
+type Binding = NonNullable<ReturnType<Scope['getBinding']>>
 
 export const pluginTransformUcodeOptimizationInliningOnelinerFunctions: ReturnType<typeof declare> = declare((api) => {
   api.assertVersion(7)
@@ -26,6 +28,20 @@ export const pluginTransformUcodeOptimizationInliningOnelinerFunctions: ReturnTy
 
                   const inliningFn = getInliningFunction(callee)
                   if (!inliningFn) return
+
+                  for (const [name, binding] of Object.entries(inliningFn.bindings)) {
+                    let scope = path.scope
+                    let shadowBinding: Binding | undefined
+
+                    while ((shadowBinding = scope?.getBinding(name))) {
+                      if (shadowBinding && binding !== shadowBinding) {
+                        shadowBinding.scope.rename(name)
+                        scope = scope.parent
+                      } else {
+                        break
+                      }
+                    }
+                  }
 
                   const args = path.node.arguments
                   let idx = -1
@@ -58,9 +74,9 @@ export const pluginTransformUcodeOptimizationInliningOnelinerFunctions: ReturnTy
                     }
                   }
 
-                  const restArgs = args.slice(idx + 1).filter((node) => t.isExpression(node) /*  && isArgSafeToInline(node, 0) */)
-
                   let newNode: t.Node
+
+                  const restArgs = args.slice(idx + 1).filter((node) => t.isExpression(node) /*  && isArgSafeToInline(node, 0) */)
                   if (restArgs.length) {
                     // prettier-ignore
                     newNode = inliningFn.body.isSequenceExpression()
@@ -206,7 +222,7 @@ function getInliningFunction(path: NodePath<t.Node | null | undefined>) {
 
       inlinePath.scope.crawl()
 
-      const ids = [declaratorId, selfId].filter(isNonNullable).map((id) => id.node.name)
+      const functionIds = [declaratorId, selfId].filter(isNonNullable).map((id) => id.node.name)
 
       let isRecursive = false
       let hasMultilineNestedFn = false
@@ -237,11 +253,11 @@ function getInliningFunction(path: NodePath<t.Node | null | undefined>) {
         },
 
         'CallExpression|OptionalCallExpression'(p) {
-          if (!ids.length || isRecursive || hasMultilineNestedFn) return
+          if (!functionIds.length || isRecursive || hasMultilineNestedFn) return
 
           const path = p as NodePath<t.CallExpression | t.OptionalCallExpression>
 
-          if (path.node.callee.type === 'Identifier' && ids.includes(path.node.callee.name)) {
+          if (path.node.callee.type === 'Identifier' && functionIds.includes(path.node.callee.name)) {
             isRecursive = true
             path.stop()
           }
@@ -271,11 +287,22 @@ function getInliningFunction(path: NodePath<t.Node | null | undefined>) {
       inlineBody.replaceWith(unwrappedBodyNode)
       inlinePath.scope.crawl()
 
+      const bindings: Record<string, Binding | null> = {}
+
+      inlinePath.traverse({
+        Identifier(idPath) {
+          if (idPath.isReferencedIdentifier() && !(idPath.node.name in bindings)) {
+            bindings[idPath.node.name] = path.scope.getBinding(idPath.node.name) ?? null
+          }
+        },
+      })
+
       return {
         id: declaratorId ?? selfId,
         path: inlinePath,
         params: inlineParams,
         body: inlineBody,
+        bindings,
       }
     }
   }
@@ -426,6 +453,12 @@ function wrapToParenthesizedIfNeeded(node: t.Node, parentNode: t.Node): t.Node {
         // case 'SequenceExpression':
         return node
 
+      case 'BinaryExpression':
+        if ([node.left, node.right].every((n) => n.type !== 'BinaryExpression')) {
+          return node
+        }
+        break
+
       case 'ParenthesizedExpression':
         return wrapToParenthesizedIfNeeded(node.expression, parentNode)
     }
@@ -440,6 +473,8 @@ function wrapToParenthesizedIfNeeded(node: t.Node, parentNode: t.Node): t.Node {
       case 'SwitchCase':
       case 'SequenceExpression':
       case 'AssignmentExpression':
+      case 'ConditionalExpression':
+      case 'ArrayExpression':
         return node
     }
 

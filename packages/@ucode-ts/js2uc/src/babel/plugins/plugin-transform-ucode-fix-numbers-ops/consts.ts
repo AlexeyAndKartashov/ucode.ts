@@ -12,7 +12,7 @@ export const HelperResultNumType = Object.freeze({
   d2iIfPsbl: true,
 }) satisfies Readonly<Record<keyof typeof HelperName, ExprResultNumType>>
 
-export const KNOWN_GLOBALS = new Map<string, ExprResultNumType>(
+export const KNOWN_GLOBALS_RETURNS_NUM_TYPES = new Map<string, ExprResultNumType>(
   Object.entries({
     print: 'int',
     length: 'int',

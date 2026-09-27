@@ -109,9 +109,8 @@ export function guardEmptyObject<T extends TStrictEmptyObject>(arg: T): T {
 }
 
 export function assertEmptyObject(obj: TStrictEmptyObject, message?: Maybe<string>): asserts obj is TStrictEmptyObject {
-  for (const _key in obj) {
-    die(sprintf(message ?? 'Expected empty object, given: `%J`', obj))
-  }
+  // for (const _key in obj) die(sprintf(message ?? 'Expected empty object, given: `%J`', obj))
+  length(keys(obj)) && die(sprintf(message ?? 'Expected empty object, given: `%J`', obj))
 }
 
 export function guardEmptyArray<T extends TStrictEmptyArray>(arg: T): T {
@@ -119,9 +118,7 @@ export function guardEmptyArray<T extends TStrictEmptyArray>(arg: T): T {
 }
 
 export function assertEmptyArray(arr: TStrictEmptyArray, message?: Maybe<string>): asserts arr is TStrictEmptyArray {
-  if (!length(arr)) return
-
-  die(sprintf(message ?? 'Expected empty array, given: `%J`', arr))
+  length(arr) && die(sprintf(message ?? 'Expected empty array, given: `%J`', arr))
 }
 
 export function objectKeysGuard<const O extends object>(_obj?: O) {

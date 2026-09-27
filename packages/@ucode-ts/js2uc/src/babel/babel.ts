@@ -1,5 +1,5 @@
 import type { Pretty } from '@aak-core/types'
-import { arrayItemsGuard, isNonNullable, isNullable } from '@aak-core/_'
+import { arrayItemsGuard, isNonNullable, isNullable, objectKeysGuard } from '@aak-core/_'
 import { type BabelFileResult, type TransformOptions, transformAsync } from '@babel/core'
 import pluginTransformDestructing from '@babel/plugin-transform-destructuring'
 import pluginTransformForOf from '@babel/plugin-transform-for-of'
@@ -10,7 +10,7 @@ import pluginTransformParameters from '@babel/plugin-transform-parameters'
 import pluginTransformRegexpModifiers from '@babel/plugin-transform-regexp-modifiers'
 import pluginTransformShorthandProperties from '@babel/plugin-transform-shorthand-properties'
 import pluginTransformStrictMode from '@babel/plugin-transform-strict-mode'
-import { merge } from 'es-toolkit'
+import { merge, omit } from 'es-toolkit'
 // import { stripJs2UcIgnoreComments } from './babel.ts'
 import { pluginTransformUcodeAdvancedFlattenUnary } from './plugins/plugin-transform-ucode-advanced-flatten-unary.ts'
 import { pluginTransformUcodeAdvancedImportStripScriptsExtname } from './plugins/plugin-transform-ucode-advanced-import-strip-scripts-extname.ts'
@@ -37,6 +37,7 @@ import { pluginTransformUcodeOptimizationReduceFunctionsCalling } from './plugin
 
 export * from './plugins/utils/isUcodeNode.ts'
 export * from './plugins/utils/ucodePlugin.ts'
+export * from './plugins/utils/consts.ts'
 export { stripSourceScriptExtensions } from './plugins/plugin-transform-ucode-advanced-import-strip-scripts-extname.ts'
 export {
   pluginTransformDestructing,
@@ -67,56 +68,64 @@ export {
   pluginTransformUcodeFixVarLetConst,
 }
 
-export function getBabelUcOptions(): Omit<TransformOptions, 'plugins'> {
-  return {
-    babelrc: false,
-    configFile: false,
-    sourceType: 'module',
-    targets: 'fully supports es6',
-    code: true,
-    ast: false,
-    cloneInputAst: true,
-    comments: true,
-    // shouldPrintComment: () => false,
-    parserOpts: {
-      allowReturnOutsideFunction: true,
-      strictMode: true,
-      createParenthesizedExpressions: true,
+const defaults: Omit<TransformOptions, 'plugins'> = {
+  babelrc: false,
+  configFile: false,
+  sourceType: 'module',
+  targets: 'fully supports es6',
+  code: true,
+  ast: false,
+  cloneInputAst: true,
+  comments: true,
+  // shouldPrintComment: () => false,
+  parserOpts: {
+    allowReturnOutsideFunction: true,
+    strictMode: true,
+    createParenthesizedExpressions: true,
+  },
+  generatorOpts: {
+    // comments: true,
+    minified: false,
+    concise: false,
+    retainFunctionParens: true,
+    // retainLines: true,
+    compact: false,
+    // sourceMaps: false,
+    auxiliaryCommentBefore: '',
+    auxiliaryCommentAfter: '',
+    jsescOption: {
+      quotes: 'single',
+      minimal: false,
+      es6: false,
     },
-    generatorOpts: {
-      // comments: true,
-      minified: false,
-      concise: false,
-      retainFunctionParens: true,
-      // retainLines: true,
-      compact: false,
-      // sourceMaps: false,
-      auxiliaryCommentBefore: '',
-      auxiliaryCommentAfter: '',
-      jsescOption: {
-        quotes: 'single',
-        minimal: false,
-        es6: false,
-      },
-    },
-    assumptions: {
-      // arrayLikeIsIterable: false, // make sense when `iterableIsArray: false`
-      constantReexports: true,
-      enumerableModuleMeta: true,
-      ignoreFunctionLength: true,
-      ignoreToPrimitiveHint: true,
-      iterableIsArray: true,
-      mutableTemplateObject: true,
-      noDocumentAll: false,
-      noIncompleteNsImportDetection: false,
-      noNewArrows: true,
-      objectRestNoSymbols: true,
-      pureGetters: true,
-      setComputedProperties: true,
-      setSpreadProperties: true,
-      skipForOfIteratorClosing: true,
-    },
-  }
+  },
+  assumptions: {
+    // arrayLikeIsIterable: false, // make sense when `iterableIsArray: false`
+    constantReexports: true,
+    enumerableModuleMeta: true,
+    ignoreFunctionLength: true,
+    ignoreToPrimitiveHint: true,
+    iterableIsArray: true,
+    mutableTemplateObject: true,
+    noDocumentAll: false,
+    noIncompleteNsImportDetection: false,
+    noNewArrows: true,
+    objectRestNoSymbols: true,
+    pureGetters: true,
+    setComputedProperties: true,
+    setSpreadProperties: true,
+    skipForOfIteratorClosing: true,
+  },
+}
+
+export function getBabelUcOptions(opts?: BabelUcOptions | null | undefined): Omit<TransformOptions, 'plugins'> {
+  return merge(
+    { ...defaults },
+    omit(
+      opts ?? {},
+      objectKeysGuard<BabelUcPluginsOptions>()(['useStrict', 'stripSourceScriptExtensions', 'importMemberNewReplacements', 'optimization']),
+    ),
+  )
 }
 
 export type BabelUcPluginsOptions = {
@@ -208,7 +217,7 @@ type TransformResult = Pretty<
 
 export async function babelUc(source: string, options?: Partial<BabelUcOptions> | null | undefined): Promise<TransformResult | null> {
   const opts = {
-    ...merge(getBabelUcOptions(), options ?? {}),
+    ...getBabelUcOptions(options),
     plugins: (options?.plugins ?? []).filter(isNonNullable),
   }
 
@@ -229,7 +238,7 @@ export async function js2uc(source: string, options?: Partial<Js2UcOptions> | nu
   const { optimization } = getBabelUcPluginsOptions(opts)
 
   const babelOpts = {
-    ...merge(getBabelUcOptions(), opts ?? {}),
+    ...getBabelUcOptions(opts),
     plugins: [
       ...(prePlugins ?? []),
       ...getBabelUcPlugins(opts),
