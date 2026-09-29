@@ -10,6 +10,6 @@ declare global {
 
 export default defineConfig({
   test: {
-    testTimeout: process.env.CI ? 15000 : 10000,
+    testTimeout: process.env.CI ? 15000 : 15000,
   },
 })

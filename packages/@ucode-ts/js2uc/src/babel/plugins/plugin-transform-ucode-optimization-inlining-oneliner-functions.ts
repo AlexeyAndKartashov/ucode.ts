@@ -468,14 +468,20 @@ function wrapToParenthesizedIfNeeded(node: t.Node, parentNode: t.Node): t.Node {
     switch (parentNode.type) {
       case 'IfStatement':
       case 'ExpressionStatement':
-      case 'CallExpression':
-      case 'OptionalCallExpression':
       case 'SwitchCase':
       case 'SequenceExpression':
       case 'AssignmentExpression':
+      case 'VariableDeclarator':
       case 'ConditionalExpression':
       case 'ArrayExpression':
         return node
+
+      case 'CallExpression':
+      case 'OptionalCallExpression':
+        if (node.type !== 'SequenceExpression') {
+          return node
+        }
+        break
     }
 
     return t.parenthesizedExpression(node)

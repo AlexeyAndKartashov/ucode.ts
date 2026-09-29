@@ -378,9 +378,9 @@ const v2 = '123';
 if (type(null) === type(null)) {}
 if (type(v1) === type(null)) {}
 if (type(v1) === type(v2)) {}
-const fnDeclRes1 = (type(null) === type(null));
-const fnDeclRes2 = (type(v1) === type(null));
-const fnDeclRes3 = (type(v1) === type(v2));"
+const fnDeclRes1 = type(null) === type(null);
+const fnDeclRes2 = type(v1) === type(null);
+const fnDeclRes3 = type(v1) === type(v2);"
       `)
   })
 
