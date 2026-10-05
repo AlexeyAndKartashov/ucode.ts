@@ -21,6 +21,7 @@ import type {
   TStrictEmptyArray,
   TStrictEmptyObject,
   TUnknownObject,
+  ToArray,
   UnwrapArray,
 } from '@ucode-ts/types'
 import { ceil, floor, isInfinite, isInteger, isNumber, parseInt } from './numbers.uc.ts'
@@ -349,14 +350,11 @@ export function hash(str: string): number {
  */
 /***/
 
-// export function toArray<A extends ReadonlyArray<T>, T>(arg: A | T): T[]
-// export function toArray<T>(arg: T): [T] extends [ReadonlyArray<unknown>] ? T[number][] : T[]
-export function toArray<T>(arg: T): Array<T extends ReadonlyArray<unknown> ? T[number] : T>
+// export function toArray<T, R extends ToArray<T>>(arg: T): [R] extends [never] ? never[] : R
+export function toArray<T>(arg: T): ToArray<T>
 export function toArray(arg: MaybeArray<unknown>): unknown[] {
   return isArray(arg) ? [...arg] : [arg]
 }
-
-cloneDeep
 
 export function preallocArray<T>(count: number, arr?: T[]): T[] {
   if (count <= 0) return []
@@ -492,20 +490,8 @@ export function includes<S extends Maybe<undefined | string>>(
 : boolean
 export function includes<T>(arg: ReadonlyArray<T>, item: T): boolean
 export function includes<T>(arg: ReadonlyArray<T> | string, item: T | string): boolean {
-  return (
-    isString(arg) && isString(item) ? index(arg, item) >= 0
-    : isArray(arg) ? index(arg, item) >= 0
-    : false
-  )
-
-  // if (isString(arg) && isString(item)) {
-  //   return index(arg, item) >= 0
-  // }
-  // if (isArray(arg)) {
-  //   return index(arg, item) >= 0
-  // }
-
-  // return false
+  // @ts-expect-error
+  return index(arg, item) >= 0
 }
 
 export function fill<A extends Array<I>, I>(array: A, value: I): A {
@@ -1159,42 +1145,31 @@ export function inRange(num: number, min: number, max?: number | null): boolean 
   return num >= min && num < max
 }
 
-type TRenderable = string | number
+type TRenderable = string | number | boolean
 
-export function joinNonEmpty(data: ReadonlyArray<Maybe<TRenderable | undefined>>, sep: string): string {
+export function joinNonEmpty(data: ReadonlyArray<TRenderable | null | undefined>, sep: string): string {
   return join(sep, filter(data, isNonEmpty))
 }
 
-export function joinWithEmpty(data: ReadonlyArray<Maybe<TRenderable | undefined>>, sep: string): string {
+export function joinWithEmpty(data: ReadonlyArray<TRenderable | null | undefined>, sep: string): string {
   return join(
     sep,
-    map(data, (_) => (isNullable(_) ? '' : _)),
+    map(data, (line) => line ?? ''),
   )
 }
 
 export function mapJoin<T>(
   data: ReadonlyArray<T>,
-  iteratee: (item: T, idx: number) => Maybe<TRenderable | undefined>,
+  iteratee: (item: T, idx: number, arr: ReadonlyArray<T>) => TRenderable | null | undefined,
   sep: string,
 ): string {
-  return join(
-    sep,
-    map(data, (item, idx) => iteratee(item, idx)),
-  )
+  return join(sep, map(data, iteratee))
 }
 
 export function mapJoinNonEmpty<T>(
   data: ReadonlyArray<T>,
-  iteratee: (item: T, idx: number) => Maybe<TRenderable | undefined>,
+  iteratee: (item: T, idx: number, arr: ReadonlyArray<T>) => TRenderable | null | undefined,
   sep: string,
 ): string {
-  // const mapped = map(data, (item, idx) => iteratee(item, idx))
-  // const filtered = filter(mapped, isNonEmpty)
-  return join(
-    sep,
-    filter(
-      map(data, (item, idx) => iteratee(item, idx)),
-      isNonEmpty,
-    ),
-  )
+  return join(sep, filter(map(data, iteratee), isNonEmpty))
 }

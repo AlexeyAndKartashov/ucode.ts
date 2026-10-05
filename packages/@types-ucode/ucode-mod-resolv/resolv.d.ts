@@ -200,7 +200,7 @@
  * @module resolv
  */
 declare module 'resolv' {
-  import type { Maybe, PartialNullable } from '@ucode-ts/types'
+  import type { Maybe, PartialNullableDeep } from '@ucode-ts/types'
   import type { ErrorReturnType } from '@types-owrt/owrt/types'
 
   /**
@@ -380,7 +380,7 @@ declare module 'resolv' {
    * //   }
    * // }
    */
-  export function query(names: string | string[], options?: Maybe<PartialNullable<IQueryOptions>>): NullOnError<TResolvResponse>
+  export function query(names: string | string[], options?: Maybe<PartialNullableDeep<IQueryOptions>>): NullOnError<TResolvResponse>
 
   // type MaybeOnError<T> = GetUcodeFeature<'mayBeOnErrorResolv'> extends true ? Maybe<T> : T
   type NullOnError<T> = Maybe<T>

@@ -13,6 +13,10 @@ import type { Expects, IsEqual } from './tests'
  */
 export type InferenceSatisfies<T extends object, Base extends object> = { [K in keyof T]: T[K] } & (T extends Base ? unknown : Base)
 
+export type InferenceRestoreSuggests<T, Base> = Base & {
+  [K in keyof T]: K extends keyof Base ? Base[K] : never
+}
+
 export type UnionToIntersection<U> = (U extends any ? (k: U) => void : never) extends (k: infer I) => void ? I : never
 
 export type IntersectUnions<T, U = T, S = T, I = T> = Extract<I, Extract<S, Extract<U, Extract<T, U>>>>

@@ -8,7 +8,7 @@
  * The pkgen module provides functionality for generating cryptographic keys and (self-)signed certificates. It supports exporting PEM/DER format files, as well as PKCS#12 bundle for client cert/key pairs with CA.
  */
 declare module 'pkgen' {
-  import { Maybe, PartialNullable } from '@ucode-ts/types'
+  import type { Maybe, PartialNullableDeep } from '@ucode-ts/types'
 
   export function load_key(key: string, pub?: Maybe<boolean>, passwd?: Maybe<boolean>): Maybe<IMbedtlsPk>
 
@@ -41,7 +41,7 @@ declare module 'pkgen' {
     | 'crl_sign' // MBEDTLS_X509_KU_CRL_SIGN
 
   export function generate_cert(
-    params: PartialNullable<
+    params: PartialNullableDeep<
       (
         | {
             ca: true
@@ -82,7 +82,7 @@ declare module 'pkgen' {
   export type TPkcs12Cert = `${START_TAG}\n${string}\n${END_TAG}`
 
   export function generate_pkcs12(
-    params: PartialNullable<{
+    params: PartialNullableDeep<{
       legacy?: boolean
       password: string
       key: IMbedtlsPk

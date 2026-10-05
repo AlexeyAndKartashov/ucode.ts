@@ -7,9 +7,12 @@ declare type PropertyKey = string | number | symbol
 interface Object {
   // readonly __typename?: unique symbol
 }
+
+declare const __typename: unique symbol
 interface Function {
   // (...args: any[]): any
-  readonly __typename?: unique symbol
+  // readonly __typename?: unique symbol
+  readonly [__typename]?: unique symbol
 }
 
 interface CallableFunction extends Function {}
@@ -81,7 +84,8 @@ interface ReadonlyArray<T> {
 }
 
 interface Boolean {
-  readonly __typename?: unique symbol
+  // readonly __typename?: unique symbol
+  readonly [__typename]?: unique symbol
 }
 
 interface StringIterator<T> extends IteratorObject<T, BuiltinIteratorReturn, unknown> {
@@ -93,11 +97,13 @@ interface String {
 }
 
 interface Number {
-  readonly __typename?: unique symbol
+  // readonly __typename?: unique symbol
+  readonly [__typename]?: unique symbol
 }
 
 interface RegExp {
-  readonly __typename: unique symbol
+  // readonly __typename: unique symbol
+  readonly [__typename]?: unique symbol
 }
 
 interface IStringable {
@@ -126,7 +132,10 @@ interface IArguments {
 
 // for `await import()`
 declare var Promise: null
-interface Promise<T> {}
+interface Promise<T> {
+  // readonly __typename: unique symbol
+  readonly [__typename]?: unique symbol
+}
 interface PromiseConstructor {}
 
 /**

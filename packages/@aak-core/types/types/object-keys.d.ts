@@ -1,7 +1,7 @@
-import type { ExtractArrayDuplicates } from './array'
-import type { LiteralUnion, Stringified } from './base'
+import type { ExtractArrayDuplicates, IsTuple } from './array'
+import type { Stringified } from './base'
 import type { IsNever } from './is'
-import type { IsRealObject, PrettifyDeep, TStrictEmptyObject, TUnknownObject } from './object'
+import type { IsRealObject, TStrictEmptyObject, TUnknownObject } from './object'
 import type { Expects, IsEqual } from './tests'
 import type { ReportError } from './utils'
 
@@ -225,65 +225,30 @@ type NullableKeysTest = Expects<
 //         : false
 
 // prettier-ignore
-export type IsNullableProp<T extends object, K extends keyof T> = K extends NullableKeys<T> ? true : false
+export type isUniqueSymbol<T> =
+  T extends symbol
+    ? symbol extends T
+      ? false
+      : true
+    : false
 
-type TFnMock = (arg: boolean) => boolean
+// prettier-ignore
+export type IsObjectHasUniqueSymbols<T> =
+  T extends object
+    ? true extends isUniqueSymbol<keyof T>
+      ? true
+      : false
+    : false
 
-type TMockObj = {
-  prop1?: string
-  prop12: LiteralUnion<'123' | '321'> | null
-  prop2: undefined
-  prop3: null
-  prop4: string
-  prop5?: string | null
-  prop6: string | undefined
-  prop7?: string | null | undefined
-  prop8: {
-    prop81?: number
-  }
-  fn: TFnMock
-  fn2?: TFnMock
-  fn3(): void
-}
+declare const SomeSymbol: symbol
+declare const SomeUniqueSymbol: unique symbol
 
-interface IMockObj {
-  prop1?: string
-  prop12?: LiteralUnion<'123' | '321'>
-  prop2: undefined
-  prop3: null
-  prop4: string
-  prop5?: string | null
-  prop6: string | undefined
-  prop7?: string | null | undefined
-  prop8: {
-    prop81?: number
-  }
-  fn: TFnMock
-  fn2?: TFnMock
-  fn3(): void
-}
-
-type IsOptionalOrNullableTest = Expects<
-  IsEqual<IsNullableProp<TMockObj, 'prop1'>, true>,
-  IsEqual<IsNullableProp<IMockObj, 'prop1'>, true>,
-  IsEqual<IsNullableProp<TMockObj, 'prop2'>, true>,
-  IsEqual<IsNullableProp<IMockObj, 'prop2'>, true>,
-  IsEqual<IsNullableProp<TMockObj, 'prop3'>, true>,
-  IsEqual<IsNullableProp<IMockObj, 'prop3'>, true>,
-  IsEqual<IsNullableProp<TMockObj, 'prop4'>, false>,
-  IsEqual<IsNullableProp<IMockObj, 'prop4'>, false>,
-  IsEqual<IsNullableProp<TMockObj, 'prop5'>, true>,
-  IsEqual<IsNullableProp<IMockObj, 'prop5'>, true>,
-  IsEqual<IsNullableProp<TMockObj, 'prop6'>, true>,
-  IsEqual<IsNullableProp<IMockObj, 'prop6'>, true>,
-  IsEqual<IsNullableProp<TMockObj, 'prop7'>, true>,
-  IsEqual<IsNullableProp<IMockObj, 'prop7'>, true>,
-  IsEqual<IsNullableProp<TMockObj, 'fn'>, false>,
-  IsEqual<IsNullableProp<IMockObj, 'fn'>, false>,
-  IsEqual<IsNullableProp<TMockObj, 'fn2'>, true>,
-  IsEqual<IsNullableProp<IMockObj, 'fn2'>, true>,
-  IsEqual<IsNullableProp<TMockObj, 'fn3'>, false>,
-  IsEqual<IsNullableProp<IMockObj, 'fn3'>, false>
+type IsObjectHasUniqueSymbolsTest = Expects<
+  IsEqual<IsObjectHasUniqueSymbols<{}>, false>,
+  IsEqual<IsObjectHasUniqueSymbols<{ prop: number }>, false>,
+  IsEqual<IsObjectHasUniqueSymbols<{ [SomeSymbol]: number }>, false>,
+  IsEqual<IsObjectHasUniqueSymbols<{ [SomeUniqueSymbol]: number }>, true>,
+  IsEqual<IsObjectHasUniqueSymbols<{ [SomeUniqueSymbol]: number; prop: number }>, true>
 >
 
 // export type StringifiedPropertyKey<K> = K extends string | number ? K : never
@@ -295,91 +260,3 @@ type IsOptionalOrNullableTest = Expects<
 //   IsEqual<keyof unknown[], number | typeof Symbol.iterator>,
 //   IsEqual<StringifiedPropertyKey<keyof unknown[]>, number>
 // >
-
-// prettier-ignore
-export type PartialNullable<T> =
-  T extends object
-    ? IsRealObject<T> extends true
-      ? (
-          & { [K in keyof T as IsNullableProp<T, K> extends true ? never : K]-?: PartialNullable<T[K]> }
-          & { [K in keyof T as IsNullableProp<T, K> extends true ? K : never]?: PartialNullable<Exclude<T[K], undefined>> | null }
-        )
-      : T
-    : T
-
-// prettier-ignore
-type PartialNullableTest = Expects<
-  IsEqual<
-    PrettifyDeep<
-      PartialNullable<TMockObj>
-    >,
-    {
-      prop1?: string | null
-      prop12?: LiteralUnion<'123' | '321'> | null
-      prop2?: null
-      prop3?: null
-      prop4: string
-      prop5?: string | null
-      prop6?: string | null
-      prop7?: string | null
-      prop8: {
-        prop81?: number | null
-      }
-      fn: TFnMock
-      fn2?: TFnMock | null
-      fn3(): void
-    }
-  >,
-  IsEqual<
-    PrettifyDeep<
-      PartialNullable<IMockObj>
-    >,
-    {
-      // [k: string]: unknown
-      prop1?: string | null
-      prop12?: LiteralUnion<'123' | '321'> | null
-      prop2?: null
-      prop3?: null
-      prop4: string
-      prop5?: string | null
-      prop6?: string | null
-      prop7?: string | null
-      prop8: {
-        prop81?: number | null
-      }
-      fn: TFnMock
-      fn2?: TFnMock | null
-      fn3(): void
-    }
-  >,
-  IsEqual<
-    PrettifyDeep<
-      PartialNullable<
-        | {
-            ca: true
-            max_pathlen?: number
-          }
-        | {
-            ca?: false
-            max_pathlen?: undefined
-            withfalse: false
-          }
-      >
-    >,
-    | {
-        ca: true
-        max_pathlen?: number | null
-      }
-    | {
-        ca?: false | null
-        withfalse: false
-        max_pathlen?: null
-      }
-  >,
-  IsEqual<
-    PrettifyDeep<
-      PartialNullable<{ prop?: string } | number>
-    >,
-    { prop?: string | null } | number
-  >
->

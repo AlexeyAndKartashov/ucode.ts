@@ -35,6 +35,8 @@ import { pluginTransformUcodeFixVarLetConst } from './plugins/plugin-transform-u
 import { pluginTransformUcodeOptimizationInliningOnelinerFunctions } from './plugins/plugin-transform-ucode-optimization-inlining-oneliner-functions.ts'
 import { pluginTransformUcodeOptimizationReduceFunctionsCalling } from './plugins/plugin-transform-ucode-optimization-reduce-functions-calling.ts'
 
+// import { pluginTransformUcodeOptimizationRemoveUnused } from './plugins/plugin-transform-ucode-optimization-remove-unused.ts'
+
 export * from './plugins/utils/isUcodeNode.ts'
 export * from './plugins/utils/ucodePlugin.ts'
 export * from './plugins/utils/consts.ts'
@@ -72,7 +74,13 @@ const defaults: Omit<TransformOptions, 'plugins'> = {
   babelrc: false,
   configFile: false,
   sourceType: 'module',
-  targets: 'fully supports es6',
+  // targets: 'fully supports es6',
+  targets: {
+    chrome: '61',
+    firefox: '60',
+    safari: '11',
+    edge: '16',
+  },
   code: true,
   ast: false,
   cloneInputAst: true,
@@ -138,7 +146,7 @@ export type BabelUcPluginsOptions = {
 type BabelUcPluginsOptionsOptimization = {
   inliningOnelinerFunctions: boolean
   reduceFunctionsCalling: boolean
-  removeUnused: boolean
+  // removeUnused: boolean
 }
 
 type BabelUcPluginsOptionsNormalized = Required<Omit<BabelUcPluginsOptions, 'optimization'>> & {
@@ -153,7 +161,7 @@ export function getBabelUcPluginsOptions(opts?: BabelUcPluginsOptions | null): R
   for (const key of arrayItemsGuard<keyof BabelUcPluginsOptionsOptimization>()([
     'inliningOnelinerFunctions',
     'reduceFunctionsCalling',
-    'removeUnused',
+    // 'removeUnused',
   ])) {
     optimization[key] = typeof opts?.optimization === 'boolean' ? opts.optimization : (opts?.optimization?.[key] ?? true)
   }
@@ -245,6 +253,7 @@ export async function js2uc(source: string, options?: Partial<Js2UcOptions> | nu
       ...(postPlugins ?? []),
       optimization.inliningOnelinerFunctions ? pluginTransformUcodeOptimizationInliningOnelinerFunctions : null,
       optimization.reduceFunctionsCalling ? pluginTransformUcodeOptimizationReduceFunctionsCalling : null,
+      // optimization.removeUnused ? pluginTransformUcodeOptimizationRemoveUnused : null,
     ].filter(isNonNullable),
   }
 

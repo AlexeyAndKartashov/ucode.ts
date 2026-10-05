@@ -40,7 +40,7 @@
  * @module socket
  */
 declare module 'socket' {
-  import type { Maybe, PartialNullable, ValueOf, TUnknownObject, Satisfies, Enum2Object, Prettify, MaybeArray } from '@ucode-ts/types'
+  import type { Maybe, ValueOf, TUnknownObject, Satisfies, Enum2Object, Prettify, MaybeArray, PartialNullableDeep } from '@ucode-ts/types'
   import type { ErrorAsNumArg, ErrorAsNumReturnType } from '@types-owrt/owrt/types'
 
   // type MaybeOnError<T> = GetUcodeFeature<'mayBeOnErrorSocket'> extends true ? Maybe<T> : T
@@ -1292,7 +1292,7 @@ declare module 'socket' {
      *
      * @returns {?true}
      */
-    connect(address: PartialNullable<TSocketAddressRaw>, port?: Maybe<number>): NullOnError<true>
+    connect(address: PartialNullableDeep<TSocketAddressRaw>, port?: Maybe<number>): NullOnError<true>
 
     /**
      * Sends data through the socket.
@@ -1338,7 +1338,7 @@ declare module 'socket' {
      *   port: 9000
      * });
      */
-    send(data: Maybe<string>, flags?: Maybe<EMessageFlagSend>, address?: Maybe<PartialNullable<TSocketAddressRaw>>): NullOnError<number>
+    send(data: Maybe<string>, flags?: Maybe<EMessageFlagSend>, address?: Maybe<PartialNullableDeep<TSocketAddressRaw>>): NullOnError<number>
 
     /**
      * Receives data from the socket.
@@ -1369,7 +1369,11 @@ declare module 'socket' {
      *
      * @returns {?string}
      */
-    recv(length?: Maybe<number>, flags?: Maybe<EMessageFlagRecv>, address?: Maybe<PartialNullable<TSocketAddressRaw>>): NullOnError<string>
+    recv(
+      length?: Maybe<number>,
+      flags?: Maybe<EMessageFlagRecv>,
+      address?: Maybe<PartialNullableDeep<TSocketAddressRaw>>,
+    ): NullOnError<string>
 
     /**
      * Sends a message through the socket.
@@ -1422,8 +1426,8 @@ declare module 'socket' {
      */
     sendmsg(
       data?: Maybe<MaybeArray<any>>,
-      ancillaryData?: Maybe<PartialNullable<IControlMessage>[] | string>,
-      address?: Maybe<PartialNullable<TSocketAddressRaw>>,
+      ancillaryData?: Maybe<PartialNullableDeep<IControlMessage>[] | string>,
+      address?: Maybe<PartialNullableDeep<TSocketAddressRaw>>,
       flags?: Maybe<EMessageFlagSend>,
     ): NullOnError<number>
 
@@ -1505,7 +1509,7 @@ declare module 'socket' {
      * else
      *     print(`Failed to bind socket: ${sock.error()}.\n`);
      */
-    bind(address?: Maybe<PartialNullable<TSocketAddressRaw>>): NullOnError<boolean>
+    bind(address?: Maybe<PartialNullableDeep<TSocketAddressRaw>>): NullOnError<boolean>
 
     /**
      * Listen for connections on a socket.
@@ -1587,7 +1591,7 @@ declare module 'socket' {
      * else
      *     print(`Failed to accept connection: ${sock.error()}\n`);
      */
-    accept(address?: Maybe<PartialNullable<TSocketAddressRaw>>, flags?: Maybe<ESocketTypeOr>): NullOnError<ISocket>
+    accept(address?: Maybe<PartialNullableDeep<TSocketAddressRaw>>, flags?: Maybe<ESocketTypeOr>): NullOnError<ISocket>
 
     /**
      * Shutdown part of a full-duplex connection.
@@ -1827,7 +1831,7 @@ declare module 'socket' {
    * // Convert a path value to a UNIX domain socket address
    * const address5 = sockaddr('/var/run/daemon.sock');
    */
-  export function sockaddr(address: PartialNullable<TSocketAddressRaw>): Maybe<TSocketAddress>
+  export function sockaddr(address: PartialNullableDeep<TSocketAddressRaw>): Maybe<TSocketAddress>
 
   /**
    * todo: missing in 24.10
@@ -1917,7 +1921,7 @@ declare module 'socket' {
    * print(result); // { "hostname": "example.com", "service": "http" }
    */
   export function nameinfo(
-    address: PartialNullable<TSocketAddressRaw>,
+    address: PartialNullableDeep<TSocketAddressRaw>,
     flags?: Maybe<ENameInfoFlag>,
   ): NullOnError<{ hostname: string; service: string }>
 
@@ -1973,7 +1977,7 @@ declare module 'socket' {
   >(
     hostname: IsStringNotPath<H>,
     service?: Maybe<string>,
-    hints?: Maybe<PartialNullable<TAddressInfoHints<Family, Type, Proto, Flag>>>,
+    hints?: Maybe<PartialNullableDeep<TAddressInfoHints<Family, Type, Proto, Flag>>>,
   ): NullOnError<Maybe<IAddressInfo<Family, Type, Proto, Flag>[]>>
 
   /**
@@ -2097,7 +2101,7 @@ declare module 'socket' {
   export function connect(
     host: Path,
     service?: Maybe<number>,
-    hints?: Maybe<PartialNullable<TAddressInfoHints<typeof AddressFamily.AF_UNIX>>>,
+    hints?: Maybe<PartialNullableDeep<TAddressInfoHints<typeof AddressFamily.AF_UNIX>>>,
     timeout?: Maybe<number>,
   ): NullOnError<ISocket>
 
@@ -2110,7 +2114,7 @@ declare module 'socket' {
   >(
     host: string,
     service?: Maybe<string | number>,
-    hints?: Maybe<PartialNullable<TAddressInfoHints<Family, Type, Proto, Flag>>>,
+    hints?: Maybe<PartialNullableDeep<TAddressInfoHints<Family, Type, Proto, Flag>>>,
     timeout?: Maybe<number>,
   ): NullOnError<ISocket>
 
@@ -2123,7 +2127,7 @@ declare module 'socket' {
   >(
     host: TSocketAddressRaw,
     service?: Maybe<string | number>,
-    hints?: Maybe<PartialNullable<TAddressInfoHints<Family, Type, Proto, Flag>>>,
+    hints?: Maybe<PartialNullableDeep<TAddressInfoHints<Family, Type, Proto, Flag>>>,
     timeout?: Maybe<number>,
   ): NullOnError<ISocket>
 
@@ -2181,7 +2185,7 @@ declare module 'socket' {
   export function listen(
     host: Path,
     service?: Maybe<number>,
-    hints?: Maybe<PartialNullable<TAddressInfoHints<typeof AddressFamily.AF_UNIX>>>,
+    hints?: Maybe<PartialNullableDeep<TAddressInfoHints<typeof AddressFamily.AF_UNIX>>>,
     backlog?: Maybe<number>,
     reuseaddr?: Maybe<boolean>,
   ): NullOnError<ISocket>
@@ -2195,7 +2199,7 @@ declare module 'socket' {
   >(
     host: string,
     service?: Maybe<string | number>,
-    hints?: Maybe<PartialNullable<TAddressInfoHints<Family, Type, Proto, Flag>>>,
+    hints?: Maybe<PartialNullableDeep<TAddressInfoHints<Family, Type, Proto, Flag>>>,
     backlog?: Maybe<number>,
     reuseaddr?: Maybe<boolean>,
   ): NullOnError<ISocket>
@@ -2209,7 +2213,7 @@ declare module 'socket' {
   >(
     host: TSocketAddressRaw,
     service?: Maybe<string | number>,
-    hints?: Maybe<PartialNullable<TAddressInfoHints<Family, Type, Proto, Flag>>>,
+    hints?: Maybe<PartialNullableDeep<TAddressInfoHints<Family, Type, Proto, Flag>>>,
     backlog?: Maybe<number>,
     reuseaddr?: Maybe<boolean>,
   ): NullOnError<ISocket>

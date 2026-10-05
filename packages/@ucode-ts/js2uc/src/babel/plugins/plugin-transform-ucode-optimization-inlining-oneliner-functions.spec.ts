@@ -153,8 +153,7 @@ print(fnDecl())
 const fnDeclRes = fnDecl()
       `),
     ).resolves.toMatchInlineSnapshot(`
-"print(null);
-const fnDeclRes = null;"
+"print(null);"
       `)
 
     await expect.soft(
@@ -165,8 +164,7 @@ print(fnDecl())
 const fnDeclRes = fnDecl()
       `),
     ).resolves.toMatchInlineSnapshot(`
-"print(null);
-const fnDeclRes = null;"
+"print(null);"
       `)
 
     await expect.soft(
@@ -179,8 +177,7 @@ print(fnExpr())
 const fnExprRes = fnExpr()
       `),
     ).resolves.toMatchInlineSnapshot(`
-"print(null);
-const fnExprRes = null;"
+"print(null);"
       `)
 
     await expect.soft(
@@ -191,8 +188,7 @@ print(fnExpr())
 const fnExprRes = fnExpr()
       `),
     ).resolves.toMatchInlineSnapshot(`
-"print(null);
-const fnExprRes = null;"
+"print(null);"
       `)
 
     await expect.soft(
@@ -205,8 +201,7 @@ print(fnArr())
 const fnArrRes = fnArr()
       `),
     ).resolves.toMatchInlineSnapshot(`
-"print(null);
-const fnArrRes = null;"
+"print(null);"
       `)
 
     await expect.soft(
@@ -217,8 +212,7 @@ print(fnArr())
 const fnArrRes = fnArr()
       `),
     ).resolves.toMatchInlineSnapshot(`
-"print(null);
-const fnArrRes = null;"
+"print(null);"
       `)
 
     await expect.soft(
@@ -229,8 +223,7 @@ print(fnArr())
 const fnArrRes = fnArr()
       `),
     ).resolves.toMatchInlineSnapshot(`
-"print(null);
-const fnArrRes = null;"
+"print(null);"
       `)
 
     await expect.soft(
@@ -346,8 +339,7 @@ const identityRes = identity(someVar)
       `),
     ).resolves.toMatchInlineSnapshot(`
 "const someVar = 'someVarVal';
-if (someVar) {}
-const identityRes = someVar;"
+if (someVar) {}"
       `)
 
     await expect.soft(
@@ -592,6 +584,31 @@ function fnDecl(arg) {
   fn();
 }
 fnDecl(123);"
+      `)
+  })
+
+  it('inline carried function to it referenced identifier', async () => {
+    await expect.soft(
+      transform(`
+function carriedFnOtherScope(arg) {
+  return index(arg);
+}
+function somefn(arg) {
+  function carriedFn(arg) {
+    return type(arg);
+  }
+  return arg ? carriedFn : carriedFnOtherScope
+}
+
+const arg = 123;
+
+somefn()(arg);
+somefn(true)('321');
+      `),
+    ).resolves.toMatchInlineSnapshot(`
+"const _arg = 123;
+index(_arg);
+type('321');"
       `)
   })
 })

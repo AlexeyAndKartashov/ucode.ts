@@ -7,7 +7,7 @@
  */
 
 declare module 'luci.http' {
-  import type { Json, Maybe, PartialNullable } from '@ucode-ts/types'
+  import type { Json, Maybe, PartialNullableDeep } from '@ucode-ts/types'
   import { header_attribute } from 'lucihttp'
   import type { IFsFile } from 'fs'
 
@@ -98,7 +98,7 @@ declare module 'luci.http' {
 
   type TEnv = Record<string, string>
 
-  export type TLuciHttp<Env extends TEnv = TEnv> = PartialNullable<{
+  export type TLuciHttp<Env extends TEnv = TEnv> = PartialNullableDeep<{
     input: TSource
     output: TSink
     file: Maybe<IFsFile>

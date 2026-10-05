@@ -10,7 +10,7 @@
  */
 
 declare module 'luci.runtime' {
-  import type { TUnknownObject, MaybeArray, Json, PartialNullable, Maybe } from '@ucode-ts/types'
+  import type { TUnknownObject, MaybeArray, Json, Maybe, PartialNullableDeep } from '@ucode-ts/types'
   import type { ISessionAclDump } from '@types-ubus/rpcd/session'
   import type { IUbusConnection } from 'ubus'
   import type { IUciCursor } from 'uci'
@@ -95,7 +95,7 @@ declare module 'luci.runtime' {
     // call
   }
 
-  const runtime: (env: PartialNullable<ILuciRuntimeEnv>) => ILuciRuntime
+  const runtime: (env: PartialNullableDeep<ILuciRuntimeEnv>) => ILuciRuntime
 
   export default runtime
 }

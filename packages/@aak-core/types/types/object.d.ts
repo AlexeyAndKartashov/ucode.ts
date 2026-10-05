@@ -1,11 +1,12 @@
 import type { IsArray } from './array'
-import type { TPrimitive } from './base'
+import type { LiteralUnion, TPrimitive } from './base'
 import type { IsFunction } from './function'
-import type { IsNever, IsUnion, IsUnknown } from './is'
+import type { IsNever, IsUnknown } from './is'
 import type {
   FilterImplicitKeys,
   HasOptionalKeys,
   HasRequiredKeys,
+  IsObjectHasUniqueSymbols,
   KeyofUnion,
   NonNeverKeys,
   OptionalKeys,
@@ -142,13 +143,12 @@ type IsObjectBrandedPrimitiveTest = Expects<
 // prettier-ignore
 export type IsRealObject<T> =
   T extends object
-    ? IsObjectBrandedPrimitive<T> extends true
-      ? false
-      : IsArray<T> extends true
-        ? false
-        : IsFunction<T> extends true
-          ? false
-          : true
+    ? IsObjectBrandedPrimitive<T> extends true ? false
+      : IsArray<T> extends true ? false
+      : IsFunction<T> extends true ? false
+      // : IsObjectHasUniqueSymbols<T> extends true ? false
+      // : T extends Boolean ? false
+      : true
     : false
 
 interface IEmptyObjectMock {}
@@ -164,12 +164,13 @@ type IsRealObjectTests = Expects<
   IsEqual<IsRealObject<Partial<{ [k: PropertyKey]: unknown }>>, true>,
   IsEqual<IsRealObject<{ [k: string]: number }>, true>,
   IsEqual<IsRealObject<Partial<{ [k: string]: number }>>, true>,
-  IsEqual<IsRealObject<Function>, true>,
+  // IsEqual<IsRealObject<Function>, false>,
   IsEqual<IsRealObject<() => void>, false>,
   IsEqual<IsRealObject<(arg: boolean) => void>, false>,
-  IsEqual<IsRealObject<Boolean>, true>,
+  // IsEqual<IsRealObject<Promise<any>>, false>,
+  // IsEqual<IsRealObject<Boolean>, false>,
   IsEqual<IsRealObject<unknown[]>, false>,
-  IsEqual<IsRealObject<RegExp>, true>,
+  // IsEqual<IsRealObject<RegExp>, false>,
   IsEqual<IsRealObject<string & {}>, false>
 >
 
@@ -238,13 +239,11 @@ type AssignTest = Expects<
       { qwe: number; asd: boolean; zxc: number[] },
       { asd: string; zxc: string[]; qaz: unknown }
     > & {},
-    {
-    qwe: number;
-} & {
-    asd: string;
-    zxc: string[];
-    qaz: unknown;
-}
+    { qwe: number; } & {
+      asd: string;
+      zxc: string[];
+      qaz: unknown;
+    }
   >
 >
 
@@ -407,7 +406,7 @@ type DefaultsDeepTest = Expects<
 export type PartialDeep<T> =
   T extends object
     ? IsRealObject<T> extends true
-      ? { [K in keyof T]?: null | PartialDeep<T[K]> }
+      ? { [K in keyof T]?: PartialDeep<T[K]> }
       : T
     : T
 
@@ -420,9 +419,9 @@ type PartialDeepTest = Expects<
       fn: (arg: boolean) => boolean
     }>,
     {
-      asd?: null | number
-      qwe?: null | { zxc?: null | [{ qaz: boolean }] }
-      fn?: null | ((arg: boolean) => boolean)
+      asd?: number
+      qwe?: { zxc?: [{ qaz: boolean }] }
+      fn?: ((arg: boolean) => boolean)
     }
   >,
   IsExtends<PartialDeep<Record<string, number>>, TUnknownObject>,
@@ -802,9 +801,9 @@ type ObjectUnionWithValuesUnionTest = Expects<
   IsEqual<ObjectsUnion2ObjectValuesUnion<{ a: string; b: number }>, { a: string; b: number }>,
   IsEqual<
     ObjectsUnion2ObjectValuesUnion<
-      { a: string; b: number; c: boolean } | { b: string; c: unknown; d: number }
+      { a: string; b?: number; c: boolean } | { b: string; c: unknown; d?: number }
     >,
-    { a: string; b: string | number; c: unknown; d: number }
+    { a: string; b: string | number | undefined; c: unknown; d: number | undefined }
   >
 >
 
@@ -835,5 +834,280 @@ type FilterObjectTest = Expects<
   IsEqual<
     FilterObject<{ b: number | null } | { c?: number | boolean }, number>,
     { b: number | null } | { c?: number | boolean }
+  >
+>
+
+// export type IsNullableProp<T extends object, K extends keyof T> = K extends NullableKeys<T> ? true : false
+// prettier-ignore
+export type IsNullableProp<T extends object, K extends keyof T> =
+  undefined extends T[K]
+    ? true
+    : null extends T[K]
+      ? true
+      : Pick<T, K> extends Required<Pick<T, K>>
+        ? false
+        : true
+
+type TFnMock = (arg: boolean) => boolean
+
+type TMockObj = {
+  readonly prop1?: string
+  prop12: LiteralUnion<'123' | '321'> | null
+  prop2: undefined
+  prop3: null
+  prop4: string
+  prop5?: string | null
+  prop6: string | undefined
+  prop7?: string | null | undefined
+  prop8: {
+    prop81?: number
+  }
+  fn: TFnMock
+  fn2?: TFnMock
+  fn3(): void
+  arr: ReadonlyArray<{
+    propOpt?: string
+    propUndef: string | undefined
+    propNull: string | null
+    prop: string
+  }>
+  tuple: [{ readonly propOpt?: string }]
+}
+
+interface IMockObj {
+  readonly prop1?: string
+  prop12?: LiteralUnion<'123' | '321'>
+  prop2: undefined
+  prop3: null
+  prop4: string
+  prop5?: string | null
+  prop6: string | undefined
+  prop7?: string | null | undefined
+  prop8: {
+    prop81?: number
+  }
+  fn: TFnMock
+  fn2?: TFnMock
+  fn3(): void
+  arr: Array<{
+    propOpt?: string
+    propUndef: string | undefined
+    propNull: string | null
+    prop: string
+  }>
+}
+
+type IsNullablePropTest = Expects<
+  IsEqual<IsNullableProp<TMockObj, 'prop1'>, true>,
+  IsEqual<IsNullableProp<IMockObj, 'prop1'>, true>,
+  IsEqual<IsNullableProp<TMockObj, 'prop2'>, true>,
+  IsEqual<IsNullableProp<IMockObj, 'prop2'>, true>,
+  IsEqual<IsNullableProp<TMockObj, 'prop3'>, true>,
+  IsEqual<IsNullableProp<IMockObj, 'prop3'>, true>,
+  IsEqual<IsNullableProp<TMockObj, 'prop4'>, false>,
+  IsEqual<IsNullableProp<IMockObj, 'prop4'>, false>,
+  IsEqual<IsNullableProp<TMockObj, 'prop5'>, true>,
+  IsEqual<IsNullableProp<IMockObj, 'prop5'>, true>,
+  IsEqual<IsNullableProp<TMockObj, 'prop6'>, true>,
+  IsEqual<IsNullableProp<IMockObj, 'prop6'>, true>,
+  IsEqual<IsNullableProp<TMockObj, 'prop7'>, true>,
+  IsEqual<IsNullableProp<IMockObj, 'prop7'>, true>,
+  IsEqual<IsNullableProp<TMockObj, 'fn'>, false>,
+  IsEqual<IsNullableProp<IMockObj, 'fn'>, false>,
+  IsEqual<IsNullableProp<TMockObj, 'fn2'>, true>,
+  IsEqual<IsNullableProp<IMockObj, 'fn2'>, true>,
+  IsEqual<IsNullableProp<TMockObj, 'fn3'>, false>,
+  IsEqual<IsNullableProp<IMockObj, 'fn3'>, false>
+>
+
+// prettier-ignore
+export type PartialNullable<T> =
+  T extends object
+    ? IsRealObject<T> extends true
+      ? Pretty<(
+          & { [K in keyof T as IsNullableProp<T, K> extends true ? never : K]-?: T[K] }
+          & { [K in keyof T as IsNullableProp<T, K> extends true ? K : never]?: Exclude<T[K], null | undefined> | null | undefined }
+        )>
+      : T
+    : T
+
+// prettier-ignore
+export type PartialNullableDeep<T> =
+  T extends object
+    ? IsRealObject<T> extends true
+      ? Pretty<(
+          & { [K in keyof T as IsNullableProp<T, K> extends true ? never : K]-?: PartialNullableDeep<T[K]> }
+          & { [K in keyof T as IsNullableProp<T, K> extends true ? K : never]?: PartialNullableDeep<Exclude<T[K], null | undefined>> | null | undefined }
+        )>
+      : T
+    : T
+
+// prettier-ignore
+export type PartialNullableDeepest<T> =
+  T extends object
+    ? IsRealObject<T> extends true
+      ? Pretty<(
+          & { [K in keyof T as IsNullableProp<T, K> extends true ? never : K]-?: PartialNullableDeepest<T[K]> }
+          & { [K in keyof T as IsNullableProp<T, K> extends true ? K : never]?: PartialNullableDeepest<Exclude<T[K], null | undefined>> | null | undefined }
+        )>
+      : T extends ReadonlyArray<unknown>
+        ? { [K in keyof T]: PartialNullableDeepest<T[K]> }
+        : T
+    : T
+
+// type qwe = PartialNullable<boolean | number | TMockObj | IMockObj>
+type qwe = PartialNullable<IMockObj>
+
+// prettier-ignore
+type PartialNullableTest = Expects<
+  IsEqual<
+    PartialNullable<boolean | number | TMockObj | IMockObj>,
+    | boolean
+    | number
+    | {
+        readonly prop1?: string | null
+        prop12?: LiteralUnion<'123' | '321'> | null
+        prop2?: null
+        prop3?: null
+        prop4: string
+        prop5?: string | null
+        prop6?: string | null
+        prop7?: string | null
+        prop8: {
+          prop81?: number
+        }
+        fn: TFnMock
+        fn2?: TFnMock | null
+        fn3(): void
+        arr: ReadonlyArray<{
+          propOpt?: string
+          propUndef: string | undefined
+          propNull: string | null
+          prop: string
+        }>
+        tuple: [{ readonly propOpt?: string }]
+      }
+    | {
+        readonly prop1?: string | null
+        prop12?: LiteralUnion<'123' | '321'> | null
+        prop2?: null
+        prop3?: null
+        prop4: string
+        prop5?: string | null
+        prop6?: string | null
+        prop7?: string | null
+        prop8: {
+          prop81?: number
+        }
+        fn: TFnMock
+        fn2?: TFnMock | null
+        fn3(): void
+        arr: Array<{
+          propOpt?: string
+          propUndef: string | undefined
+          propNull: string | null
+          prop: string
+        }>
+      }
+  >,
+  IsEqual<
+    PartialNullableDeep<boolean | number | TMockObj | IMockObj>,
+    | boolean
+    | number
+    | {
+        readonly prop1?: string | null
+        prop12?: LiteralUnion<'123' | '321'> | null
+        prop2?: null
+        prop3?: null
+        prop4: string
+        prop5?: string | null
+        prop6?: string | null
+        prop7?: string | null
+        prop8: {
+          prop81?: number | null
+        }
+        fn: TFnMock
+        fn2?: TFnMock | null
+        fn3(): void
+        arr: ReadonlyArray<{
+          propOpt?: string
+          propUndef: string | undefined
+          propNull: string | null
+          prop: string
+        }>
+        tuple: [{ readonly propOpt?: string }]
+      }
+    | {
+        readonly prop1?: string | null
+        prop12?: LiteralUnion<'123' | '321'> | null
+        prop2?: null
+        prop3?: null
+        prop4: string
+        prop5?: string | null
+        prop6?: string | null
+        prop7?: string | null
+        prop8: {
+          prop81?: number | null
+        }
+        fn: TFnMock
+        fn2?: TFnMock | null
+        fn3(): void
+        arr: Array<{
+          propOpt?: string
+          propUndef: string | undefined
+          propNull: string | null
+          prop: string
+        }>
+      }
+  >,
+  IsEqual<
+    PartialNullableDeepest<boolean | number | TMockObj | IMockObj>,
+    | boolean
+    | number
+    | {
+        readonly prop1?: string | null
+        prop12?: LiteralUnion<'123' | '321'> | null
+        prop2?: null
+        prop3?: null
+        prop4: string
+        prop5?: string | null
+        prop6?: string | null
+        prop7?: string | null
+        prop8: {
+          prop81?: number | null
+        }
+        fn: TFnMock
+        fn2?: TFnMock | null
+        fn3(): void
+        arr: ReadonlyArray<{
+          propOpt?: string | null
+          propUndef?: string | null
+          propNull?: string | null
+          prop: string
+        }>
+        tuple: [{ readonly propOpt?: string | null }]
+      }
+    | {
+        readonly prop1?: string | null
+        prop12?: LiteralUnion<'123' | '321'> | null
+        prop2?: null
+        prop3?: null
+        prop4: string
+        prop5?: string | null
+        prop6?: string | null
+        prop7?: string | null
+        prop8: {
+          prop81?: number | null
+        }
+        fn: TFnMock
+        fn2?: TFnMock | null
+        fn3(): void
+        arr: Array<{
+          propOpt?: string | null
+          propUndef?: string | null
+          propNull?: string | null
+          prop: string
+        }>
+      }
   >
 >

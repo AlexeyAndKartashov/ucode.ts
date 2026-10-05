@@ -56,9 +56,43 @@ type IsTupleTest = Expects<
 
 // prettier-ignore
 export type UnwrapArray<T> =
-  T extends readonly unknown[]
+  T extends ReadonlyArray<unknown>
     ? ArrayItem<T>
     : T
+
+// prettier-ignore
+export type ToArray<T> =
+  // arrays or tuples
+  | (
+      T extends ReadonlyArray<unknown>
+        // ? IsTuple<T> extends false
+        ? any[] extends T
+          // arrays
+          ? Array<T[number]> // not readonly
+          // tuples
+          : (T extends readonly [...infer Items] ? [...Items] : T) // not readonly
+        : never
+    )
+  // rest types
+  | (
+      Array<T extends ReadonlyArray<unknown> ? never : T> extends infer Arr
+        ? Arr extends never[]
+          ? never
+          : Arr
+        : never
+    )
+
+type ToArrayTests = Expects<
+  IsEqual<ToArray<string | number>, Array<string | number>>,
+  IsEqual<ToArray<Array<string | number>>, Array<string | number>>,
+  IsEqual<ToArray<MaybeArray<string | number>>, Array<string | number>>,
+  IsEqual<ToArray<Array<string | number> | string | boolean>, Array<string | number> | Array<string | boolean>>,
+  IsEqual<ToArray<ReadonlyArray<string | number> | string | boolean>, Array<string | number> | Array<string | boolean>>,
+  IsEqual<
+    ToArray<readonly [string, number] | ReadonlyArray<string | number> | string | boolean>,
+    [string, number] | Array<string | number> | Array<string | boolean>
+  >
+>
 
 // prettier-ignore
 export type JoinArray<T extends readonly (string | number | boolean)[], D extends string> =

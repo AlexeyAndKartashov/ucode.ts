@@ -7,7 +7,9 @@ import type {
   LiteralUnion,
   MatchStringByWildcard,
   PartialNullable,
+  PartialNullableDeep,
   Prettify,
+  Pretty,
   StringWithWildcardVariants,
   TUnknownObject,
   UnionToIntersection,
@@ -189,10 +191,10 @@ type IUbusServiceEventsTest = Expects<
 export type TUbusMethodServiceEventArgs =
   keyof IUbusProcdServiceEvents extends infer K
     ? K extends keyof IUbusProcdServiceEvents
-      ? PartialNullable<{
+      ? {
           type: K
           data: IUbusProcdServiceEvents[K]
-        }>
+        }
       : never
     : never
 
@@ -201,7 +203,7 @@ type BuildUbusMethodFromServiceEvents<T extends TUnknownArgs> = T extends any
   ? DeclareHandler<T, null>
   : never
 
-export type TUbusMethodServiceEventMethods = BuildUbusMethodFromServiceEvents<TUbusMethodServiceEventArgs> // todo never!!!
+export type TUbusMethodServiceEventMethods = BuildUbusMethodFromServiceEvents<TUbusMethodServiceEventArgs>
 
 // prettier-ignore
 export type TUbusServiceEventsFromUbusNotifications =
@@ -389,7 +391,7 @@ export type TProcdServiceConfig = PartialNullable<{
  * @link https://openwrt.org/docs/guide-developer/procd-init-scripts#service_parameters
  */
 // prettier-ignore
-export type TProcdServiceInstanceConfig = PartialNullable<
+export type TProcdServiceInstanceConfig = PartialNullableDeep<
   & IProcdServiceInstanceConfigBase
   & (
     | {

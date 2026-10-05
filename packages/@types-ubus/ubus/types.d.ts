@@ -6,7 +6,7 @@ import type {
   IsUnknown,
   IsUnknownObject,
   Maybe,
-  PartialNullable,
+  PartialNullableDeep,
   TStrictEmptyObject,
   TUnknownObject,
 } from '@aak-core/types'
@@ -75,7 +75,7 @@ export type UbusHandler<
   : never
 
 // prettier-ignore
-export type NormalizeHandlerArgs<Args> = PartialNullable<
+export type NormalizeHandlerArgs<Args> = PartialNullableDeep<
   IsUnknown<Args> extends true
     ? TUnknownArgs
     : null extends Args
@@ -94,7 +94,7 @@ export type NormalizeHandlerArgs<Args> = PartialNullable<
 >
 
 // prettier-ignore
-export type NormalizeHandlerRes<Res> = PartialNullable<
+export type NormalizeHandlerRes<Res> = PartialNullableDeep<
   IsUnknown<Res> extends true
     ? TUnknownRes
     : null extends Res

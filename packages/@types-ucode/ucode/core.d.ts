@@ -2015,7 +2015,7 @@ declare function gmtime(epoch?: number | null | undefined): Required<TimeSpec>
  * timelocal({ "sec": 42, "min": 51, "hour": 13, "mday": 22, "mon": 3, "year": 2022, "isdst": 0 });
  * // Returns 1647953502
  */
-declare function timelocal(datetimespec: import('@aak-core/types').PartialNullable<TimeSpec>): Int | null
+declare function timelocal(datetimespec: import('@aak-core/types').PartialNullableDeep<TimeSpec>): Int | null
 
 /**
  * Like `timelocal()` but interpreting the given date time specification as UTC
@@ -2034,7 +2034,7 @@ declare function timelocal(datetimespec: import('@aak-core/types').PartialNullab
  * timegm({ "sec": 42, "min": 51, "hour": 13, "mday": 22, "mon": 3, "year": 2022, "isdst": 0 });
  * // Returns 1647953502
  */
-declare function timegm(datetimespec: import('@aak-core/types').PartialNullable<TimeSpec>): Int | null
+declare function timegm(datetimespec: import('@aak-core/types').PartialNullableDeep<TimeSpec>): Int | null
 
 /**
  * Reads the current second and microsecond value of the system clock.
@@ -2231,7 +2231,7 @@ interface ParseConfig {
  */
 declare function loadstring(
   code: string,
-  options?: import('@aak-core/types').PartialNullable<ParseConfig> | null | undefined,
+  options?: import('@aak-core/types').PartialNullableDeep<ParseConfig> | null | undefined,
 ): () => unknown
 
 /**
@@ -2257,7 +2257,7 @@ declare function loadstring(
  * @example
  * loadfile("./templates/example.uc");  // declare function main() { ... }
  */
-declare function loadfile<R>(path: string, options?: import('@aak-core/types').PartialNullable<ParseConfig> | null | undefined): () => R
+declare function loadfile<R>(path: string, options?: import('@aak-core/types').PartialNullableDeep<ParseConfig> | null | undefined): () => R
 
 /**
  * Calls the given declare function value with a modified environment.

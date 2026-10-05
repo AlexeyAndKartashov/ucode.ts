@@ -17,7 +17,6 @@ declare module 'ubus' {
     PartialDeep,
     TStrictEmptyObject,
     TUnknownObject,
-    Prettify,
     IsUnknown,
     IsRealObject,
     IsStrictEmptyObject,
@@ -25,7 +24,6 @@ declare module 'ubus' {
     Expects,
     IsEqual,
     IsExtends,
-    PartialNullable,
     IsNever,
     IsUnknownObject,
     FilterImplicitKeys,
@@ -33,6 +31,7 @@ declare module 'ubus' {
     ValueOf,
     StringWithWildcardVariants,
     MatchStringByWildcard,
+    Pretty,
   } from '@ucode-ts/types'
   import type { ErrorAsNumArg, ErrorAsNumReturnType } from '@types-owrt/owrt/types'
   import type {
@@ -47,8 +46,8 @@ declare module 'ubus' {
     UbusHandlerRes,
   } from '@types-ubus/ubus/types'
 
-  // type MaybeOnError<T> = GetUcodeFeature<'mayBeOnErrorUbus'> extends true ? Maybe<T> : T
-  type NullOnError<T> = Maybe<T>
+  // type MaybeOnError<T> = GetUcodeFeature<'mayBeOnErrorUbus'> extends true ? T | null : T
+  type NullOnError<T> = T | null
 
   // get all objects names
   export type TUbusObjects = keyof IUbusMethods | keyof IUbusNotifications
@@ -112,7 +111,7 @@ declare module 'ubus' {
    * If called with a handler function, sets it as the exception handler.
    */
   export function guard(callback: TExHandler): true
-  export function guard(): Maybe<TExHandler>
+  export function guard(): TExHandler | null
   type TExHandler = (err: Error) => void
 
   /**
@@ -128,7 +127,7 @@ declare module 'ubus' {
   /**
    * Establish a connection to the ubus daemon. Returns a connection object that can be used for further ubus operations.
    */
-  export function connect(socket?: Maybe<string>, timeout?: Maybe<number>): NullOnError<IUbusConnection>
+  export function connect(socket?: string | null, timeout?: number | null): NullOnError<IUbusConnection>
 
   /**
    * Create a ubus channel connection using an existing file descriptor.
@@ -144,7 +143,7 @@ declare module 'ubus' {
         HandlerRes extends UbusHandlerRes<Handler, HandlerArgs>,
       >(
         this: IUbusChannel<ObjectName>,
-        request: Prettify<
+        request: Pretty<
           {
             // args: UbusMethodArgsInfo<ChannelHandler, ChannelHandlerArgs>
             args: NormalizeUbusHandlerArgsInfo<HandlerArgs>
@@ -154,10 +153,10 @@ declare module 'ubus' {
       ) => void
     >,
     disconnect_cb?: Maybe<(this: IUbusConnection) => void>,
-    timeout?: Maybe<number>,
+    timeout?: number | null,
   ): NullOnError<IUbusChannel<ObjectName>>
 
-  // todo all `IConnection` methods as module consts
+  // todo all `IUbusConnection` methods as module consts
 
   export interface IUbusConnection extends IWithError {
     list(): NullOnError<(keyof TUbusMethods)[]>
@@ -185,8 +184,8 @@ declare module 'ubus' {
       method: MethodName,
       // prettier-ignore
       ...rest: IsUbusHandlerEmptyArgsAllowed<HandlerArgs> extends true
-        ? [data?: Maybe<HandlerArgs>, returnMode?: Maybe<ReturnMode>]
-        : [data: HandlerArgs, returnMode?: Maybe<ReturnMode>]
+        ? [data?: HandlerArgs | null, returnMode?: ReturnMode | null]
+        : [data: HandlerArgs, returnMode?: ReturnMode | null]
     ): NullOnError<UbusHandlerResByReturnMode<HandlerRes, ReturnMode>>
     call<
       const ObjectName extends keyof TUbusMethods,
@@ -197,21 +196,22 @@ declare module 'ubus' {
       const ReturnMode extends TConnectionReturnMode,
     >(
       // prettier-ignore
-      args:
-        (IsUbusHandlerEmptyArgsAllowed<HandlerArgs> extends true
-          ? { data?: Maybe<HandlerArgs> }
-          : { data: HandlerArgs }
+      args: Pretty<
+        & (
+          IsUbusHandlerEmptyArgsAllowed<HandlerArgs> extends true
+            ? { data?: HandlerArgs | null }
+            : { data: HandlerArgs }
         )
-        & PartialNullable<{
-          object: ObjectName
-          method: MethodName
-          return?: ReturnMode
-          fd?: FdOrHandle
-          fd_cb?: (this: IUbusDeferred, fd: number) => void
-        }
+        & {
+            object: ObjectName
+            method: MethodName
+            return?: ReturnMode | null
+            fd?: FdOrHandle | null
+            fd_cb?: ((this: IUbusDeferred, fd: number) => void) | null
+          }
       >,
     ): NullOnError<UbusHandlerResByReturnMode<HandlerRes, ReturnMode>>
-    call(module: number, method: string, data?: Maybe<TUnknownArgs>, returnMode?: Maybe<TConnectionReturnMode>): NullOnError<TUnknownRes>
+    call(module: number, method: string, data?: TUnknownArgs | null, returnMode?: TConnectionReturnMode | null): NullOnError<TUnknownRes>
 
     defer<
       const ObjectName extends keyof TUbusMethods,
@@ -224,8 +224,8 @@ declare module 'ubus' {
       method: MethodName,
       // prettier-ignore
       ...rest: IsUbusHandlerEmptyArgsAllowed<HandlerArgs> extends true
-        ? [data?: PartialNullable<Maybe<HandlerArgs>>, cb?: Maybe<TConnectionDeferCb<HandlerRes>>, data_cb?: Maybe<TConnectionDeferDataCb<HandlerRes>>]
-        : [data: PartialNullable<HandlerArgs>, cb?: Maybe<TConnectionDeferCb<HandlerRes>>, data_cb?: Maybe<TConnectionDeferDataCb<HandlerRes>>]
+        ? [data?: HandlerArgs | null, cb?: TConnectionDeferCb<HandlerRes> | null, data_cb?: TConnectionDeferDataCb<HandlerRes> | null]
+        : [data: HandlerArgs, cb?: TConnectionDeferCb<HandlerRes> | null, data_cb?: TConnectionDeferDataCb<HandlerRes> | null]
     ): NullOnError<IUbusDeferred>
     defer<
       const ObjectName extends keyof TUbusMethods,
@@ -235,19 +235,20 @@ declare module 'ubus' {
       HandlerRes extends UbusHandlerRes<Handler, HandlerArgs>,
     >(
       // prettier-ignore
-      args:
-        (IsUbusHandlerEmptyArgsAllowed<HandlerArgs> extends true
-          ? { data?: Maybe<HandlerArgs> }
-          : { data: HandlerArgs }
+      args: Pretty<
+        & (
+          IsUbusHandlerEmptyArgsAllowed<HandlerArgs> extends true
+            ? { data?: HandlerArgs | null }
+            : { data: HandlerArgs }
         )
-        & PartialNullable<{
-          object: ObjectName
-          method: MethodName
-          cb?: TConnectionDeferCb<HandlerRes>
-          data_cb?: TConnectionDeferDataCb<HandlerRes>
-          fd?: FdOrHandle
-          fd_cb?: (this: IUbusDeferred, fd: number) => void
-        }
+        & {
+            object: ObjectName
+            method: MethodName
+            cb?: TConnectionDeferCb<HandlerRes> | null
+            data_cb?: TConnectionDeferDataCb<HandlerRes> | null
+            fd?: FdOrHandle | null
+            fd_cb?: ((this: IUbusDeferred, fd: number) => void) | null
+          }
       >,
     ): NullOnError<IUbusDeferred>
 
@@ -263,12 +264,12 @@ declare module 'ubus' {
       notify_cb: UbusSubscriberNotifyCallback<ObjectName>,
       remove_cb?: Maybe<(this: ISubscriber, id: number) => void>,
       /** matches by `fnmatch(pattern, path, 0)` */
-      subscriptionPatterns?: Maybe<string[]>,
+      subscriptionPatterns?: string[] | null,
     ): NullOnError<ISubscriber>
     subscriber<ObjectName extends keyof TUbusNotifications, ISubscriber extends IUbusSubscriber<ObjectName>>(
       notify_cb: null,
       remove_cb: (this: ISubscriber, id: number) => void,
-      subscriptionPatterns?: Maybe<string[]>,
+      subscriptionPatterns?: string[] | null,
     ): NullOnError<ISubscriber>
 
     listener<
@@ -293,7 +294,7 @@ declare module 'ubus' {
       eventId: EventName,
       // prettier-ignore
       ...rest: IsUbusHandlerEmptyArgsAllowed<EventData> extends true
-        ? [eventData?: Maybe<EventData>]
+        ? [eventData?: EventData | null]
         : [eventData: EventData]
     ): NullOnError<true>
 
@@ -311,7 +312,7 @@ declare module 'ubus' {
         this: IUbusSubscriber<ObjectName>,
         request:
           Handlers extends any
-            ? Prettify<{
+            ? Pretty<{
                 type: Handlers['name']
                 data: NormalizeUbusHandlerArgsInfo<Handlers['args'], false>
                 info: TUbusNotificationRequestInfo
@@ -322,7 +323,7 @@ declare module 'ubus' {
   // >
 
   export interface IUbusRequest<ObjectName extends keyof TUbusMethods, Res> {
-    reply(res: Res, rcode?: Maybe<number>): NullOnError<true>
+    reply(res: Res, rcode?: number | null): NullOnError<true>
 
     error(rcode: number): NullOnError<true>
 
@@ -341,7 +342,7 @@ declare module 'ubus' {
           HandlerRes extends UbusHandlerRes<Handler, HandlerArgs>,
         >(
           this: IUbusChannel<ObjectName>,
-          request: Prettify<
+          request: Pretty<
             {
               type?: MethodName
               args: NormalizeUbusHandlerArgsInfo<HandlerArgs>
@@ -350,7 +351,7 @@ declare module 'ubus' {
         ) => void
       >,
       disconnect_cb?: Maybe<(this: IUbusChannel<ObjectName>) => void>,
-      timeout?: Maybe<number>,
+      timeout?: number | null,
     ): NullOnError<IUbusChannel<ObjectName>>
   }
 
@@ -365,8 +366,8 @@ declare module 'ubus' {
       method: MethodName,
       // prettier-ignore
       ...rest: IsUbusHandlerEmptyArgsAllowed<HandlerArgs> extends true
-        ? [data?: Maybe<HandlerArgs>, returnMode?: Maybe<ReturnMode>]
-        : [data: HandlerArgs, returnMode?: Maybe<ReturnMode>]
+        ? [data?: HandlerArgs | null, returnMode?: ReturnMode | null]
+        : [data: HandlerArgs, returnMode?: ReturnMode | null]
     ): NullOnError<UbusHandlerResByReturnMode<HandlerRes, ReturnMode>>
     request<
       const MethodName extends keyof TUbusMethods[ObjectName],
@@ -376,17 +377,18 @@ declare module 'ubus' {
       const ReturnMode extends TConnectionReturnMode,
     >(
       // prettier-ignore
-      args:
-        (IsUbusHandlerEmptyArgsAllowed<HandlerArgs> extends true
-          ? { data?: Maybe<HandlerArgs> }
-          : { data: HandlerArgs }
+      args: Pretty<
+        (
+          IsUbusHandlerEmptyArgsAllowed<HandlerArgs> extends true
+            ? { data?: HandlerArgs | null }
+            : { data: HandlerArgs }
         )
-        & PartialNullable<{
-          method: MethodName
-          return?: ReturnMode
-          fd?: FdOrHandle
-          fd_cb?: (this: IUbusDeferred, fd: number) => void
-        }
+        & {
+            method: MethodName
+            return?: ReturnMode | null
+            fd?: FdOrHandle | null
+            fd_cb?: ((this: IUbusDeferred, fd: number) => void) | null
+          }
       >,
     ): NullOnError<UbusHandlerResByReturnMode<HandlerRes, ReturnMode>>
 
@@ -399,8 +401,8 @@ declare module 'ubus' {
       method: MethodName,
       // prettier-ignore
       ...rest: IsUbusHandlerEmptyArgsAllowed<HandlerArgs> extends true
-        ? [data?: Maybe<HandlerArgs>, cb?: Maybe<TConnectionDeferCb<HandlerRes>>, data_cb?: Maybe<TConnectionDeferDataCb<HandlerRes>>]
-        : [data: HandlerArgs, cb?: Maybe<TConnectionDeferCb<HandlerRes>>, data_cb?: Maybe<TConnectionDeferDataCb<HandlerRes>>]
+        ? [data?: HandlerArgs | null, cb?: TConnectionDeferCb<HandlerRes> | null, data_cb?: TConnectionDeferDataCb<HandlerRes> | null]
+        : [data: HandlerArgs, cb?: TConnectionDeferCb<HandlerRes> | null, data_cb?: TConnectionDeferDataCb<HandlerRes> | null]
     ): NullOnError<IUbusDeferred>
     defer<
       const MethodName extends keyof TUbusMethods[ObjectName],
@@ -409,18 +411,19 @@ declare module 'ubus' {
       HandlerRes extends UbusHandlerRes<Handler, HandlerArgs>,
     >(
       // prettier-ignore
-      args:
-        (IsUbusHandlerEmptyArgsAllowed<HandlerArgs> extends true
-          ? { data?: Maybe<HandlerArgs> }
-          : { data: HandlerArgs }
+      args: Pretty<
+        & (
+          IsUbusHandlerEmptyArgsAllowed<HandlerArgs> extends true
+            ? { data?: HandlerArgs | null }
+            : { data: HandlerArgs }
         )
-        & PartialNullable<{
-          method: MethodName
-          cb?: TConnectionDeferCb<HandlerRes>
-          data_cb?: TConnectionDeferDataCb<HandlerRes>
-          fd?: FdOrHandle
-          fd_cb?: (this: IUbusDeferred, fd: number) => void
-        }
+        & {
+            method: MethodName
+            cb?: TConnectionDeferCb<HandlerRes> | null
+            data_cb?: TConnectionDeferDataCb<HandlerRes> | null
+            fd?: FdOrHandle | null
+            fd_cb?: ((this: IUbusDeferred, fd: number) => void) | null
+          }
       >,
     ): NullOnError<IUbusDeferred>
 
@@ -517,7 +520,7 @@ declare module 'ubus' {
       // prettier-ignore
       ...rest: IsUbusHandlerEmptyArgsAllowed<HandlerArgs> extends true
         ? [
-          data?: Maybe<HandlerArgs>,
+          data?: HandlerArgs | null,
           data_cb?: Maybe<(this: INotify, type: ValueOf<typeof TUbusMsgType>, msg: HandlerRes) => void>,
           status_cb?: Maybe<(this: INotify, idx: number, ret: ValueOf<typeof EStatus>) => void>,
           cb?: Maybe<(this: INotify, idx: number, ret: ValueOf<typeof EStatus>) => void>,
@@ -540,7 +543,7 @@ declare module 'ubus' {
       type: HandlerName,
       // prettier-ignore
       data: IsUbusHandlerEmptyArgsAllowed<HandlerArgs> extends true
-        ? Maybe<HandlerArgs>
+        ? HandlerArgs | null
         : HandlerArgs,
       data_cb: Maybe<(this: INotify, type: ValueOf<typeof TUbusMsgType>, msg: HandlerRes) => void>,
       status_cb: Maybe<(this: INotify, idx: number, ret: ValueOf<typeof EStatus>) => void>,
@@ -556,17 +559,18 @@ declare module 'ubus' {
       INotify extends IUbusNotify,
     >(
       // prettier-ignore
-      args:
-        (IsUbusHandlerEmptyArgsAllowed<HandlerArgs> extends true
-          ? { data?: Maybe<HandlerArgs> }
-          : { data: HandlerArgs }
+      args: Pretty<
+        & (
+          IsUbusHandlerEmptyArgsAllowed<HandlerArgs> extends true
+            ? { data?: HandlerArgs | null }
+            : { data: HandlerArgs }
         )
-        & PartialNullable<{
-          type: HandlerName
-          data_cb?: (this: INotify, type: ValueOf<typeof TUbusMsgType>, msg: HandlerRes) => void
-          status_cb?: (this: INotify, idx: number, ret: ValueOf<typeof EStatus>) => void
-          cb?: (this: INotify, idx: number, ret: ValueOf<typeof EStatus>) => void
-        }>,
+        & {
+            type: HandlerName
+            data_cb?: ((this: INotify, type: ValueOf<typeof TUbusMsgType>, msg: HandlerRes) => void) | null
+            status_cb?: ((this: INotify, idx: number, ret: ValueOf<typeof EStatus>) => void) | null
+            cb?: ((this: INotify, idx: number, ret: ValueOf<typeof EStatus>) => void) | null
+          }>,
     ): NullOnError<INotify>
     // signature: args as named object and timeout
     notify<
@@ -577,18 +581,19 @@ declare module 'ubus' {
       INotify extends IUbusNotify,
     >(
       // prettier-ignore
-      args:
-        (IsUbusHandlerEmptyArgsAllowed<HandlerArgs> extends true
-          ? { data?: Maybe<HandlerArgs> }
-          : { data: HandlerArgs }
+      args: Pretty<
+        & (
+          IsUbusHandlerEmptyArgsAllowed<HandlerArgs> extends true
+            ? { data?: HandlerArgs | null }
+            : { data: HandlerArgs }
         )
-        & PartialNullable<{
-          type: HandlerName
-          data_cb?: (this: INotify, type: ValueOf<typeof TUbusMsgType>, msg: HandlerRes) => void
-          status_cb?: (this: INotify, idx: number, ret: ValueOf<typeof EStatus>) => void
-          cb?: (this: INotify, idx: number, ret: ValueOf<typeof EStatus>) => void
-          timeout: number
-        }>,
+        & {
+            type: HandlerName
+            data_cb?: ((this: INotify, type: ValueOf<typeof TUbusMsgType>, msg: HandlerRes) => void) | null
+            status_cb?: ((this: INotify, idx: number, ret: ValueOf<typeof EStatus>) => void) | null
+            cb?: ((this: INotify, idx: number, ret: ValueOf<typeof EStatus>) => void) | null
+            timeout: number
+          }>,
     ): NullOnError<number>
 
     remove(): NullOnError<boolean>
@@ -670,14 +675,14 @@ declare module 'ubus' {
     HandlerArgs extends UbusHandlerArgs<Handler> = UbusHandlerArgs<Handler>,
     HandlerRes extends UbusHandlerRes<Handler, HandlerArgs> = UbusHandlerRes<Handler, HandlerArgs>,
     ArgsImpl extends UbusMethodArgsImpl<Handler> = UbusMethodArgsImpl<Handler>,
-  > = Prettify<
+  > = Pretty<
     // prettier-ignore
     (IsOptionalUbusMethodArgsImpl<ArgsImpl> extends true
-      ? { args?: ArgsImpl }
+      ? { args?: ArgsImpl | null }
       : { args: ArgsImpl }
     ) & {
       call: (
-        request: Prettify<
+        request: Pretty<
           {
             info: UbusMethodRequestInfo<ObjectName, MethodName>
             args: NormalizeUbusHandlerArgsInfo<HandlerArgs>
@@ -716,7 +721,7 @@ declare module 'ubus' {
     : never
 
   // prettier-ignore
-  type MergeAllProps<T extends object> = Prettify<{
+  type MergeAllProps<T extends object> = Pretty<{
     // iterate over all keys of objects union
     [K in (T extends infer U ? keyof U : never)]: Required<Exclude<UnionOfValues<T, K>, null | undefined>> extends infer V
       ? [V] extends [string]
