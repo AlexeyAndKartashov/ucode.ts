@@ -1,0 +1,99 @@
+// type zxc<T extends Validator> = Pretty<
+//   & { [type]: T[typeof type] | null }
+//   & Omit<T, 'nullable' | typeof type>
+// >
+import { array } from './array.uc.ts'
+import { type Infer } from './core/validator.uc.ts'
+import { nullable } from './nullable.uc.ts'
+import { nullish } from './nullish.uc.ts'
+import { number } from './number.uc.ts'
+import { optional } from './optional.uc.ts'
+import { string } from './string.uc.ts'
+import { tuple } from './tuple.uc.ts'
+import { union } from './union.uc.ts'
+
+// type qaz = zxc<StringValidator>
+
+// const _min = Symbol('min')
+// const _max = Symbol('max')
+// const _regex = Symbol('regex')
+// const _startsWith = Symbol('startsWith')
+// const _endsWith = Symbol('endsWith')
+// const _includes = Symbol('includes')
+// const _uppercase = Symbol('uppercase')
+// const _lowercase = Symbol('lowercase')
+// const optional = Symbol('optional')
+// const nullable = Symbol('nullable')
+
+// const validator1 = string().max(5).nullable()
+// const validator2 = validator1.endsWith('asd').min(0) //.nullable()
+
+// const _gt = Symbol('gt')
+// const _lt = Symbol('lt')
+
+// const _validators = Symbol('validators')
+
+const num = number().gt(5).nullable() //.optional()
+const str = string().endsWith('pupu') //.nullish()
+
+type Num = Infer<typeof num> // number
+type Str = Infer<typeof str> // string | null
+
+const vals = union([num, () => str])
+type Vals = Infer<typeof vals> // string | number | null
+
+const arr = array(vals)
+
+const qwe = arr.length(5).nullish()
+
+type ArrType = Infer<typeof qwe>
+
+const tup = tuple([() => num, () => str], arr)
+  .nullable()
+  .partial()
+type Tup = Infer<typeof tup>
+
+type xc = Infer<(typeof vals.options)[0]>
+
+const nullableNum2 = num.nullable()
+type NullableNum2 = Infer<typeof nullableNum1> // number | null
+
+const nullableNum1 = nullish(num)
+type NullableNum1 = Infer<typeof nullableNum1> // number | null
+const nonNullableNum1 = nullableNum1.unwrap()
+type NonNullableNum1 = Infer<typeof nonNullableNum1> // number
+
+const optionalStr = optional(() => str)
+type OptionalStr = Infer<typeof optionalStr> // string | null
+const nonOptionalStr = optionalStr.unwrap()
+type NonOptionalStr = Infer<typeof nonOptionalStr> // string
+
+const nullableOptionalStr = nullable(optionalStr)
+type NullableOptionalStr = Infer<typeof optionalStr> // string | null
+
+const nonNullableOptionalStr = nullableOptionalStr.unwrap()
+type NonNullableOptionalStr = Infer<typeof nonNullableOptionalStr> // string
+
+// nonNullableNum1.nullable()
+
+// const test = nullable(optional(str)).optional()
+// type test = Infer<typeof test>
+
+// const test2 = test.unwrap()
+// type test2 = Infer<typeof test2>
+
+// nonNullableNum
+
+// type asd = typeof (validator2[type])
+
+// const qwe = string().nonempty().max(10)
+
+// const string = createValidator/* <StringValidator> */({
+//     _min: null as number | null,
+//     _max: null as number | null,
+
+//     max(maxLen: number) {
+//       this._max = maxLen
+//       // this
+//     }
+//   })

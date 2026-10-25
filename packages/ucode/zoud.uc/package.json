@@ -1,0 +1,56 @@
+{
+  "name": "zoud.uc",
+  "version": "1.0.0",
+  "keywords": [
+    "openwrt",
+    "typescript",
+    "ucode",
+    "zod"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/alexeyandkartashov/openwrt-typescript.git",
+    "directory": "packages/ucode/zoud.uc"
+  },
+  "license": "Apache-2.0",
+  "sideEffects": false,
+  "type": "module",
+  "exports": {
+    ".": {
+      "types": "./dist/index.uc.d.ts",
+      "default": "./dist/index.uc.js"
+    }
+  },
+  "files": [
+    "dist",
+    "!dist/**/*.map"
+  ],
+  "scripts": {
+    "build": "tsc --build || true",
+    "check": "tsc --build",
+    "cleanup": "tsc-clean",
+    "prepublishOnly": "node --run cleanup && node --run check && node --run build"
+  },
+  "dependencies": {
+    "@types-ucode/ucode": "workspace:*",
+    "@ucode-ts/types": "workspace:*",
+    "ucode-lib": "workspace:*",
+    "ucode-lib-addr": "workspace:*",
+    "ucode-loudash": "workspace:*"
+  },
+  "devDependencies": {
+    "tsc-clean": "workspace:*",
+    "tsconfig.ucode": "workspace:*",
+    "typescript": "catalog:"
+  },
+  "engines": {
+    "runtime": {
+      "name": "node",
+      "version": "~24.16.0",
+      "onFail": "download"
+    }
+  },
+  "publishConfig": {
+    "access": "public"
+  }
+}

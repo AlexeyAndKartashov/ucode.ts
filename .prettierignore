@@ -8,5 +8,7 @@ pnpm-lock.yaml
 pnpm-workspace.yaml
 package.json
 *.uc
+!*.uc/
 *.ucode
+!*.ucode/
 **/downloads-openwrt-json/releases/*.json

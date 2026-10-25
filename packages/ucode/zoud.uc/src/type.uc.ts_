@@ -1,0 +1,120 @@
+import type { IsLiteral, IsNever, IsNull, IsUnion, Literals, UnionToTuple } from '@ucode-ts/types'
+import type { Array } from './array.uc.ts'
+import type { ZoudBoolean } from './boolean.uc.ts'
+import type { UnionArg, ZoudUnion } from './core/union.uc.ts'
+import type { Validator, ValidatorNullableSettled, ValidatorNullishSettled, ValidatorOptionalSettled } from './core/validator.uc.ts'
+import type { LiteralConstraint, ZoudLiteral } from './literal.uc.ts'
+import type { Null } from './null.uc.ts'
+import type { Nullable, NullableConstraint } from './nullable.uc.ts'
+import { type Nullish, type NullishConstraint } from './nullish.uc.ts'
+import type { ZoudNumber } from './number.uc.ts'
+import type { Optional, OptionalConstraint } from './optional.uc.ts'
+import { type ZoudString } from './string.uc.ts'
+import type { ZoudTuple } from './tuple.uc.ts'
+
+// // type Test = Type</* string | */ /* number | */ 123 | boolean | string | null | undefined>
+// type Test = Union<[Literal<123>]>
+// // Type</* string | */ /* number | */ 123 | boolean | string | null | undefined>
+// declare const test: Test
+// type test = Infer<typeof test>
+
+// // const lit = test.unwrap()
+
+// type un = /* string | */ /* number | */ 123 | boolean | 'asd' | null | undefined
+// // type dsfdsf = Literals<un>
+// // type zxczxc = Exclude<un, Literals<un>>
+
+// // type qwe = Test[typeof _optional]
+
+// // type Tree = boolean | 123 | Tree[]
+// // type Tree = Union<[Boolean, Literal<123>, Array<Tree>]> //boolean | 123 | Tree[]
+// // declare const tree: Type<Tree>
+// // type _Tree = Infer<typeof tree>
+
+// prettier-ignore
+export type Type<T> =
+  IsUnion<T> extends true ? TypeUnion<T>
+  // IsUnion<T> extends true ? T
+  : IsNull<T> extends true ? Null
+  : boolean extends T ? ZoudBoolean
+  : string extends T ? ZoudString
+  : number extends T ? ZoudNumber
+  : IsLiteral<T> extends true
+    ? [T] extends LiteralConstraint
+      ? ZoudLiteral<[T]>
+      : never
+  : T extends ReadonlyArray<unknown>
+    ? any[] extends T
+      ? Array<Type<T[number]>>
+      : ZoudTuple<{ [K in keyof T]: Type<T[K]> }>
+  : T extends Validator ? T
+  : never
+
+// prettier-ignore
+type TypeUnion<T, U = Exclude<T, null | undefined>, NullUndef = Extract<T, null | undefined>> =
+  IsNever<U> extends true
+    ? IsNever<NullUndef> extends true
+      ? never
+      : ValidatorMixinNullish<Null, Exclude<NullUndef, null>>
+    : ValidatorWrapNullish<
+        (
+          // literals
+          | (
+            Literals<U> extends infer L extends LiteralConstraint
+              ? IsNever<L> extends true ? never
+              : ZoudLiteral<L>
+              : never
+            )
+
+          // others
+          | (
+            Exclude<U, Literals<U>> extends infer R
+              ? R extends any
+                ? Type<R>
+                : never
+              : never
+            )
+        ) extends infer U
+          ? IsUnion<U> extends true
+            ? UnionToTuple<U> extends infer UnionTuple extends UnionArg
+              ? ZoudUnion<UnionTuple>
+              : never
+            : Type<U>
+          : never
+        ,
+        NullUndef
+      >
+
+// type Literals<T> = _Literals<T>
+// // prettier-ignore
+// type _Literals<T, Original = T> =
+//   T extends string | number | boolean
+//     ? T extends string ? (string extends T ? never : T)
+//     : T extends number ? (number extends T ? never : T)
+//     : T extends boolean
+//       ? [boolean] extends [Original]
+//         ? never
+//         : T
+//       : never
+//     : never
+
+// type IsLiteral<T> = IsNever<_Literals<T>> extends true ? false : true
+
+// prettier-ignore
+type ValidatorWrapNullish<V extends Validator, T> =
+  null | undefined extends T
+    ? [V] extends [NullishConstraint] ? Nullish<V>
+    : never
+  : null extends T
+    ? [V] extends [NullableConstraint] ? Nullable<V>
+    : never
+  : undefined extends T
+    ? [V] extends [OptionalConstraint] ? Optional<V>
+    : never
+  : V
+
+type ValidatorMixinNullish<V extends Validator, T> =
+  null | undefined extends T ? ValidatorNullishSettled<V>
+  : null extends T ? ValidatorNullableSettled<V>
+  : undefined extends T ? ValidatorOptionalSettled<V>
+  : V

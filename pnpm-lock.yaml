@@ -544,6 +544,10 @@ importers:
         version: 4.0.18(@types/jsdom@28.0.3)(@types/node@25.9.4)(happy-dom@20.10.6)(jsdom@29.1.1)(yaml@2.8.2)
 
   feed/wizard:
+    dependencies:
+      zoud.uc:
+        specifier: workspace:*
+        version: link:../../packages/ucode/zoud.uc
     devDependencies:
       '@aak-core/tsconfig':
         specifier: workspace:*
@@ -2369,6 +2373,18 @@ importers:
         specifier: 'catalog:'
         version: 5.9.3
 
+  packages/openwrt-sdk-action:
+    devDependencies:
+      tsc-clean:
+        specifier: workspace:*
+        version: link:../tsc-clean
+      tsconfig.node:
+        specifier: workspace:*
+        version: link:../../tsconfig.node
+      typescript:
+        specifier: 'catalog:'
+        version: 5.9.3
+
   packages/rolldown-clean-dir:
     dependencies:
       '@types/yargs':
@@ -2988,6 +3004,37 @@ importers:
       ucode-lib-flatry:
         specifier: workspace:*
         version: link:../ucode-lib-flatry
+      ucode-loudash:
+        specifier: workspace:*
+        version: link:../ucode-loudash
+    devDependencies:
+      tsc-clean:
+        specifier: workspace:*
+        version: link:../../tsc-clean
+      tsconfig.ucode:
+        specifier: workspace:*
+        version: link:../../../tsconfig.ucode
+      typescript:
+        specifier: 'catalog:'
+        version: 5.9.3
+
+  packages/ucode/zoud.uc:
+    dependencies:
+      '@types-ucode/ucode':
+        specifier: workspace:*
+        version: link:../../@types-ucode/ucode
+      '@ucode-ts/types':
+        specifier: workspace:*
+        version: link:../../@ucode-ts/types
+      node:
+        specifier: runtime:~24.16.0
+        version: runtime:24.16.0
+      ucode-lib:
+        specifier: workspace:*
+        version: link:../ucode-lib
+      ucode-lib-addr:
+        specifier: workspace:*
+        version: link:../ucode-lib-addr
       ucode-loudash:
         specifier: workspace:*
         version: link:../ucode-loudash
