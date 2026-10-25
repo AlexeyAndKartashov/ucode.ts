@@ -40,12 +40,10 @@ export type ZoudArray<V extends ValidatorArg = ValidatorArg> = Validator<
     [_max]: number | null
 
     unwrap(): V
-    // min<Self extends Validator>(this: Self, val: number): Omit<Self, 'min' | 'nonempty' | 'length'>
-    // min<Self extends Validator>(this: Self, val: number): Self
     min<Self>(this: Self, val: number): Self
-    max<Self extends Validator>(this: Self, val: number): Omit<Self, 'max' | 'length'>
-    nonempty<Self extends Validator>(this: Self): Omit<Self, 'nonempty' | 'min' | 'length'>
-    length<Self extends Validator>(this: Self, val: number): Omit<Self, 'length' | 'min' | 'max' | 'nonempty'>
+    max<Self>(this: Self, val: number): Self
+    nonempty<Self>(this: Self): Self
+    length<Self>(this: Self, val: number): Self
   }
 >
 

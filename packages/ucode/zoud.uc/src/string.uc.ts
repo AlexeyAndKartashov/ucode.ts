@@ -45,16 +45,16 @@ export type ZoudString = Validator<
     // [_uppercase]?: boolean
     // [_lowercase]?: boolean
 
-    min<Self extends Validator>(this: Self, minLen: number): Omit<Self, 'min' | 'length' | 'nonempty'>
-    max<Self extends Validator>(this: Self, maxLen: number): Omit<Self, 'max' | 'length'>
-    length<Self extends Validator>(this: Self, len: number): Omit<Self, 'length' | 'min' | 'max' | 'nonempty'>
-    nonempty<Self extends Validator>(this: Self): Omit<Self, 'nonempty' | 'length' | 'min'>
-    regex<Self extends Validator>(this: Self, re: RegExp): Omit<Self, 'regex'>
-    startsWith<Self extends Validator>(this: Self, search: string): Omit<Self, 'startsWith'>
-    endsWith<Self extends Validator>(this: Self, search: string): Omit<Self, 'endsWith'>
-    includes<Self extends Validator>(this: Self, search: string): Omit<Self, 'includes'>
-    // uppercase<Self extends Validator>(this: Self): Omit<Self, 'uppercase' | 'lowercase'>
-    // lowercase<Self extends Validator>(this: Self): Omit<Self, 'lowercase' | 'uppercase'>
+    min<Self>(this: Self, minLen: number): Self
+    max<Self>(this: Self, maxLen: number): Self
+    length<Self>(this: Self, len: number): Self
+    nonempty<Self>(this: Self): Self
+    regex<Self>(this: Self, re: RegExp): Self
+    startsWith<Self>(this: Self, search: string): Self
+    endsWith<Self>(this: Self, search: string): Self
+    includes<Self>(this: Self, search: string): Self
+    // uppercase<Self>(this: Self): Self
+    // lowercase<Self>(this: Self): Self
   }
 >
 

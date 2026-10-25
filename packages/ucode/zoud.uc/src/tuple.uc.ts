@@ -36,13 +36,10 @@ export type ZoudTuple<V extends TupleArg = TupleArg, R extends TupleArgRest = Tu
       Self extends ZoudTuple,
       V extends TupleArg = Self[typeof _validators],
       NewV extends TupleArg = { [K in keyof V]: ZoudNullish<V[K]> },
-    >(this: Self): Omit<
-      Assign<Self, {
-        [_type]: InferTupleVariadic<NewV, Self[typeof _rest]>
-        [_validators]: NewV
-      }>,
-      'partial'
-    >
+    >(this: Self): Assign<Self, {
+      [_type]: InferTupleVariadic<NewV, Self[typeof _rest]>
+      [_validators]: NewV
+    }>
   }
 >
 

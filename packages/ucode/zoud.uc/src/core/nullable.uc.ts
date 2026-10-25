@@ -9,11 +9,11 @@ import { type MaybeFactory, unwrapFactory } from './utils.uc.ts'
 import {
   type Infer,
   type KnownValidator,
+  type NullablesOptionalsValidatorsName,
   type UnwrapValidatorArg,
   type Validator,
   type ValidatorArg,
   type ValidatorImpl,
-  type ValidatorNullableOptionalMethods,
   ValidatorProto,
 } from './validator.uc.ts'
 
@@ -28,7 +28,7 @@ declare module 'zoud.uc' {
 export type ZoudNullable<A extends ValidatorArg = ValidatorArg> = _Nullable<UnwrapValidatorArg<A>>
 type _Nullable<
   V extends Validator,
-  VU extends Validator = V extends { name: ValidatorNullableOptionalMethods; [_validator]: ValidatorArg } ? V[typeof _validator] : V,
+  VU extends Validator = V extends { name: NullablesOptionalsValidatorsName; [_validator]: ValidatorArg } ? V[typeof _validator] : V,
 > = Validator<
   Infer<V> | null,
   {
@@ -37,8 +37,7 @@ type _Nullable<
     [_optional]: MaybeFactory<V[typeof _optional]>
     [_validator]: ValidatorArg<VU>
     unwrap(): VU
-  },
-  typeof nullableName
+  }
 >
 
 const NullableProto: ValidatorImpl<ZoudNullable> = {

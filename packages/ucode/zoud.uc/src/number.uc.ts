@@ -1,4 +1,4 @@
-import type { Assign, ObjectMethods, Satisfies } from '@ucode-ts/types'
+import type { Assign } from '@ucode-ts/types'
 import {
   assertType,
   isFinite,
@@ -55,10 +55,6 @@ declare module 'zoud.uc' {
   }
 }
 
-type MinMethods = Satisfies<'min' | 'gt' | 'gte' | 'positive' | 'nonnegative', keyof ZoudNumber>
-type MaxMethods = Satisfies<'max' | 'lt' | 'lte' | 'negative' | 'nonpositive', keyof ZoudNumber>
-type IntMethods = Satisfies<'int' | 'int32' | 'uint32' | 'int64' | 'uint64', keyof ZoudNumber>
-
 // prettier-ignore
 export type ZoudNumber = Validator<
   number,
@@ -76,93 +72,72 @@ export type ZoudNumber = Validator<
     [_bitUnsigned]: boolean
 
     /** `>=` (alias for `.gte()`) */
-    min<Self extends Validator>(this: Self, val: number): Omit<Self, MinMethods | 'nan'>
+    min<Self extends Validator>(this: Self, val: number): Self
     /** `>=` (alias for `.min()`) */
-    gte<Self extends Validator>(this: Self, val: number): Omit<Self, MinMethods | 'nan'>
+    gte<Self extends Validator>(this: Self, val: number): Self
     /** `>` */
-    gt<Self extends Validator>(this: Self, val: number): Omit<Self, MinMethods | 'nan'>
+    gt<Self extends Validator>(this: Self, val: number): Self
     /** `> 0` (alias for `.gt(0)`) */
-    positive<Self extends Validator>(this: Self): Omit<Self, MinMethods | 'nan'>
+    positive<Self extends Validator>(this: Self): Self
     /** `>= 0` (alias for `.gte(0)`) */
-    nonnegative<Self extends Validator>(this: Self): Omit<Self, MinMethods | 'nan'>
+    nonnegative<Self extends Validator>(this: Self): Self
 
     /** `<=` (alias for `.lte()`) */
-    max<Self extends Validator>(this: Self, val: number): Omit<Self, MaxMethods | 'nan'>
+    max<Self extends Validator>(this: Self, val: number): Self
     /** `<=` (alias for `.max()`) */
-    lte<Self extends Validator>(this: Self, val: number): Omit<Self, MaxMethods | 'nan'>
+    lte<Self extends Validator>(this: Self, val: number): Self
     /** `<` */
-    lt<Self extends Validator>(this: Self, val: number): Omit<Self, MaxMethods | 'nan'>
+    lt<Self extends Validator>(this: Self, val: number): Self
     /** `< 0` (alias for `.lt(0)`) */
-    negative<Self extends Validator>(this: Self): Omit<Self, MaxMethods | 'nan'>
+    negative<Self extends Validator>(this: Self): Self
     /** `<= 0` (alias for `.lte(0)`) */
-    nonpositive<Self extends Validator>(this: Self): Omit<Self, MaxMethods | 'nan'>
+    nonpositive<Self extends Validator>(this: Self): Self
 
     /** alias for `.step()` */
-    multipleOf<Self extends Validator>(this: Self, val: number): Omit<Self, 'multipleOf' | 'step' | 'nan'>
+    multipleOf<Self extends Validator>(this: Self, val: number): Self
     /** alias for `.multipleOf()` */
-    step<Self extends Validator>(this: Self, val: number): Omit<Self, 'step' | 'multipleOf' | 'nan'>
+    step<Self extends Validator>(this: Self, val: number): Self
 
-    nan<Self extends Validator>(this: Self): Omit<
-      Assign<Self, {
-        [_type]: Exclude<Infer<Self>, number> | NaN
-        [_nan]: true
-      }>,
-      keyof ObjectMethods<ValidatorImpl<Self>>
-    >
+    nan<Self extends Validator>(this: Self): Assign<Self, {
+      [_type]: Exclude<Infer<Self>, number> | NaN
+      [_nan]: true
+    }>
 
-    js<Self extends Validator>(this: Self): Omit<
-      Assign<Self, {
-        [_type]: Exclude<Infer<Self>, number> | JsNumber
-        [_js]: true
-      }>,
-      'js' | IntMethods | 'nan'
-    >
+    js<Self extends Validator>(this: Self): Assign<Self, {
+      [_type]: Exclude<Infer<Self>, number> | JsNumber
+      [_js]: true
+    }>
 
-    int<Self extends Validator>(this: Self): Omit<
-      Assign<Self, {
-        [_type]: Exclude<Infer<Self>, number> | Int
-        [_int]: true
-        [_bit]: null
-        [_bitUnsigned]: false
-      }>,
-      IntMethods | 'js' | 'nan'
-    >
-    int32<Self extends Validator>(this: Self): Omit<
-      Assign<Self, {
-        [_type]: Exclude<Infer<Self>, number> | Int32
-        [_int]: true
-        [_bit]: 32
-        [_bitUnsigned]: false
-      }>,
-      IntMethods | 'js' | 'nan'
-    >
-    uint32<Self extends Validator>(this: Self): Omit<
-      Assign<Self, {
-        [_type]: Exclude<Infer<Self>, number> | UInt32
-        [_int]: true
-        [_bit]: 32
-        [_bitUnsigned]: true
-      }>,
-      IntMethods | 'js' | 'nonnegative' | 'negative' | 'nonpositive' | 'nan'
-    >
-    int64<Self extends Validator>(this: Self): Omit<
-      Assign<Self, {
-        [_type]: Exclude<Infer<Self>, number> | Int64
-        [_int]: true
-        [_bit]: 64
-        [_bitUnsigned]: false
-      }>,
-      IntMethods | 'js' | 'nan'
-    >
-    uint64<Self extends Validator>(this: Self): Omit<
-      Assign<Self, {
-        [_type]: Exclude<Infer<Self>, number> | UInt64
-        [_int]: true
-        [_bit]: 64
-        [_bitUnsigned]: true
-      }>,
-      IntMethods | 'js' | 'nonnegative' | 'negative' | 'nonpositive' | 'nan'
-    >
+    int<Self extends Validator>(this: Self): Assign<Self, {
+      [_type]: Exclude<Infer<Self>, number> | Int
+      [_int]: true
+      [_bit]: null
+      [_bitUnsigned]: false
+    }>
+    int32<Self extends Validator>(this: Self): Assign<Self, {
+      [_type]: Exclude<Infer<Self>, number> | Int32
+      [_int]: true
+      [_bit]: 32
+      [_bitUnsigned]: false
+    }>
+    uint32<Self extends Validator>(this: Self): Assign<Self, {
+      [_type]: Exclude<Infer<Self>, number> | UInt32
+      [_int]: true
+      [_bit]: 32
+      [_bitUnsigned]: true
+    }>
+    int64<Self extends Validator>(this: Self): Assign<Self, {
+      [_type]: Exclude<Infer<Self>, number> | Int64
+      [_int]: true
+      [_bit]: 64
+      [_bitUnsigned]: false
+    }>
+    uint64<Self extends Validator>(this: Self): Assign<Self, {
+      [_type]: Exclude<Infer<Self>, number> | UInt64
+      [_int]: true
+      [_bit]: 64
+      [_bitUnsigned]: true
+    }>
   }
 >
 
@@ -322,60 +297,67 @@ const NumberProto: ValidatorImpl<ZoudNumber> = {
     }
   },
 
+  // @ts-expect-error
   nan() {
     return {
       ...this,
       [_type]: null as unknown as NaN,
       [_nan]: true,
-    } as any
+    }
   },
 
+  // @ts-expect-error
   js() {
     return {
       ...this,
       [_js]: true,
-    } as any
+    }
   },
 
+  // @ts-expect-error
   int() {
     return {
       ...this,
       [_int]: true,
       [_bit]: null,
       [_bitUnsigned]: false,
-    } as any
+    }
   },
+  // @ts-expect-error
   int32() {
     return {
       ...this,
       [_int]: true,
       [_bit]: 32,
       [_bitUnsigned]: false,
-    } as any
+    }
   },
+  // @ts-expect-error
   uint32() {
     return {
       ...this,
       [_int]: true,
       [_bit]: 32,
       [_bitUnsigned]: true,
-    } as any
+    }
   },
+  // @ts-expect-error
   int64() {
     return {
       ...this,
       [_int]: true,
       [_bit]: 64,
       [_bitUnsigned]: false,
-    } as any
+    }
   },
+  // @ts-expect-error
   uint64() {
     return {
       ...this,
       [_int]: true,
       [_bit]: 64,
       [_bitUnsigned]: true,
-    } as any
+    }
   },
 }
 

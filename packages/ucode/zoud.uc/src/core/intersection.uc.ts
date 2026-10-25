@@ -26,7 +26,7 @@ export type ZoudIntersection<V extends IntersectionArg = IntersectionArg> = Vali
   UnionToIntersection<
     Infer<V[number]>
   >,
-  & {
+  {
     name: typeof intersectionName
     options: V
   }

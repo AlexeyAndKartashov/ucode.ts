@@ -9,11 +9,11 @@ import { unwrapFactory } from './utils.uc.ts'
 import {
   type Infer,
   type KnownValidator,
+  type NullablesOptionalsValidatorsName,
   type UnwrapValidatorArg,
   type Validator,
   type ValidatorArg,
   type ValidatorImpl,
-  type ValidatorNullableOptionalMethods,
   ValidatorProto,
 } from './validator.uc.ts'
 
@@ -28,7 +28,7 @@ declare module 'zoud.uc' {
 export type ZoudNonNullish<A extends ValidatorArg = ValidatorArg> = _NonNullish<UnwrapValidatorArg<A>>
 type _NonNullish<
   V extends Validator,
-  VU extends Validator = V extends { name: ValidatorNullableOptionalMethods; [_validator]: ValidatorArg } ? V[typeof _validator] : V,
+  VU extends Validator = V extends { name: NullablesOptionalsValidatorsName; [_validator]: ValidatorArg } ? V[typeof _validator] : V,
 > = Validator<
   Exclude<Infer<V>, null | undefined>,
   {
@@ -37,8 +37,7 @@ type _NonNullish<
     [_optional]: false
     [_validator]: ValidatorArg<VU>
     unwrap(): VU
-  },
-  typeof nonNullishName | typeof nonNullableName | typeof nonOptionalName
+  }
 >
 
 const NonNullishProto: ValidatorImpl<ZoudNonNullish> = {

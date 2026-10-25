@@ -46,7 +46,7 @@ export type KnownValidator = ZoudValidators[keyof ZoudValidators]
 // export type Output<V extends Validator> = Pretty<_Infer<V>['out']>
 
 // prettier-ignore
-export type Validator<T = unknown, V extends { name?: keyof ZoudValidators } = never, OmitMethods extends keyof ValidatorOmittableMethods = never> = Pretty<
+export type Validator<T = unknown, V extends { name: keyof ZoudValidators } = never> = Pretty<
   & {
       name: keyof ZoudValidators
       [_type]: T
@@ -72,13 +72,55 @@ export type Validator<T = unknown, V extends { name?: keyof ZoudValidators } = n
       and<Self extends Validator, V extends ValidatorArg>(this: Self, arg: V): Readonly<ZoudIntersection<[Self, V]>>
       or<Self extends Validator, V extends ValidatorArg>(this: Self, arg: V): Readonly<ZoudUnion<[Self, V]>>
       xor<Self extends Validator, V extends ValidatorArg>(this: Self, arg: V): Readonly<ZoudXor<[Self, V]>>
+
+      nullish<Self extends Validator>(this: Self): Assign<Self, {
+        [_type]: Infer<Self> | null | undefined
+        [_nullable]: true
+        [_optional]: true
+      }>
+
+      nullable<Self extends Validator>(this: Self): Assign<Self, {
+        [_type]: Infer<Self> | null
+        [_nullable]: true
+      }>
+
+      optional<Self extends Validator>(this: Self): Assign<Self, {
+        [_type]: Infer<Self> | undefined
+        [_optional]: true
+      }>
+
+      nonnullish<Self extends Validator>(this: Self): Assign<Self, {
+        [_type]: Exclude<Infer<Self>, null | undefined>
+        [_nullable]: false
+        [_optional]: false
+      }>
+
+      nonnullable<Self extends Validator>(this: Self): Assign<Self, {
+        [_type]: Exclude<Infer<Self>, null>
+        [_nullable]: false
+      }>
+
+      nonoptional<Self extends Validator>(this: Self): Assign<Self, {
+        [_type]: Exclude<Infer<Self>, undefined>
+        [_optional]: false
+      }>
+
+      brand<Self extends Validator, const B extends string>(this: Self, brand: B): Assign<Self, {
+        [_type]: Brand<Infer<Self>, B>
+      }>
+
+      // array<Self extends Validator>(this: Self): Readonly<ZoudArray<Self>>
     }
-  & (
-    IsNever<V> extends true
-      ? unknown
-      : V & Omit<ValidatorOmittableMethods, OmitMethods>
-    )
+  & (IsNever<V> extends true ? unknown : V)
 >
+
+// type test = Brand<string, 'asd'>
+
+// type qwe<T> = T extends Brand<unknown, string> ? Exclude<T,  {
+//     readonly [__brand]: unknown;
+// }> : T
+
+// type zxc = qwe<test>
 
 export type ValidatorArg<T extends Validator = Validator> = MaybeFactory<T>
 export type UnwrapValidatorArg<V extends ValidatorArg> = ReadonlyUnwrap<UnwrapFactory<V>>
@@ -87,76 +129,14 @@ export type UnwrapValidatorArg<V extends ValidatorArg> = ReadonlyUnwrap<UnwrapFa
 //   : never
 // >
 
-// prettier-ignore
-type ValidatorOmittableMethods = {
-  nullish<Self extends Validator>(this: Self): Omit<
-    Assign<Self, {
-      [_type]: Infer<Self> | null | undefined
-      [_nullable]: true
-      [_optional]: true
-    }>,
-    'nullish' | 'nullable' | 'optional'
-  >
-
-  nullable<Self extends Validator>(this: Self): Omit<
-    Assign<Self, {
-      [_type]: Infer<Self> | null
-      [_nullable]: true
-    }>,
-    'nullable'
-  >
-
-  optional<Self extends Validator>(this: Self): Omit<
-    Assign<Self, {
-      [_type]: Infer<Self> | undefined
-      [_optional]: true
-    }>,
-    'optional'
-  >
-
-  nonnullish<Self extends Validator>(this: Self): Omit<
-    Assign<Self, {
-      [_type]: Exclude<Infer<Self>, null | undefined>
-      [_nullable]: false
-      [_optional]: false
-    }>,
-    'nonnullish' | 'nonnullable' | 'nonoptional'
-  >
-
-  nonnullable<Self extends Validator>(this: Self): Omit<
-    Assign<Self, {
-      [_type]: Exclude<Infer<Self>, null>
-      [_nullable]: false
-    }>,
-    'nonnullable'
-  >
-
-  nonoptional<Self extends Validator>(this: Self): Omit<
-    Assign<Self, {
-      [_type]: Exclude<Infer<Self>, undefined>
-      [_optional]: false
-    }>,
-    'nonoptional'
-  >
-
-  brand<Self extends Validator, B extends string>(this: Self): Omit<
-    Assign<Self, {
-      [_type]: Brand<Infer<Self>, B>
-    }>,
-    'brand'
-  >
-
-  // array<Self extends Validator>(this: Self): Readonly<ZoudArray<Self>>
-}
-
-export type ValidatorNullableOptionalMethods = Satisfies<
+export type NullablesOptionalsValidatorsName = Satisfies<
   'nullish' | 'nullable' | 'optional' | 'nonnullish' | 'nonnullable' | 'nonoptional',
-  keyof ValidatorOmittableMethods
+  keyof ZoudValidators
 >
 
 export type ValidatorImpl<V extends Validator, K extends keyof V = never> = Omit<V, KeyofUnion<typeof ValidatorProto> | K>
 
-export const ValidatorProto: Omit<Validator, typeof _type | typeof _issues | 'name'> & ValidatorOmittableMethods = {
+export const ValidatorProto: Omit<Validator, typeof _type | typeof _issues | 'name'> = {
   [_check](arg, failFast) {
     const issues: Issue[] = []
 

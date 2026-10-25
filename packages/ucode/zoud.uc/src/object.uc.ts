@@ -284,7 +284,7 @@ type ExtraObject<M extends ExtraKeysMode> =
           : M extends ValidatorArg ? Infer<M> : never
       >
 
-type ZoudObjectCore = Validator<object, { name: typeof objectName; shape: ObjectArg; [_extra]: ExtraKeysMode }>
+// type ZoudObjectCore = Validator<object, { name: typeof objectName; shape: ObjectArg; [_extra]: ExtraKeysMode }>
 
 export type ZoudObject<V extends ObjectArg = ObjectArg, M extends ExtraKeysMode = ExtraKeysMode> = _Object<V, M>
 // prettier-ignore
@@ -298,94 +298,72 @@ type _Object<
     shape: S
     [_extra]: E
 
-    catchall<Self extends ZoudObjectCore, const A extends ValidatorArg>(this: Self, validator: A): Readonly<
-      Assign<Self, {
-        [_type]: ObjectType<InferShape<Self['shape']>, A>
-        [_extra]: A
-      }>
-    >
+    catchall<Self extends ZoudObject, const A extends ValidatorArg>(this: Self, validator: A): Assign<Self, {
+      [_type]: ObjectType<InferShape<Self['shape']>, A>
+      [_extra]: A
+    }>
 
-    partialDeep<Self extends ZoudObjectCore>(this: Self): Readonly<ZoudObjectPartialDeep<Self>>
+    partialDeep<Self extends ZoudObject>(this: Self): ZoudObjectPartialDeep<Self>
 
-    partial<Self extends ZoudObjectCore>(this: Self): Readonly<
-      Omit<
-        Assign<Self, {
-          [_type]: ObjectType<Partial<InferShape<Self['shape']>>, Self[typeof _extra]>
-          shape: { [ K in keyof Self['shape'] ]: ZoudOptional<Self['shape'][K]> }
-        }>,
-        'partial'
-      >
-    >
+    partial<Self extends ZoudObject>(this: Self): Assign<Self, {
+      [_type]: ObjectType<Partial<InferShape<Self['shape']>>, Self[typeof _extra]>
+      shape: { [ K in keyof Self['shape'] ]: ZoudOptional<Self['shape'][K]> }
+    }>
 
-    required<Self extends ZoudObjectCore>(this: Self): Readonly<
-      Omit<
-        Assign<Self, {
-          [_type]: ObjectType<Required<InferShape<Self['shape']>>, Self[typeof _extra]>
-          shape: { [ K in keyof Self['shape'] ]: ZoudNonOptional<Self['shape'][K]> }
-        }>,
-        'required'
-      >
-    >
+    required<Self extends ZoudObject>(this: Self): Assign<Self, {
+      [_type]: ObjectType<Required<InferShape<Self['shape']>>, Self[typeof _extra]>
+      shape: { [ K in keyof Self['shape'] ]: ZoudNonOptional<Self['shape'][K]> }
+    }>
 
-    keyof<Self extends ZoudObjectCore>(this: Self): ZoudEnum<(keyof Self['shape'] extends string ? keyof Self['shape'] : never)[]>
+    keyof<Self extends ZoudObject>(this: Self): ZoudEnum<(keyof Self['shape'] extends string ? keyof Self['shape'] : never)[]>
 
     extend<
-      Self extends ZoudObjectCore,
+      Self extends ZoudObject,
       const A extends ObjectArg,
       NewObj extends ObjectArg = Assign<Self['shape'], A>,
-    >(this: Self, arg: A): Readonly<
-      & Assign<Self, {
-        [_type]: ObjectType<InferShape<NewObj>, Self[typeof _extra]>
-        shape: NewObj
-      }>
-      & Pick<ZoudObject, 'partial' | 'partialDeep' | 'required'>
-    >
+    >(this: Self, arg: A): Assign<Self, {
+      [_type]: ObjectType<InferShape<NewObj>, Self[typeof _extra]>
+      shape: NewObj
+    }>
 
     safeExtend<
-      Self extends ZoudObjectCore,
+      Self extends ZoudObject,
       const A extends ObjectArg,
       NewObj extends ObjectArg = Pretty<
         & Omit<Self['shape'], keyof A>
         & Omit<A, keyof Self['shape']>
         & { [K in keyof (A | Self['shape'])]: Infer<A[K]> extends Infer<Self['shape'][K]> ? A[K] : never }
       >
-    >(this: Self, arg: A & { [K in keyof NewObj as [NewObj[K]] extends [never] ? K : never]: never }): Readonly<
-      & Assign<Self, {
-        [_type]: ObjectType<InferShape<NewObj>, Self[typeof _extra]>
-        shape: NewObj
-      }>
-      & Pick<ZoudObject, 'partial' | 'partialDeep' | 'required'>
-    >
+    >(this: Self, arg: A & { [K in keyof NewObj as [NewObj[K]] extends [never] ? K : never]: never }): Assign<Self, {
+      [_type]: ObjectType<InferShape<NewObj>, Self[typeof _extra]>
+      shape: NewObj
+    }>
 
     pick<
-      Self extends ZoudObjectCore,
+      Self extends ZoudObject,
       const KeysObj extends Partial<Record<keyof Self['shape'], boolean>>,
       Keys extends keyof KeysObj = keyof { [K in keyof KeysObj as KeysObj[K] extends true ? K : never]: true },
       NewObj extends ObjectArg = Pick<Self['shape'], Keys>
-    >(this: Self, keysObj: KeysObj): Readonly<
-      Assign<Self, {
-        [_type]: ObjectType<InferShape<NewObj>, Self[typeof _extra]>
-        shape: NewObj
-      }>
-    >
+    >(this: Self, keysObj: KeysObj): Assign<Self, {
+      [_type]: ObjectType<InferShape<NewObj>, Self[typeof _extra]>
+      shape: NewObj
+    }>
 
     omit<
-      Self extends ZoudObjectCore,
+      Self extends ZoudObject,
       const KeysObj extends Partial<Record<keyof Self['shape'], boolean>>,
       Keys extends keyof KeysObj = keyof { [K in keyof KeysObj as KeysObj[K] extends true ? K : never]: true },
       NewObj extends ObjectArg = Omit<Self['shape'], Keys>
-    >(this: Self, keysObj: KeysObj): Readonly<
-      Assign<Self, {
-        [_type]: ObjectType<InferShape<NewObj>, Self[typeof _extra]>
-        shape: NewObj
-      }>
-    >
+    >(this: Self, keysObj: KeysObj): Assign<Self, {
+      [_type]: ObjectType<InferShape<NewObj>, Self[typeof _extra]>
+      shape: NewObj
+    }>
   }
 >
 
 // prettier-ignore
 type ZoudObjectPartialDeep<V> =
-  V extends ZoudObjectCore
+  V extends ZoudObject
     ? Omit<
         Assign<V, {
           [_type]: ObjectType<PartialDeep<InferShape<V['shape']>>, V[typeof _extra]>
