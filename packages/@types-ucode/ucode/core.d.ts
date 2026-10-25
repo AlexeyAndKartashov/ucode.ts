@@ -25,14 +25,16 @@ type FdOrHandle = number | { fileno: () => number | null }
 
 declare const __number: unique symbol
 
-type Int = number & { readonly [__number]: 'Int' | 'JsInt' | 'UInt32' }
+type Int = number & { readonly [__number]: 'Int' | 'JsInt' | 'Int32' | 'UInt32' | 'Int64' | 'UInt64' }
 type Float = number & { readonly [__number]: 'Float' | 'NaN' }
 type NaN = number & { readonly [__number]: 'NaN' }
 
+type Int32 = number & { readonly [__number]: 'Int32' | 'UInt32' }
+type Int64 = number & { readonly [__number]: 'Int64' | 'Int32' | 'UInt32' }
 type UInt32 = number & { readonly [__number]: 'UInt32' }
-type UInt64 = number & { readonly [__number]: 'UInt32' | 'UInt64' }
+type UInt64 = number & { readonly [__number]: 'UInt64' | 'UInt32' }
 
-type JsInt = number & { readonly [__number]: 'JsInt' | 'UInt32' }
+type JsInt = number & { readonly [__number]: 'JsInt' | 'Int32' | 'UInt32' }
 type JsNumber = JsInt | Float | NaN
 
 /**

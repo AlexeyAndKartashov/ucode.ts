@@ -18,7 +18,11 @@ type IsStrictEmptyArrayTest = Expects<
   IsEqual<IsStrictEmptyArray<[] | string[]>, boolean>
 >
 
-export type TNonEmptyArray<T> = [T, ...T[]]
+// prettier-ignore
+export type NonEmptyArray<T = unknown, RO extends boolean = false> =
+  RO extends true
+    ? readonly [T, ...T[]]
+    : [T, ...T[]]
 
 export type MaybeArray<T, Readonly extends boolean = true> = T | (Readonly extends true ? readonly T[] : T[])
 

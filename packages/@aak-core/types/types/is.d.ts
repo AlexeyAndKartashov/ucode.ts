@@ -42,7 +42,15 @@ type IsNeverTest = Expects<
 >
 
 // prettier-ignore
-export type IsUnion<T, U = T> =
+export type IsUnion<T> =
+  [boolean] extends [T]
+    ? [T] extends [boolean]
+      ? false
+      : _IsUnion<T>
+    : _IsUnion<T>
+
+// prettier-ignore
+export type _IsUnion<T, U = T> =
   T extends U
     ? [U] extends [T]
       ? false
@@ -52,5 +60,25 @@ export type IsUnion<T, U = T> =
 // prettier-ignore
 type IsUnionTest = Expects<
   IsEqual<IsUnion<string>, false>,
-  IsEqual<IsUnion<string | number>, true>
+  IsEqual<IsUnion<boolean>, false>,
+  IsEqual<IsUnion<string | number>, true>,
+  IsEqual<IsUnion<boolean | number>, true>
+>
+
+// prettier-ignore
+export type IsNull<N> =
+  [N] extends [null]
+    ? [null] extends [N]
+      ? true
+      : false
+    : false
+
+// prettier-ignore
+type IsNullTest = Expects<
+  IsEqual<IsNull<null>, true>,
+  IsEqual<IsNull<string>, false>,
+  IsEqual<IsNull<string | null>, false>,
+  IsEqual<IsNull<never>, false>,
+  IsEqual<IsNull<any>, true>,
+  IsEqual<IsNull<unknown>, false>
 >

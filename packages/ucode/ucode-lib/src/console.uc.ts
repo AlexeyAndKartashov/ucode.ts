@@ -1,4 +1,4 @@
-import { JSON, includes, isString, preallocArray } from 'ucode-loudash'
+import { includes, isString, preallocArray } from 'ucode-loudash'
 
 function consoleArgs(args: unknown[]): unknown[] {
   const [firstArg, ...rest] = args
@@ -16,8 +16,8 @@ function consoleArgs(args: unknown[]): unknown[] {
 
   let idx = 0
   for (const arg of args) {
-    // newArgs[idx++] = isString(arg) ? arg : sprintf('%.J', arg)
-    newArgs[idx++] = isString(arg) ? arg : JSON.stringify(arg, null, 0)
+    newArgs[idx++] = isString(arg) ? arg : sprintf('%.J', arg)
+    // newArgs[idx++] = isString(arg) ? arg : JSON.stringify(arg, null, 0)
     newArgs[idx++] = idx !== newLen ? ' ' : '\n'
   }
 

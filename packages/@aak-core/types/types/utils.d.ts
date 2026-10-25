@@ -2,6 +2,8 @@ import type { Brand } from './brand'
 import type { IsNever } from './is'
 import type { Expects, IsEqual } from './tests'
 
+export type ReadonlyUnwrap<T> = T extends Readonly<infer I> ? I : T
+
 /**
  * `Satisfies`, но который не блокирует вывод дополнительных свойств (Excess Property Checking).
  *
@@ -11,11 +13,19 @@ import type { Expects, IsEqual } from './tests'
  * @template T - Выводимый тип объекта (дженерик из функции)
  * @template Base - Базовый интерфейс, которому должен соответствовать объект
  */
-export type InferenceSatisfies<T extends object, Base extends object> = { [K in keyof T]: T[K] } & (T extends Base ? unknown : Base)
+export type InferenceSatisfies<T extends object, Base extends object> = {
+  [K in keyof T]: K extends keyof Base ? Base[K] : T[K]
+} & (T extends Base ? unknown : Base)
 
-export type InferenceRestoreSuggests<T, Base> = Base & {
-  [K in keyof T]: K extends keyof Base ? Base[K] : never
+export type InferenceRestoreSuggests<T extends Base, Base extends object> = Base & {
+  [K in keyof T]: K extends keyof Base ? Base[K] : unknown
 }
+
+// prettier-ignore
+export type InferenceExact<T extends Base, Base extends object> =
+  & T
+  & Base
+  & { [K in keyof T]: K extends keyof Base ? Base[K] : never }
 
 export type UnionToIntersection<U> = (U extends any ? (k: U) => void : never) extends (k: infer I) => void ? I : never
 
@@ -31,16 +41,30 @@ type IntersectUnionsTest = Expects<
 
 export type ReportError<Msg extends string> = Brand<Msg, 'Error'>
 
-export type UniqUnion<T> = UnionToTuple<T>[number]
+export type UniqUnion<T> = DoUnionToTuple<T>[number]
 
 /**
  * @see https://github.com/sindresorhus/type-fest/blob/3fe02d33596f8afa167bc465d9d9ac9ab81b497e/source/union-to-tuple.d.ts#L41
  */
+export type UnionToTuple<Union> = RestoreBoolean<DoUnionToTuple<HideBoolean<Union>>>
+
 // prettier-ignore
-export type UnionToTuple<Union> =
+type UnionToTupleTest = Expects<
+  IsEqual<UnionToTuple<string | null>, [null, string]>,
+  IsEqual<UnionToTuple<boolean>, [boolean]>
+>
+
+// prettier-ignore
+type DoUnionToTuple<Union> =
   _UnionToTuple<Union> extends infer Result extends ReadonlyArray<unknown>
     ? Result
     : never
+
+// prettier-ignore
+type DoUnionToTupleTest = Expects<
+  IsEqual<DoUnionToTuple<string | null>, [null, string]>,
+  IsEqual<DoUnionToTuple<boolean>, [false, true]>
+>
 
 // prettier-ignore
 type _UnionToTuple<Union, Accumulator extends ReadonlyArray<unknown> = [], Member = UnionMember<Union>> =
@@ -49,9 +73,30 @@ type _UnionToTuple<Union, Accumulator extends ReadonlyArray<unknown> = [], Membe
     : _UnionToTuple<Exclude<Union, Member>, [Member, ...Accumulator]>
 
 // prettier-ignore
-export type UnionMember<T> =
+type UnionMember<T> =
   IsNever<T> extends true
     ? never
     : UnionToIntersection<T extends any ? () => T : never> extends () => infer R
       ? R
       : never
+
+declare const booleanMarker: unique symbol
+type BooleanMarker = typeof booleanMarker
+
+// prettier-ignore
+type HideBoolean<T> =
+  [boolean] extends [T]
+    ? [T] extends [boolean]
+      ? BooleanMarker
+      : T extends any
+        ? [boolean] extends [T]
+          ? [T] extends [boolean]
+            ? BooleanMarker
+            : T
+          : T
+        : never
+    : T
+
+type RestoreBoolean<T extends ReadonlyArray<unknown>> = {
+  [K in keyof T]: T[K] extends BooleanMarker ? boolean : T[K]
+}

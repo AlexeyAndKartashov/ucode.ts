@@ -1,3 +1,6 @@
+import type { Brand } from '@ucode-ts/types'
+import { isArray, isNonNullable, isNullable, isString } from './loudash.uc.ts'
+
 export function isInteger(arg: unknown): arg is Int {
   return type(arg) === 'int'
 }
@@ -27,13 +30,19 @@ export function isInfinite(arg: number): arg is Float {
 
 export function isFinite(arg: number): boolean {
   // js2uc-ignore
-  return isNumber(arg) && !isInfinite(arg)
+  return isNumber(arg) && !isInfinite(arg) && !isNaN(arg)
 }
 
+export const INT32_MIN = (-0x7fffffff - 1) as Int32
+export const INT32_MAX = 0x7fffffff as Int32
 export const UINT32_MAX = 0xffffffff as UInt32
-export const UINT64_MAX = 0xffffffffffffffff as UInt32
-export const INT64_MIN = (-0x7fffffffffffffff - 1) as Int
-export const INT64_MAX = 0x7fffffffffffffff as Int
+export const UINT64_MAX = 0xffffffffffffffff as UInt64
+export const INT64_MIN = (-0x7fffffffffffffff - 1) as Int64
+export const INT64_MAX = 0x7fffffffffffffff as Int64
+
+export function isInt32(arg: unknown): arg is Int32 {
+  return isInteger(arg) && arg >= INT32_MIN && arg <= INT32_MAX
+}
 
 export function isUint32(arg: unknown): arg is UInt32 {
   return isInteger(arg) && arg >= 0 && arg <= UINT32_MAX
@@ -43,18 +52,34 @@ export function isUint64(arg: unknown): arg is UInt64 {
   return isInteger(arg) && arg >= 0
 }
 
-export function isInt64(arg: unknown): arg is UInt64 {
+export function isInt64(arg: unknown): arg is Int64 {
   return isInteger(arg) && arg >= INT64_MIN && arg <= INT64_MAX
 }
 
 export const JS_MAX_SAFE_INT: number = 2 ** 53 - 1
 export const JS_MIN_SAFE_INT: number = -JS_MAX_SAFE_INT
 
+export function isJsNumber(arg: unknown): arg is JsNumber {
+  return isFloat(arg) || (isInteger(arg) && arg >= JS_MIN_SAFE_INT && arg <= JS_MAX_SAFE_INT)
+}
+
 export function toJsNumber(arg: number): JsNumber | null {
   return (
     (isInteger(arg) || isFloatInt(arg)) && arg >= JS_MIN_SAFE_INT && arg <= JS_MAX_SAFE_INT ? (int(arg, 10) as JsInt)
     : isFloat(arg) ? arg
     : null
+  )
+}
+
+const numRe = /^[0-9\.\+\-]+$/
+
+export type StrLikeNum = Brand<string, 'StrLikeNum'>
+
+export function isNumberLike(arg: unknown): arg is number | StrLikeNum {
+  return (
+    isNumber(arg) ? true
+    : isString(arg) ? !!match(arg, numRe)
+    : false
   )
 }
 
@@ -147,12 +172,77 @@ export function ceil(arg: number): Int {
   return (arg > int(arg) ? int(arg) + 1 : int(arg)) as Int
 }
 
-export function min(a: number, b: number): number {
-  return a < b ? a : b
+export function min(...values: number[]): number {
+  let result = Infinity
+
+  assert(isArray(values) && length(values) > 0)
+
+  for (const value of values) {
+    assert(isNumber(value))
+    result = value < result ? value : result
+  }
+
+  return result
 }
 
-export function max(a: number, b: number): number {
-  return a > b ? a : b
+export function max(...values: number[]): number {
+  let result = -Infinity
+
+  assert(isArray(values) && length(values) > 0)
+
+  for (const value of values) {
+    // assert(isNumber(value))
+    result = value > result ? value : result
+  }
+
+  return result
+}
+
+// /**
+//  * Checks if `n` is between start and up to, but not including, end.
+//  * If end is not specified, it's set to start with start then set to `0`.
+//  * If start is greater than end the params are swapped to support negative ranges.
+//  *
+//  * @returns {boolean} `true` if `num` is within `min` (inclusive) and max (exclusive)
+//  */
+// export function inRange(num: number, min: number, max?: number | null): boolean {
+//   if (isNullable(max)) {
+//     max = min
+//     min = 0
+//   } else if (min > max) {
+//     ;[min, max] = [max, min]
+//   }
+
+//   return num >= min && num < max
+// }
+
+export function createRange(minVal?: number | null | undefined, maxVal?: number | null | undefined): { min: number; max: number } {
+  minVal = isNonNullable(minVal) ? minVal : -Infinity
+  maxVal = isNonNullable(maxVal) ? maxVal : Infinity
+
+  if (minVal > maxVal) {
+    ;[minVal, maxVal] = [maxVal, minVal]
+  }
+
+  return {
+    min: minVal,
+    max: maxVal,
+  }
+}
+
+export function clamp(num: number, upper: number): number
+export function clamp(num: number, lower: number, upper: number): number
+export function clamp(arg: number, lowerOrUpper: number, upper?: number): number {
+  const lower = isNullable(upper) ? -Infinity : lowerOrUpper
+  upper = isNullable(upper) ? lowerOrUpper : upper
+
+  const { min, max } = createRange(lower, upper)
+
+  return (
+    arg < min ? min
+    : arg > max ? max
+    : arg
+  )
 }
 
 // /**

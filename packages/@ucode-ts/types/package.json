@@ -22,6 +22,7 @@
     "./function": "./types/function.d.ts",
     "./is": "./types/is.d.ts",
     "./json": "./types/json.d.ts",
+    "./literals": "./types/literals.d.ts",
     "./object-keys": "./types/object-keys.d.ts",
     "./object": "./types/object.d.ts",
     "./string": "./types/string.d.ts",

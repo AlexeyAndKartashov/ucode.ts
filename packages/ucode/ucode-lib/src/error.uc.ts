@@ -8,14 +8,14 @@ declare global {
   }
 }
 
-const ERROR_SYMBOL = '\x00__ucode_ts_error__\x00'
+const ERROR_SYMBOL = Symbol('ucode_ts_error')
 
 export function isError(arg: unknown): arg is Error {
   if (!isPlainObject(arg)) {
     return false
   }
 
-  if (arg[ERROR_SYMBOL]) {
+  if (ERROR_SYMBOL in arg) {
     return true
   }
 

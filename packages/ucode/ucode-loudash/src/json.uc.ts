@@ -88,7 +88,7 @@ function serialize(
       die('TypeError: Do not know how to serialize a big number')
     }
 
-    return `${jsNum}`
+    return jsNum
   }
 
   if (isArray(arg)) {

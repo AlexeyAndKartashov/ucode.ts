@@ -12,7 +12,9 @@
     "directory": "packages/ucode/ucode-loudash"
   },
   "license": "Apache-2.0",
-  "sideEffects": false,
+  "sideEffects": [
+    "./dist/globals.uc.js"
+  ],
   "type": "module",
   "exports": {
     ".": {

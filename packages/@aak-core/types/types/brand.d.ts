@@ -4,7 +4,7 @@ import type { Pretty } from './object'
 import type { Expects, IsEqual } from './tests'
 
 declare const __brand: unique symbol
-export type Brand<Base extends TPrimitive | object | void, BrandName extends string> = Base & { readonly [__brand]: BrandName }
+export type Brand<Base /*  extends TPrimitive | object | void */, BrandName extends string> = Base & { readonly [__brand]: BrandName }
 
 // prettier-ignore
 export type ExtractBrand<T, Base = TPrimitive> =

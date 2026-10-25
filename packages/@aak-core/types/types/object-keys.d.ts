@@ -57,7 +57,8 @@ type ExplicitKeysTest = Expects<
   IsEqual<ExplicitKeys<{ [k: string]: unknown }>, never>,
   IsEqual<ExplicitKeys<null | { asd: 123 }>, 'asd'>,
   IsEqual<ExplicitKeys<{ asd: 123; zxc: never; [K: PropertyKey]: unknown }>, 'asd' | 'zxc'>,
-  IsEqual<ExplicitKeys<{ asd: 123 } | { zxc: 321 }>, 'asd' | 'zxc'>
+  IsEqual<ExplicitKeys<{ asd: 123 } | { zxc: 321 }>, 'asd' | 'zxc'>,
+  IsEqual<ExplicitKeys<() => unknown>, never>
 >
 
 export type FilterImplicitKeys<T extends object> = {
@@ -117,12 +118,24 @@ type RequiredKeysTest = Expects<
 >
 
 // prettier-ignore
-export type HasRequiredKeys<T> =
+export type HasRequiredKeys<T extends object> =
   T extends object
     ? IsRealObject<T> extends true
-      ? IsNever<RequiredKeys<T>> extends true ? false : true
-      : never
+      ? IsNever<keyof {
+          [K in keyof T as
+            IsNever<T[K]> extends true ? never
+            : undefined extends T[K] ? never
+            : K
+          ]: T[K]
+        }> extends true ? false : true
+      : false
     : never
+// export type HasRequiredKeys<T> =
+//   T extends object
+//     ? IsRealObject<T> extends true
+//       ? IsNever<RequiredKeys<T>> extends true ? false : true
+//       : never
+//     : never
 
 type HasRequiredKeysTest = Expects<
   IsEqual<HasRequiredKeys<{}>, false>,
@@ -130,7 +143,8 @@ type HasRequiredKeysTest = Expects<
   IsEqual<HasRequiredKeys<{ asd?: number; qwe: boolean }>, true>,
   IsEqual<HasRequiredKeys<{ asd?: never }>, false>,
   IsEqual<HasRequiredKeys<{ asd: never }>, false>, // !
-  IsEqual<HasRequiredKeys<{ [k: string]: number }>, false>, // !
+  IsEqual<HasRequiredKeys<{ [k: string]: number }>, true>,
+  IsEqual<HasRequiredKeys<{ [k: string]: number | undefined }>, false>,
   IsEqual<HasRequiredKeys<Partial<{ [k: string]: number }>>, false>,
   IsEqual<HasRequiredKeys<TUnknownObject>, false>,
   IsEqual<HasRequiredKeys<TStrictEmptyObject>, false>
