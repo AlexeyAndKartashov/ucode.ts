@@ -30,36 +30,36 @@ export type TProcdServiceMethods<C extends TProcdServiceConfigLooseUnnamed = TPr
   }
 
 // prettier-ignore
-export type TProcdService<C extends TProcdServiceConfigLooseUnnamed = TProcdServiceConfigLooseUnnamed> = Readonly<
+export type ProcdService<C extends TProcdServiceConfigLooseUnnamed = TProcdServiceConfigLooseUnnamed> = Readonly<
   & TServiceMeta
   & TProcdServiceMethods<C>
 >
 
 // prettier-ignore
-export type TProcdServiceDefinitionBase<C extends TProcdServiceConfigLooseUnnamed = TProcdServiceConfigLooseUnnamed> =
+type ProcdServiceDefinitionBase<C extends TProcdServiceConfigLooseUnnamed = TProcdServiceConfigLooseUnnamed> =
   & Required<
-    Pick<TProcdService<C>, 'startService'>
-  >
+      Pick<ProcdService<C>, 'startService'>
+    >
   & Partial<
-    Pick<TProcdService<C>, 'START' | 'STOP' | 'disable' | 'enable' | 'enabled' | 'boot' | 'shutdown' | 'restart' | 'serviceStarted' | 'stopService' | 'serviceStopped' | 'serviceRunning' | 'reloadService' | 'statusService'>
-  >
+      Pick<ProcdService<C>, 'START' | 'STOP' | 'disable' | 'enable' | 'enabled' | 'boot' | 'shutdown' | 'restart' | 'serviceStarted' | 'stopService' | 'serviceStopped' | 'serviceRunning' | 'reloadService' | 'statusService'>
+    >
 
 // prettier-ignore
-export type TProcdServiceDefinition<C extends TProcdServiceConfigLooseUnnamed = TProcdServiceConfigLooseUnnamed> =
-  & TProcdServiceDefinitionBase<C>
-  & { [K in Exclude<keyof TProcdService, keyof TProcdServiceDefinitionBase>]?: never }
+export type ProcdServiceDefinition<C extends TProcdServiceConfigLooseUnnamed = TProcdServiceConfigLooseUnnamed> =
+  & ProcdServiceDefinitionBase<C>
+  & { [K in Exclude<keyof ProcdService, keyof ProcdServiceDefinitionBase>]?: never }
 
 export const getProcdService = (
-  definition?: TProcdServiceDefinition,
+  definition?: ProcdServiceDefinition,
 ): {
-  service: TProcdService
-  commands: CommandsHelp<TProcdService>
+  service: ProcdService
+  commands: CommandsHelp<ProcdService>
 } => {
   let TRACE_SYSCALLS = false
 
   const { service: serviceSimple, commands: commandsSimple } = getSimpleService()
 
-  const service: TProcdService = {
+  const service: ProcdService = {
     ...serviceSimple,
 
     startService() {},
@@ -150,7 +150,7 @@ export const getProcdService = (
       service,
       omit(
         definition,
-        arrayItemsGuard<Exclude<keyof TProcdService, keyof TProcdServiceDefinitionBase>>()([
+        arrayItemsGuard<Exclude<keyof ProcdService, keyof ProcdServiceDefinitionBase>>()([
           'NAME',
           'rcLn',
           'info',
@@ -171,7 +171,7 @@ export const getProcdService = (
     status: 'Service status',
     trace: 'Start with syscall trace',
     info: 'Dump procd service info',
-  } satisfies CommandsHelp<TProcdService>
+  } satisfies CommandsHelp<ProcdService>
 
   return {
     service,

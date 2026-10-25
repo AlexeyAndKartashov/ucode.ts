@@ -1,6 +1,6 @@
 import { glob, lstat, symlink, unlink } from 'fs'
-import { signalCode } from 'ucode-lib'
-import { arrayItemsGuard, assign, isInteger, omit, padStart } from 'ucode-loudash'
+import { sigCode } from 'ucode-lib'
+import { arrayItemsGuard, assign, isInteger, isNumber, omit, padStart } from 'ucode-loudash'
 import { getInstRoot } from '../functions.uc.ts'
 import { resolveServiceName } from './resolveServiceName.ts'
 import type { CommandsHelp, ServiceCommand, TServiceMeta } from './types.ts'
@@ -65,16 +65,16 @@ export const getSimpleService = (
         glob: `${IPKG_INSTROOT}/etc/rc.d/[SK][0-9][0-9]${this.NAME}`,
         target: `../init.d/${this.NAME}`,
         // prettier-ignore
-        start: isInteger(this.START)
+        start: isNumber(this.START)
           ? (
-              assert(this.START >= 0 && this.START <= 99, 'START should be >= 0 and <= 99'),
+              assert(isInteger(this.START) && this.START >= 0 && this.START <= 99, 'START should be integer >= 0 and <= 99'),
               `${IPKG_INSTROOT}/etc/rc.d/S${padStart(this.START, 2, '0')}${this.NAME}`
             )
           : null,
         // prettier-ignore
-        stop: isInteger(this.STOP)
+        stop: isNumber(this.STOP)
           ? (
-              assert(this.STOP >= 0 && this.STOP <= 99, 'STOP should be >= 0 and <= 99'),
+              assert(isInteger(this.STOP) && this.STOP >= 0 && this.STOP <= 99, 'STOP should be integer >= 0 and <= 99'),
               `${IPKG_INSTROOT}/etc/rc.d/K${padStart(this.STOP, 2, '0')}${this.NAME}`
             )
           : null,
@@ -130,12 +130,12 @@ export const getSimpleService = (
     },
 
     restart(...args) {
-      signal(signalCode('TERM'), 'ignore')
+      signal(sigCode('TERM'), 'ignore')
 
       try {
         this.stop(...args)
       } finally {
-        signal(signalCode('TERM'), 'default')
+        signal(sigCode('TERM'), 'default')
         return this.start(...args)
       }
     },

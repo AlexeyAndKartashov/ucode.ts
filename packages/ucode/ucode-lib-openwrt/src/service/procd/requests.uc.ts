@@ -1,4 +1,4 @@
-import { type TSignalArg, signalCode } from 'ucode-lib'
+import { type TSignalArg, sigCode } from 'ucode-lib'
 import { filterObject } from 'ucode-loudash'
 import { ubus } from 'ucode-mod/ubus'
 
@@ -100,7 +100,7 @@ export function procdSendSignal(service: ISystem['services'], instance?: ISystem
     ubus.connect()?.call('service', 'signal', {
       name: service,
       instance,
-      signal: signal ? signalCode(signal) : null,
+      signal: signal ? sigCode(signal) : null,
     }),
   )
 

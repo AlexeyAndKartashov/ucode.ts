@@ -31,24 +31,26 @@ export function defineProcdServiceConfig<T extends TProcdServiceConfigLoose>(
   }
 
   const cursor = uci.cursor()
-  const respawn = map(
-    entries({
-      respawn_threshold: 3600,
-      respawn_timeout: 5,
-      respawn_retry: 5,
-    }),
-    ([key, def]) => {
-      const val = cursor?.get_first('system', 'service', key)
-      return isString(val) ? parseInt(val) : def
-    },
-  ) as TProcdServiceRespawnConfig
+  let respawn: TProcdServiceRespawnConfig
 
   const TRACE_SYSCALLS = parseBoolean(getenv('TRACE_SYSCALLS'))
 
   forEachObject(instances, (_, instance) => {
     // fill empty respawn-values
     if (!instance.respawn) {
-      instance.respawn = respawn
+      respawn ??= map(
+        entries({
+          respawn_threshold: 3600,
+          respawn_timeout: 5,
+          respawn_retry: 5,
+        }),
+        ([key, def]) => {
+          const val = cursor?.get_first('system', 'service', key)
+          return isString(val) ? parseInt(val) : def
+        },
+      ) as TProcdServiceRespawnConfig
+
+      instance.respawn = [...respawn]
     }
 
     // set 'trace' if 'TRACE_SYSCALLS' env present

@@ -2,9 +2,9 @@ import type { InferenceSatisfies } from '@ucode-ts/types'
 import { console } from 'ucode-lib'
 import { entries, isBoolean, isFunction, isNumber, mapJoinNonEmpty } from 'ucode-loudash'
 import {
-  type TProcdService,
+  type ProcdService,
+  type ProcdServiceDefinition,
   type TProcdServiceConfigLooseUnnamed,
-  type TProcdServiceDefinition,
   getProcdService,
 } from './service/procd.uc.ts'
 import { type TSimpleService, type TSimpleServiceDefinition, getSimpleService } from './service/simple.uc.ts'
@@ -27,25 +27,25 @@ type ExtractExtraCommandsDefinition<Definition extends object, Base extends obje
 
 export function service<const D extends object, ExtraCommands extends ExtractExtraCommandsDefinition<NoInfer<D>, TSimpleService>>(
   useProcd: false,
-  definition: InferenceSatisfies<D, TSimpleServiceDefinition> & ThisType<D & TSimpleService>,
+  definition: InferenceSatisfies<D, TSimpleServiceDefinition> & ThisType<NoInfer<D> & TSimpleService>,
   extraHelp?: null | { [K in keyof NoInfer<ExtraCommands>]?: HelpText },
 ): never
 export function service<
   const D extends object,
   ProcdConfig extends TProcdServiceConfigLooseUnnamed,
-  ExtraCommands extends ExtractExtraCommandsDefinition<NoInfer<D>, TProcdService<NoInfer<ProcdConfig>>>,
+  ExtraCommands extends ExtractExtraCommandsDefinition<NoInfer<D>, ProcdService<NoInfer<ProcdConfig>>>,
 >(
   useProcd: true,
-  definition: InferenceSatisfies<D, TProcdServiceDefinition<ProcdConfig>> & ThisType<D & TProcdService<ProcdConfig>>,
+  definition: InferenceSatisfies<D, ProcdServiceDefinition<ProcdConfig>> & ThisType<NoInfer<D> & ProcdService<ProcdConfig>>,
   extraHelp?: null | { [K in keyof NoInfer<ExtraCommands>]?: HelpText },
 ): never
-export function service<const D extends TSimpleServiceDefinition | TProcdServiceDefinition>(
+export function service<const D extends TSimpleServiceDefinition | ProcdServiceDefinition>(
   useProcd: boolean,
   definition: D,
   extraHelp?: null | Partial<Record<string, HelpText>>,
 ): never {
   const { service, commands } =
-    useProcd ? getProcdService(definition as TProcdServiceDefinition) : getSimpleService(definition as TSimpleServiceDefinition)
+    useProcd ? getProcdService(definition as ProcdServiceDefinition) : getSimpleService(definition as TSimpleServiceDefinition)
 
   function help() {
     const allCommands = {
