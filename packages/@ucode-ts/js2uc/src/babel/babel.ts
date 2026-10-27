@@ -32,7 +32,7 @@ import { pluginTransformUcodeFixThrow2Die } from './plugins/plugin-transform-uco
 import { pluginTransformUcodeFixTryFinally } from './plugins/plugin-transform-ucode-fix-try-finally.ts'
 import { pluginTransformUcodeFixUndefinedToNull } from './plugins/plugin-transform-ucode-fix-undefined-to-null.ts'
 import { pluginTransformUcodeFixUsageBeforeDeclaration } from './plugins/plugin-transform-ucode-fix-usage-before-declaration.ts'
-import { pluginTransformUcodeFixVarLetConst } from './plugins/plugin-transform-ucode-fix-var-let-const.ts'
+// import { pluginTransformUcodeFixVarLetConst } from './plugins/plugin-transform-ucode-fix-var-let-const.ts'
 import { pluginTransformUcodeOptimizationInliningOnelinerFunctions } from './plugins/plugin-transform-ucode-optimization-inlining-oneliner-functions.ts'
 import { pluginTransformUcodeOptimizationReduceFunctionsCalling } from './plugins/plugin-transform-ucode-optimization-reduce-functions-calling.ts'
 
@@ -68,7 +68,7 @@ export {
   pluginTransformUcodeFixThrow2Die,
   pluginTransformUcodeFixTryFinally,
   pluginTransformUcodeFixUndefinedToNull,
-  pluginTransformUcodeFixVarLetConst,
+  // pluginTransformUcodeFixVarLetConst,
 }
 
 const defaults: Omit<TransformOptions, 'plugins'> = {
@@ -203,7 +203,7 @@ export function getBabelUcPlugins(opts?: BabelUcPluginsOptions | null): NonNulla
     pluginTransformUcodeFixExportFunction,
     pluginTransformUcodeFixTryFinally,
     pluginTransformUcodeFixUndefinedToNull,
-    pluginTransformUcodeFixVarLetConst,
+    // pluginTransformUcodeFixVarLetConst,
     pluginTransformUcodeFixDollarInVariableName,
     pluginTransformUcodeFixThrow2Die,
     pluginTransformUcodeFixUsageBeforeDeclaration,

@@ -24,34 +24,6 @@ export const pluginTransformUcodeOptimizationInliningOnelinerFunctions: ReturnTy
             programPath.traverse(
               ucodePluginVisitors({
                 /// Inlining
-
-                ReferencedIdentifier(path) {
-                  if (!isUcodeNode(path) || path.findParent((p) => p.isCallExpression() || p.isOptionalCallExpression())) return
-
-                  const binding = path.scope.getBinding(path.node.name)
-                  if (
-                    binding?.kind !== 'hoisted' ||
-                    binding.references > 1 ||
-                    binding.scope !== path.scope ||
-                    !binding.path.isFunctionDeclaration()
-                  )
-                    return
-
-                  const fnDecl = binding.path
-
-                  const fnExpr = t.functionExpression(
-                    fnDecl.node.id ? t.cloneNode(fnDecl.node.id, true, true) : null,
-                    (fnDecl.node.params ?? []).map((param) => t.cloneNode(param, true, true)),
-                    t.cloneNode(fnDecl.node.body, true, true),
-                  )
-
-                  fnDecl.remove()
-                  path.replaceWith(fnExpr)
-                  // ;(path.scope.parent ?? path.scope).crawl()
-                  // programPath.scope.crawl()
-                  wasChanged = true
-                },
-
                 'CallExpression|OptionalCallExpression': {
                   exit(p) {
                     const path = p as NodePath<t.CallExpression | t.OptionalCallExpression>
@@ -153,7 +125,7 @@ export const pluginTransformUcodeOptimizationInliningOnelinerFunctions: ReturnTy
                   },
                 },
 
-                /// Remove unsed
+                /// Remove unused
 
                 ConditionalExpression: {
                   exit(path) {
@@ -204,6 +176,44 @@ export const pluginTransformUcodeOptimizationInliningOnelinerFunctions: ReturnTy
                 // },
 
                 FunctionDeclaration: {
+                  /// inline carried function to it referenced identifier
+                  enter(path) {
+                    const name = path.node.id?.name
+                    if (!name) return
+
+                    const binding = path.scope.getBinding(name)
+                    if (!binding?.constant || binding.references > 1) return
+
+                    const refPath = binding.referencePaths[0]
+                    if (
+                      !refPath ||
+                      !isUcodeNode(refPath) ||
+                      refPath.findParent(
+                        (p) =>
+                          (p.isCallExpression() || p.isOptionalCallExpression()) &&
+                          p.node.callee.type === 'Identifier' &&
+                          p.node.callee.name === name,
+                      )
+                    )
+                      return
+
+                    const declScopePath = path.findParent((p) => p.isFunction() || p.isProgram())
+                    const refScopePath = refPath.findParent((p) => p.isFunction() || p.isProgram())
+                    if (declScopePath !== refScopePath) return
+
+                    const fnExpr = t.functionExpression(
+                      // fnDecl.node.id ? t.cloneNode(fnDecl.node.id, true, true) : null,
+                      null,
+                      (path.node.params ?? []).map((param) => t.cloneNode(param, true, true)),
+                      t.cloneNode(path.node.body, true, true),
+                    )
+
+                    refPath.replaceWith(fnExpr)
+                    path.remove()
+                    // ;(path.scope.parent ?? path.scope).crawl()
+                    // programPath.scope.crawl()
+                    wasChanged = true
+                  },
                   exit(path) {
                     const { name } = path.node.id ?? {}
                     const binding = name ? path.scope.parent?.getBinding(name) : null

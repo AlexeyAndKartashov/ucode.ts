@@ -33,7 +33,7 @@ export {
   pluginTransformUcodeFixThrow2Die,
   pluginTransformUcodeFixTryFinally,
   pluginTransformUcodeFixUndefinedToNull,
-  pluginTransformUcodeFixVarLetConst,
+  // pluginTransformUcodeFixVarLetConst,
   type TUcodeNode,
   isUcodeNode,
   ucodePlugin,

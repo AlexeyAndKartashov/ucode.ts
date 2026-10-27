@@ -610,5 +610,147 @@ somefn(true)('321');
 index(_arg);
 type('321');"
       `)
+
+    await expect.soft(
+      transform(`
+function addIssue(...args) {
+  this.success = false;
+  push(this.issues, ...args);
+}
+
+function result(arg) {
+  return {
+    output: arg,
+    issues: [],
+    success: true,
+    addIssue,
+  }
+}
+
+result('res1').addIssue('issue1')
+      `),
+    ).resolves.toMatchInlineSnapshot(`
+"({
+  output: 'res1',
+  issues: [],
+  success: true,
+  addIssue: function (...args) {
+    this.success = false;
+    push(this.issues, ...args);
+  }
+}).addIssue('issue1');"
+      `)
+
+    await expect.soft(
+      transform(`
+function addIssue(...args) {
+  this.success = false;
+  push(this.issues, ...args);
+}
+
+function result(arg) {
+  return {
+    output: arg,
+    issues: [],
+    success: true,
+    addIssue,
+  }
+}
+
+const res1 = result('res1')
+res1.addIssue('issue1')
+      `),
+    ).resolves.toMatchInlineSnapshot(`
+"const res1 = {
+  output: 'res1',
+  issues: [],
+  success: true,
+  addIssue: function (...args) {
+    this.success = false;
+    push(this.issues, ...args);
+  }
+};
+res1.addIssue('issue1');"
+      `)
+
+    await expect.soft(
+      transform(`
+function addIssue(...args) {
+  this.success = false;
+  push(this.issues, ...args);
+}
+
+function result(arg) {
+  return {
+    output: arg,
+    issues: [],
+    success: true,
+    addIssue,
+  }
+}
+
+result('res1').addIssue('issue1')
+result('res2').addIssue('issue2')
+      `),
+    ).resolves.toMatchInlineSnapshot(`
+"function addIssue(...args) {
+  this.success = false;
+  push(this.issues, ...args);
+}
+({
+  output: 'res1',
+  issues: [],
+  success: true,
+  addIssue
+}).addIssue('issue1');
+({
+  output: 'res2',
+  issues: [],
+  success: true,
+  addIssue
+}).addIssue('issue2');"
+      `)
+
+    await expect.soft(
+      transform(`
+function addIssue(...args) {
+  this.success = false;
+  push(this.issues, ...args);
+}
+
+function result(arg) {
+  return {
+    output: arg,
+    issues: [],
+    success: true,
+    addIssue,
+  }
+}
+
+const res1 = result('res1')
+const res2 = result('res2')
+res1.addIssue('issue1')
+res2.addIssue('issue2')
+      `),
+    ).resolves.toMatchInlineSnapshot(`
+"function addIssue(...args) {
+  this.success = false;
+  push(this.issues, ...args);
+}
+const res1 = {
+  output: 'res1',
+  issues: [],
+  success: true,
+  addIssue
+};
+const res2 = {
+  output: 'res2',
+  issues: [],
+  success: true,
+  addIssue
+};
+res1.addIssue('issue1');
+res2.addIssue('issue2');"
+      `)
   })
 })
