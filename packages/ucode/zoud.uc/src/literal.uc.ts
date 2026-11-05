@@ -1,8 +1,8 @@
 import type { MaybeArray, TLiteral } from '@ucode-ts/types'
-import { assertType, isEqual, toArray } from 'ucode-loudash'
-import { createIssue } from './core/issue.uc.ts'
-import { _issues, _type } from './core/symbols.uc.ts'
-import { type Validator, type ValidatorImpl, ValidatorProto } from './core/validator.uc.ts'
+import { assertIs, isEqual, setPrototypeOf, toArray } from 'ucode-loudash'
+import { createIssue } from './core/utils/issue.uc.ts'
+import { _check, _nullable, _type } from './core/utils/symbols.uc.ts'
+import { type SchemaBase, SchemaBaseProto, type SchemaProto } from './core/validator.uc.ts'
 
 export const literalName = 'literal'
 
@@ -23,37 +23,84 @@ export type UnwrapLiteralArg<A extends LiteralArg> =
   : A extends ReadonlyArray<TLiteral> ? A[number]
   : never
 
-export type ZoudLiteral<A extends LiteralArg = LiteralArg> = _ZoudLiteral<UnwrapLiteralArg<A>>
-export type _ZoudLiteral<L extends TLiteral> = Validator<
-  L,
-  {
-    name: typeof literalName
-    values: ReadonlyArray<L>
-  }
->
-
-const LiteralProto: ValidatorImpl<ZoudLiteral> = {
-  name: literalName,
-  [_type]: null,
-  values: null as unknown as [],
-
-  [_issues](arg) {
-    assertType<ZoudLiteral>(this)
-
-    const { values } = this
-    for (const value of values) {
-      if (isEqual(arg, value)) return []
-    }
-
-    return [createIssue('LITERAL_INVALID', { values })]
-  },
+export interface ZoudLiteral<A extends LiteralArg = LiteralArg> extends SchemaBase<UnwrapLiteralArg<A>> {
+  name: typeof literalName
+  values: ReadonlyArray<UnwrapLiteralArg<A>>
 }
 
-export function literal<const A extends LiteralArg>(values: A): Readonly<ZoudLiteral<A>>
-export function literal(values: MaybeArray<TLiteral>): ZoudLiteral {
-  return {
-    ...ValidatorProto,
-    ...LiteralProto,
-    values: uniq(toArray(values)),
-  }
+let prototype: SchemaProto<ZoudLiteral>
+
+export function literal<const A extends LiteralArg>(values: A): ZoudLiteral<A>
+export function literal(arg: MaybeArray<TLiteral>): ZoudLiteral {
+  prototype ??= setPrototypeOf<SchemaProto<ZoudLiteral>>()(SchemaBaseProto)({
+    [_type]: null,
+
+    [_check](ctx) {
+      assertIs<ZoudLiteral>(this)
+      const { value } = ctx
+
+      const { values } = this
+      for (const val of values) {
+        if (isEqual(value, val)) return
+      }
+
+      ctx.addIssue(
+        createIssue('LITERAL_INVALID', {
+          input: value,
+          values: this[_nullable] ? [...values, null] : values,
+        }),
+      )
+    },
+
+    // [_extends](other) {
+    //   assertIs<ZoudLiteral>(this)
+
+    //   if (other.name === literalName || other.name === enumName) {
+    //     if (length(this.values) > length(other.values)) {
+    //       return false
+    //     }
+
+    //     for (const val of this.values) {
+    //       if (!includes(other.values, val)) {
+    //         return false
+    //       }
+    //     }
+    //   } else {
+    //     for (const val of this.values) {
+    //       switch (true) {
+    //         case isString(val):
+    //           if (other.name !== stringName) return false
+    //           break
+
+    //         case isBoolean(val):
+    //           if (other.name !== booleanName) return false
+    //           break
+
+    //         case isNumber(val):
+    //           // todo: int/uint/etc
+    //           if (other.name !== numberName) return false
+    //           break
+
+    //         case val === null:
+    //           if (!unwrapFactory(other[_nullable])) return false
+    //           break
+
+    //         default:
+    //           assertNever(val)
+    //       }
+    //     }
+    //   }
+
+    //   return true
+    // },
+  })
+
+  const valuesMaybeNullable = uniq(toArray(arg))
+  const values = filter(valuesMaybeNullable, (val) => val !== null)
+
+  return setPrototypeOf<ZoudLiteral>()(prototype)({
+    name: literalName,
+    values,
+    [_nullable]: length(valuesMaybeNullable) !== length(values),
+  })
 }

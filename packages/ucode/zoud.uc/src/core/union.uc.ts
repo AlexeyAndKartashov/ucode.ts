@@ -1,8 +1,8 @@
-import { assertType } from 'ucode-loudash'
-import { type Issue, createIssue } from './issue.uc.ts'
-import { _check, _issues, _type } from './symbols.uc.ts'
-import { unwrapFactory } from './utils.uc.ts'
-import { type Infer, type Validator, type ValidatorArg, type ValidatorImpl, ValidatorProto } from './validator.uc.ts'
+import { assertIs, preallocArray, setPrototypeOf } from 'ucode-loudash'
+import { unwrapSchemaFactory } from '../z.uc.ts'
+import { type Issue, createIssue } from './utils/issue.uc.ts'
+import { _check, _parse, _type } from './utils/symbols.uc.ts'
+import { type Infer, type Schema, type SchemaBase, SchemaBaseProto, type SchemaProto } from './validator.uc.ts'
 
 export const unionName = 'union'
 
@@ -12,52 +12,60 @@ declare module 'zoud.uc' {
   }
   interface ZoudIssueData {
     UNION_INVALID: {
-      options: ZoudUnion['options']
-      issues: Issue[]
+      errors: Issue[][]
+      discriminator?: string
     }
   }
 }
 
-export type UnionArg = ReadonlyArray<ValidatorArg>
+export type UnionArg = ReadonlyArray<Schema>
 
-// prettier-ignore
-export type ZoudUnion<V extends UnionArg = UnionArg> = Validator<
-  Infer<V[number]>,
-  {
-    name: typeof unionName
-    options: V
-  }
->
-
-const UnionProto: ValidatorImpl<ZoudUnion> = {
-  name: unionName,
-  [_type]: null,
-  options: null as unknown as ReadonlyArray<Validator>,
-
-  [_issues](arg, failFast) {
-    assertType<ZoudUnion>(this)
-
-    const subIssues: Issue[] = []
-    const { options } = this
-
-    for (const opt of options) {
-      const result = unwrapFactory(opt)[_check](arg, failFast)
-      if (!length(result)) return result // is empty array here
-      push(subIssues, ...result)
-    }
-
-    // prettier-ignore
-    return length(subIssues)
-      ? [createIssue('UNION_INVALID', { options, issues: subIssues })]
-      : subIssues // is empty array here
-  },
+export interface ZoudUnion<V extends UnionArg = UnionArg> extends SchemaBase<Infer<V[number]>> {
+  name: typeof unionName
+  options: V
 }
 
-export function union<const V extends UnionArg>(options: V): Readonly<ZoudUnion<V>>
+let prototype: SchemaProto<ZoudUnion>
+
+export function union<const V extends UnionArg>(options: V): ZoudUnion<V>
 export function union(options: UnionArg): ZoudUnion {
-  return {
-    ...ValidatorProto,
-    ...UnionProto,
+  prototype ??= setPrototypeOf<SchemaProto<ZoudUnion>>()(SchemaBaseProto)({
+    [_type]: null,
+
+    [_check](ctx, failFast, depth) {
+      assertIs<ZoudUnion>(this)
+      const { value } = ctx
+
+      const errors = preallocArray<Issue[]>(length(this.options))
+
+      let idx = -1
+      for (const opt of this.options) {
+        idx++
+
+        const res = unwrapSchemaFactory(opt, unionName, idx)[_parse](value, failFast, depth)
+        if (res.success) {
+          ctx.value = res.value
+          return
+        } else {
+          errors[idx] = res.issues
+        }
+      }
+
+      ctx.addIssue(createIssue('UNION_INVALID', { input: value, errors }))
+    },
+
+    // [_extends](other) {
+    //   assertIs<ZoudUnion>(this)
+
+    //   for (const opt of this.options) {
+    //     if (!unwrapFactory(opt).isExtends(other)) return false
+    //   }
+    //   return true
+    // },
+  })
+
+  return setPrototypeOf<ZoudUnion>()(prototype)({
+    name: unionName,
     options,
-  }
+  })
 }

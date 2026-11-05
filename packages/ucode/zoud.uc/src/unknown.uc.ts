@@ -1,5 +1,6 @@
-import { _issues, _nullable, _type } from './core/symbols.uc.ts'
-import { type Validator, type ValidatorImpl, ValidatorProto } from './core/validator.uc.ts'
+import { setPrototypeOf } from 'ucode-loudash'
+import { _check, _nullable, _type } from './core/utils/symbols.uc.ts'
+import { type SchemaBase, SchemaBaseProto, type SchemaProto } from './core/validator.uc.ts'
 
 export const unknownName = 'unknown'
 
@@ -9,27 +10,21 @@ declare module 'zoud.uc' {
   }
 }
 
-export type ZoudUnknown = Validator<
-  unknown,
-  {
-    name: typeof unknownName
-    [_nullable]: true
-  }
->
-
-const UnknownProto: ValidatorImpl<ZoudUnknown> = {
-  name: unknownName,
-  [_type]: null,
-
-  [_issues]() {
-    return []
-  },
+export interface ZoudUnknown extends SchemaBase<unknown> {
+  name: typeof unknownName
+  [_nullable]: true
 }
 
-export function unknown(): Readonly<ZoudUnknown> {
-  return {
-    ...ValidatorProto,
-    ...UnknownProto,
+let prototype: SchemaProto<ZoudUnknown>
+
+export function unknown(): ZoudUnknown {
+  prototype ??= setPrototypeOf<SchemaProto<ZoudUnknown>>()(SchemaBaseProto)({
+    [_type]: null,
+    [_check]() {},
+  })
+
+  return setPrototypeOf<ZoudUnknown>()(prototype)({
+    name: unknownName,
     [_nullable]: true,
-  }
+  })
 }

@@ -1,6 +1,7 @@
-import { createIssue } from './core/issue.uc.ts'
-import { _issues, _type } from './core/symbols.uc.ts'
-import { type Validator, type ValidatorImpl, ValidatorProto } from './core/validator.uc.ts'
+import { setPrototypeOf } from 'ucode-loudash'
+import { createIssue } from './core/utils/issue.uc.ts'
+import { _check, _type } from './core/utils/symbols.uc.ts'
+import { type SchemaBase, SchemaBaseProto, type SchemaProto } from './core/validator.uc.ts'
 
 export const neverName = 'never'
 
@@ -13,20 +14,24 @@ declare module 'zoud.uc' {
   }
 }
 
-export type ZoudNever = Validator<never, { name: typeof neverName }>
-
-const NeverProto: ValidatorImpl<ZoudNever> = {
-  name: neverName,
-  [_type]: null as never,
-
-  [_issues]() {
-    return [createIssue('NEVER_INVALID')]
-  },
+export interface ZoudNever extends SchemaBase<never> {
+  name: typeof neverName
 }
 
-export function never(): Readonly<ZoudNever> {
-  return {
-    ...ValidatorProto,
-    ...NeverProto,
-  }
+let prototype: SchemaProto<ZoudNever>
+
+export function never(): ZoudNever {
+  prototype ??= setPrototypeOf<SchemaProto<ZoudNever>>()(SchemaBaseProto)({
+    [_type]: null as never,
+
+    [_check](ctx) {
+      ctx.addIssue(createIssue('NEVER_INVALID', { input: ctx.value }))
+    },
+
+    // [_extends]() {
+    //   return false
+    // },
+  })
+
+  return setPrototypeOf<ZoudNever>()(prototype)({ name: neverName })
 }

@@ -34,7 +34,6 @@
   "dependencies": {
     "@types-ucode/ucode": "workspace:*",
     "@ucode-ts/types": "workspace:*",
-    "ucode-lib": "workspace:*",
     "ucode-lib-addr": "workspace:*",
     "ucode-loudash": "workspace:*"
   },

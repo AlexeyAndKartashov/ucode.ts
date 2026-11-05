@@ -1,20 +1,20 @@
-import { assertType } from 'ucode-loudash'
+import { assertIs, setPrototypeOf } from 'ucode-loudash'
 import { nonNullableName } from './nonnullable.uc.ts'
 import { nonNullishName } from './nonnullish.uc.ts'
 import { nonOptionalName } from './nonoptional.uc.ts'
 import { nullableName } from './nullable.uc.ts'
 import { nullishName } from './nullish.uc.ts'
-import { _issues, _nullable, _optional, _type, _validator } from './symbols.uc.ts'
-import { type MaybeFactory, unwrapFactory } from './utils.uc.ts'
+import { ensureSchema } from './utils/isSchema.uc.ts'
+import { _check, _default, _getDefault, _getPrefault, _nullable, _optional, _parse, _prefault, _schema, _type } from './utils/symbols.uc.ts'
+import { type UnwrapGetter, unwrapGetter } from './utils/unwrapGetter.uc.ts'
 import {
   type Infer,
-  type KnownValidator,
+  type KnownSchema,
   type NullablesOptionalsValidatorsName,
-  type UnwrapValidatorArg,
-  type Validator,
-  type ValidatorArg,
-  type ValidatorImpl,
-  ValidatorProto,
+  type Schema,
+  type SchemaBase,
+  SchemaBaseProto,
+  type SchemaProto,
 } from './validator.uc.ts'
 
 export const optionalName = 'optional'
@@ -25,53 +25,59 @@ declare module 'zoud.uc' {
   }
 }
 
-export type ZoudOptional<A extends ValidatorArg = ValidatorArg> = _Optional<UnwrapValidatorArg<A>>
-type _Optional<
-  V extends Validator,
-  VU extends Validator = V extends { name: NullablesOptionalsValidatorsName; [_validator]: ValidatorArg } ? V[typeof _validator] : V,
-> = Validator<
-  Infer<V> | undefined,
-  {
-    name: typeof optionalName
-    [_optional]: true
-    [_nullable]: MaybeFactory<V[typeof _nullable]>
-    [_validator]: ValidatorArg<VU>
-    unwrap(): VU
-  }
->
+export interface ZoudOptional<A extends Schema = Schema> extends _ZoudOptional<UnwrapGetter<A>> {}
+interface _ZoudOptional<
+  V extends SchemaBase,
+  VU extends SchemaBase = V extends { name: NullablesOptionalsValidatorsName; [_schema]: Schema } ? V[typeof _schema] : V,
+> extends SchemaBase<Infer<V> | undefined> {
+  name: typeof optionalName
+  [_optional]: true
+  [_nullable]: V[typeof _nullable]
+  [_schema]: Schema<VU>
 
-const OptionalProto: ValidatorImpl<ZoudOptional> = {
-  name: optionalName,
-  [_type]: null,
-  [_validator]: null as unknown as ValidatorArg,
-
-  [_issues](arg, failFast) {
-    assertType<ZoudOptional>(this)
-    return unwrapFactory(this[_validator])[_issues](arg, failFast)
-  },
-
-  unwrap() {
-    return unwrapFactory(this[_validator])
-  },
+  unwrap<Self extends ZoudOptional>(this: Self): VU
 }
 
-export function optional<const V extends ValidatorArg>(arg: V): Readonly<ZoudOptional<V>>
-export function optional(arg: ValidatorArg): ZoudOptional {
-  let v: Validator
-  let vu: Validator
+let prototype: SchemaProto<ZoudOptional>
 
-  return {
-    ...ValidatorProto,
-    ...OptionalProto,
+export function optional<const V extends Schema>(arg: V): ZoudOptional<V>
+export function optional(arg: Schema): ZoudOptional {
+  prototype ??= setPrototypeOf<SchemaProto<ZoudOptional>>()(SchemaBaseProto)({
+    [_type]: null,
+
+    [_check](ctx, failFast, depth) {
+      assertIs<ZoudOptional>(this)
+      ctx.takeFrom(ensureSchema(this[_schema], optionalName)[_parse](ctx.value, failFast, depth))
+    },
+
+    unwrap() {
+      return unwrapGetter(this[_schema])
+    },
+  })
+
+  let v: SchemaBase
+  let vu: SchemaBase
+
+  return setPrototypeOf<ZoudOptional>()(prototype)({
+    name: optionalName,
+
     [_optional]: true,
     [_nullable]: () => {
-      v ??= unwrapFactory(arg)
-      return unwrapFactory(v[_nullable]) ?? false
+      v ??= unwrapGetter(arg)
+      return unwrapGetter(v[_nullable]) ?? false
     },
-    [_validator]: () => {
+    [_default]: () => {
+      v ??= unwrapGetter(arg)
+      return v[_getDefault]()
+    },
+    [_prefault]: () => {
+      v ??= unwrapGetter(arg)
+      return v[_getPrefault]()
+    },
+    [_schema]: () => {
       if (!vu) {
-        v ??= unwrapFactory(arg)
-        assertType<KnownValidator>(v)
+        v ??= unwrapGetter(arg)
+        assertIs<KnownSchema>(v)
 
         switch (v.name) {
           case nonNullableName:
@@ -80,7 +86,7 @@ export function optional(arg: ValidatorArg): ZoudOptional {
           case nullableName:
           case nullishName:
           case optionalName:
-            vu = unwrapFactory(v[_validator])
+            vu = unwrapGetter(v[_schema])
             break
           default:
             vu = v
@@ -89,5 +95,25 @@ export function optional(arg: ValidatorArg): ZoudOptional {
 
       return vu
     },
-  }
+
+    // [_extends](other) {
+    //   assertIs<ZoudOptional>(this)
+
+    //   const o = (() => {
+    //     switch (other.name) {
+    //       case nonNullableName:
+    //       case nonNullishName:
+    //       case nonOptionalName:
+    //       case nullableName:
+    //       case nullishName:
+    //       case optionalName:
+    //         return other.unwrap()
+    //       default:
+    //         return other
+    //     }
+    //   })()
+
+    //   return this.unwrap().isExtends(o)
+    // },
+  })
 }

@@ -1,7 +1,7 @@
-import { isSymbol } from 'ucode-loudash'
-import { createIssue } from './core/issue.uc.ts'
-import { _issues, _type } from './core/symbols.uc.ts'
-import { type Validator, type ValidatorImpl, ValidatorProto } from './core/validator.uc.ts'
+import { isSymbol, setPrototypeOf } from 'ucode-loudash'
+import { createIssue } from './core/utils/issue.uc.ts'
+import { _check, _type } from './core/utils/symbols.uc.ts'
+import { type SchemaBase, SchemaBaseProto, type SchemaProto } from './core/validator.uc.ts'
 
 export const symbolName = 'symbol'
 
@@ -14,20 +14,21 @@ declare module 'zoud.uc' {
   }
 }
 
-export type ZoudSymbol = Validator<symbol, { name: typeof symbolName }>
-
-const SymbolProto: ValidatorImpl<ZoudSymbol> = {
-  name: symbolName,
-  [_type]: null as unknown as symbol,
-
-  [_issues](arg) {
-    return isSymbol(arg) ? [] : [createIssue('SYMBOL_INVALID')]
-  },
+export interface ZoudSymbol extends SchemaBase<symbol> {
+  name: typeof symbolName
 }
 
-export function symbol(): Readonly<ZoudSymbol> {
-  return {
-    ...ValidatorProto,
-    ...SymbolProto,
-  }
+let prototype: SchemaProto<ZoudSymbol>
+
+export function symbol(): ZoudSymbol {
+  prototype ??= setPrototypeOf<SchemaProto<ZoudSymbol>>()(SchemaBaseProto)({
+    [_type]: null as unknown as symbol,
+
+    [_check](ctx) {
+      const { value } = ctx
+      isSymbol(value) || ctx.addIssue(createIssue('SYMBOL_INVALID', { input: value }))
+    },
+  })
+
+  return setPrototypeOf<ZoudSymbol>()(prototype)({ name: symbolName })
 }

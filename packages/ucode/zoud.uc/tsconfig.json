@@ -1,7 +1,7 @@
 {
   "extends": "tsconfig.ucode/lib.json",
   "compilerOptions": {
-    "isolatedModules": false,
+    "isolatedModules": true,
     "isolatedDeclarations": false
   }
 }

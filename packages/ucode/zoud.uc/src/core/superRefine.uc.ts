@@ -1,0 +1,12 @@
+import { type ZoudCheck, type ZoudCheckCtx, type ZoudCheckWhen, createCheck } from './check.uc.ts'
+
+export type ZoudSuperRefineFn<T> = (value: T, ctx: ZoudCheckCtx<T>) => void
+export type ZoudSuperRefineParams = {
+  when?: ZoudCheckWhen
+}
+
+export function superRefine<T>(fn: ZoudSuperRefineFn<T>, params?: ZoudSuperRefineParams | null | undefined): ZoudCheck<T> {
+  return createCheck((ctx) => {
+    fn(ctx.value, ctx)
+  }, params?.when)
+}

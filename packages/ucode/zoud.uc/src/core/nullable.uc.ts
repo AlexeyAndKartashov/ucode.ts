@@ -1,20 +1,20 @@
-import { assertType } from 'ucode-loudash'
+import { assertIs, setPrototypeOf } from 'ucode-loudash'
 import { nonNullableName } from './nonnullable.uc.ts'
 import { nonNullishName } from './nonnullish.uc.ts'
 import { nonOptionalName } from './nonoptional.uc.ts'
 import { nullishName } from './nullish.uc.ts'
 import { optionalName } from './optional.uc.ts'
-import { _issues, _nullable, _optional, _type, _validator } from './symbols.uc.ts'
-import { type MaybeFactory, unwrapFactory } from './utils.uc.ts'
+import { ensureSchema } from './utils/isSchema.uc.ts'
+import { _check, _default, _getDefault, _getPrefault, _nullable, _optional, _parse, _prefault, _schema, _type } from './utils/symbols.uc.ts'
+import { type UnwrapGetter, unwrapGetter } from './utils/unwrapGetter.uc.ts'
 import {
   type Infer,
-  type KnownValidator,
+  type KnownSchema,
   type NullablesOptionalsValidatorsName,
-  type UnwrapValidatorArg,
-  type Validator,
-  type ValidatorArg,
-  type ValidatorImpl,
-  ValidatorProto,
+  type Schema,
+  type SchemaBase,
+  SchemaBaseProto,
+  type SchemaProto,
 } from './validator.uc.ts'
 
 export const nullableName = 'nullable'
@@ -25,53 +25,58 @@ declare module 'zoud.uc' {
   }
 }
 
-export type ZoudNullable<A extends ValidatorArg = ValidatorArg> = _Nullable<UnwrapValidatorArg<A>>
-type _Nullable<
-  V extends Validator,
-  VU extends Validator = V extends { name: NullablesOptionalsValidatorsName; [_validator]: ValidatorArg } ? V[typeof _validator] : V,
-> = Validator<
-  Infer<V> | null,
-  {
-    name: typeof nullableName
-    [_nullable]: true
-    [_optional]: MaybeFactory<V[typeof _optional]>
-    [_validator]: ValidatorArg<VU>
-    unwrap(): VU
-  }
->
+export interface ZoudNullable<A extends Schema = Schema> extends _ZoudNullable<UnwrapGetter<A>> {}
+interface _ZoudNullable<
+  V extends SchemaBase,
+  VU extends SchemaBase = V extends { name: NullablesOptionalsValidatorsName; [_schema]: Schema } ? V[typeof _schema] : V,
+> extends SchemaBase<Infer<V> | null> {
+  name: typeof nullableName
+  [_nullable]: true
+  [_optional]: V[typeof _optional]
+  [_schema]: Schema<VU>
 
-const NullableProto: ValidatorImpl<ZoudNullable> = {
-  name: nullableName,
-  [_type]: null,
-  [_validator]: null as unknown as ValidatorArg,
-
-  [_issues](arg, failFast) {
-    assertType<ZoudNullable>(this)
-    return unwrapFactory(this[_validator])[_issues](arg, failFast)
-  },
-
-  unwrap() {
-    return unwrapFactory(this[_validator])
-  },
+  unwrap<Self extends ZoudNullable>(this: Self): VU
 }
 
-export function nullable<const V extends ValidatorArg>(arg: V): Readonly<ZoudNullable<V>>
-export function nullable(arg: ValidatorArg): ZoudNullable {
-  let v: Validator
-  let vu: Validator
+let prototype: SchemaProto<ZoudNullable>
 
-  return {
-    ...ValidatorProto,
-    ...NullableProto,
+export function nullable<const V extends Schema>(arg: V): ZoudNullable<V>
+export function nullable(arg: Schema): ZoudNullable {
+  prototype ??= setPrototypeOf<SchemaProto<ZoudNullable>>()(SchemaBaseProto)({
+    [_type]: null,
+
+    [_check](ctx, failFast, depth) {
+      assertIs<ZoudNullable>(this)
+      ctx.takeFrom(ensureSchema(this[_schema], nullableName)[_parse](ctx.value, failFast, depth))
+    },
+
+    unwrap() {
+      return unwrapGetter(this[_schema])
+    },
+  })
+
+  let v: SchemaBase
+  let vu: SchemaBase
+
+  return setPrototypeOf<ZoudNullable>()(prototype)({
+    name: nullableName,
     [_nullable]: true,
     [_optional]: () => {
-      v ??= unwrapFactory(arg)
-      return unwrapFactory(v[_optional]) ?? false
+      v ??= unwrapGetter(arg)
+      return unwrapGetter(v[_optional]) ?? false
     },
-    [_validator]: () => {
+    [_default]: () => {
+      v ??= unwrapGetter(arg)
+      return v[_getDefault]()
+    },
+    [_prefault]: () => {
+      v ??= unwrapGetter(arg)
+      return v[_getPrefault]()
+    },
+    [_schema]: () => {
       if (!vu) {
-        v ??= unwrapFactory(arg)
-        assertType<KnownValidator>(v)
+        v ??= unwrapGetter(arg)
+        assertIs<KnownSchema>(v)
 
         switch (v.name) {
           case nonNullableName:
@@ -80,7 +85,7 @@ export function nullable(arg: ValidatorArg): ZoudNullable {
           case nullableName:
           case nullishName:
           case optionalName:
-            vu = unwrapFactory(v[_validator])
+            vu = unwrapGetter(v[_schema])
             break
           default:
             vu = v
@@ -89,5 +94,5 @@ export function nullable(arg: ValidatorArg): ZoudNullable {
 
       return vu
     },
-  }
+  })
 }

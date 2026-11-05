@@ -1,0 +1,25 @@
+import { isNaN, isSymbol } from 'ucode-loudash'
+
+export function getParsedType(data: unknown): string {
+  const t = type(data)
+  switch (t) {
+    case null:
+      return 'null'
+
+    case 'bool':
+    case 'function':
+    case 'array':
+      return t
+
+    case 'string':
+      return isSymbol(data) ? 'symbol' : 'string'
+
+    case 'int':
+    case 'double':
+      return isNaN(data) ? 'nan' : 'number'
+
+    case 'object':
+    default:
+      die(`Unknown data type: ${t}`)
+  }
+}
