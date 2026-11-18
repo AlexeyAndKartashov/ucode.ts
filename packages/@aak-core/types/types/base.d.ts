@@ -2,7 +2,7 @@ export type TPrimitive = string | number | boolean | symbol | bigint
 
 export type TLiteral = string | number | boolean | null
 
-export type Stringified = string | number | bigint | boolean | null | undefined
+export type TStringified = string | number | bigint | boolean | null | undefined
 
 export type Maybe<T> = T | null
 

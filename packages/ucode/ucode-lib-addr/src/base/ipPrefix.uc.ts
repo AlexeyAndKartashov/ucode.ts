@@ -1,5 +1,5 @@
 import type { Brand, LiteralUnion, Maybe, ParseInt } from '@ucode-ts/types'
-import { UINT32_MAX, isInteger, isNaN, isNonNullable, isUint32, parseInt } from 'ucode-loudash'
+import { UINT32_MAX, isInteger, isNaN, isNonNullable, isUInt32, parseInt } from 'ucode-loudash'
 import { IP4_END, IP4_START, ip4ToNum, isUint32Contiguous, numToIp4 } from './ip.uc.ts'
 
 // raw-types
@@ -60,7 +60,9 @@ export const IP_PREFIX_MIN = 0 as IpPrefixMin
 export const IP4_PREFIX_MAX = 32 as Ip4PrefixMax
 export const IP6_PREFIX_MAX = 128 as Ip6PrefixMax
 
-export function isIpPrefix(arg: Maybe<undefined | IpPrefixRaw>): arg is IpPrefix {
+export function isIpPrefix(arg: Maybe<undefined | IpPrefixRaw>): arg is IpPrefix
+export function isIpPrefix(arg: unknown): arg is IpPrefix
+export function isIpPrefix(arg: unknown): arg is IpPrefix {
   return isInteger(arg) && arg >= IP_PREFIX_MIN && arg <= IP6_PREFIX_MAX
 }
 
@@ -126,7 +128,7 @@ export function prefix2netmaskNum<T extends Maybe<undefined | IpPrefixRaw>>(pref
 export function prefix2netmaskNum(arg: unknown): Maybe<number>
 export function prefix2netmaskNum(arg: unknown): Maybe<number> {
   // prettier-ignore
-  return isUint32(arg)
+  return isUInt32(arg)
     ? (UINT32_MAX << (IP4_PREFIX_MAX - arg)) & UINT32_MAX
     : null
 }
@@ -199,11 +201,11 @@ export function netmask2prefix<T extends Maybe<undefined | Ip4Raw | IpArrRaw | n
 export function netmask2prefix(arg: unknown): Maybe<Ip4Prefix>
 export function netmask2prefix(arg: unknown): Maybe<Ip4Prefix> {
   const num = ip4ToNum(arg)
-  if (!isUint32(num) || !isUint32Contiguous(num)) return null
+  if (!isUInt32(num) || !isUint32Contiguous(num)) return null
 
   return bitcount(num)
 
   // return ((num: number | null) => {
-  //   return !isUint32(num) || !isUint32Contiguous(num) ? null : bitcount(num)
+  //   return !isUInt32(num) || !isUint32Contiguous(num) ? null : bitcount(num)
   // })(ip4ToNum(arg))
 }

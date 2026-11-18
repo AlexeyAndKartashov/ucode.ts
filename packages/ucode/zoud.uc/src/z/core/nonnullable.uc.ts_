@@ -1,0 +1,48 @@
+import { assertIs, setPrototypeOf } from 'ucode-loudash'
+import { type InferIn, type InferOut, type ZoudCore, ZoudCoreProto } from './core.uc.ts'
+import { type ZoudTypeProto, invalidZoudTypeMsg, isZoudType } from './type.uc.ts'
+import { _check, _nullable, _optin, _optout, _out, _parse, _schema } from './utils/symbols.uc.ts'
+
+export const nonNullableName = 'nonnullable'
+
+declare module 'zoud.uc' {
+  interface ZoudTypes {
+    [nonNullableName]: ZoudNonNullable
+  }
+}
+
+export interface ZoudNonNullable<S extends ZoudCore = ZoudCore> extends ZoudCore<Exclude<InferOut<S>, null>, Exclude<InferIn<S>, null>> {
+  name: typeof nonNullableName
+
+  [_nullable]: false
+  [_optin]: S[typeof _optin]
+  [_optout]: S[typeof _optout]
+  [_schema]: S
+  unwrap<Self extends ZoudNonNullable>(this: Self): S
+}
+
+let prototype: ZoudTypeProto<ZoudNonNullable>
+
+export function nonnullable<const V extends ZoudCore>(schema: V): ZoudNonNullable<V>
+export function nonnullable(schema: ZoudCore): ZoudNonNullable {
+  assert(isZoudType(schema), invalidZoudTypeMsg(nonNullableName))
+
+  prototype ??= setPrototypeOf<ZoudTypeProto<ZoudNonNullable>>()(ZoudCoreProto as Omit<typeof ZoudCoreProto, typeof _nullable>)({
+    [_nullable]: false,
+
+    [_check](ctx, failFast, depth) {
+      assertIs<ZoudNonNullable>(this)
+      ctx.takeFrom(this[_schema][_parse](ctx.value, failFast, depth))
+    },
+
+    unwrap() {
+      return this[_schema]
+    },
+  })
+
+  return setPrototypeOf<ZoudNonNullable>()(prototype)({
+    name: nonNullableName,
+
+    [_schema]: schema,
+  })
+}

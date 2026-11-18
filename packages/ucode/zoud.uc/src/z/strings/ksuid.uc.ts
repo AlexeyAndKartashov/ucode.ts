@@ -1,0 +1,6 @@
+import { regexes } from '../regexes/index.uc.ts'
+import { stringFormat } from './stringFormat.ts'
+
+export function ksuid() {
+  return stringFormat('ksuid', regexes.ksuid)
+}

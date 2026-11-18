@@ -1,10 +1,6 @@
 import type { Json, TUnknownObject } from '@ucode-ts/types'
-import { every, isArray, isFunction, isNullable, isPlainObject, isString, isSymbol } from './loudash.uc.ts'
-import { isInfinite, isNaN, isNumber, toJsNumber } from './numbers.uc.ts'
-
-export const undefined: unique symbol = Symbol('undefined')
-
-const isUndefined = (arg: unknown): arg is typeof undefined => arg === undefined
+import { UNDEFINED, every, isArray, isFunction, isNullable, isPlainObject, isString, isSymbol, isUndefined } from './loudash.uc.ts'
+import { isInfinite, isNaN, isNumber, toIeee754Number } from './numbers.uc.ts'
 
 const literalTypes = [null, 'bool', 'object', 'int', 'string'] as const satisfies TType[]
 
@@ -82,20 +78,22 @@ function serialize(
       return null
     }
 
-    const jsNum = toJsNumber(arg)
+    const ieee754Num = toIeee754Number(arg)
 
-    if (isNullable(jsNum)) {
+    if (isNullable(ieee754Num)) {
       die('TypeError: Do not know how to serialize a big number')
     }
 
-    return jsNum
+    return ieee754Num
   }
 
   if (isArray(arg)) {
-    return map(arg, (item, idx) => {
+    const argParsed = 'toJSON' in arg && isFunction(arg['toJSON']) ? arg['toJSON']() : arg
+
+    return map(argParsed, (item, idx) => {
       // prettier-ignore
       const newItem = serialize(
-        replacer ? call(replacer, arg, null, `${idx}`, item) : item,
+        replacer ? call(replacer, argParsed, null, `${idx}`, item) : item,
         replacer,
         depth + 1
       )
@@ -105,16 +103,18 @@ function serialize(
   }
 
   if (isPlainObject(arg)) {
-    const result = {} as typeof arg
+    const argParsed = 'toJSON' in arg && isFunction(arg['toJSON']) ? arg['toJSON']() : arg
+
+    const result = {} as typeof argParsed
 
     for (const key of keys(arg)) {
-      const value = arg[key]
+      const value = argParsed[key]
 
       if (isSymbol(key)) continue
 
       // prettier-ignore
       const newValue = serialize(
-        replacer ? call(replacer, arg, null, `${key}`, value) : value,
+        replacer ? call(replacer, argParsed, null, `${key}`, value) : value,
         replacer,
         depth + 1
       )
@@ -127,7 +127,7 @@ function serialize(
     return result
   }
 
-  return isJsonType(arg) ? arg : undefined
+  return isJsonType(arg) ? arg : UNDEFINED
 }
 
 function deserialize(arg: any, reviver: (this: any, key: string, value: any) => any): any {

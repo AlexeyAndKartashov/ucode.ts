@@ -1,5 +1,5 @@
 import type { ExtractArrayDuplicates, IsTuple } from './array'
-import type { Stringified } from './base'
+import type { TStringified } from './base'
 import type { IsNever } from './is'
 import type { IsRealObject, TStrictEmptyObject, TUnknownObject } from './object'
 import type { Expects, IsEqual } from './tests'
@@ -30,9 +30,9 @@ export type StrictObjectKeys<O extends object, A extends ReadonlyArray<KeyofUnio
     ? IsNever<Exclude<A[number], KeyofUnion<O>>> extends true
       ? IsNever<ExtractArrayDuplicates<A>> extends true
         ? A
-        : ReportError<`Has duplicates: ${Extract<ExtractArrayDuplicates<A>, Stringified>}`>
-      : ReportError<`Extra keys found: ${Extract<Exclude<A[number], KeyofUnion<O>>, Stringified>}`>
-    : ReportError<`Missing keys: ${Extract<Exclude<KeyofUnion<O>, A[number]>, Stringified>}`>
+        : ReportError<`Has duplicates: ${Extract<ExtractArrayDuplicates<A>, TStringified>}`>
+      : ReportError<`Extra keys found: ${Extract<Exclude<A[number], KeyofUnion<O>>, TStringified>}`>
+    : ReportError<`Missing keys: ${Extract<Exclude<KeyofUnion<O>, A[number]>, TStringified>}`>
 
 // todo type StrictObjectKeysTest =
 
@@ -98,12 +98,12 @@ type ExtraKeysAsNeverTest = Expects<IsEqual<ExtraKeysAsNever<{ a: string; b: num
 export type RequiredKeys<O> =
   O extends object
     ? keyof {
-      [
-        K in NonNeverKeys<FilterImplicitKeys<O>> as Partial<Pick<O, K>> extends Pick<O, K>
-          ? never
-          : K
-      ]: never
-    }
+        [
+          K in NonNeverKeys<FilterImplicitKeys<O>> as Partial<Pick<O, K>> extends Pick<O, K>
+            ? never
+            : K
+        ]: never
+      }
     : never
 
 type RequiredKeysTest = Expects<

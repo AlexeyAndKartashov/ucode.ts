@@ -30,7 +30,13 @@ declare global {
     readonly Symbol: typeof Symbol
   }
 }
-export const SymbolPrefix = '\x01\x01-symbol-\x01\x01-'
+export const SymbolPrefix = '\x01-symbol-\x01-'
+
+const SymbolPrefixLen = length(SymbolPrefix)
+
+export function isStringSymbolPrefixed(str: unknown): str is symbol {
+  return substr(str as string, 0, SymbolPrefixLen) === SymbolPrefix
+}
 
 let symbolsCount = 0
 

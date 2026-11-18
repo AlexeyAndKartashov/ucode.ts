@@ -1,0 +1,34 @@
+import { isInfinite, partialPrototypeOf, setPrototypeOf } from 'ucode-loudash'
+import { type ZoudCore, ZoudCoreProto, _check, _in, _out, createIssue } from '../core/core.uc.ts'
+
+export const infinityName = 'infinity'
+
+declare module 'zoud.uc' {
+  interface ZoudTypes {
+    [infinityName]: ZoudInfinity
+  }
+  interface ZoudIssues {
+    NUMBER_INVALID_INFINITY: null
+  }
+}
+
+export interface ZoudInfinity extends ZoudCore<Float, Float> {
+  readonly name: typeof infinityName
+}
+
+let prototype: ReturnType<typeof getInfinityProto>
+
+function getInfinityProto() {
+  return partialPrototypeOf<ZoudInfinity>()(ZoudCoreProto)({
+    [_check](ctx) {
+      const { value } = ctx
+      isInfinite(value) || ctx.addIssue(createIssue('NUMBER_INVALID_INFINITY', { input: value }))
+    },
+  })
+}
+
+export function infinity(): ZoudInfinity {
+  prototype ??= getInfinityProto()
+
+  return setPrototypeOf<ZoudInfinity>()(prototype)({ name: infinityName })
+}

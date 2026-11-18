@@ -1,90 +1,135 @@
-export type * as schemas from './schemas.uc.d.ts'
+export type { ZoudTypes, ZoudIssues } from 'zoud.uc'
+export { regexes } from './z/regexes/index.uc.ts'
 
 // core
-export { catchFactory as catch, type ZoudCatch } from './core/catch.uc.ts'
-export { check, type ZoudCheck, type ZoudCheckCtx, type ZoudCheckFn, type ZoudCheckWhen } from './core/check.uc.ts'
-export { defaultFactory as default, type ZoudDefault } from './core/default.uc.ts'
-export { intersection, type ZoudIntersection } from './core/intersection.uc.ts'
-export { nonnullable, type ZoudNonNullable } from './core/nonnullable.uc.ts'
-export { nonnullish, type ZoudNonNullish } from './core/nonnullish.uc.ts'
-export { nonoptional, type ZoudNonOptional } from './core/nonoptional.uc.ts'
-export { nullable, type ZoudNullable } from './core/nullable.uc.ts'
-export { nullish, type ZoudNullish } from './core/nullish.uc.ts'
-export { optional, type ZoudOptional } from './core/optional.uc.ts'
-export { overwrite, type ZoudOverwriteFn } from './core/overwrite.uc.ts'
-export { prefault, type ZoudPrefault } from './core/prefault.uc.ts'
-export { refine, type ZoudRefineFn, type ZoudRefineParams } from './core/refine.uc.ts'
-export { superRefine } from './core/superRefine.uc.ts'
-export { union, type UnionArg, type ZoudUnion } from './core/union.uc.ts'
-export type { SchemaBase as Validator, Infer as infer, Schema as ValidatorArg, KnownSchema as KnownValidator } from './core/validator.uc.ts'
-export { xor, type ZoudXor, type XorArg } from './core/xor.uc.ts'
-export type { Ctx } from './core/utils/context.uc.ts'
-export { createIssue, type Issue } from './core/utils/issue.uc.ts'
-export type { ParseResult, ParseResultSuccess, ParseResultError } from './core/utils/types.uc.ts'
 export {
-  unwrapGetter as unwrapFactory,
-  type MaybeGetter as MaybeFactory,
-  type UnwrapGetter as UnwrapFactory,
-} from './core/utils/unwrapGetter.uc.ts'
-export { ensureSchema as unwrapSchemaFactory } from './core/utils/isSchema.uc.ts'
+  type Infer as infer,
+  type InferIn as input,
+  type InferOut as output,
+  type ZoudIssueData,
+  createIssue as issue,
+  NEVER,
+  UNDEFINED,
+} from './z/core/core.uc.ts'
+export { catchSchema as catch, type ZoudCatch } from './z/core/catch.uc.ts'
+export { check, type ZoudCheck, type ZoudCheckCtx, type ZoudCheckFn, type ZoudCheckWhen } from './z/core/check.uc.ts'
+export { defaultSchema as default, type ZoudDefault } from './z/core/default.uc.ts'
+export { exactOptional, type ZoudExactOptional } from './z/core/exactOptional.uc.ts'
+export { intersection, type ZoudIntersection } from './z/core/intersection.uc.ts'
+// export { nonnullable, type ZoudNonNullable } from './z/core/nonnullable.uc.ts'
+// export { nonnullish, type ZoudNonNullish } from './z/core/nonnullish.uc.ts'
+export { nonoptional, type ZoudNonOptional } from './z/core/nonoptional.uc.ts'
+export { nullable, type ZoudNullable } from './z/core/nullable.uc.ts'
+// export { nullish, type ZoudNullish } from './z/core/nullish.uc.ts'
+export { optional, type ZoudOptional } from './z/core/optional.uc.ts'
+export { overwrite, type ZoudOverwriteFn } from './z/core/overwrite.uc.ts'
+export { pipe, type ZoudPipe } from './z/core/pipe.uc.ts'
+export { prefault, type ZoudPrefault } from './z/core/prefault.uc.ts'
+export { refine, type ZoudRefineFn, type ZoudRefineParams } from './z/core/refine.uc.ts'
+export { superRefine } from './z/core/superRefine.uc.ts'
+export { transform, type ZoudTransform } from './z/core/transform.uc.ts'
+export { isZoudType, type ZoudType } from './z/core/type.uc.ts'
+export { union, type UnionArg, type ZoudUnion } from './z/core/union.uc.ts'
+export { xor, type ZoudXor, type XorArg } from './z/core/xor.uc.ts'
 
 // arrays
-export { array, type ZoudArray } from './arrays/array.uc.ts'
-export { tuple, type ZoudTuple, type TupleArg } from './arrays/tuple.uc.ts'
+export { array, type ZoudArray } from './z/arrays/array.uc.ts'
+export { tuple, type ZoudTuple, type TupleArg } from './z/arrays/tuple.uc.ts'
 
 // coerce
-export * as coerce from './coerce/index.uc.ts'
-export type { ZoudCoercedBoolean } from './coerce/boolean.uc.ts'
-export type { ZoudCoercedNumber } from './coerce/number.uc.ts'
-export type { ZoudCoercedString } from './coerce/string.uc.ts'
+export * as coerce from './z/coerce/index.uc.ts'
+export type { ZoudCoercedBoolean } from './z/coerce/boolean.uc.ts'
+export type { ZoudCoercedNumber } from './z/coerce/number.uc.ts'
+export type { ZoudCoercedString } from './z/coerce/string.uc.ts'
 
 // numbers
-export { ieee754, type ZoudIeee754 } from './numbers/ieee754.uc.ts'
-export { infinity, type ZoudInfinity } from './numbers/infinity.uc.ts'
-export { int, type ZoudInt } from './numbers/int.uc.ts'
-export { int32, type ZoudInt32 } from './numbers/int32.uc.ts'
-export { int64, type ZoudInt64 } from './numbers/int64.uc.ts'
-export { nan, type ZoudNaN } from './numbers/nan.uc.ts'
-export { number, type ZoudNumber } from './numbers/number.uc.ts'
-export { uint32, type ZoudUInt32 } from './numbers/uint32.uc.ts'
-export { uint64, type ZoudUInt64 } from './numbers/uint64.uc.ts'
+export { ieee754, type ZoudIeee754 } from './z/numbers/ieee754.uc.ts'
+export { infinity, type ZoudInfinity } from './z/numbers/infinity.uc.ts'
+export { int, type ZoudInt } from './z/numbers/int.uc.ts'
+export { int32, type ZoudInt32 } from './z/numbers/int32.uc.ts'
+export { int64, type ZoudInt64 } from './z/numbers/int64.uc.ts'
+export { nan, type ZoudNaN } from './z/numbers/nan.uc.ts'
+export { number, type ZoudNumber } from './z/numbers/number.uc.ts'
+export { uint32, type ZoudUInt32 } from './z/numbers/uint32.uc.ts'
+export { uint64, type ZoudUInt64 } from './z/numbers/uint64.uc.ts'
 
 // objects
-export { deepPartial, type DeepPartial } from './objects/deepPartial.uc.ts'
-export { object, looseObject, strictObject, type ZoudObject, type ObjectArg } from './objects/object.uc.ts'
-export { record, looseRecord, partialRecord, type ZoudRecord, type RecordArgKey, type RecordArgValue } from './objects/record.uc.ts'
+export { deepPartial, type DeepPartial } from './z/objects/deepPartial.uc.ts'
+export { object, looseObject, strictObject, type ZoudObject, type ObjectShape as ObjectArg } from './z/objects/object.uc.ts'
+export { record, looseRecord, partialRecord, type ZoudRecord, type RecordArgKey, type RecordArgValue } from './z/objects/record.uc.ts'
 
 // strings
-export { string, type ZoudString } from './strings/string.uc.ts'
+export {
+  cidr,
+  cidr4,
+  cidr6,
+  hostname,
+  hostnamePort,
+  ip,
+  ip4,
+  ip4Prefix,
+  ip4Range,
+  ip6,
+  ip6Prefix,
+  ip6Range,
+  ipPrefix,
+  ipRange,
+  port,
+  portRange,
+  sockaddr,
+  sockaddr4,
+  sockaddr6,
+} from './z/strings/addr.uc.ts'
+export { base64, base64url } from './z/strings/base64.uc.ts'
+export { creditCard } from './z/strings/creditCard.uc.ts'
+export { cuid, cuid2 } from './z/strings/cuid.uc.ts'
+export { currencyCode } from './z/strings/currencyCode.uc.ts'
+export { e164 } from './z/strings/e164.uc.ts'
+export { email } from './z/strings/email.uc.ts'
+export { guid } from './z/strings/guid.uc.ts'
+export { hash } from './z/strings/hash.uc.ts'
+export { hex } from './z/strings/hex.uc.ts'
+export { iban } from './z/strings/iban.uc.ts'
+export { iso } from './z/strings/iso.uc.ts'
+export { json, type ZoudJson } from './z/strings/json.uc.ts'
+export { jwt } from './z/strings/jwt.uc.ts'
+export { ksuid } from './z/strings/ksuid.uc.ts'
+export { mac } from './z/strings/mac.uc.ts'
+export { nanoid } from './z/strings/nanoid.uc.ts'
+export { string, type ZoudString } from './z/strings/string.uc.ts'
+export { stringbool } from './z/strings/stringbool.uc.ts'
+export { stringFormat, type ZoudStringFormat } from './z/strings/stringFormat.ts'
+export { ulid } from './z/strings/ulid.uc.ts'
+export { url, httpUrl } from './z/strings/url.uc.ts'
+export { uuid, uuid4, uuid6, uuid7 } from './z/strings/uuid.uc.ts'
+export { xid } from './z/strings/xid.uc.ts'
 
 // another
-export { any, type ZoudAny } from './any.uc.ts'
-export { boolean, type ZoudBoolean } from './boolean.uc.ts'
-export { custom, type ZoudCustom } from './custom.uc.ts'
+export { any, type ZoudAny } from './z/any.uc.ts'
+export { boolean, type ZoudBoolean } from './z/boolean.uc.ts'
+export { custom, type ZoudCustom } from './z/custom.uc.ts'
 export {
   discriminatedUnion,
   getDiscriminatedOption,
   type ZoudDiscriminatedUnion,
   type DiscriminatedUnionArg,
   type DiscriminatedUnionArgDisc,
-} from './discriminatedUnion.uc.ts'
-export {
-  enumFactory as enum,
-  type ZoudEnum,
-  type EnumArg,
-  type EnumArr,
-  type EnumObj,
-  type EnumValue,
-  type EnumValues,
-  type ToEnumObj,
-  type ToEnumValues,
-} from './enum.uc.ts'
-export { literal, type ZoudLiteral, type LiteralArg, type UnwrapLiteralArg } from './literal.uc.ts'
-export { never, type ZoudNever } from './never.uc.ts'
-export { nullFactory as null } from './null.uc.ts'
-export { property } from './property.uc.ts'
-export { properties } from './properties.uc.ts'
-export { readonly, type ZoudReadonly } from './readonly.uc.ts'
-export { symbol, type ZoudSymbol } from './symbol.uc.ts'
-export { unknown, type ZoudUnknown } from './unknown.uc.ts'
-export { validate } from './validate.uc.ts'
+} from './z/discriminatedUnion.uc.ts'
+export { enumSchema as enum, type ZoudEnum, type EnumArg } from './z/enum.uc.ts'
+export { functionSchema as function, type ZoudFunction, type ZoudFunctionArgInput, type ZoudFunctionArgOutput } from './z/function.uc.ts'
+export { lazy, type ZoudLazy } from './z/lazy.uc.ts'
+export { literal, type ZoudLiteral, type LiteralArg } from './z/literal.uc.ts'
+export { never, type ZoudNever } from './z/never.uc.ts'
+export { nullSchema as null, type ZoudNull } from './z/null.uc.ts'
+export { parse } from './z/parse.uc.ts'
+export { preprocess, type ZoudPreprocess } from './z/preprocess.uc.ts'
+export { property } from './z/property.uc.ts'
+export { properties } from './z/properties.uc.ts'
+export { readonly, type ZoudReadonly } from './z/readonly.uc.ts'
+export { safeParse } from './z/safeParse.uc.ts'
+export { success, type ZoudSuccess } from './z/success.uc.ts'
+export { symbol, type ZoudSymbol } from './z/symbol.uc.ts'
+export { toZoud } from './z/toZoud.uc.ts'
+export { undefinedSchema as undefined, type ZoudUndefined } from './z/undefined.uc.ts'
+export { unknown, type ZoudUnknown } from './z/unknown.uc.ts'
+export { validate } from './z/validate.uc.ts'

@@ -4,7 +4,7 @@
  * The core namespace is not an actual module but refers to the set of
  * builtin functions and properties available to `ucode` scripts.
  */
-
+/***/
 declare const ARGV: ReadonlyArray<string>
 declare const SCRIPT_NAME: string
 declare const REQUIRE_SEARCH_PATH: ReadonlyArray<string>
@@ -25,7 +25,7 @@ type FdOrHandle = number | { fileno: () => number | null }
 
 declare const __number: unique symbol
 
-type Int = number & { readonly [__number]: 'Int' | 'JsInt' | 'Int32' | 'UInt32' | 'Int64' | 'UInt64' }
+type Int = number & { readonly [__number]: 'Int' | 'Ieee754Int' | 'Int32' | 'UInt32' | 'Int64' | 'UInt64' }
 type Float = number & { readonly [__number]: 'Float' | 'NaN' }
 type NaN = number & { readonly [__number]: 'NaN' }
 
@@ -34,8 +34,8 @@ type Int64 = number & { readonly [__number]: 'Int64' | 'Int32' | 'UInt32' }
 type UInt32 = number & { readonly [__number]: 'UInt32' }
 type UInt64 = number & { readonly [__number]: 'UInt64' | 'UInt32' }
 
-type JsInt = number & { readonly [__number]: 'JsInt' | 'Int32' | 'UInt32' }
-type JsNumber = JsInt | Float | NaN
+type Ieee754Int = number & { readonly [__number]: 'Ieee754Int' | 'Int32' | 'UInt32' }
+type Ieee754Number = Ieee754Int | Float
 
 /**
  * Print any of the given values to stdout.
@@ -305,8 +305,12 @@ declare function die(msg?: any /* null | string | IToStringable */): never
  * exists(x, 'qrx');  // true
  * exists(x, 'baz');  // false
  */
-declare function exists<T extends object>(obj: T, key: import('@aak-core/types').KeyofUnion<T>): true
+declare function exists<T extends object, K extends import('@aak-core/types').KeyofUnion<T>>(
+  obj: T,
+  key: K,
+): obj is T extends Record<K, any> ? T : never
 declare function exists<T extends object>(obj: T, key: PropertyKey): key is keyof T
+// declare function exists<T extends object>(obj: T, key: PropertyKey): boolean
 
 /**
  * Terminate the interpreter with the given exit code.
@@ -542,7 +546,10 @@ declare function lc<const T extends string>(str: T):
  * a = map(["22", "1010", "0001", "0101"], (x) => int(x, 2))
  * // a = [NaN, 10, 1, 5]
  */
-declare function map<const A extends ReadonlyArray<any>, const U>(arr: A, callbackfn: (value: A[number], index: number, array: A) => U): U[]
+declare function map<const A extends ReadonlyArray<any>, const U>(
+  arr: A,
+  callbackfn: (value: A[number], index: number, array: A) => U,
+): { -readonly [K in keyof A]: U } // U[]
 
 /**
  * Without further arguments, this declare function returns the byte value of the first
@@ -1663,9 +1670,9 @@ declare function trace(level: number): Int
  */
 declare function proto<const T, P extends Record<PropertyKey, unknown>>(val: T, proto?: null | undefined): P | null
 declare function proto<
+  This extends import('@aak-core/types').Assign<P, T>,
   const T extends object,
   const P extends Record<string, unknown>,
-  This extends import('@aak-core/types').Defaults<T, P>,
 >(val: T & ThisType<This>, proto: P & ThisType<This>): This
 
 /**

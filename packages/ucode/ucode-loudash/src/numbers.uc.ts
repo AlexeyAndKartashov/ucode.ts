@@ -1,5 +1,5 @@
 import type { Brand } from '@ucode-ts/types'
-import { isArray, isNonNullable, isNullable, isString } from './loudash.uc.ts'
+import { isArray, isNonNullable, isNullable, toString } from './loudash.uc.ts'
 
 export function isInteger(arg: unknown): arg is Int {
   return type(arg) === 'int'
@@ -23,14 +23,14 @@ export function isNumber(arg: unknown): arg is number {
   return isInteger(arg) || isFloat(arg)
 }
 
-export function isInfinite(arg: number): arg is Float {
+export function isInfinite(arg: unknown): arg is Float {
   // js2uc-ignore
   return arg === Infinity || arg === -Infinity
 }
 
 export function isFinite(arg: number): boolean {
   // js2uc-ignore
-  return isNumber(arg) && !isInfinite(arg) && !isNaN(arg)
+  return !isInfinite(arg) && !isNaN(arg)
 }
 
 export const INT32_MIN = (-0x7fffffff - 1) as Int32
@@ -44,11 +44,11 @@ export function isInt32(arg: unknown): arg is Int32 {
   return isInteger(arg) && arg >= INT32_MIN && arg <= INT32_MAX
 }
 
-export function isUint32(arg: unknown): arg is UInt32 {
+export function isUInt32(arg: unknown): arg is UInt32 {
   return isInteger(arg) && arg >= 0 && arg <= UINT32_MAX
 }
 
-export function isUint64(arg: unknown): arg is UInt64 {
+export function isUInt64(arg: unknown): arg is UInt64 {
   return isInteger(arg) && arg >= 0
 }
 
@@ -59,29 +59,39 @@ export function isInt64(arg: unknown): arg is Int64 {
 export const JS_MAX_SAFE_INT: number = 2 ** 53 - 1
 export const JS_MIN_SAFE_INT: number = -JS_MAX_SAFE_INT
 
-export function isJsNumber(arg: unknown): arg is JsNumber {
+export function isIeee754Number(arg: unknown): arg is Ieee754Number {
   return isFloat(arg) || (isInteger(arg) && arg >= JS_MIN_SAFE_INT && arg <= JS_MAX_SAFE_INT)
 }
 
-export function toJsNumber(arg: number): JsNumber | null {
+export function toIeee754Number(arg: number): Ieee754Number | null {
   return (
-    (isInteger(arg) || isFloatInt(arg)) && arg >= JS_MIN_SAFE_INT && arg <= JS_MAX_SAFE_INT ? (int(arg, 10) as JsInt)
+    (isInteger(arg) || isFloatInt(arg)) && arg >= JS_MIN_SAFE_INT && arg <= JS_MAX_SAFE_INT ? (int(arg, 10) as Ieee754Int)
     : isFloat(arg) ? arg
     : null
   )
 }
 
-const numRe = /^[0-9\.\+\-]+$/
+const numRe = /^-?\d+(?:\.\d+)?$/
 
 export type StrLikeNum = Brand<string, 'StrLikeNum'>
 
-export function isNumberLike(arg: unknown): arg is number | StrLikeNum {
-  return (
-    isNumber(arg) ? true
-    : isString(arg) ? !!match(arg, numRe)
-    : false
-  )
+export function isNumberLike(arg: string): arg is StrLikeNum {
+  return !!match(arg, numRe)
 }
+
+const digitsRe = /^[0-9]+$/
+
+export function isDigitsOnly(arg: string): boolean {
+  return !!match(arg, digitsRe)
+}
+
+// export function isNumberLike(arg: unknown): arg is number | StrLikeNum {
+//   return (
+//     isNumber(arg) ? true
+//     : isString(arg) ? !!match(arg, numRe)
+//     : false
+//   )
+// }
 
 export function parseInt(arg: unknown, base?: number | null): Int | NaN {
   // prettier-ignore
@@ -196,6 +206,29 @@ export function max(...values: number[]): number {
   }
 
   return result
+}
+
+export function toFixed(num: number, digits?: number | null): string {
+  assert(isNumber(num), 'Expected a number')
+
+  const d = digits !== null && digits !== undefined ? int(digits) : 0
+  assert(d >= 0 && d <= 100, 'toFixed() digits argument must be between 0 and 100')
+
+  if (isNaN(num)) return 'NaN'
+  if (num === Infinity) return 'Infinity'
+  if (num === -Infinity) return '-Infinity'
+
+  if (num >= 1e21 || num <= -1e21) {
+    return toString(num)
+  }
+
+  const res = sprintf(`%.${d}f`, num)
+
+  if (match(res, /^-0(\.0+)?$/)) {
+    return substr(res, 1)
+  }
+
+  return res
 }
 
 // /**

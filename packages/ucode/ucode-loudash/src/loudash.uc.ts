@@ -5,6 +5,7 @@ import type {
   Defaults,
   DefaultsDeep,
   GuardedType,
+  // InferenceWithoutExtraProps,
   IntersectUnions,
   KeyofUnion,
   LiteralUnion,
@@ -16,6 +17,7 @@ import type {
   ObjectsUnion2ObjectValuesUnion,
   OmitUnion,
   PickUnion,
+  RequiredAtLeastOneProperty,
   StrictArrayItems,
   StrictObjectKeys,
   TObjectEntries,
@@ -25,8 +27,8 @@ import type {
   ToArray,
   UnwrapArray,
 } from '@ucode-ts/types'
-import { SymbolPrefix } from './globals.uc.ts'
-import { ceil, floor, isInfinite, isInteger, isNumber, isUint64, parseInt } from './numbers.uc.ts'
+import { isStringSymbolPrefixed } from './globals.uc.ts'
+import { ceil, floor, isInfinite, isInteger, isNumber, isUInt64, parseInt } from './numbers.uc.ts'
 
 /**
  * ==========
@@ -34,12 +36,39 @@ import { ceil, floor, isInfinite, isInteger, isNumber, isUint64, parseInt } from
  * ==========
  */
 /***/
+
+export function isNull(arg: unknown): arg is null {
+  return arg === null
+}
+
+export function isNotNull<T>(arg: T): arg is Exclude<T, null> {
+  return arg !== null
+}
+
+export const UNDEFINED: undefined = Symbol('UNDEFINED') as unknown as undefined
+
+export function isUndefined(arg: unknown): arg is undefined {
+  return arg === UNDEFINED
+}
+
+export function isNotUndefined<T>(arg: T): arg is Exclude<T, undefined | void> {
+  return arg !== UNDEFINED
+}
+
+export function isNullable(arg: unknown): arg is null | undefined | void {
+  return arg === null || arg === UNDEFINED
+}
+
+export function isNonNullable<T>(arg?: T | null | undefined | void): arg is NonNullable<T> {
+  return arg !== null && arg !== UNDEFINED
+}
+
 export function isString(arg: unknown): arg is string {
-  return type(arg) === 'string'
+  return type(arg) === 'string' && !isStringSymbolPrefixed(arg)
 }
 
 export function isSymbol(arg: unknown): arg is symbol {
-  return isString(arg) && index(arg as string, SymbolPrefix) === 0
+  return type(arg) === 'string' && isStringSymbolPrefixed(arg)
 }
 
 export function isBoolean(arg: unknown): arg is boolean {
@@ -78,14 +107,6 @@ export function isStrictEmptyObject(arg: unknown): arg is TStrictEmptyObject {
   return isPlainObject(arg) && !length(keys(arg))
 }
 
-export function isNullable(arg: unknown): arg is null | undefined | void {
-  return arg === null
-}
-
-export function isNonNullable<T>(arg?: T | null | undefined | void): arg is NonNullable<T> {
-  return arg !== null
-}
-
 export function isIStringable<T>(arg: unknown): arg is T & IStringable {
   return isObject(arg) && 'tostring' in arg && isFunction(arg['tostring'])
 }
@@ -95,20 +116,20 @@ export function guardNever<T extends never>(arg: T): T {
 }
 
 export function assertNever<T extends never>(arg: T, msg?: string | null): never {
-  die(msg || `Expected "assertNever" should be never calls with arg: "${arg}"`)
+  die(msg || `Unexpected value in exhaustive check: ${arg}`)
 }
 
 export function guardEmptyObject<T extends TStrictEmptyObject>(arg: T): T {
   return arg
 }
 
-export function hasKeys(arg: object): arg is TUnknownObject {
-  for (let _k in arg) return true
+export function objectHasKeys(arg: object): arg is TUnknownObject {
+  for (const _k in arg) return true
   return false
 }
 
 export function assertEmptyObject(obj: TStrictEmptyObject, message?: Maybe<string>): asserts obj is TStrictEmptyObject {
-  hasKeys(obj) && die(sprintf(message ?? 'Expected empty object, given: `%J`', obj))
+  objectHasKeys(obj) && die(sprintf(message ?? 'Expected empty object, given: `%J`', obj))
 }
 
 export function guardEmptyArray<T extends TStrictEmptyArray>(arg: T): T {
@@ -127,7 +148,7 @@ export function arrayItemsGuard<const I>() {
   return <A extends ReadonlyArray<I>>(arr: A & StrictArrayItems<I, A>): A => arr
 }
 
-export function assertType<T>(_arg: unknown): asserts _arg is T {}
+export function assertIs<T>(_arg: unknown): asserts _arg is T {}
 
 /**
  * =============
@@ -356,24 +377,17 @@ export function toArray(arg: MaybeArray<unknown>): unknown[] {
   // return isArray(arg) ? [...arg] : [arg]
 }
 
-export function preallocArray<T>(count: number, arr?: T[]): T[] {
-  assert(isUint64(count) && count > 1)
+export function preallocArray<T>(count: number): T[] {
+  assert(isUInt64(count))
 
-  const lastIdx = count - 1
-  if (arr) {
-    if (isNullable(arr[lastIdx])) {
-      // @ts-expect-error
-      arr[lastIdx] = null
-    }
-
-    return arr
-  }
-
-  const result = [] as T[]
-  // @ts-expect-error
-  result[lastIdx] = null
+  const result: any[] = []
+  count && (result[count - 1] ??= null)
 
   return result
+}
+
+export function reallocArray(arr: Array<unknown>, count: number): void {
+  ;(assert(isUInt64(count)), count && (arr[count - 1] ??= null))
 }
 
 /**
@@ -479,8 +493,8 @@ export function every<T>(array: ReadonlyArray<T>, iteratee: (item: T, index: num
  * Check exists item in array or substring in string
  */
 export function includes<S extends string | null | undefined>(
-  arg: S,
-  item: string,
+  string: S,
+  search: string,
 ): S extends string ? boolean
 : S extends null | undefined ? false
 : boolean
@@ -516,7 +530,7 @@ export function flatten<T>(array: ReadonlyArray<MaybeArray<T>>, depth?: number):
     if (isArray(item) && depth > 0) {
       const flattened = flatten(item, depth - 1)
       const flattenedLen = length(flattened)
-      preallocArray(length(result) + flattenedLen, result)
+      reallocArray(result, length(result) + flattenedLen)
 
       for (const flattenedItem of flattened) {
         result[resultIdx] = flattenedItem
@@ -720,13 +734,9 @@ export function forEachObject<const T extends object, O extends ObjectsUnion2Obj
 ): void {
   const obj = object as unknown as O
 
-  for (let key in obj) {
+  for (const key in obj) {
     iteratee(key, obj[key], obj)
   }
-
-  // forEach(keys(obj), (key) => {
-  //   iteratee(key, obj[key], obj)
-  // })
 }
 
 export function filterObject<const T extends object, O extends ObjectsUnion2ObjectValuesUnion<T>>(
@@ -778,10 +788,6 @@ export function entries<const T extends object>(object: T): ObjectEntries<T> {
     result[idx] = [key, object[key]]
   }
 
-  // forEachObject(object, (key, value) => {
-  //   push(result, [key, value])
-  // })
-
   return result
 }
 
@@ -797,9 +803,9 @@ export function fromEntries<const E extends TObjectEntries>(entries: E): ObjectF
 }
 
 export function pick<const T extends object, const K extends KeyofUnion<T>>(object: T, keys: ReadonlyArray<K>): PickUnion<T, K>
-export function pick<const T extends object>(object: T, keys: ReadonlyArray<PropertyKey>): T
-export function pick<const T extends object>(object: T, keys: ReadonlyArray<PropertyKey>): T {
-  const result = {} as T
+export function pick(object: object, keys: ReadonlyArray<PropertyKey>): object
+export function pick(object: TUnknownObject, keys: ReadonlyArray<PropertyKey>): object {
+  const result = {} as TUnknownObject
 
   for (const key of keys) {
     if (exists(object, key)) {
@@ -811,9 +817,9 @@ export function pick<const T extends object>(object: T, keys: ReadonlyArray<Prop
 }
 
 export function omit<const T extends object, const K extends KeyofUnion<T>>(object: T, omitKeys: ReadonlyArray<K>): OmitUnion<T, K>
-export function omit<const T extends object>(object: T, omitKeys: ReadonlyArray<PropertyKey>): T
-export function omit<const T extends object>(object: T, omitKeys: ReadonlyArray<PropertyKey>): T {
-  const result = {} as T
+export function omit(object: TUnknownObject, omitKeys: ReadonlyArray<PropertyKey>): object
+export function omit(object: TUnknownObject, omitKeys: ReadonlyArray<PropertyKey>): object {
+  const result = {} as TUnknownObject
 
   for (const key in object) {
     if (!includes(omitKeys, key)) {
@@ -825,7 +831,8 @@ export function omit<const T extends object>(object: T, omitKeys: ReadonlyArray<
 }
 
 export function assign<const T extends object, const U extends ReadonlyArray<object>>(target: T, ...sources: U): Assign<T, U>
-export function assign<const T extends object, const U extends object>(target: T, ...sources: U[]): T | Assign<T, U> {
+export function assign(target: TUnknownObject, ...sources: TUnknownObject[]): object
+export function assign(target: TUnknownObject, ...sources: TUnknownObject[]): object {
   if (!length(sources)) {
     return target
   }
@@ -836,7 +843,6 @@ export function assign<const T extends object, const U extends object>(target: T
     }
 
     for (const key of keys(source)) {
-      // @ts-expect-error
       target[key] = source[key]
     }
   }
@@ -845,7 +851,8 @@ export function assign<const T extends object, const U extends object>(target: T
 }
 
 export function merge<const T extends object, const U extends ReadonlyArray<object>>(target: T, ...sources: U): AssignDeep<T, U>
-export function merge<const T extends object, const U extends object>(target: T, ...sources: U[]): T | AssignDeep<T, U> {
+export function merge(target: TUnknownObject, ...sources: TUnknownObject[]): object
+export function merge(target: TUnknownObject, ...sources: TUnknownObject[]): object {
   if (!length(sources)) {
     return target
   }
@@ -858,15 +865,8 @@ export function merge<const T extends object, const U extends object>(target: T,
     for (const key of keys(source)) {
       const value = source[key]
 
-      // prettier-ignore
-      const targetValue = isPlainObject(value) && isPlainObject(
-        // @ts-expect-error
-        target[key]
-      )
-        ? merge({ ...target[key] }, value)
-        : value
+      const targetValue = isPlainObject(value) && isPlainObject(target[key]) ? merge({ ...target[key] }, value) : value
 
-      // @ts-expect-error
       target[key] = targetValue
     }
   }
@@ -883,7 +883,7 @@ export function merge<const T extends object, const U extends object>(target: T,
  */
 export function defaults<const T extends object>(target: T): T
 export function defaults<const T extends object, const U extends ReadonlyArray<object>>(target: T, ...sources: U): Defaults<T, U>
-export function defaults<const T extends object, const U extends object>(target: T, ...sources: U[]): T | Defaults<T, U> {
+export function defaults(target: TUnknownObject, ...sources: TUnknownObject[]): object {
   if (!length(sources)) {
     return target
   }
@@ -895,7 +895,6 @@ export function defaults<const T extends object, const U extends object>(target:
 
     for (const key of keys(source)) {
       if (!(key in target)) {
-        // @ts-expect-error
         target[key] = source[key]
       }
     }
@@ -913,7 +912,7 @@ export function defaults<const T extends object, const U extends object>(target:
  */
 export function defaultsDeep<const T extends object>(target: T): T
 export function defaultsDeep<const T extends object, const U extends ReadonlyArray<object>>(target: T, ...sources: U): DefaultsDeep<T, U>
-export function defaultsDeep<const T extends object, const U extends object>(target: T, ...sources: U[]): T | DefaultsDeep<T, U> {
+export function defaultsDeep(target: TUnknownObject, ...sources: TUnknownObject[]): object {
   if (!length(sources)) {
     return target
   }
@@ -926,20 +925,41 @@ export function defaultsDeep<const T extends object, const U extends object>(tar
     for (const key of keys(source)) {
       const value = source[key]
 
-      if (
-        isPlainObject(value) &&
-        // @ts-expect-error
-        isPlainObject(target[key])
-      ) {
+      if (isPlainObject(value) && isPlainObject(target[key])) {
         defaultsDeep(target[key], value)
       } else if (!(key in target)) {
-        // @ts-expect-error
         target[key] = value
       }
     }
   }
 
   return target
+}
+
+export function setPrototypeOf<T extends object>() {
+  return <const P extends RequiredAtLeastOneProperty<T>>(prototype: P & ThisType<T & P>) => {
+    return <
+      const O extends Omit<T, keyof P> & {
+        [K in keyof T as K extends keyof P ? K : never]?: T[K] /* allow reassign props from prototype */
+      },
+      This extends Assign<T, [P, O]>,
+    >(
+      obj: O & ThisType<NoInfer<This>>,
+    ): NoInfer<This> => proto(obj, prototype) as This
+  }
+}
+
+export function partialPrototypeOf<T extends object>() {
+  return <const P extends RequiredAtLeastOneProperty<T>>(prototype: P & ThisType<Assign<T, P>>) => {
+    return <
+      const O extends Partial<Omit<T, keyof P>> & {
+        [K in keyof T as K extends keyof P ? K : never]?: T[K] /* allow reassign props from prototype */
+      },
+      This extends Assign<T, [P, O]>,
+    >(
+      obj: O & ThisType<NoInfer<This>>,
+    ): Assign<P, O> => proto(obj, prototype)
+  }
 }
 
 /**
@@ -953,6 +973,34 @@ export function identity<const T>(arg: T): T {
   return arg
 }
 
+export function clone<const T>(arg: T): T {
+  let clone: any
+
+  if (isPlainObject(arg)) {
+    clone = {}
+    for (const key in arg) {
+      clone[key] = arg[key]
+    }
+
+    const pr = proto(arg)
+    pr && proto(clone, pr)
+  } else if (isArray(arg)) {
+    const len = length(arg)
+    clone = preallocArray(len)
+
+    for (let idx = 0; idx < len; idx++) {
+      clone[idx] = arg[idx]
+    }
+
+    const pr = proto(arg)
+    pr && proto(clone, pr)
+  } else {
+    clone = arg
+  }
+
+  return clone as T
+}
+
 export function cloneDeep<const T>(arg: T): T {
   let clone: any
 
@@ -961,6 +1009,9 @@ export function cloneDeep<const T>(arg: T): T {
     for (const key in arg) {
       clone[key] = cloneDeep(arg[key])
     }
+
+    const pr = proto(arg)
+    pr && proto(clone, pr)
   } else if (isArray(arg)) {
     const len = length(arg)
     clone = preallocArray(len)
@@ -968,6 +1019,9 @@ export function cloneDeep<const T>(arg: T): T {
     for (let idx = 0; idx < len; idx++) {
       clone[idx] = cloneDeep(arg[idx])
     }
+
+    const pr = proto(arg)
+    pr && proto(clone, pr)
   } else {
     clone = arg
   }
@@ -1030,13 +1084,7 @@ export function isEqual(a: unknown, b: unknown): boolean {
   return false
 }
 
-/**
- * Creates a export function that returns the result of invoking the provided functions with the this binding of the
- * created function, where each successive invocation is supplied the return value of the previous.
- *
- * @see https://github.com/DefinitelyTyped/DefinitelyTyped/blob/fe9f2bfc7c6569a075c68ed4cb1a1e0a3d900d00/types/lodash/common/util.d.ts#L169C1-L204C86
- */
-export function flow<A extends any[], R1>(f1: (...args: A) => R1): (...args: A) => R1
+export function flow<A extends any[], R>(f1: (...args: A) => R): (...args: A) => R
 export function flow<A extends any[], R1, R2>(f1: (...args: A) => R1, f2: (a: R1) => R2): (...args: A) => R2
 export function flow<A extends any[], R1, R2, R3>(f1: (...args: A) => R1, f2: (a: R1) => R2, f3: (a: R2) => R3): (...args: A) => R3
 export function flow<A extends any[], R1, R2, R3, R4>(
@@ -1099,6 +1147,12 @@ export function flow(...funcs: Array<(...args: any[]) => any>): (...args: any[])
  * ==============
  */
 /***/
+
+const escapeRePattern = /[.*+?^${}()|[\]\\]/g
+export function escapeRegex(str: string): string {
+  return replace(str, escapeRePattern, '\\$&')
+}
+
 export function isNonEmptyArray<T>(arg?: ReadonlyArray<T> | null | undefined | void): arg is NonEmptyArray<T>
 export function isNonEmptyArray(arg: unknown): arg is NonEmptyArray {
   return !!arg && length(arg) > 0

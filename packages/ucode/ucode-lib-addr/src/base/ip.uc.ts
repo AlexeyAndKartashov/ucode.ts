@@ -1,5 +1,5 @@
 import type { JoinBrand, Maybe } from '@ucode-ts/types'
-import { UINT32_MAX, includes, isArray, isNumber, isString, isUint32 } from 'ucode-loudash'
+import { UINT32_MAX, includes, isArray, isNumber, isString, isUInt32 } from 'ucode-loudash'
 
 export type ParseIp<T extends IpRaw | IpArrRaw | null | undefined> =
   T extends null | undefined ? null
@@ -58,7 +58,7 @@ export function isIpArr(arg: unknown, checkLength?: Maybe<typeof IP4_ARR_LENGTH 
   }
 
   for (const num of arg) {
-    if (!isUint32(num) || num > 255) return false
+    if (!isUInt32(num) || num > 255) return false
   }
 
   return true
@@ -172,7 +172,7 @@ export const IP4_MAX_NUM: number = UINT32_MAX
  * `0` doesn't have any discontiguous bits).
  */
 export function isUint32Contiguous(num: number): boolean {
-  if (!isUint32(num)) return false
+  if (!isUInt32(num)) return false
 
   if (num === 0 || num === UINT32_MAX) return true
 
@@ -194,7 +194,7 @@ export function ip4ToNum(ip: unknown): Maybe<number> {
   if (!ip) return null
 
   if (isNumber(ip)) {
-    return isUint32(ip) ? ip : null
+    return isUInt32(ip) ? ip : null
   }
 
   // prettier-ignore
@@ -220,7 +220,7 @@ export function numToIp4Arr<const T extends Maybe<undefined | number>>(
 export function numToIp4Arr(arg: unknown): Maybe<Ip4Arr>
 export function numToIp4Arr(arg: unknown): Maybe<Ip4Arr> {
   // prettier-ignore
-  return isUint32(arg)
+  return isUInt32(arg)
     ? [(arg >> 24) & 0xff, (arg >> 16) & 0xff, (arg >> 8) & 0xff, arg & 0xff] as Ip4Arr
     : null
 }
@@ -235,7 +235,7 @@ export function numToIp4<const T extends Maybe<undefined | number>>(
 : Maybe<Ip4>
 export function numToIp4(arg: unknown): Maybe<Ip4>
 export function numToIp4(arg: unknown): Maybe<Ip4> {
-  if (!isUint32(arg)) return null
+  if (!isUInt32(arg)) return null
 
   const val = numToIp4Arr(arg)
   return val ? arrtoip(val) : null
@@ -268,7 +268,7 @@ export function isIpNetmask(arg: unknown): arg is IpNetmask | IpNetmaskArr
 export function isIpNetmask(arg: unknown): arg is IpNetmask | IpNetmaskArr {
   const num = ip4ToNum(arg)
 
-  return isUint32(num) ? isUint32Contiguous(num) : false
+  return isUInt32(num) ? isUint32Contiguous(num) : false
 }
 
 export function parseIpNetmask<const T extends Maybe<undefined | IpRaw | IpArrRaw>>(arg: T): ParseNetmask<T>

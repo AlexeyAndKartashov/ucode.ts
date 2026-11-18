@@ -2,7 +2,22 @@ import type { Brand } from './brand'
 import type { IsNever } from './is'
 import type { Expects, IsEqual } from './tests'
 
-export type ReadonlyUnwrap<T> = T extends Readonly<infer I> ? I : T
+// prettier-ignore
+export type Writeable<T> =
+  T extends ReadonlyArray<infer I>
+    ? any[] extends T
+      ? { -readonly [P in keyof T]: T[P] }
+      : Array<I>
+    : T extends object
+      ? { -readonly [P in keyof T]: T[P] }
+      : T
+// export type Writeable<T> =
+//   T extends Readonly<infer U> ? Writeable<U>
+//   : T extends object ? { -readonly [P in keyof T]: T[P] }
+//   : T
+// export type Writeable<T> = {
+//   -readonly [P in keyof T]: T[P]
+// } & {}
 
 /**
  * `Satisfies`, но который не блокирует вывод дополнительных свойств (Excess Property Checking).
@@ -13,13 +28,15 @@ export type ReadonlyUnwrap<T> = T extends Readonly<infer I> ? I : T
  * @template T - Выводимый тип объекта (дженерик из функции)
  * @template Base - Базовый интерфейс, которому должен соответствовать объект
  */
-export type InferenceSatisfies<T extends object, Base extends object> = {
+export type InferenceSatisfies<T extends object, Base extends object> = (T extends Base ? unknown : Base) & {
   [K in keyof T]: K extends keyof Base ? Base[K] : T[K]
-} & (T extends Base ? unknown : Base)
+}
 
 export type InferenceRestoreSuggests<T extends Base, Base extends object> = Base & {
   [K in keyof T]: K extends keyof Base ? Base[K] : unknown
 }
+
+export type InferenceWithoutExtraProps<T extends object, Base extends object> = T & { [K in keyof T]: K extends keyof Base ? T[K] : never }
 
 // prettier-ignore
 export type InferenceExact<T extends Base, Base extends object> =

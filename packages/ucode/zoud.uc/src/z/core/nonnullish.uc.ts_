@@ -1,0 +1,50 @@
+import { assertIs, setPrototypeOf } from 'ucode-loudash'
+import { type InferIn, type InferOut, type ZoudCore, ZoudCoreProto } from './core.uc.ts'
+import { type ZoudTypeProto, invalidZoudTypeMsg, isZoudType } from './type.uc.ts'
+import { _check, _default, _getDefault, _getPrefault, _nullable, _optout, _out, _parse, _prefault, _schema } from './utils/symbols.uc.ts'
+
+export const nonNullishName = 'nonnullish'
+
+declare module 'zoud.uc' {
+  interface ZoudTypes {
+    [nonNullishName]: ZoudNonNullish
+  }
+}
+
+export interface ZoudNonNullish<S extends ZoudCore = ZoudCore> extends ZoudCore<
+  Exclude<InferOut<S>, null | undefined>,
+  Exclude<InferIn<S>, null | undefined>
+> {
+  name: typeof nonNullishName
+
+  [_nullable]: false
+  [_optout]: false
+  [_schema]: S
+  unwrap<Self extends ZoudNonNullish>(this: Self): S
+}
+
+let prototype: ZoudTypeProto<ZoudNonNullish>
+
+export function nonnullish<const S extends ZoudCore>(arg: S): ZoudNonNullish<S>
+export function nonnullish(schema: ZoudCore): ZoudNonNullish {
+  assert(isZoudType(schema), invalidZoudTypeMsg(nonNullishName))
+
+  prototype ??= setPrototypeOf<ZoudTypeProto<ZoudNonNullish>>()(ZoudCoreProto)({
+    [_check](ctx, failFast, depth) {
+      assertIs<ZoudNonNullish>(this)
+      ctx.takeFrom(this[_schema][_parse](ctx.value, failFast, depth))
+    },
+
+    unwrap() {
+      return this[_schema]
+    },
+  })
+
+  return setPrototypeOf<ZoudNonNullish>()(prototype)({
+    name: nonNullishName,
+
+    [_schema]: schema,
+    [_nullable]: false,
+    [_optout]: false,
+  })
+}

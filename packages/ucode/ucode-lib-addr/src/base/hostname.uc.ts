@@ -17,11 +17,17 @@ export type Hostname = Brand<string, 'Hostname'>
 const HOSTNAME_VALID_CHARS_RE = /^([a-zA-Z0-9-.]+)$/
 
 /**
+ * Validate hostname in JavaScript based on RFC-1123
+ *
  * @see https://github.com/miguelmota/is-valid-hostname/blob/71a4e56c81d58d111de97dd05917fb8bb1158652/index.js
+ * @see https://stackoverflow.com/questions/106179/regular-expression-to-match-dns-hostname-or-ip-address
+ *
  */
 export function isHostname(arg: Maybe<undefined | HostnameRaw>): arg is Hostname
 export function isHostname(arg: unknown): arg is Hostname
 export function isHostname(arg: unknown): arg is Hostname {
+  // /^(?=.{1,253}\.?$)[a-zA-Z0-9](?:[a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?(?:\.[a-zA-Z0-9](?:[-0-9a-zA-Z]{0,61}[0-9a-zA-Z])?)*\.?$/
+
   if (!isString(arg)) return false
 
   let str = arg

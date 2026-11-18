@@ -1,4 +1,4 @@
-import type { Stringified } from './base'
+import type { TStringified } from './base'
 import type { IsNever } from './is'
 import type { Expects, IsEqual } from './tests'
 import type { ReportError } from './utils'
@@ -135,8 +135,8 @@ export type StrictArrayItems<I, A extends ReadonlyArray<unknown>> =
     ? IsNever<Exclude<A[number], I>> extends true
       ? IsNever<ExtractArrayDuplicates<A>> extends true
         ? A
-        : ReportError<`Has duplicates: ${Extract<ExtractArrayDuplicates<A>, Stringified>}`>
-      : ReportError<`Extra keys found: ${Extract<Exclude<A[number], I>, Stringified>}`>
-    : ReportError<`Missing keys: ${Extract<Exclude<I, A[number]>, Stringified>}`>
+        : ReportError<`Has duplicates: ${Extract<ExtractArrayDuplicates<A>, TStringified>}`>
+      : ReportError<`Extra keys found: ${Extract<Exclude<A[number], I>, TStringified>}`>
+    : ReportError<`Missing keys: ${Extract<Exclude<I, A[number]>, TStringified>}`>
 
 // todo type StrictArrayItemsTest =

@@ -1,5 +1,5 @@
 import type { Brand, LiteralUnion, Maybe, ParseInt } from '@ucode-ts/types'
-import { isInteger, parseInt } from 'ucode-loudash'
+import { isDigitsOnly, isInteger, isNumber, isString, parseInt } from 'ucode-loudash'
 
 /**
  * Port
@@ -58,7 +58,7 @@ export function isPort(arg: unknown): arg is Port {
 export function parsePort<const P extends Maybe<undefined | PortRaw<typeof PORT_MIN | typeof PORT_MAX>>>(arg: P): ParsePort<P>
 export function parsePort(arg: unknown): Maybe<Port>
 export function parsePort(arg: unknown): Maybe<Port> {
-  const port = parseInt(arg)
+  const port = (isString(arg) && isDigitsOnly(arg)) || isNumber(arg) ? parseInt(arg) : null
   return isPort(port) ? port : null
 }
 

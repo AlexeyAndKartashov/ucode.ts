@@ -10,3 +10,7 @@ export * from './base/cidr.uc.ts'
 
 export * from './utils/ip.uc.ts'
 export * from './utils/cidr.uc.ts'
+
+export { decodeURI, decodeURIComponent, encodeURI, encodeURIComponent } from './url/encode-decode.uc.ts'
+export { newURLSearchParams, type URLSearchParams } from './url/URLSearchParams.uc.ts'
+export { newURL, isURL, isUrl, URL, type Url } from './url/URL.uc.ts'

@@ -1,5 +1,5 @@
 import type { IsNever, LiteralUnion, Maybe, ParseInt, Pretty, SplitBrand, UnwrapTpl } from '@ucode-ts/types'
-import { UINT32_MAX, isArray, isInteger, isNullable, isString, isUint32 } from 'ucode-loudash'
+import { UINT32_MAX, isArray, isInteger, isNullable, isString, isUInt32 } from 'ucode-loudash'
 import { compareIps } from '../utils/ip.uc.ts'
 import {
   IP6_ARR_LENGTH,
@@ -293,7 +293,7 @@ export function cidr2arr(arg: unknown): Maybe<CidrArr> {
   if (isIp4Like(ipArr)) {
     const maskOrPrefix = isIp4Like(maskOrPrefixRaw) ? iptoarr(maskOrPrefixRaw) : parseIpPrefix(maskOrPrefixRaw, 4)
 
-    if (isInteger(maskOrPrefix) && isUint32(maskOrPrefix)) return [ipArr, maskOrPrefix] as Cidr4PrefixArr
+    if (isInteger(maskOrPrefix) && isUInt32(maskOrPrefix)) return [ipArr, maskOrPrefix] as Cidr4PrefixArr
 
     if (isIpNetmask(maskOrPrefix)) return [ipArr, maskOrPrefix] as CidrMaskArr
 

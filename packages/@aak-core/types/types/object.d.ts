@@ -1,13 +1,11 @@
-import type { IsArray } from './array'
+import type { IsArray, IsTuple } from './array'
 import type { LiteralUnion, TPrimitive } from './base'
 import type { IsFunction } from './function'
 import type { IsNever, IsUnknown } from './is'
 import type {
-  ExplicitKeys,
   FilterImplicitKeys,
   HasOptionalKeys,
   HasRequiredKeys,
-  IsObjectHasUniqueSymbols,
   KeyofUnion,
   NonNeverKeys,
   OptionalKeys,
@@ -233,7 +231,11 @@ type _Assign<A, B> =
     ? [B] extends [never] ? A
     : B extends readonly never[] ? A
     : B extends readonly [infer Head, ...infer Tail] ? _Assign<_Assign<A, Head>, Tail>
-    : (A|B) extends TUnknownObject ? Omit<A, keyof B> & B
+    : IsRealObject<A|B> extends true
+      // fast path when there is no keys overlap
+      ? [keyof A & keyof B] extends [never]
+        ? A & B
+        : Omit<A, keyof B> & B
     : B
   : never
 
@@ -299,7 +301,7 @@ type _AssignDeep<A, B> =
     ? [B] extends [never] ? A
     : B extends readonly never[] ? A
     : B extends readonly [infer Head, ...infer Tail] ? _AssignDeep<_AssignDeep<A, Head>, Tail>
-    : (A|B) extends TUnknownObject
+    : IsRealObject<A|B> extends true
       ?
         & Omit<A, keyof B>
         & Omit<B, keyof A>
@@ -376,7 +378,7 @@ type _Defaults<A, B> =
     ? [B] extends [never] ? A
     : B extends readonly never[] ? A
     : B extends readonly [infer Head, ...infer Tail] ? _Defaults<_Defaults<A, Head>, Tail>
-    : (A|B) extends TUnknownObject
+    : IsRealObject<A|B> extends true
       ? Omit<B, keyof A> & A
       : A
   : never
@@ -413,7 +415,7 @@ type _DefaultsDeep<A, B> =
     ? [B] extends [never] ? A
     : B extends readonly never[] ? A
     : B extends readonly [infer Head, ...infer Tail] ? _DefaultsDeep<_DefaultsDeep<A, Head>, Tail>
-    : (A|B) extends TUnknownObject
+    : IsRealObject<A|B> extends true
       ?
         & Omit<A, keyof B>
         & Omit<B, keyof A>
@@ -518,15 +520,14 @@ type RequiredDeepTest = Expects<
 >
 
 // prettier-ignore
-type _RequiredProp<Obj extends object, Key extends keyof Obj> =
-  & { [K in RequiredKeys<Obj> | Key]-?: Obj[K] }
-  & { [K in Exclude<OptionalKeys<Obj>, Key>]?: Obj[K] }
-
-// prettier-ignore
 export type RequiredProp<O extends object, Key extends KeyofUnion<O>> =
   O extends any
     ? _RequiredProp<O, Extract<Key, keyof O>>
     : never
+// prettier-ignore
+type _RequiredProp<Obj extends object, Key extends keyof Obj> =
+  & { [K in RequiredKeys<Obj> | Key]-?: Obj[K] }
+  & { [K in Exclude<OptionalKeys<Obj>, Key>]?: Obj[K] }
 
 // prettier-ignore
 type RequiredPropTest = Expects<
@@ -577,72 +578,66 @@ type OptionalPropTest = Expects<
   >
 >
 
+export type RequiredAtLeastOneProperty<Obj extends object> = Obj extends any ? _RequiredAtLeastOneProperty<Obj> : never
 // prettier-ignore
-export type RequiredAtLeastOneProperty<Obj extends TUnknownObject> = Pretty<
-  Obj extends any
-    ? keyof Obj extends infer Key
-      ? Key extends keyof Obj
-        ? Required<Pick<Obj, Key>> & Partial<Omit<Obj, Key>>
-        : never
-      : never
+export type _RequiredAtLeastOneProperty<Obj extends object, K extends keyof Obj = keyof Obj> =
+  K extends any
+    // ? Pretty<Required<Pick<Obj, K>> & Partial<Omit<Obj, K>>>
+    ? Pretty<
+        & {[k in K]-?: Obj[k] }
+        & {[k in Exclude<keyof Obj, K>]?: Obj[k] }
+      >
     : never
->
 
 // prettier-ignore
 type RequiredAtLeastOnePropertyTest = Expects<
   IsEqual<
-    Pretty<
-      RequiredAtLeastOneProperty<{
+    RequiredAtLeastOneProperty<{
+      one?: string
+      two?: number
+    }>,
+    | {
+        one: string
+        two?: number
+      }
+    | {
+        two: number
+        one?: string
+      }
+  >,
+  IsEqual<
+    RequiredAtLeastOneProperty<{
+      one: string
+      two: number
+      three: boolean
+    }>,
+    | {
+        one: string
+        two?: number
+        three?: boolean
+      }
+    | {
+        two: number
+        one?: string
+        three?: boolean
+      }
+    | {
+        three: boolean
         one?: string
         two?: number
-      }>
+      }
+  >,
+  IsEqual<
+    RequiredAtLeastOneProperty<
+      | {
+          one?: string
+          two?: number
+        }
+      | {
+          three?: string
+          four?: number
+        }
     >,
-    | {
-        one: string
-        two?: number
-      }
-    | {
-        two: number
-        one?: string
-      }
-  >,
-  IsEqual<
-    Pretty<
-      RequiredAtLeastOneProperty<{
-        one: string
-        two: number
-        three: boolean
-      }>
-      >,
-    | {
-        one: string
-        two?: number
-        three?: boolean
-      }
-    | {
-        two: number
-        one?: string
-        three?: boolean
-      }
-    | {
-        three: boolean
-        one?: string
-        two?: number
-      }
-  >,
-  IsEqual<
-    Pretty<
-      RequiredAtLeastOneProperty<
-        | {
-            one?: string
-            two?: number
-          }
-        | {
-            three?: string
-            four?: number
-          }
-      >
-      >,
     | {
         one: string
         two?: number
@@ -790,16 +785,16 @@ type ValueOfTest = Expects<
   IsEqual<ValueOf<typeof EnumMock>, 0 | 2 | 'asd' | 6>
 >
 
-export type TObjectEntry = readonly [key: PropertyKey, value: unknown]
+export type TObjectEntry = readonly [key: PropertyKey, val: unknown]
 export type TObjectEntries = ReadonlyArray<TObjectEntry>
 
 // prettier-ignore
-export type ObjectEntries<O extends object> =
-  O extends any
+export type ObjectEntries<T extends object> =
+  T extends any
     ? Array<
         {
-          [Key in keyof O]-?: [key: Key, value: O[Key]]
-        }[keyof O]
+          [Key in keyof T]-?: [key: Key, val: T[Key]]
+        }[keyof T]
       >
     : never
 

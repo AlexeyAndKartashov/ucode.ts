@@ -1,0 +1,40 @@
+import { regexes } from '../regexes/index.uc.ts'
+import { stringFormat } from './stringFormat.ts'
+
+type UuidVersion = 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8
+
+const versionMap: { [k in UuidVersion as `v${k}`]: k } = {
+  v1: 1,
+  v2: 2,
+  v3: 3,
+  v4: 4,
+  v5: 5,
+  v6: 6,
+  v7: 7,
+  v8: 8,
+}
+
+export function uuid(opts?: { version?: keyof typeof versionMap | null | undefined } | null | undefined) {
+  const version = opts?.version
+
+  let v: UuidVersion | null = null
+  if (version) {
+    v = versionMap[version] ?? null
+    assert(v, `Invalid UUID version: ${version}`)
+  }
+
+  const pattern = v ? regexes.getUuid(v) : regexes.getUuid()
+  return stringFormat('uuid', pattern)
+}
+
+export function uuid4() {
+  return uuid({ version: 'v4' })
+}
+
+export function uuid6() {
+  return uuid({ version: 'v6' })
+}
+
+export function uuid7() {
+  return uuid({ version: 'v7' })
+}

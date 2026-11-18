@@ -21,6 +21,7 @@ catalog:
   '@actions/io': ^3.0.2
   '@actions/tool-cache': ^4.0.0
   '@babel/core': ^7.29.7
+  '@babel/generator': ^7.29.8
   '@babel/helper-plugin-utils': ^7.29.7
   '@babel/plugin-syntax-typescript': ^7.29.7
   '@babel/plugin-transform-destructuring': ^7.29.7
@@ -45,6 +46,7 @@ catalog:
   '@sindresorhus/merge-streams': ^4.0.0
   '@trivago/prettier-plugin-sort-imports': ^6.0.2
   '@types/babel__core': ^7.20.5
+  '@types/babel__generator': ^7.27.0
   '@types/babel__helper-plugin-utils': ^7.10.3
   '@types/babel__template': ^7.4.4
   '@types/convert-source-map': ^2.0.3
@@ -98,6 +100,17 @@ catalog:
   vitest: ^4.0.18
   write-file-atomic: ^7.0.0
   yargs: ^18.0.0
+  '@felipecrs/decompress-tarxz': ^6.0.0
+  '@types/tar-stream': ^3.1.4
+  '@xhmikosr/decompress': ^11.1.4
+  '@xhmikosr/decompress-tar': ^9.0.2
+  '@xhmikosr/decompress-targz': ^9.0.1
+  '@xhmikosr/downloader': ^16.3.1
+  execa: ^10.0.1
+  file-type: ^22.0.1
+  filenamify: ^7.0.2
+  is-stream: ^4.0.1
+  zod: ^4.6.7
 
 catalogMode: strict
 
