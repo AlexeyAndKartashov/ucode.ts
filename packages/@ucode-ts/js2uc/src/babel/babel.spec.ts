@@ -3,7 +3,7 @@ import pluginTransformDestructing from '@babel/plugin-transform-destructuring'
 import pluginTransformParameters from '@babel/plugin-transform-parameters'
 import { describe, expect, it } from 'vitest'
 import { ucTransform } from './plugins/__helpers__/babelTransform.ts'
-import { pluginTransformUcodeFixVarLetConst } from './plugins/plugin-transform-ucode-fix-var-let-const.ts'
+import { pluginTransformUcodeFixLetConst } from './plugins/plugin-transform-ucode-fix-let-const.ts'
 
 // todo tests for all plugins set
 
@@ -162,7 +162,7 @@ describe('babel transforms', () => {
           forEach(arr, ([one, two, { three }, ...rest]) => print({ one, two, three }, rest, '\\n'))
         `,
             {
-              plugins: [pluginTransformParameters, pluginTransformDestructing, pluginTransformUcodeFixVarLetConst],
+              plugins: [pluginTransformParameters, pluginTransformDestructing, pluginTransformUcodeFixLetConst],
             },
           ),
         ).resolves.toMatchInlineSnapshot(`

@@ -47,6 +47,7 @@ export function defineConfigUcode(options: MaybeArray<RolldownOptionsUcode>): Ma
       ...omit(opts, objectKeysGuard<RolldownOptionsUcodeBase>()(['js2uc', 'stripRegionComments', 'analyzer'])),
 
       platform: 'node',
+      checks: { pluginTimings: false },
 
       treeshake: (() => {
         if (opts.treeshake === false) {

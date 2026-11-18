@@ -14,7 +14,7 @@ export type Js2UcPluginOptions = Omit<Js2UcOptions, 'filename' | 'sourceMaps' | 
 export function js2ucPlugin(options?: Js2UcPluginOptions): Plugin {
   const babelUcPluginsOpts = getBabelUcPluginsOptions(options)
 
-  const include = /\.[cm]?[jt]s$/
+  const include = /\.(?:[cm]?[jt]s|uc(?:ode)?)$/
   const exclude = /\.d\.ts$/
   const filter = createFilter(include, exclude)
 

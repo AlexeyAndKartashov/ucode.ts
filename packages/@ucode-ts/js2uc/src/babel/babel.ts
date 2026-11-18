@@ -24,6 +24,8 @@ import {
   pluginTransformUcodeFixImportMemberNew,
   transformImportMemberNewReplacementsDefaults,
 } from './plugins/plugin-transform-ucode-fix-import-member-new.ts'
+import { pluginTransformUcodeFixInOperator } from './plugins/plugin-transform-ucode-fix-in-operator.ts'
+import { pluginTransformUcodeFixLetConst } from './plugins/plugin-transform-ucode-fix-let-const.ts'
 import { pluginTransformUcodeFixMemberExpressionNumber } from './plugins/plugin-transform-ucode-fix-member-expression-number.ts'
 import { pluginTransformUcodeFixModuleExportsToReturn } from './plugins/plugin-transform-ucode-fix-module-exports-to-return.ts'
 import { pluginTransformUcodeFixNumbersOperations } from './plugins/plugin-transform-ucode-fix-numbers-ops.ts'
@@ -32,8 +34,10 @@ import { pluginTransformUcodeFixThrow2Die } from './plugins/plugin-transform-uco
 import { pluginTransformUcodeFixTryFinally } from './plugins/plugin-transform-ucode-fix-try-finally.ts'
 import { pluginTransformUcodeFixUndefinedToNull } from './plugins/plugin-transform-ucode-fix-undefined-to-null.ts'
 import { pluginTransformUcodeFixUsageBeforeDeclaration } from './plugins/plugin-transform-ucode-fix-usage-before-declaration.ts'
-// import { pluginTransformUcodeFixVarLetConst } from './plugins/plugin-transform-ucode-fix-var-let-const.ts'
-import { pluginTransformUcodeOptimizationInliningOnelinerFunctions } from './plugins/plugin-transform-ucode-optimization-inlining-oneliner-functions.ts'
+import {
+  type PluginTransformUcodeOptimizationInliningOnelinerFunctionsOptions,
+  pluginTransformUcodeOptimizationInliningOnelinerFunctions,
+} from './plugins/plugin-transform-ucode-optimization-inlining-oneliner-functions.ts'
 import { pluginTransformUcodeOptimizationReduceFunctionsCalling } from './plugins/plugin-transform-ucode-optimization-reduce-functions-calling.ts'
 
 // import { pluginTransformUcodeOptimizationRemoveUnused } from './plugins/plugin-transform-ucode-optimization-remove-unused.ts'
@@ -132,7 +136,13 @@ export function getBabelUcOptions(opts?: BabelUcOptions | null | undefined): Omi
     { ...defaults },
     omit(
       opts ?? {},
-      objectKeysGuard<BabelUcPluginsOptions>()(['useStrict', 'stripSourceScriptExtensions', 'importMemberNewReplacements', 'optimization']),
+      objectKeysGuard<BabelUcPluginsOptions>()([
+        'useStrict',
+        'stripSourceScriptExtensions',
+        'importMemberNewReplacements',
+        'inliningOnelinerFunctionsMaxLength',
+        'optimization',
+      ]),
     ),
   )
 }
@@ -141,6 +151,8 @@ export type BabelUcPluginsOptions = {
   useStrict?: boolean
   stripSourceScriptExtensions?: boolean
   importMemberNewReplacements?: NonNullable<typeof transformImportMemberNewReplacementsDefaults>
+  /** @default 150 */
+  inliningOnelinerFunctionsMaxLength?: PluginTransformUcodeOptimizationInliningOnelinerFunctionsOptions['maxLength']
   optimization?: boolean | Partial<BabelUcPluginsOptionsOptimization>
 }
 
@@ -150,12 +162,17 @@ type BabelUcPluginsOptionsOptimization = {
   // removeUnused: boolean
 }
 
-type BabelUcPluginsOptionsNormalized = Required<Omit<BabelUcPluginsOptions, 'optimization'>> & {
-  optimization: BabelUcPluginsOptionsOptimization
-}
+// type BabelUcPluginsOptionsNormalized = Omit<BabelUcPluginsOptions, 'optimization'> & {
+//   optimization: BabelUcPluginsOptionsOptimization
+// }
 
-export function getBabelUcPluginsOptions(opts?: BabelUcPluginsOptions | null): Required<BabelUcPluginsOptionsNormalized> {
-  const { useStrict = true, stripSourceScriptExtensions = true, importMemberNewReplacements = {} } = opts ?? {}
+export function getBabelUcPluginsOptions(opts?: BabelUcPluginsOptions | null) /* : BabelUcPluginsOptionsNormalized */ {
+  const {
+    useStrict = true,
+    stripSourceScriptExtensions = true,
+    importMemberNewReplacements = {},
+    inliningOnelinerFunctionsMaxLength,
+  } = opts ?? {}
 
   const optimization = {} as BabelUcPluginsOptionsOptimization
 
@@ -171,12 +188,13 @@ export function getBabelUcPluginsOptions(opts?: BabelUcPluginsOptions | null): R
     useStrict,
     stripSourceScriptExtensions,
     importMemberNewReplacements,
+    inliningOnelinerFunctionsMaxLength,
     optimization,
   }
 }
 
 export function getBabelUcPlugins(opts?: BabelUcPluginsOptions | null): NonNullable<TransformOptions['plugins']> {
-  const { useStrict, stripSourceScriptExtensions, importMemberNewReplacements } = getBabelUcPluginsOptions(opts ?? {})
+  const { useStrict, stripSourceScriptExtensions, importMemberNewReplacements, optimization } = getBabelUcPluginsOptions(opts ?? {})
 
   return [
     useStrict ? pluginTransformStrictMode : null,
@@ -203,10 +221,11 @@ export function getBabelUcPlugins(opts?: BabelUcPluginsOptions | null): NonNulla
     pluginTransformUcodeFixExportFunction,
     pluginTransformUcodeFixTryFinally,
     pluginTransformUcodeFixUndefinedToNull,
-    // pluginTransformUcodeFixVarLetConst,
+    pluginTransformUcodeFixInOperator,
+    pluginTransformUcodeFixLetConst,
     pluginTransformUcodeFixDollarInVariableName,
     pluginTransformUcodeFixThrow2Die,
-    pluginTransformUcodeFixUsageBeforeDeclaration,
+    optimization.inliningOnelinerFunctions ? null : pluginTransformUcodeFixUsageBeforeDeclaration,
     // pluginTransformUcodeAdvancedConsoleToPrintWarn,
   ].filter(isNonNullable)
 }
@@ -245,7 +264,7 @@ export type Js2UcOptions = BabelUcPluginsOptions &
 export async function js2uc(source: string, options?: Partial<Js2UcOptions> | null | undefined): Promise<TransformResult | null> {
   const { prePlugins, postPlugins, ...opts } = options ?? {}
 
-  const { optimization } = getBabelUcPluginsOptions(opts)
+  const { optimization, inliningOnelinerFunctionsMaxLength } = getBabelUcPluginsOptions(opts)
 
   const babelOpts = {
     ...getBabelUcOptions(opts),
@@ -253,7 +272,13 @@ export async function js2uc(source: string, options?: Partial<Js2UcOptions> | nu
       ...(prePlugins ?? []),
       ...getBabelUcPlugins(opts),
       ...(postPlugins ?? []),
-      optimization.inliningOnelinerFunctions ? pluginTransformUcodeOptimizationInliningOnelinerFunctions : null,
+      ...// prettier-ignore
+      (optimization.inliningOnelinerFunctions
+        ? [
+            pluginTransformUcodeOptimizationInliningOnelinerFunctions({ maxLength: inliningOnelinerFunctionsMaxLength }),
+            pluginTransformUcodeFixUsageBeforeDeclaration
+          ]
+        : []),
       optimization.reduceFunctionsCalling ? pluginTransformUcodeOptimizationReduceFunctionsCalling : null,
       // optimization.removeUnused ? pluginTransformUcodeOptimizationRemoveUnused : null,
     ].filter(isNonNullable),

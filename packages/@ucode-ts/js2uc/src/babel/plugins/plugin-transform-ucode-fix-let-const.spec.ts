@@ -1,9 +1,9 @@
 import { describe, expect, it } from 'vitest'
 import { ucTransform } from './__helpers__/babelTransform.ts'
-import { pluginTransformUcodeFixVarLetConst } from './plugin-transform-ucode-fix-var-let-const.ts'
+import { pluginTransformUcodeFixLetConst } from './plugin-transform-ucode-fix-let-const.ts'
 
-describe('plugin-transform-ucode-fix-var-let-const', () => {
-  const plugins = [pluginTransformUcodeFixVarLetConst]
+describe('plugin-transform-ucode-fix-let-const', () => {
+  const plugins = [pluginTransformUcodeFixLetConst]
   const transform = async (str: string) => await ucTransform(str, { plugins })
 
   it('should works correctly with vars', async () => {
@@ -18,8 +18,8 @@ let q = 123
 q += 321
     `),
     ).resolves.toMatchInlineSnapshot(`
-"const v = 123;
-let v2 = 123;
+"var v = 123;
+var v2 = 123;
 v2 = 321;
 const c = 123;
 const l = 123;

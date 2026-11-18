@@ -199,7 +199,8 @@ function hoistedFn() {
 }
         `),
       ).resolves.toMatchInlineSnapshot(`
-"const anotherVar = 321;
+"let anotherVar;
+anotherVar = 321;
 function hoistedFn() {
   const someVar = 321;
   return someVar + anotherVar;
@@ -230,7 +231,8 @@ function otherFn() {
 }
         `),
       ).resolves.toMatchInlineSnapshot(`
-"const anotherVar = 321;
+"let anotherVar;
+anotherVar = 321;
 function fn() {
   function hoistedFn() {
     const someVar = 321;
@@ -239,7 +241,8 @@ function fn() {
   hoistedFn();
 }
 function otherFn() {
-  const anotherVar = 321;
+  let anotherVar;
+  anotherVar = 321;
   function fn() {
     function hoistedFn() {
       const someVar = 321;
@@ -284,7 +287,8 @@ function hoistedFn() {
 }
         `),
       ).resolves.toMatchInlineSnapshot(`
-"const someTopVar = 123;
+"let someTopVar;
+someTopVar = 123;
 function hoistedFn() {
   const someVar = 321;
   return someVar + someTopVar;
@@ -309,7 +313,8 @@ function fn() {
 }
         `),
       ).resolves.toMatchInlineSnapshot(`
-"const someTopVar = 123;
+"let someTopVar;
+someTopVar = 123;
 function fn() {
   function hoistedFn() {
     const someVar = 321;
@@ -336,7 +341,8 @@ if (true) {
 }
         `),
       ).resolves.toMatchInlineSnapshot(`
-"const someTopVar = 123;
+"let someTopVar;
+someTopVar = 123;
 if (true) {
   function hoistedFn() {
     const someVar = 321;
@@ -349,20 +355,20 @@ if (true) {
       `)
     })
 
-    //     describe(`should unsafe hoisting functions`, async () => {
-    //       let consoleSpy: Mock
+    // describe(`should unsafe hoisting functions`, async () => {
+    //   let consoleSpy: Mock
 
-    //       beforeEach(() => {
-    //         consoleSpy = vi.spyOn(console, 'warn').mockImplementation(() => {})
-    //       })
+    //   beforeEach(() => {
+    //     consoleSpy = vi.spyOn(console, 'warn').mockImplementation(() => {})
+    //   })
 
-    //       afterEach(() => {
-    //         consoleSpy.mockRestore()
-    //       })
+    //   afterEach(() => {
+    //     consoleSpy.mockRestore()
+    //   })
 
-    //       it(`should unsafe hoisting functions`, async () => {
-    //         await expect.soft(
-    //           transform(`
+    //   it(`should unsafe hoisting functions`, async () => {
+    //     await expect.soft(
+    //       transform(`
     //   function fn() {
     //     hoistedFn()
     //     const anotherVar = 321
@@ -372,7 +378,7 @@ if (true) {
     //     }
     //   }
     //           `),
-    //         ).resolves.toMatchInlineSnapshot(`
+    //     ).resolves.toMatchInlineSnapshot(`
     //   "function fn() {
     //     let hoistedFn;
     //     hoistedFn();
@@ -383,11 +389,11 @@ if (true) {
     //     };
     //   }"
     //           `)
-    //         expect(consoleSpy).toHaveBeenCalled()
-    //         consoleSpy.mockClear()
+    //     expect(consoleSpy).toHaveBeenCalled()
+    //     consoleSpy.mockClear()
 
-    //         await expect.soft(
-    //           transform(`
+    //     await expect.soft(
+    //       transform(`
     // hoistedFn()
     // const anotherVar = 321
     // function hoistedFn() {
@@ -395,7 +401,7 @@ if (true) {
     //   return someVar + anotherVar
     // }
     //         `),
-    //         ).resolves.toMatchInlineSnapshot(`
+    //     ).resolves.toMatchInlineSnapshot(`
     //           "let hoistedFn;
     //           hoistedFn();
     //           const anotherVar = 321;
@@ -404,11 +410,11 @@ if (true) {
     //             return someVar + anotherVar;
     //           };"
     //         `)
-    //         expect(consoleSpy).toHaveBeenCalled()
-    //         consoleSpy.mockClear()
+    //     expect(consoleSpy).toHaveBeenCalled()
+    //     consoleSpy.mockClear()
 
-    //         await expect.soft(
-    //           transform(`
+    //     await expect.soft(
+    //       transform(`
     // function fn() {
     //   hoistedFn()
     //   const anotherVar = 321
@@ -418,7 +424,7 @@ if (true) {
     //   }
     // }
     //         `),
-    //         ).resolves.toMatchInlineSnapshot(`
+    //     ).resolves.toMatchInlineSnapshot(`
     //           "function fn() {
     //             let hoistedFn;
     //             hoistedFn();
@@ -429,11 +435,11 @@ if (true) {
     //             };
     //           }"
     //         `)
-    //         expect(consoleSpy).toHaveBeenCalled()
-    //         consoleSpy.mockClear()
+    //     expect(consoleSpy).toHaveBeenCalled()
+    //     consoleSpy.mockClear()
 
-    //         await expect.soft(
-    //           transform(`
+    //     await expect.soft(
+    //       transform(`
     // const someTopVar = 123
     // function anotherFn() {
     //   hoistedFn()
@@ -444,7 +450,7 @@ if (true) {
     //   return someVar + someTopVar + anotherTopVar
     // }
     //         `),
-    //         ).resolves.toMatchInlineSnapshot(`
+    //     ).resolves.toMatchInlineSnapshot(`
     //           "let hoistedFn;
     //           const someTopVar = 123;
     //           function anotherFn() {
@@ -456,10 +462,10 @@ if (true) {
     //             return someVar + someTopVar + anotherTopVar;
     //           };"
     //         `)
-    //         expect(consoleSpy).toHaveBeenCalled()
-    //         consoleSpy.mockClear()
-    //       })
-    //     })
+    //     expect(consoleSpy).toHaveBeenCalled()
+    //     consoleSpy.mockClear()
+    //   })
+    // })
 
     it(`should dont't touch functions with unsafe hoisting`, async () => {
       await expect.soft(

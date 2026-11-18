@@ -3,7 +3,7 @@ import { ucTransform } from './__helpers__/babelTransform.ts'
 import { pluginTransformUcodeOptimizationInliningOnelinerFunctions } from './plugin-transform-ucode-optimization-inlining-oneliner-functions.ts'
 
 describe('plugin-transform-ucode-optimization-inlining-oneliner-functions', () => {
-  const plugins = [pluginTransformUcodeOptimizationInliningOnelinerFunctions]
+  const plugins = [pluginTransformUcodeOptimizationInliningOnelinerFunctions()]
   const transform = async (str: string) => await ucTransform(str, { plugins })
 
   it(`should don't touch multistatements functions`, async () => {
@@ -751,6 +751,36 @@ const res2 = {
 };
 res1.addIssue('issue1');
 res2.addIssue('issue2');"
+      `)
+  })
+
+  it('should cleanup inlining artifacts', async () => {
+    await expect.soft(
+      transform(`
+const obj = {
+  prop1: 'value',
+  ...{
+    prop2: null,
+    prop3: 123,
+  },
+  prop2: 'value',
+}
+      `),
+    ).resolves.toMatchInlineSnapshot(`
+"const obj = {
+  prop1: 'value',
+  prop2: null,
+  prop3: 123,
+  prop2: 'value'
+};"
+      `)
+
+    await expect.soft(
+      transform(`
+const arr = [123, ...[321, 234], 543]
+      `),
+    ).resolves.toMatchInlineSnapshot(`
+"const arr = [123, 321, 234, 543];"
       `)
   })
 })

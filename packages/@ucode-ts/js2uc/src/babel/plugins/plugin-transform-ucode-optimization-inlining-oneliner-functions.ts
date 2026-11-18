@@ -1,293 +1,308 @@
 import { guardNever, isNonNullable } from '@aak-core/_'
 import { type NodePath, types as t, traverse } from '@babel/core'
+import { type GeneratorOptions, generate } from '@babel/generator'
 import { declare } from '@babel/helper-plugin-utils'
 import assert from 'node:assert'
-import { isUcodeNode, ucodePlugin, ucodePluginVisitors } from '../babel.ts'
+import { getBabelUcOptions, isUcodeNode, ucodePlugin, ucodePluginVisitors } from '../babel.ts'
 
 type Scope = NodePath['scope']
 type Binding = NonNullable<ReturnType<Scope['getBinding']>>
 
-export const pluginTransformUcodeOptimizationInliningOnelinerFunctions: ReturnType<typeof declare> = declare((api) => {
-  api.assertVersion(7)
+export interface PluginTransformUcodeOptimizationInliningOnelinerFunctionsOptions {
+  /** @default 150 */
+  maxLength?: number | null
+}
 
-  return ucodePlugin({
-    name: 'transform-ucode-optimization-inlining-oneliner-functions',
-    visitor: {
-      Program: {
-        exit(programPath) {
-          let wasChanged
+const INLINING_MAX_LENGTH = 150
 
-          do {
-            wasChanged = false
-            programPath.scope.crawl()
+export const pluginTransformUcodeOptimizationInliningOnelinerFunctions = (
+  opts?: PluginTransformUcodeOptimizationInliningOnelinerFunctionsOptions,
+) =>
+  declare((api) => {
+    api.assertVersion(7)
 
-            programPath.traverse(
-              ucodePluginVisitors({
-                /// Inlining
-                'CallExpression|OptionalCallExpression': {
-                  exit(p) {
-                    const path = p as NodePath<t.CallExpression | t.OptionalCallExpression>
+    const maxLength = opts?.maxLength ?? INLINING_MAX_LENGTH
 
-                    let callee = path.get('callee')
-                    callee = callee.isParenthesizedExpression() ? callee.get('expression') : callee
+    return ucodePlugin({
+      name: 'transform-ucode-optimization-inlining-oneliner-functions',
+      visitor: {
+        Program: {
+          exit(programPath) {
+            let wasChanged
 
-                    const inliningFn = getInliningFunction(callee)
-                    if (!inliningFn) return
+            do {
+              wasChanged = false
+              programPath.scope.crawl()
 
-                    for (const [name, binding] of Object.entries(inliningFn.bindings)) {
-                      let scope = path.scope
-                      let shadowBinding: Binding | undefined
+              programPath.traverse(
+                ucodePluginVisitors({
+                  /// Inlining
+                  'CallExpression|OptionalCallExpression': {
+                    exit(p) {
+                      const path = p as NodePath<t.CallExpression | t.OptionalCallExpression>
 
-                      while ((shadowBinding = scope?.getBinding(name))) {
-                        if (shadowBinding && binding !== shadowBinding) {
-                          shadowBinding.scope.rename(name)
-                          scope = scope.parent
-                        } else {
-                          break
+                      let callee = path.get('callee')
+                      callee = callee.isParenthesizedExpression() ? callee.get('expression') : callee
+
+                      const inliningFn = getInliningFunction(callee, maxLength)
+                      if (!inliningFn) return
+
+                      for (const [name, binding] of Object.entries(inliningFn.bindings)) {
+                        let scope = path.scope
+                        let shadowBinding: Binding | undefined
+
+                        while ((shadowBinding = scope?.getBinding(name))) {
+                          if (shadowBinding && binding !== shadowBinding) {
+                            shadowBinding.scope.rename(name)
+                            scope = scope.parent
+                          } else {
+                            break
+                          }
                         }
                       }
-                    }
 
-                    const args = path.node.arguments
-                    let idx = -1
-                    for (const param of inliningFn.params) {
-                      idx++
-                      if (!isUcodeNode(param)) return
+                      const args = path.node.arguments
+                      let idx = -1
+                      for (const param of inliningFn.params) {
+                        idx++
+                        if (!isUcodeNode(param)) return
 
-                      const arg = args[idx] ?? t.nullLiteral()
-                      if (!isUcodeNode(arg)) return
+                        const arg = args[idx] ?? t.nullLiteral()
+                        if (!isUcodeNode(arg)) return
 
-                      switch (param.node.type) {
-                        case 'Identifier': {
-                          const paramBinding = param.scope.getBinding(param.node.name)
-                          if (!paramBinding || !paramBinding.constant) return
+                        switch (param.node.type) {
+                          case 'Identifier': {
+                            const paramBinding = param.scope.getBinding(param.node.name)
+                            if (!paramBinding || !paramBinding.constant) return
 
-                          if (!isArgSafeToInline(arg, paramBinding.references)) return
+                            if (!isArgSafeToInline(arg, paramBinding.references)) return
 
-                          paramBinding.referencePaths.forEach((p) => p.replaceWith(t.cloneNode(arg, true, true)))
+                            paramBinding.referencePaths.forEach((p) => p.replaceWith(t.cloneNode(arg, true, true)))
 
-                          break
-                        }
-
-                        case 'ObjectPattern':
-                        case 'ArrayPattern':
-                        case 'RestElement':
-                          return
-
-                        default:
-                          return guardNever(param.node)
-                      }
-                    }
-
-                    let newNode: t.Node
-
-                    const restArgs = args.slice(idx + 1).filter((node) => t.isExpression(node) /*  && isArgSafeToInline(node, 0) */)
-                    if (restArgs.length) {
-                      // prettier-ignore
-                      newNode = inliningFn.body.isSequenceExpression()
-                        ? t.sequenceExpression([...inliningFn.body.node.expressions.slice(0, -1), ...restArgs, ...inliningFn.body.node.expressions.slice(-1)])
-                        : t.sequenceExpression([inliningFn.body.node, ...restArgs])
-                    } else {
-                      newNode = inliningFn.body.node
-                    }
-
-                    newNode = wrapToParenthesizedIfNeeded(newNode, path.parentPath.node)
-
-                    function nullsFilter<T extends t.Node>(node: T): T {
-                      if (t.isParenthesizedExpression(node)) {
-                        node.expression = nullsFilter(node.expression)
-                      } else if (t.isSequenceExpression(node)) {
-                        node.expressions = node.expressions.filter((expr, idx, exprs) => {
-                          if (t.isNullLiteral(expr)) {
-                            const isLastNull = idx + 1 === exprs.length
-                            // prettier-ignore
-                            return isLastNull
-                              ? path.parentPath.type !== 'ExpressionStatement'
-                              : false
+                            break
                           }
 
-                          return true
-                          // return !path.scope.isPure(expr)
-                        })
+                          case 'ObjectPattern':
+                          case 'ArrayPattern':
+                          case 'RestElement':
+                            return
 
-                        if (!node.expressions.length) {
-                          node.expressions.push(t.nullLiteral())
+                          default:
+                            return guardNever(param.node)
                         }
                       }
 
-                      return node
-                    }
+                      let newNode: t.Node
 
-                    path.replaceWith(nullsFilter(newNode))
-                    // ;(path.scope.parent ?? path.scope).crawl()
-                    // programPath.scope.crawl()
-                    wasChanged = true
-                  },
-                },
-
-                /// Remove unused
-
-                ConditionalExpression: {
-                  exit(path) {
-                    const test = path.get('test')
-                    const consequent = path.node.consequent
-                    const alternate = path.node.alternate
-
-                    const replaceWith = (() => {
-                      if (!test.isLiteral()) return null
-
-                      switch (true) {
-                        case test.isBooleanLiteral():
-                        case test.isStringLiteral():
-                        case test.isNumericLiteral():
-                          return !!test.node.value ? consequent : alternate
-                        case test.isNullLiteral():
-                          return alternate
-                        case test.isTemplateLiteral():
-                          return !test.node.expressions.length && test.node.quasis.length === 1 && !test.node.quasis[0]?.value.raw ?
-                              alternate
-                            : null
+                      const restArgs = args.slice(idx + 1).filter((node) => t.isExpression(node) /*  && isArgSafeToInline(node, 0) */)
+                      if (restArgs.length) {
+                        // prettier-ignore
+                        newNode = inliningFn.body.isSequenceExpression()
+                        ? t.sequenceExpression([...inliningFn.body.node.expressions.slice(0, -1), ...restArgs, ...inliningFn.body.node.expressions.slice(-1)])
+                        : t.sequenceExpression([inliningFn.body.node, ...restArgs])
+                      } else {
+                        newNode = inliningFn.body.node
                       }
 
-                      return null
-                    })()
+                      newNode = wrapToParenthesizedIfNeeded(newNode, path.parentPath.node)
 
-                    if (replaceWith) {
-                      path.replaceWith(replaceWith)
-                      // ;(path.scope.parent ?? path.scope).crawl()
+                      function nullsFilter<T extends t.Node>(node: T): T {
+                        if (t.isParenthesizedExpression(node)) {
+                          node.expression = nullsFilter(node.expression)
+                        } else if (t.isSequenceExpression(node)) {
+                          node.expressions = node.expressions.filter((expr, idx, exprs) => {
+                            if (t.isNullLiteral(expr)) {
+                              const isLastNull = idx + 1 === exprs.length
+                              // prettier-ignore
+                              return isLastNull
+                              ? path.parentPath.type !== 'ExpressionStatement'
+                              : false
+                            }
+
+                            return true
+                            // return !path.scope.isPure(expr)
+                          })
+
+                          if (!node.expressions.length) {
+                            node.expressions.push(t.nullLiteral())
+                          }
+                        }
+
+                        return node
+                      }
+
+                      path.replaceWith(nullsFilter(newNode))
                       wasChanged = true
-                    }
+                    },
                   },
-                },
 
-                // VariableDeclarator: {
-                //   exit(path) {
-                //     if (path.node.id.type !== 'Identifier') return
+                  /// Remove unused
 
-                //     const { name } = path.node.id
-                //     const binding = path.scope.getBinding(name)
+                  ConditionalExpression: {
+                    exit(path) {
+                      const test = path.get('test')
+                      const consequent = path.node.consequent
+                      const alternate = path.node.alternate
 
-                //     if (binding && !binding.references && path.get('init').isPure()) {
-                //       path.remove()
-                //       ;(path.scope.parent ?? path.scope).crawl()
-                //       wasRemoved = true
-                //     }
-                //   },
-                // },
+                      const replaceWith = (() => {
+                        if (!test.isLiteral()) return null
 
-                FunctionDeclaration: {
-                  /// inline carried function to it referenced identifier
-                  enter(path) {
-                    const name = path.node.id?.name
-                    if (!name) return
+                        switch (true) {
+                          case test.isBooleanLiteral():
+                          case test.isStringLiteral():
+                          case test.isNumericLiteral():
+                            return !!test.node.value ? consequent : alternate
+                          case test.isNullLiteral():
+                            return alternate
+                          case test.isTemplateLiteral():
+                            return !test.node.expressions.length && test.node.quasis.length === 1 && !test.node.quasis[0]?.value.raw ?
+                                alternate
+                              : null
+                        }
 
-                    const binding = path.scope.getBinding(name)
-                    if (!binding?.constant || binding.references > 1) return
+                        return null
+                      })()
 
-                    const refPath = binding.referencePaths[0]
-                    if (
-                      !refPath ||
-                      !isUcodeNode(refPath) ||
-                      refPath.findParent(
-                        (p) =>
-                          (p.isCallExpression() || p.isOptionalCallExpression()) &&
-                          p.node.callee.type === 'Identifier' &&
-                          p.node.callee.name === name,
+                      if (replaceWith) {
+                        path.replaceWith(replaceWith)
+                        wasChanged = true
+                      }
+                    },
+                  },
+
+                  // VariableDeclarator: {
+                  //   exit(path) {
+                  //     if (path.node.id.type !== 'Identifier') return
+
+                  //     const { name } = path.node.id
+                  //     const binding = path.scope.getBinding(name)
+
+                  //     if (binding && !binding.references && path.get('init').isPure()) {
+                  //       path.remove()
+                  //       ;(path.scope.parent ?? path.scope).crawl()
+                  //       wasRemoved = true
+                  //     }
+                  //   },
+                  // },
+
+                  FunctionDeclaration: {
+                    /// inline carried function to it referenced identifier
+                    enter(path) {
+                      const name = path.node.id?.name
+                      if (!name) return
+
+                      const binding = path.scope.getBinding(name)
+                      if (!binding?.constant || binding.references > 1) return
+
+                      const refPath = binding.referencePaths[0]
+                      if (
+                        !refPath ||
+                        !isUcodeNode(refPath) ||
+                        refPath.findParent(
+                          (p) =>
+                            (p.isCallExpression() || p.isOptionalCallExpression()) &&
+                            p.node.callee.type === 'Identifier' &&
+                            p.node.callee.name === name,
+                        )
                       )
-                    )
-                      return
+                        return
 
-                    const declScopePath = path.findParent((p) => p.isFunction() || p.isProgram())
-                    const refScopePath = refPath.findParent((p) => p.isFunction() || p.isProgram())
-                    if (declScopePath !== refScopePath) return
+                      const declScopePath = path.findParent((p) => p.isFunction() || p.isProgram())
+                      const refScopePath = refPath.findParent((p) => p.isFunction() || p.isProgram())
+                      if (declScopePath !== refScopePath) return
 
-                    const fnExpr = t.functionExpression(
-                      // fnDecl.node.id ? t.cloneNode(fnDecl.node.id, true, true) : null,
-                      null,
-                      (path.node.params ?? []).map((param) => t.cloneNode(param, true, true)),
-                      t.cloneNode(path.node.body, true, true),
-                    )
+                      const fnExpr = t.functionExpression(
+                        // fnDecl.node.id ? t.cloneNode(fnDecl.node.id, true, true) : null,
+                        null,
+                        (path.node.params ?? []).map((param) => t.cloneNode(param, true, true)),
+                        t.cloneNode(path.node.body, true, true),
+                      )
 
-                    refPath.replaceWith(fnExpr)
-                    path.remove()
-                    // ;(path.scope.parent ?? path.scope).crawl()
-                    // programPath.scope.crawl()
-                    wasChanged = true
-                  },
-                  exit(path) {
-                    const { name } = path.node.id ?? {}
-                    const binding = name ? path.scope.parent?.getBinding(name) : null
-
-                    if (binding && !binding.references) {
+                      refPath.replaceWith(fnExpr)
                       path.remove()
-                      // ;(path.scope.parent ?? path.scope).crawl()
                       wasChanged = true
-                    }
+                    },
+                    exit(path) {
+                      const { name } = path.node.id ?? {}
+                      const binding = name ? path.scope.parent?.getBinding(name) : null
+
+                      if (binding && !binding.references) {
+                        path.remove()
+                        wasChanged = true
+                      }
+                    },
                   },
-                },
 
-                'FunctionExpression|ArrowFunctionExpression': {
-                  exit(p) {
-                    const path = p as NodePath<t.FunctionExpression | t.ArrowFunctionExpression>
+                  'FunctionExpression|ArrowFunctionExpression': {
+                    exit(p) {
+                      const path = p as NodePath<t.FunctionExpression | t.ArrowFunctionExpression>
 
-                    const decl = path.findParent((p) => p.isVariableDeclarator())
-                    if (!decl?.isVariableDeclarator() || !t.isIdentifier(decl.node.id)) return
+                      const decl = path.findParent((p) => p.isVariableDeclarator())
+                      if (!decl?.isVariableDeclarator() || !t.isIdentifier(decl.node.id)) return
 
-                    const { name } = decl.node.id ?? {}
-                    const binding = name ? path.scope.parent.bindings[name] : null
+                      const { name } = decl.node.id ?? {}
+                      const binding = name ? path.scope.parent.bindings[name] : null
 
-                    if (binding && !binding.references) {
-                      decl.remove()
-                      // ;(path.scope.parent ?? path.scope).crawl()
-                      wasChanged = true
-                    }
+                      if (binding && !binding.references) {
+                        decl.remove()
+                        wasChanged = true
+                      }
+                    },
                   },
-                },
 
-                ExpressionStatement: {
-                  exit(path) {
-                    if (path.get('expression').isPure()) {
+                  ExpressionStatement: {
+                    exit(path) {
+                      if (path.get('expression').isPure()) {
+                        path.remove()
+                        wasChanged = true
+                      }
+                    },
+                  },
+                }),
+              )
+            } while (wasChanged)
+
+            if (wasChanged) {
+              programPath.scope.crawl()
+            }
+
+            do {
+              wasChanged = false
+
+              programPath.traverse(
+                ucodePluginVisitors({
+                  VariableDeclarator(path) {
+                    if (path.node.id.type !== 'Identifier') return
+
+                    const { name } = path.node.id
+                    const binding = path.scope.getBinding(name)
+
+                    if (binding && !binding.references && path.get('init').isPure()) {
                       path.remove()
-                      // ;(path.scope.parent ?? path.scope).crawl()
                       wasChanged = true
                     }
                   },
-                },
-              }),
-            )
-          } while (wasChanged)
 
-          if (wasChanged) {
-            programPath.scope.crawl()
-          }
+                  SpreadElement(path) {
+                    const spreadArg = path.node.argument
+                    const parent = path.parentPath
 
-          let wasRemoved
-          do {
-            wasRemoved = false
-
-            programPath.traverse(
-              ucodePluginVisitors({
-                VariableDeclarator(path) {
-                  if (path.node.id.type !== 'Identifier') return
-
-                  const { name } = path.node.id
-                  const binding = path.scope.getBinding(name)
-
-                  if (binding && !binding.references && path.get('init').isPure()) {
-                    path.remove()
-                    wasRemoved = true
-                  }
-                },
-              }),
-            )
-          } while (wasRemoved)
+                    if (spreadArg.type === 'ObjectExpression' && parent.isObjectExpression()) {
+                      path.replaceWithMultiple(spreadArg.properties.map((objProp) => t.cloneNode(objProp, true)))
+                    } else if (spreadArg.type === 'ArrayExpression' && parent.isArrayExpression()) {
+                      path.replaceWithMultiple(spreadArg.elements.map((el) => (el ? t.cloneNode(el, true) : t.nullLiteral())))
+                    }
+                  },
+                }),
+              )
+            } while (wasChanged)
+          },
         },
       },
-    },
+    })
   })
-})
 
-function getInliningFunction(path: NodePath<t.Node | null | undefined>) {
+function getInliningFunction(path: NodePath<t.Node | null | undefined>, maxLength: number) {
   switch (true) {
     case path.isIdentifier(): {
       const binding = path.scope.getBinding(path.node.name)
@@ -298,11 +313,11 @@ function getInliningFunction(path: NodePath<t.Node | null | undefined>) {
           const init = binding.path.get('init')
           if (!init?.node) return null
 
-          return getInliningFunction(init)
+          return getInliningFunction(init, maxLength)
         }
 
         case binding.path.isFunctionDeclaration(): {
-          return getInliningFunction(binding.path)
+          return getInliningFunction(binding.path, maxLength)
         }
 
         default:
@@ -346,7 +361,6 @@ function getInliningFunction(path: NodePath<t.Node | null | undefined>) {
       inlinePath.scope.crawl()
 
       const functionIds = [declaratorId, selfId].filter(isNonNullable).map((id) => id.node.name)
-
       let isRecursive = false
       let hasMultilineNestedFn = false
 
@@ -409,6 +423,11 @@ function getInliningFunction(path: NodePath<t.Node | null | undefined>) {
 
       inlineBody.replaceWith(unwrappedBodyNode)
       inlinePath.scope.crawl()
+
+      const code = generate(inlineBody.node, getBabelUcOptions() as GeneratorOptions)
+      if (code.code.length > maxLength) {
+        return null
+      }
 
       const bindings: Record<string, Binding | null> = {}
 
