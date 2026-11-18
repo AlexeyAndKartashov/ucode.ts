@@ -27,7 +27,7 @@
     "!dist/**/*.map"
   ],
   "scripts": {
-    "build": "tsc --build || true",
+    "build": "tsc --build",
     "check": "tsc --build",
     "cleanup": "tsc-clean",
     "prepublishOnly": "node --run cleanup && node --run check && node --run build"

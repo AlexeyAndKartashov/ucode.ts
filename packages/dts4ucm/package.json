@@ -1,0 +1,54 @@
+{
+  "name": "dts4ucm",
+  "version": "1.0.0",
+  "keywords": [
+    "openwrt",
+    "typescript",
+    "ucode"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/alexeyandkartashov/openwrt-typescript.git",
+    "directory": "packages/dts4ucm"
+  },
+  "license": "Apache-2.0",
+  "sideEffects": false,
+  "type": "module",
+  "exports": {
+    ".": {
+      "types": "./dts/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "main": "./dist/index.js",
+  "types": "./dts/index.d.ts",
+  "files": [
+    "dist",
+    "dts",
+    "!**/*.map"
+  ],
+  "scripts": {
+    "build": "tsc --build",
+    "check": "tsc --build",
+    "cleanup": "tsc-clean",
+    "prepublishOnly": "node --run cleanup && node --run check && node --run build"
+  },
+  "dependencies": {
+    "@ucode-ts/dts4ucm": "workspace:*"
+  },
+  "devDependencies": {
+    "tsc-clean": "workspace:*",
+    "tsconfig.node": "workspace:*",
+    "typescript": "catalog:"
+  },
+  "engines": {
+    "runtime": {
+      "name": "node",
+      "version": "~24.16.0",
+      "onFail": "download"
+    }
+  },
+  "publishConfig": {
+    "access": "public"
+  }
+}
