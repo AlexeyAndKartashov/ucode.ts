@@ -25,21 +25,48 @@ type ExtractExtraCommandsDefinition<Definition extends object, Base extends obje
   : never]: Definition[K]
 }
 
-export function service<const D extends object, ExtraCommands extends ExtractExtraCommandsDefinition<NoInfer<D>, TSimpleService>>(
-  useProcd: false,
-  definition: InferenceSatisfies<D, TSimpleServiceDefinition> & ThisType<NoInfer<D> & TSimpleService>,
-  extraHelp?: null | { [K in keyof NoInfer<ExtraCommands>]?: HelpText },
-): never
 export function service<
+  const D extends object,
+  ExtraCommands extends ExtractExtraCommandsDefinition<NoInfer<D>, TSimpleService>,
+  This extends NoInfer<D> & TSimpleService,
+>(
+  definition: InferenceSatisfies<D, TSimpleServiceDefinition> & ThisType<This>,
+  extraHelp?: null | { [K in keyof NoInfer<ExtraCommands>]?: HelpText },
+): never {
+  runService(false, definition as TSimpleServiceDefinition, extraHelp)
+}
+
+export function procdService<
   const D extends object,
   ProcdConfig extends TProcdServiceConfigLooseUnnamed,
   ExtraCommands extends ExtractExtraCommandsDefinition<NoInfer<D>, ProcdService<NoInfer<ProcdConfig>>>,
 >(
-  useProcd: true,
   definition: InferenceSatisfies<D, ProcdServiceDefinition<ProcdConfig>> & ThisType<NoInfer<D> & ProcdService<ProcdConfig>>,
   extraHelp?: null | { [K in keyof NoInfer<ExtraCommands>]?: HelpText },
-): never
-export function service<const D extends TSimpleServiceDefinition | ProcdServiceDefinition>(
+): never {
+  runService(true, definition as ProcdServiceDefinition, extraHelp)
+}
+
+// export function service<const D extends object, ExtraCommands extends ExtractExtraCommandsDefinition<NoInfer<D>, TSimpleService>>(
+//   useProcd: false,
+//   definition: InferenceSatisfies<D, TSimpleServiceDefinition> & ThisType<NoInfer<D> & TSimpleService>,
+//   extraHelp?: null | { [K in keyof NoInfer<ExtraCommands>]?: HelpText },
+// ): never
+// export function service<
+//   const D extends object,
+//   ProcdConfig extends TProcdServiceConfigLooseUnnamed,
+//   ExtraCommands extends ExtractExtraCommandsDefinition<NoInfer<D>, ProcdService<NoInfer<ProcdConfig>>>,
+// >(
+//   useProcd: true,
+//   definition: InferenceSatisfies<D, ProcdServiceDefinition<ProcdConfig>> & ThisType<NoInfer<D> & ProcdService<ProcdConfig>>,
+//   extraHelp?: null | { [K in keyof NoInfer<ExtraCommands>]?: HelpText },
+// ): never
+// export function service<const D extends TSimpleServiceDefinition | ProcdServiceDefinition>(
+//   useProcd: boolean,
+//   definition: D,
+//   extraHelp?: null | Partial<Record<string, HelpText>>,
+// ): never {
+function runService<const D extends TSimpleServiceDefinition | ProcdServiceDefinition>(
   useProcd: boolean,
   definition: D,
   extraHelp?: null | Partial<Record<string, HelpText>>,
