@@ -1,0 +1,10 @@
+{
+  "extends": "tsconfig.node/pkg.json",
+  "compilerOptions": {
+    "composite": true,
+    "rootDir": "${configDir}/src",
+    "outDir": "${configDir}/dist"
+  },
+  "include": ["${configDir}/src/**/*.ts"],
+  "exlude": ["${configDir}/src/**/*.uc.ts"]
+}

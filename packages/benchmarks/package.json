@@ -1,0 +1,27 @@
+{
+  "name": "benchmarks",
+  "version": "1.0.0",
+  "private": true,
+  "sideEffects": false,
+  "type": "module",
+  "scripts": {
+    "build": "rolldown -c rolldown.config.ts",
+    "check": "tsc --build",
+    "cleanup": "rolldown-clean-dir && tsc-clean"
+  },
+  "dependencies": {
+    "ucode-loudash": "workspace:*",
+    "zod": "catalog:",
+    "zoud.uc": "workspace:*"
+  },
+  "devDependencies": {
+    "@types-ucode/ucode": "workspace:*",
+    "@ucode-ts/rolldown": "workspace:*",
+    "rolldown": "catalog:",
+    "rolldown-clean-dir": "workspace:*",
+    "rollup-plugin-shebang-bin": "catalog:",
+    "tsc-clean": "workspace:*",
+    "tsconfig.node": "workspace:*",
+    "tsconfig.ucode": "workspace:*"
+  }
+}
