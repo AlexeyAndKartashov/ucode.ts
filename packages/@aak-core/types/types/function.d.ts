@@ -1,4 +1,6 @@
-export type IsFunction<T> = T extends (...args: any[]) => any ? true : false
+export type TFunction = (...args: any[]) => any
+
+export type IsFunction<T> = T extends TFunction ? true : false
 
 export type GuardedType<T, Def = never> = T extends (arg: any, ...rest: any[]) => arg is infer U ? U : Def
 

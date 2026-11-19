@@ -46,6 +46,7 @@
     "@types/node": "catalog:",
     "@types/semver": "catalog:",
     "chalk": "catalog:",
+    "jiti": "catalog:",
     "lefthook": "catalog:",
     "pathe": "catalog:",
     "pkg-types": "catalog:",

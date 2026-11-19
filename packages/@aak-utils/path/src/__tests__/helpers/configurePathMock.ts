@@ -41,7 +41,12 @@ export function configurePathMock(opts: IMockState & { cwd?: string }): void {
         methods.map((method) => {
           return [
             method,
-            (...args: unknown[]) => (isWin() ? (actual.win32 as any)[method](...args) : (actual.posix as any)[method](...args)),
+            (...args: unknown[]) => {
+              const implementation = isWin() ? actual.win32 : actual.posix
+              const fn = implementation[method]
+              if (typeof fn !== 'function') throw new TypeError(`Expected ${method} to be a path method.`)
+              return Reflect.apply(fn, implementation, args)
+            },
           ]
         }),
       ),
@@ -52,9 +57,6 @@ export function configurePathMock(opts: IMockState & { cwd?: string }): void {
       }),
     )
 
-    // @ts-expect-error
-    pathMocks.default = pathMocks
-
-    return pathMocks
+    return Object.assign(pathMocks, { default: pathMocks })
   })
 }

@@ -3,18 +3,12 @@
   "tasks": {
     "build": {
       "dependsOn": ["^build"],
-      "inputs": ["src/**", "types/**", "package.json", "tsconfig.json", "tsconfig.*.json", "rolldown.config.ts"],
+      "inputs": ["src/**", "types/**", "package.json", "tsconfig.json", "tsconfig.*.json", "rolldown.config.ts", "eslint.config.ts"],
       "outputs": ["dist/**", "dts/**", "*.tsbuildinfo"]
     },
     "check": {
       "dependsOn": ["^build"],
-      "inputs": ["vitest.config.ts"]
-      // },
-      // ".check": {
-      //   "dependsOn": ["^build", "^check"],
-      //   // "dependsOn": ["^check"],
-      //   "inputs": ["src/**", "types/**", "package.json", "tsconfig.json", "tsconfig.*.json", "rolldown.config.ts", "vitest.config.ts"],
-      //   "outputs": ["dist/**", "dts/**", "*.tsbuildinfo"]
+      "inputs": ["$TURBO_DEFAULT$", "$TURBO_ROOT$/vitest.config.ts"]
     }
   },
   "dangerouslyDisablePackageManagerCheck": true

@@ -116,7 +116,7 @@ function parseRawUrl(raw: string): UrlParts | null {
       }
     }
 
-    let rawHostname = ''
+    let rawHostname: string
     let rawPort = ''
 
     if (startsWith(hostPort, '[')) {

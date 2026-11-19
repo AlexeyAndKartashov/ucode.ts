@@ -3,12 +3,13 @@ import { isNonNullable, isPlainObject } from 'ucode-loudash'
 import { _check } from './utils/symbols.uc.ts'
 
 declare module 'zoud.uc' {
+  // eslint-disable-next-line @typescript-eslint/no-empty-object-type
   interface ZoudTypes {}
 }
 
 // export type RequiredExpected = keyof ZoudTypes | RequiredExpected[] | { [k in keyof ZoudTypes]: RequiredExpected }
 
-// @ts-expect-error
+// @ts-expect-error test unused
 type _ZoudSchemaTest =
   // prettier-ignore
   SchemaTest<ZoudTypes>

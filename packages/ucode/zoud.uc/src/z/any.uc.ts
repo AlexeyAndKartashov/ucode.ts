@@ -9,6 +9,7 @@ declare module 'zoud.uc' {
   }
 }
 
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
 export interface ZoudAny extends ZoudCore<any, any> {
   readonly name: typeof anyName
 

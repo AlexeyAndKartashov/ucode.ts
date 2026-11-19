@@ -91,9 +91,12 @@ function getFunctionProto() {
       assert(isFunction(fn), 'implement() must be called with a function')
 
       const self = this
+      // eslint-disable-next-line @typescript-eslint/no-explicit-any
       return function (this: any, ...args) {
         const parsedArgs = self[_input] ? self[_input].parse(args) : args
+        // eslint-disable-next-line @typescript-eslint/no-explicit-any
         const result = call(fn, this, null, ...(parsedArgs as any))
+        // eslint-disable-next-line @typescript-eslint/no-explicit-any
         return self[_output] ? (self[_output].parse(result) as any) : result
       }
     },
@@ -119,6 +122,7 @@ export function functionSchema<In extends ZoudFunctionArgInput = ZoudFunctionArg
   output: Out
 }): ZoudFunction<In, Out>
 export function functionSchema(params?: { input?: ZoudFunctionArgInput | ReadonlyArray<ZoudCore>; output?: ZoudCore }): ZoudFunction {
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
   const inputSchema = isArray(params?.input) ? tuple(params?.input as any) : (params?.input ?? array(unknown()))
   const outputSchema = params?.output ?? unknown()
 
@@ -143,9 +147,12 @@ function inputMethod<Self extends ZoudFunction, NewArgs extends ZoudFunctionArgI
   this: Self,
   args: NewArgs,
 ): ZoudFunction<NewArgs, Self[typeof _output]>
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
 function inputMethod<Self extends ZoudFunction>(this: Self, ...args: any[]): ZoudFunction<any, Self[typeof _output]>
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
 function inputMethod<Self extends ZoudFunction>(this: Self, ...args: any[]): ZoudFunction {
   if (isArray(args[0])) {
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
     return functionSchema({ input: tuple(args[0] as any, args[1]), output: this[_output] })
   }
 

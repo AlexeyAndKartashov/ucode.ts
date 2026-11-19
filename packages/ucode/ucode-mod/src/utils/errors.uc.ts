@@ -5,7 +5,8 @@ import { isNullable } from 'ucode-loudash'
 type TErrorAsNumeric = boolean | null | undefined
 
 export function clearErrors(errorFn: (numeric?: TErrorAsNumeric) => string | number | null) {
-  while (!!errorFn()) {}
+  // eslint-disable-next-line no-empty
+  while (errorFn()) {}
 }
 export function createError(err: unknown, numeric?: Maybe<undefined | boolean>): Maybe<Error> {
   if (isNullable(err)) return null

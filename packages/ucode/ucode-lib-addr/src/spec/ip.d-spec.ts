@@ -1,8 +1,8 @@
 import type { Expects, IsEqual } from '@ucode-ts/types'
 import type { ParseIp, ParseNetmask } from '../base/ip.uc.ts'
 
-// @ts-expect-error
-type IpTest =
+// @ts-expect-error tests is unused in product code
+type _IpTest =
   // prettier-ignore
   Expects<
     IsEqual<IpToArr<null>, null>,
@@ -28,8 +28,8 @@ type IpTest =
     IsEqual<ParseIp<Ip6ArrBase>, Ip6Arr | null>
   >
 
-// @ts-expect-error
-type ParseNetmaskTest =
+// @ts-expect-error tests is unused in product code
+type _ParseNetmaskTest =
   // prettier-ignore
   Expects<
     IsEqual<ParseNetmask<null>, null>,

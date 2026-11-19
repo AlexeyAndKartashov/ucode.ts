@@ -21,6 +21,7 @@ export type InferLiteralArg<A extends LiteralArg> =
   : A extends ReadonlyArray<TLiteral> ? A[number]
   : never
 
+// eslint-disable-next-line @typescript-eslint/no-empty-object-type
 export interface ZoudLiteral<T extends LiteralArg = LiteralArg> extends _ZoudLiteral<T> {}
 export interface _ZoudLiteral<T extends LiteralArg, L extends TLiteral = InferLiteralArg<T>> extends ZoudCore<L, L> {
   readonly name: typeof literalName

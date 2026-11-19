@@ -9,8 +9,8 @@ import type {
   ParseHostnamePort,
 } from '../base/hostnamePort.uc.ts'
 
-// @ts-expect-error
-type HostnamePortTest =
+// @ts-expect-error tests is unused in product code
+type _HostnamePortTest =
   // prettier-ignore
   Expects<
     IsEqual<HostnamePort2Arr<null | undefined>, null>,

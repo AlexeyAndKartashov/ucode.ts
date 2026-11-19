@@ -31,7 +31,7 @@ export function isHostname(arg: unknown): arg is Hostname {
   if (!isString(arg)) return false
 
   let str = arg
-  let len = length(str)
+  const len = length(str)
 
   if (!len) return false
 

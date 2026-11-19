@@ -6,6 +6,7 @@ dist
 dts
 pnpm-lock.yaml
 pnpm-workspace.yaml
+eslint-suppressions.json
 package.json
 *.uc
 !*.uc/

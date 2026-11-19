@@ -65,7 +65,7 @@ export type SockAddr6AnyArr = __SockAddr6<[Ip6StartArr, Port]>
 
 // prettier-ignore
 type ExtractSockAddrParts<T extends string> =
-  SplitBrand<T> extends [infer Addr, infer _Brand]
+  SplitBrand<T> extends [infer Addr, unknown]
     ? Addr extends `[${infer I extends Ip6Base}]:${infer P}` ? [I, ParseInt<P>]
       : Addr extends `${infer I extends Ip4Base}:${infer P}` ? [I, ParseInt<P>]
       : []
@@ -94,7 +94,7 @@ export type SockAddr2Arr<T extends SockAddrRaw | null | undefined> =
 export type Arr2SockAddr<T extends SockAddrArrRaw | null | undefined> =
   T extends null | undefined ? null
   : T extends SockAddrArrRaw
-    ? SplitBrand<T, SockAddr4ArrBase> extends [infer SA extends SockAddr4ArrBase, infer _Brand]
+    ? SplitBrand<T, SockAddr4ArrBase> extends [infer SA extends SockAddr4ArrBase, unknown]
       ? | __SockAddr4<
             SockAddr4Str<
               NonNullable<ArrToIp<SA[0]>>,
@@ -102,7 +102,7 @@ export type Arr2SockAddr<T extends SockAddrArrRaw | null | undefined> =
             >
           >
         | (T extends SockAddrArr ? never : null)
-    : SplitBrand<T, SockAddr6ArrBase> extends [infer SA extends SockAddr6ArrBase, infer _Brand]
+    : SplitBrand<T, SockAddr6ArrBase> extends [infer SA extends SockAddr6ArrBase, unknown]
       ? | __SockAddr6<
             SockAddr6Str<
               NonNullable<ArrToIp<SA[0]>>,

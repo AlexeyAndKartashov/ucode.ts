@@ -2,8 +2,8 @@ import type { Brand, Expects, IsEqual, Satisfies } from '@ucode-ts/types'
 import type { Port, PortSystem } from '../base/port.uc.ts'
 import type { Arr2PortRange, ParsePortRange, PortRange, PortRange2Arr, PortRangeArr } from '../base/portRange.uc.ts'
 
-// @ts-expect-error
-type PortRangeTest =
+// @ts-expect-error tests is unused in product code
+type _PortRangeTest =
   // prettier-ignore
   Expects<
     IsEqual<PortRange2Arr<null | undefined>, null>,

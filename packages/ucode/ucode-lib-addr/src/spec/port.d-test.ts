@@ -1,8 +1,8 @@
 import type { Expects, IsEqual, IsExtends } from '@ucode-ts/types'
 import type { ParsePort, Port, PortDynamic, PortSystem, PortUser } from '../base/port.uc.ts'
 
-// @ts-expect-error
-type PortTest =
+// @ts-expect-error tests is unused in product code
+type _PortTest =
   // prettier-ignore
   Expects<
     IsExtends<PortSystem, Port>,

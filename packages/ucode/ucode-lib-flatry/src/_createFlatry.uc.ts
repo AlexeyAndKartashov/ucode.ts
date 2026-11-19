@@ -16,7 +16,8 @@ export function createFlatry<
     const [numeric] = rest
 
     // clear previous errors
-    while (!!error()) {}
+    // eslint-disable-next-line no-empty
+    while (error()) {}
 
     try {
       const res = cb()

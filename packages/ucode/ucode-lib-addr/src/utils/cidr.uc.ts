@@ -131,7 +131,7 @@ function disassembledCidr(arg: MakeDisassembledCidrRaw<DisassembledCidr>, asArr:
       : !asArr && isArray(val) ? arrtoip(val)
       : val
 
-    // @ts-expect-error
+    // @ts-expect-error not all props exists in union DisassembledCidr4 | DisassembledCidr6
     arg[key] = newVal
   })
 

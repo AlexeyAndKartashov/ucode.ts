@@ -1,4 +1,3 @@
-import type { Assign } from '@ucode-ts/types'
 import { partialPrototypeOf, setPrototypeOf } from 'ucode-loudash'
 import { _check, type _in } from '../core/core.uc.ts'
 import { type ZoudNumber, getNumberProto } from '../numbers/number.uc.ts'
@@ -11,20 +10,17 @@ declare module 'zoud.uc' {
   }
 }
 
-export interface ZoudCoercedNumber extends Assign<
-  ZoudNumber,
-  {
-    readonly name: typeof coercedNumberName
-    [_in]: unknown
-  }
-> {}
+export interface ZoudCoercedNumber extends Omit<ZoudNumber, 'name' | typeof _in> {
+  readonly name: typeof coercedNumberName
+  [_in]: unknown
+}
 
 let prototype: ReturnType<typeof getCoercedNumberProto>
 
 function getCoercedNumberProto() {
   return partialPrototypeOf<ZoudCoercedNumber>()(getNumberProto() as Omit<ReturnType<typeof getNumberProto>, 'name'>)({
     [_check](ctx) {
-      ctx.value = +(ctx.value as any)
+      ctx.value = +(ctx.value as number)
     },
   })
 }

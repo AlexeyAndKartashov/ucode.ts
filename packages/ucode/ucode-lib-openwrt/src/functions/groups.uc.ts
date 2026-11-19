@@ -42,7 +42,7 @@ export function everyGroup(iteratee: (group: Group) => boolean): boolean {
 
   let retVal = true
 
-  let line: Maybe<string> = ''
+  let line: Maybe<string>
   while (isNonNullable((line = fd.read('line')))) {
     if (!iteratee(parseGroupLine(line))) {
       retVal = false
@@ -93,7 +93,7 @@ export function groupAdd(group: Partial<Group> & Pick<Group, 'name'>): number {
 
   return withSystemLock('/var/lock/group', () => {
     let gidExisted: Maybe<number> = null
-    let gids: number[] = []
+    const gids: number[] = []
     let nextGid = 32768
 
     everyGroup((g) => {

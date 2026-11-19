@@ -19,7 +19,7 @@ export type PortRangeArr = Brand<[Port, Port], 'PortRange'>
 
 // prettier-ignore
 type ExtractPortRangeParts<T extends string> =
-  SplitBrand<T> extends [infer Range extends string, infer _Brand]
+  SplitBrand<T> extends [infer Range extends string, unknown]
     ? Range extends `${infer Start}-${infer End}`
       ? [ParseInt<Start>, ParseInt<End>]
       : [string, string]
@@ -40,7 +40,7 @@ export type Arr2PortRange<T extends PortRangeArrRaw | null | undefined> =
   : T extends PortRangeArrRaw
     ? SplitBrand<T, PortrangeArrBase> extends [
         [infer Start extends PortBase, infer End extends PortBase],
-        infer _Brand
+        unknown
       ]
       ? Brand<`${NonNullable<ParsePort<Start>>}-${NonNullable<ParsePort<End>>}`, 'PortRange'> | (T extends PortRangeArr ? never : null)
       : PortRange | null

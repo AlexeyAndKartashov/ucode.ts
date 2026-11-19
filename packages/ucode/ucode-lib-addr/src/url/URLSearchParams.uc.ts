@@ -1,3 +1,4 @@
+import type { Writeable } from '@ucode-ts/types'
 import { includes, isArray, isNonNullable, isPlainObject, isString, preallocArray, toString } from 'ucode-loudash'
 import { decodeSearchParam, encodeSearchParam } from './encode-decode.uc.ts'
 
@@ -69,6 +70,7 @@ export interface URLSearchParams {
   [_fromString](raw: string): void
   toString(): string
   tostring(): string
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
   forEach(callbackfn: (value: string, key: string, parent: URLSearchParams) => void, thisArg?: any): void
 
   entries(): [key: string, value: string][]
@@ -82,14 +84,13 @@ const URLSearchParamsProto = {
   value: '',
 
   [_sync]() {
-    // @ts-expect-error
-    this.value = this.toString()
+    const self: Writeable<URLSearchParams> = this
 
-    // @ts-expect-error
-    this.size = 0
+    self.value = this.toString()
+
+    self.size = 0
     for (const k in this[_entries]) {
-      // @ts-expect-error
-      this.size += this[_entries][k] ? length(this[_entries][k]) : 0
+      self.size += this[_entries][k] ? length(this[_entries][k]) : 0
     }
   },
 

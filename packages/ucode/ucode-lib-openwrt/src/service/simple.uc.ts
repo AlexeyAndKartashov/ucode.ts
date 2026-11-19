@@ -136,6 +136,7 @@ export const getSimpleService = (
         this.stop(...args)
       } finally {
         signal(sigCode('TERM'), 'default')
+        // eslint-disable-next-line no-unsafe-finally
         return this.start(...args)
       }
     },

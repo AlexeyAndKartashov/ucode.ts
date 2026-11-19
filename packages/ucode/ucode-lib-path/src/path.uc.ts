@@ -16,7 +16,7 @@ export function normalize(p: string): string {
   const parts = split(p, '/')
   const stack: string[] = []
 
-  for (let part in parts) {
+  for (const part of parts) {
     if (part === '' || part === '.') continue
     if (part === '..') {
       if (length(stack) > 0 && stack[length(stack) - 1] !== '..') {

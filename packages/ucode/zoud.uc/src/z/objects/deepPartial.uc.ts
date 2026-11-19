@@ -39,7 +39,7 @@ export function deepPartial(schema: ZoudCore): DeepPartial<ZoudCore> {
         shape[key] = optional(deepPartial(schema))
       }
 
-      return _object(shape, s[_catchall] as any)
+      return _object(shape, s[_catchall])
     }
 
     case 'record': {
@@ -50,6 +50,7 @@ export function deepPartial(schema: ZoudCore): DeepPartial<ZoudCore> {
       return array(deepPartial(s.element))
 
     case 'tuple':
+      // eslint-disable-next-line @typescript-eslint/no-explicit-any
       return tuple(map(s[_items], deepPartial) as any, s[_rest] ? (deepPartial(s[_rest]) as any) : s[_rest])
 
     case 'preprocess':

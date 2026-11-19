@@ -1,4 +1,4 @@
-import type { MaybeArray } from '@ucode-ts/types'
+import type { MaybeArray, TUnknownObject } from '@ucode-ts/types'
 import { assertIs, clone, isArray, isPlainObject } from 'ucode-loudash'
 import { buildExpected } from '../utils/buildExpectedString.ts'
 import { type GetterGet, type MaybeGetter, getterGet } from '../utils/getter.uc.ts'
@@ -119,16 +119,12 @@ export interface ZoudCore<O = unknown, I = unknown> {
   [_crossClonesState]?: {
     values?: SchemaLiteralValues | null
     propValues?: SchemaPropValues | null
-    // [_values]?: SchemaLiteralValues | null
-    // [_propValues]?: SchemaPropValues | null
-  } & Record<PropertyKey, any>
+  } & TUnknownObject
 
   [_values]: MaybeGetter<SchemaLiteralValues | null, ZoudCore>
   [_propValues]: MaybeGetter<SchemaPropValues | null, ZoudCore>
 
-  // [_getValues]<Self extends ZoudCore>(this: Self): SchemaLiteralValues | null
-  // [_getPropValues]<Self extends ZoudCore>(this: Self): SchemaPropValues | null
-
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
   pipe<Self extends ZoudCore, To extends ZoudCore<any, InferOut<Self>>>(this: Self, schemaTo: To | ZoudCore<any, InferOut<Self>>): ZoudPipe<Self, To>
   transform<Self extends ZoudCore, I extends InferOut<Self>, O>(this: Self, transformFn: TransformFn<I, O>): ZoudPipe<Self, ZoudTransform<O, I>>
 
@@ -178,7 +174,9 @@ export const MAX_DEPTH = 128
 
 export const ZoudCoreProto = {
   // name: 'core',
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
   [_out]: null as any,
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
   [_in]: null as any,
 
   [_getSchema]() {
@@ -291,19 +289,19 @@ export const ZoudCoreProto = {
     return ctx
   },
 
-  validate(arg): arg is InferOut<typeof self> {
-    const self = this
+  validate(arg): arg is InferOut<typeof _self> {
+    const _self = this
     return this[_parse](arg, true, 0).success
   },
 
   safeParse(arg) {
-    const self = this
+    const _self = this
     const { success, issues, value } = this[_parse](arg, false, 0)
 
     if (success) {
       return {
         success,
-        data: (value === UNDEFINED ? null : value) as InferOut<typeof self>,
+        data: (value === UNDEFINED ? null : value) as InferOut<typeof _self>,
       }
     }
 
@@ -383,8 +381,9 @@ export const ZoudCoreProto = {
   },
 
   brand() {
-    // return this.clone() as any
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
     return this as any
+    // return this.clone() as any
   },
 
   // nullish() {

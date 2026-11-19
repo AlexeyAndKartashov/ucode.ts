@@ -185,12 +185,14 @@ function getTupleProto() {
     },
 
     rest(rest) {
+      // eslint-disable-next-line @typescript-eslint/no-explicit-any
       return tuple(this[_items] as any, rest as any)
     },
 
     partial() {
       assert(!this[_hasChecks](), '.partial() cannot be used on tuple schemas containing refinements')
 
+      // eslint-disable-next-line @typescript-eslint/no-explicit-any
       return tuple(map(this[_items], optional) as any, this[_rest] as any)
     },
   })

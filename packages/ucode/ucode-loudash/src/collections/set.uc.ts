@@ -20,7 +20,11 @@ export interface Set<T> {
   /**
    * Executes a provided function once per each value in the Set object, in insertion order.
    */
-  forEach(callbackfn: (value: T, value2: T, set: Set<T>) => void, thisArg?: any): void
+  forEach(
+    callbackfn: (value: T, value2: T, set: Set<T>) => void,
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    thisArg?: any,
+  ): void
   /**
    * @returns a boolean indicating whether an element with the specified value exists in the Set or not.
    */
@@ -46,6 +50,7 @@ export interface Set<T> {
 }
 
 export interface ReadonlySet<T> {
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
   forEach(callbackfn: (value: T, value2: T, set: ReadonlySet<T>) => void, thisArg?: any): void
   has(value: T): boolean
   readonly size: number
@@ -54,19 +59,20 @@ export interface ReadonlySet<T> {
   values(): Array<T>
 }
 
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
 function getProto<T extends Set<any>>(methods: T) {
   return methods
 }
 
 const SetProto = getProto({
-  // @ts-expect-error
+  // @ts-expect-error: The ucode tostring hook is not part of the public Set interface.
   tostring() {
     return this[_values]
   },
 
   clear() {
     this[_values] = []
-    // @ts-expect-error
+    // @ts-expect-error: size is readonly to callers but maintained by the implementation.
     this.size = 0
   },
 
@@ -74,7 +80,7 @@ const SetProto = getProto({
     const idx = index(this[_values], k)
     if (idx >= 0) {
       splice(this[_values], idx, 1)
-      // @ts-expect-error
+      // @ts-expect-error: size is readonly to callers but maintained by the implementation.
       this.size -= 1
 
       return true
@@ -90,7 +96,7 @@ const SetProto = getProto({
   add(v) {
     if (index(this[_values], v) < 0) {
       push(this[_values], v)
-      // @ts-expect-error
+      // @ts-expect-error: size is readonly to callers but maintained by the implementation.
       this.size += 1
     }
 
@@ -105,6 +111,7 @@ const SetProto = getProto({
       pairs[idx] = [this[_values][idx], this[_values][idx]]
     }
 
+    // eslint-disable-next-line @typescript-eslint/no-unused-vars
     const self = this
     return pairs as (typeof self)[typeof _values]
   },
@@ -130,12 +137,14 @@ const SetProto = getProto({
   },
 })
 
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
 export function newSet(): Set<any>
 export function newSet<T>(values?: ReadonlyArray<T> | null | undefined): Set<T>
 export function newSet(values?: ReadonlyArray<unknown> | null | undefined): Set<unknown> {
   const vals = values ? uniq(values) : []
   const size = length(vals)
 
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
   return setPrototypeOf<Set<any>>()(SetProto)({
     size,
     [_values]: values ? uniq(values) : [],

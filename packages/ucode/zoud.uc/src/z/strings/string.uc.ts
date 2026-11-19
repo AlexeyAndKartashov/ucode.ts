@@ -2,9 +2,12 @@ import type { ParametersTail, RequiredAtLeastOneProperty } from '@ucode-ts/types
 import { endsWith, includes, isString, partialPrototypeOf, setPrototypeOf, startsWith } from 'ucode-loudash'
 import { type ZoudCore, ZoudCoreProto, _check, createIssue } from '../core/core.uc.ts'
 import type {
+  _checks,
+  _crossClonesState,
   _default,
   _getSchema,
   _hasChecks,
+  _hasWhenableChecks,
   _in,
   _nullable,
   _optin,
@@ -14,6 +17,7 @@ import type {
   _parse,
   _prefault,
   _propValues,
+  _schema,
   _values,
 } from '../core/core.uc.ts'
 import { regexes } from '../regexes/index.uc.ts'
@@ -95,7 +99,7 @@ export function getStringProto() {
         { when: whenIsString },
       )
 
-      // @ts-expect-error
+      // @ts-expect-error write readonly
       s.minLength = min
 
       return s
@@ -111,7 +115,7 @@ export function getStringProto() {
         { when: whenIsString },
       )
 
-      // @ts-expect-error
+      // @ts-expect-error write readonly
       s.maxLength = max
 
       return s
@@ -127,9 +131,9 @@ export function getStringProto() {
         { when: whenIsString },
       )
 
-      // @ts-expect-error
+      // @ts-expect-error write readonly
       s.minLength = len
-      // @ts-expect-error
+      // @ts-expect-error write readonly
       s.maxLength = len
 
       return s
@@ -193,23 +197,23 @@ export function getStringProto() {
     },
 
     toUpperCase() {
-      // @ts-expect-error
+      // @ts-expect-error realization and signature types mismatch
       return this.overwrite(uc)
     },
     toLowerCase() {
-      // @ts-expect-error
+      // @ts-expect-error realization and signature types mismatch
       return this.overwrite(lc)
     },
     trim(...args) {
-      // @ts-expect-error
+      // @ts-expect-error realization and signature types mismatch
       return this.overwrite((arg) => trim(arg, ...args))
     },
     ltrim(...args) {
-      // @ts-expect-error
+      // @ts-expect-error realization and signature types mismatch
       return this.overwrite((arg) => ltrim(arg, ...args))
     },
     rtrim(...args) {
-      // @ts-expect-error
+      // @ts-expect-error realization and signature types mismatch
       return this.overwrite((arg) => rtrim(arg, ...args))
     },
   })

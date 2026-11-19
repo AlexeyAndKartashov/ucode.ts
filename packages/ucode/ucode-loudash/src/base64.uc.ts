@@ -22,7 +22,7 @@ export function btoa(data: string): Base64 {
     const c2 = i + 1 < len ? ord(str, i + 1)! : 0
     const c3 = i + 2 < len ? ord(str, i + 2)! : 0
 
-    let triple = (c1 << 16) | (c2 << 8) | c3
+    const triple = (c1 << 16) | (c2 << 8) | c3
 
     push(
       out,
@@ -55,8 +55,8 @@ export function atob(data: string): string {
   let bits = 0
 
   for (let i = 0; i < len; i++) {
-    let ch = substr(str, i, 1)
-    let val = B64_LOOKUP[ch]
+    const ch = substr(str, i, 1)
+    const val = B64_LOOKUP[ch]
 
     if (val == null) {
       die('InvalidCharacterError: The string to be decoded is not correctly encoded.')

@@ -20,6 +20,7 @@ import type {
   RequiredAtLeastOneProperty,
   StrictArrayItems,
   StrictObjectKeys,
+  TFunction,
   TObjectEntries,
   TStrictEmptyArray,
   TStrictEmptyObject,
@@ -75,7 +76,7 @@ export function isBoolean(arg: unknown): arg is boolean {
   return type(arg) === 'bool'
 }
 
-export function isFunction(arg: unknown): arg is (...args: any[]) => any {
+export function isFunction(arg: unknown): arg is TFunction {
   return type(arg) === 'function'
 }
 
@@ -178,7 +179,7 @@ export function parseBoolean(arg: Maybe<undefined | boolean | number | LiteralUn
       case 'disabled':
         return false
       default:
-        !!parseInt(str)
+        parseInt(str)
     }
   }
 
@@ -192,7 +193,7 @@ export function parseBoolean(arg: Maybe<undefined | boolean | number | LiteralUn
  */
 /***/
 
-export function toString(arg: any): string {
+export function toString(arg: unknown): string {
   return isIStringable(arg) ? arg.tostring() : sprintf('%s', arg)
 }
 
@@ -380,14 +381,18 @@ export function toArray(arg: MaybeArray<unknown>): unknown[] {
 export function preallocArray<T>(count: number): T[] {
   assert(isUInt64(count))
 
-  const result: any[] = []
-  count && (result[count - 1] ??= null)
+  const result = [] as T[]
+  if (count) {
+    // @ts-expect-error `null` is not part of `T`
+    result[count - 1] ??= null
+  }
 
   return result
 }
 
 export function reallocArray(arr: Array<unknown>, count: number): void {
-  ;(assert(isUInt64(count)), count && (arr[count - 1] ??= null))
+  assert(isUInt64(count))
+  if (count) arr[count - 1] ??= null
 }
 
 /**
@@ -500,7 +505,7 @@ export function includes<S extends string | null | undefined>(
 : boolean
 export function includes<T>(arg: ReadonlyArray<T>, item: T): boolean
 export function includes<T>(arg: ReadonlyArray<T> | string, item: T | string): boolean {
-  // @ts-expect-error
+  // @ts-expect-error: The public overloads pair each container with its corresponding item type.
   return index(arg, item) >= 0
 }
 
@@ -563,7 +568,11 @@ export function flatMap<T, U>(array: ReadonlyArray<T>, iteratee: (item: T, index
   for (let idx = 0, len = length(array); idx < len; idx++) {
     const res = iteratee(array[idx]!, idx, array)
 
-    isArray(res) ? push(result, ...res) : push(result, res)
+    if (isArray(res)) {
+      push(result, ...res)
+    } else {
+      push(result, res)
+    }
   }
 
   return result
@@ -634,7 +643,7 @@ export function reduce<T, TResult>(
   let acc = isNullable(accumulator) ? (idx++, array[0]) : accumulator
 
   for (let len = length(array); idx < len; idx++) {
-    // @ts-expect-error
+    // @ts-expect-error: The public overloads relate the accumulator to the iteratee's result.
     acc = iteratee(acc, array[idx], idx, array)
   }
 
@@ -748,7 +757,7 @@ export function filterObject<const T extends object, O extends ObjectsUnion2Obje
   for (const key in object) {
     const val = object[key]
 
-    // @ts-expect-error
+    // @ts-expect-error: The runtime key and value come from the same object variant.
     if (iteratee(key, val, object)) {
       result[key] = val
     }
@@ -784,7 +793,7 @@ export function entries<const T extends object>(object: T): ObjectEntries<T> {
 
   for (let idx = 0; idx < len; idx++) {
     const key = objKeys[idx]
-    // @ts-expect-error
+    // @ts-expect-error: Each entry uses a key from the object and the value at that key.
     result[idx] = [key, object[key]]
   }
 
@@ -795,7 +804,7 @@ export function fromEntries<const E extends TObjectEntries>(entries: E): ObjectF
   const result = {} as ObjectFromEntries<E>
 
   for (const entry of entries) {
-    // @ts-expect-error
+    // @ts-expect-error: The result type is derived from the input entries' key/value pairs.
     result[entry[0]] = entry[1]
   }
 
@@ -974,6 +983,7 @@ export function identity<const T>(arg: T): T {
 }
 
 export function clone<const T>(arg: T): T {
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
   let clone: any
 
   if (isPlainObject(arg)) {
@@ -1002,6 +1012,7 @@ export function clone<const T>(arg: T): T {
 }
 
 export function cloneDeep<const T>(arg: T): T {
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
   let clone: any
 
   if (isPlainObject(arg)) {
@@ -1084,23 +1095,23 @@ export function isEqual(a: unknown, b: unknown): boolean {
   return false
 }
 
-export function flow<A extends any[], R>(f1: (...args: A) => R): (...args: A) => R
-export function flow<A extends any[], R1, R2>(f1: (...args: A) => R1, f2: (a: R1) => R2): (...args: A) => R2
-export function flow<A extends any[], R1, R2, R3>(f1: (...args: A) => R1, f2: (a: R1) => R2, f3: (a: R2) => R3): (...args: A) => R3
-export function flow<A extends any[], R1, R2, R3, R4>(
+export function flow<A extends unknown[], R>(f1: (...args: A) => R): (...args: A) => R
+export function flow<A extends unknown[], R1, R2>(f1: (...args: A) => R1, f2: (a: R1) => R2): (...args: A) => R2
+export function flow<A extends unknown[], R1, R2, R3>(f1: (...args: A) => R1, f2: (a: R1) => R2, f3: (a: R2) => R3): (...args: A) => R3
+export function flow<A extends unknown[], R1, R2, R3, R4>(
   f1: (...args: A) => R1,
   f2: (a: R1) => R2,
   f3: (a: R2) => R3,
   f4: (a: R3) => R4,
 ): (...args: A) => R4
-export function flow<A extends any[], R1, R2, R3, R4, R5>(
+export function flow<A extends unknown[], R1, R2, R3, R4, R5>(
   f1: (...args: A) => R1,
   f2: (a: R1) => R2,
   f3: (a: R2) => R3,
   f4: (a: R3) => R4,
   f5: (a: R4) => R5,
 ): (...args: A) => R5
-export function flow<A extends any[], R1, R2, R3, R4, R5, R6>(
+export function flow<A extends unknown[], R1, R2, R3, R4, R5, R6>(
   f1: (...args: A) => R1,
   f2: (a: R1) => R2,
   f3: (a: R2) => R3,
@@ -1108,7 +1119,7 @@ export function flow<A extends any[], R1, R2, R3, R4, R5, R6>(
   f5: (a: R4) => R5,
   f6: (a: R5) => R6,
 ): (...args: A) => R6
-export function flow<A extends any[], R1, R2, R3, R4, R5, R6, R7>(
+export function flow<A extends unknown[], R1, R2, R3, R4, R5, R6, R7>(
   f1: (...args: A) => R1,
   f2: (a: R1) => R2,
   f3: (a: R2) => R3,
@@ -1117,7 +1128,7 @@ export function flow<A extends any[], R1, R2, R3, R4, R5, R6, R7>(
   f6: (a: R5) => R6,
   f7: (a: R6) => R7,
 ): (...args: A) => R7
-export function flow<A extends any[], R1, R2, R3, R4, R5, R6, R7>(
+export function flow<A extends unknown[], R1, R2, R3, R4, R5, R6, R7>(
   f1: (...args: A) => R1,
   f2: (a: R1) => R2,
   f3: (a: R2) => R3,
@@ -1125,9 +1136,9 @@ export function flow<A extends any[], R1, R2, R3, R4, R5, R6, R7>(
   f5: (a: R4) => R5,
   f6: (a: R5) => R6,
   f7: (a: R6) => R7,
-  ...func: Array<(a: any) => any>
-): (...args: A) => any
-export function flow(...funcs: Array<(...args: any[]) => any>): (...args: any[]) => any {
+  ...func: Array<(a: unknown) => unknown>
+): (...args: A) => unknown
+export function flow(...funcs: Array<(...args: unknown[]) => unknown>): (...args: unknown[]) => unknown {
   return function (...args) {
     if (length(funcs) < 2) return null
 

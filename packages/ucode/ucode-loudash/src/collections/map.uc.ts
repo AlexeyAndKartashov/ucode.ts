@@ -20,7 +20,11 @@ export interface Map<K, V> {
   /**
    * Executes a provided function once per each key/value pair in the Map, in insertion order.
    */
-  forEach(callbackfn: (value: V, key: K, map: Map<K, V>) => void, thisArg?: any): void
+  forEach(
+    callbackfn: (value: V, key: K, map: Map<K, V>) => void,
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    thisArg?: any,
+  ): void
   /**
    * Returns a specified element from the Map object. If the value that is associated to the provided key is an object, then you will get a reference to that object and any change made to that object will effectively modify it inside the Map.
    * @returns Returns the element associated with the specified key. If no element is associated with the specified key, undefined is returned.
@@ -55,6 +59,7 @@ export interface Map<K, V> {
 }
 
 export interface ReadonlyMap<K, V> {
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
   forEach(callbackfn: (value: V, key: K, map: ReadonlyMap<K, V>) => void, thisArg?: any): void
   get(key: K): V | undefined
   has(key: K): boolean
@@ -64,12 +69,13 @@ export interface ReadonlyMap<K, V> {
   values(): Array<V>
 }
 
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
 function getProto<T extends Map<any, any>>(methods: T) {
   return methods
 }
 
 const MapProto = getProto({
-  // @ts-expect-error
+  // @ts-expect-error: The ucode tostring hook is not part of the public Map interface.
   tostring() {
     return this[_entries]
   },
@@ -78,7 +84,7 @@ const MapProto = getProto({
     this[_entries] = []
     this[_keys] = null
     this[_values] = null
-    // @ts-expect-error
+    // @ts-expect-error: size is readonly to callers but maintained by the implementation.
     this.size = 0
   },
 
@@ -98,7 +104,7 @@ const MapProto = getProto({
       splice(this[_entries], idx, 1)
       this[_keys] = null
       this[_values] = null
-      // @ts-expect-error
+      // @ts-expect-error: size is readonly to callers but maintained by the implementation.
       this.size -= 1
 
       return true
@@ -133,7 +139,7 @@ const MapProto = getProto({
     push(this[_entries], [k, v])
     this[_keys] = null
     this[_values] = null
-    // @ts-expect-error
+    // @ts-expect-error: size is readonly to callers but maintained by the implementation.
     this.size += 1
 
     return this
@@ -148,6 +154,7 @@ const MapProto = getProto({
       pairs[idx] = [pair[0], pair[1]]
     }
 
+    // eslint-disable-next-line @typescript-eslint/no-unused-vars
     const self = this
     return pairs as (typeof self)[typeof _entries]
   },
@@ -191,6 +198,7 @@ const MapProto = getProto({
   },
 })
 
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
 export function newMap(): Map<any, any>
 export function newMap<K, V>(entries?: MapEntries<K, V> | null | undefined): Map<K, V>
 export function newMap(entries?: MapEntries<unknown, unknown> | null | undefined): Map<unknown, unknown> {
@@ -210,6 +218,7 @@ export function newMap(entries?: MapEntries<unknown, unknown> | null | undefined
     }
   }
 
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
   return setPrototypeOf<Map<any, any>>()(MapProto)({
     size,
     [_entries]: entr,

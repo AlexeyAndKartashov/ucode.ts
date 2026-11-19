@@ -100,11 +100,10 @@ ${commandsHelp}
   if (command && command in commands) {
     // prettier-ignore
     if (
-      command in service &&
-      // @ts-expect-error
+      exists(service, command) &&
       isFunction(service[command])
     ) {
-      // @ts-expect-error
+      // @ts-expect-error array type vs tuple type
       result = service[command](...args)
     } else {
       console.warn(`${command}: not found`)

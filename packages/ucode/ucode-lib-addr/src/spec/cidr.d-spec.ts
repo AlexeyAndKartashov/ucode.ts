@@ -41,8 +41,8 @@ import type {
 } from '../base/cidr.uc.ts'
 import type { Ip4Prefix, Ip6Prefix } from '../base/ipPrefix.uc.ts'
 
-// @ts-expect-error
-type CidrTest =
+// @ts-expect-error tests is unused in product code
+type _CidrTest =
   // prettier-ignore
   Expects<
     IsExtends<CidrMaskNet, CidrMaskHost, false>,

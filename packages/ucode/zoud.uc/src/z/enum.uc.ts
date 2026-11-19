@@ -73,6 +73,7 @@ function getEnumProto() {
         newEnum[val] = this.enum[val]!
       }
 
+      // eslint-disable-next-line @typescript-eslint/no-explicit-any
       return enumSchema(newEnum) as any
     },
 
@@ -85,6 +86,7 @@ function getEnumProto() {
         delete newEnum[val]
       }
 
+      // eslint-disable-next-line @typescript-eslint/no-explicit-any
       return enumSchema(newEnum) as any
     },
   })
@@ -97,10 +99,9 @@ export function enumSchema(arg: EnumLike | string[]): ZoudEnum {
 
   const argIsArr = isArray(arg)
 
-  const entries = argIsArr ? {} : arg
+  const entries: Writeable<EnumLike> = argIsArr ? {} : arg
   if (argIsArr) {
     for (const item of arg) {
-      // @ts-expect-error
       entries[item] = item
     }
   }

@@ -1,4 +1,4 @@
-import { isFunction, isNonNullable } from 'ucode-loudash'
+import { assertIs, isFunction, isNonNullable } from 'ucode-loudash'
 import type { ZoudCore } from '../core.uc.ts'
 
 export function clampMax(min: number, max: number | null): number | null {
@@ -12,14 +12,16 @@ export function clampMin(min: number | null, max: number): number | null {
 export function proxyProp<W extends ZoudCore, S extends ZoudCore, K extends keyof (W | S)>(wrapper: W, inner: S, prop: K) {
   const val = inner[prop]
 
+  assertIs<S>(wrapper)
+
   if (isFunction(val)) {
-    // @ts-expect-error
-    wrapper[prop] = () => call(val, inner)
-    // @ts-expect-error
-    return wrapper[prop]()
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    wrapper[prop] = (() => call(val, inner)) as any
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    return (wrapper[prop] as any)()
   }
 
-  // @ts-expect-error
-  wrapper[prop] = val
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  wrapper[prop] = val as any
   return val
 }

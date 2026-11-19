@@ -135,8 +135,9 @@ const UrlProto = {
   setSearch(val) {
     const str = toString(val)
     const clean = replace(str, /^\?/, '')
-    // @ts-expect-error
-    this.search = length(clean) ? '?' + replace(encodeURI(clean), /#/g, '%23') : ''
+
+    const self: Writeable<URL> = this
+    self.search = length(clean) ? '?' + replace(encodeURI(clean), /#/g, '%23') : ''
 
     return this[_sync]()[_syncSp]()
   },
@@ -156,9 +157,9 @@ const UrlProto = {
     const nextProto = clean + ':'
     if (isFileProto(nextProto) && (this.username || this.password || this.port)) return this
 
-    const u: Writeable<URL> = this
+    const self: Writeable<URL> = this
 
-    u.protocol = nextProto
+    self.protocol = nextProto
 
     return this[_sync]()
   },
@@ -166,9 +167,9 @@ const UrlProto = {
   setUsername(val) {
     if (!this.hostname || isFileProto(this.protocol)) return this
 
-    const u: Writeable<URL> = this
+    const self: Writeable<URL> = this
 
-    u.username = encodeURIComponent(toString(val))
+    self.username = encodeURIComponent(toString(val))
 
     return this[_sync]()
   },
@@ -176,9 +177,9 @@ const UrlProto = {
   setPassword(val) {
     if (!this.hostname || isFileProto(this.protocol)) return this
 
-    const u: Writeable<URL> = this
+    const self: Writeable<URL> = this
 
-    u.password = encodeURIComponent(toString(val))
+    self.password = encodeURIComponent(toString(val))
 
     return this[_sync]()
   },
@@ -187,9 +188,9 @@ const UrlProto = {
     const hostname = normalizeUrlHostname(toString(val))
     if (!hostname || isFileProto(this.protocol)) return this
 
-    const u: Writeable<URL> = this
+    const self: Writeable<URL> = this
 
-    u.hostname = hostname
+    self.hostname = hostname
 
     return this[_sync]()
   },
@@ -198,7 +199,7 @@ const UrlProto = {
     const str = trim(toString(val))
     if (!str || isFileProto(this.protocol)) return this
 
-    let rawHost = ''
+    let rawHost: string
     let rawPort: string | null = null
 
     if (startsWith(str, '[')) {
@@ -223,9 +224,9 @@ const UrlProto = {
     const hostname = normalizeUrlHostname(rawHost)
     if (!hostname || isFileProto(this.protocol)) return this
 
-    const u: Writeable<URL> = this
+    const self: Writeable<URL> = this
 
-    u.hostname = hostname
+    self.hostname = hostname
 
     if (rawPort !== null) {
       this.setPort(rawPort)
@@ -237,114 +238,114 @@ const UrlProto = {
   },
 
   setPort(val) {
-    const u: Writeable<URL> = this
+    const self: Writeable<URL> = this
 
-    if (!u.hostname || isFileProto(u.protocol)) return this
+    if (!self.hostname || isFileProto(self.protocol)) return this
 
-    u.port = val !== null ? parsePort(val) : null
+    self.port = val !== null ? parsePort(val) : null
 
     return this[_sync]()
   },
 
   setPathname(val) {
-    const u: Writeable<URL> = this
+    const self: Writeable<URL> = this
 
-    if (isFileProto(u.protocol) && !u.hostname) return this
+    if (isFileProto(self.protocol) && !self.hostname) return this
 
     const str = toString(val)
 
-    if (u.hostname) {
+    if (self.hostname) {
       const withSlash = startsWith(str, '/') ? str : '/' + str
-      u.pathname = encodePathname(normalizePath(withSlash))
+      self.pathname = encodePathname(normalizePath(withSlash))
     } else {
-      u.pathname = encodePathname(str)
+      self.pathname = encodePathname(str)
     }
 
     return this[_sync]()
   },
 
   setHash(val) {
-    const u: Writeable<URL> = this
+    const self: Writeable<URL> = this
 
     const str = toString(val)
     const clean = replace(str, /^#/, '')
-    u.hash = length(clean) ? '#' + encodeURI(clean) : ''
+    self.hash = length(clean) ? '#' + encodeURI(clean) : ''
 
     return this[_sync]()
   },
 
   [_sync]() {
-    const u: Writeable<URL> = this
+    const self: Writeable<URL> = this
 
-    u.host = u.hostname ? u.hostname + (u.port !== null ? ':' + u.port : '') : ''
+    self.host = self.hostname ? self.hostname + (self.port !== null ? ':' + self.port : '') : ''
 
-    if (u.protocol === 'blob:') {
-      const inner = u.pathname ? buildUrlParts(u.pathname, null) : null
+    if (self.protocol === 'blob:') {
+      const inner = self.pathname ? buildUrlParts(self.pathname, null) : null
       if (inner && inner.hostname && inner.protocol !== 'file:') {
-        u.origin = inner.protocol + '//' + inner.hostname + (isNonNullable(inner.port) ? ':' + inner.port : '')
+        self.origin = inner.protocol + '//' + inner.hostname + (isNonNullable(inner.port) ? ':' + inner.port : '')
       } else {
-        u.origin = null
+        self.origin = null
       }
-    } else if (u.host && u.protocol !== 'file:') {
-      u.origin = u.protocol + '//' + u.host
+    } else if (self.host && self.protocol !== 'file:') {
+      self.origin = self.protocol + '//' + self.host
     } else {
-      u.origin = null
+      self.origin = null
     }
 
-    const hasHost = u.hostname || u.protocol === 'file:'
+    const hasHost = self.hostname || self.protocol === 'file:'
 
     let authority = ''
     if (hasHost) {
       authority = '//'
-      if (u.username || u.password) {
-        authority += u.username
-        if (u.password) authority += ':' + u.password
+      if (self.username || self.password) {
+        authority += self.username
+        if (self.password) authority += ':' + self.password
         authority += '@'
       }
-      authority += u.host
+      authority += self.host
     }
 
-    u.href = u.protocol + authority + u.pathname + (u.search ?? '') + (u.hash ?? '')
+    self.href = self.protocol + authority + self.pathname + (self.search ?? '') + (self.hash ?? '')
 
-    u.hash ||= null
-    u.hostname ||= null
-    u.password ||= null
-    u.search ||= null
-    u.searchParams ||= null
-    u.username ||= null
+    self.hash ||= null
+    self.hostname ||= null
+    self.password ||= null
+    self.search ||= null
+    self.searchParams ||= null
+    self.username ||= null
 
     return this
   },
 
   [_syncSp]() {
-    const u: Writeable<URL> = this
+    const self: Writeable<URL> = this
 
-    u.searchParams = newURLSearchParams(u.search)
+    self.searchParams = newURLSearchParams(self.search)
 
-    const sp = u.searchParams
+    const sp = self.searchParams
 
     const origSync = sp[_spSync]
     sp[_spSync] = function () {
       call(origSync, sp)
       const serialized = sp.toString()
-      u.search = length(serialized) ? '?' + serialized : ''
-      u[_sync]()
+      self.search = length(serialized) ? '?' + serialized : ''
+      self[_sync]()
     }
 
     return this
   },
 
   [_apply](parts) {
-    const u: Writeable<URL> = this
+    const self: Writeable<URL> = this
 
-    u.protocol = parts.protocol || ''
-    u.username = parts.username
-    u.password = parts.password
-    u.hostname = parts.hostname
-    u.port = parts.port
-    u.pathname = parts.pathname
-    u.search = parts.search === '?' ? '' : parts.search
-    u.hash = parts.hash === '#' ? '' : parts.hash
+    self.protocol = parts.protocol || ''
+    self.username = parts.username
+    self.password = parts.password
+    self.hostname = parts.hostname
+    self.port = parts.port
+    self.pathname = parts.pathname
+    self.search = parts.search === '?' ? '' : parts.search
+    self.hash = parts.hash === '#' ? '' : parts.hash
 
     return this[_sync]()[_syncSp]()
   },

@@ -1,5 +1,5 @@
 import type { Maybe } from '@aak-core/types'
-import { isArray, isNonNullable, isPlainObject, toString } from 'ucode-loudash'
+import { assertIs, isArray, isNonNullable, isPlainObject, toString } from 'ucode-loudash'
 
 declare global {
   interface Error {
@@ -37,14 +37,14 @@ const ERR_PROTO: ErrorPrototype = {
 
 /** system error has stange behavior with some properties when its `print/-f`, normalize it */
 function fixupError(arg: object) {
-  // @ts-expect-error
-  if (arg[ERROR_SYMBOL]) return
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  if ((arg as any)[ERROR_SYMBOL]) return
 
-  // @ts-expect-error
-  arg[ERROR_SYMBOL] = true
-  // @ts-expect-error
-  arg.message = ('message' in arg ? `${arg.message}` : arg.tostring()) || ''
-  // @ts-expect-error
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  ;(arg as any)[ERROR_SYMBOL] = true
+  assertIs<Error>(arg)
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  arg.message = ('message' in arg ? `${arg.message}` : (arg as any).tostring()) || ''
   arg.type = `${arg.type}`
   // arg.stacktrace = arg.stacktrace
 }

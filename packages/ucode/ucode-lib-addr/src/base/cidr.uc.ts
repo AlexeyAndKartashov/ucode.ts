@@ -178,7 +178,7 @@ export type Cidr6PrefixNetHostArr = __Cidr6<[Ip6Arr, Ip6PrefixMax], __CidrFormat
 
 // prettier-ignore
 type ExtractCidrParts<T extends CidrRaw> =
-  SplitBrand<T> extends [`${infer IRaw}/${infer MPRaw}`, infer _Brand]
+  SplitBrand<T> extends [`${infer IRaw}/${infer MPRaw}`, unknown]
     ? [UnwrapTpl<IRaw>, ParseInt<MPRaw>] extends [infer I, infer MoP]
       ? [I, MoP] extends [Ip4Base, infer Mask extends Ip4Base]
         ? [I, Mask]
@@ -192,13 +192,13 @@ type ExtractCidrParts<T extends CidrRaw> =
 
 // prettier-ignore
 type ExtractCidrArrParts<T extends CidrArrRaw> =
-  SplitBrand<T, CidrMaskArrBase> extends [[infer I extends Ip4ArrBase, infer M extends Ip4ArrBase], infer _Brand]
+  SplitBrand<T, CidrMaskArrBase> extends [[infer I extends Ip4ArrBase, infer M extends Ip4ArrBase], unknown]
     ? [I, M]
-  : SplitBrand<T, Cidr6PrefixArrBase> extends [infer Parts extends Cidr6PrefixArrBase, infer _Brand]
+  : SplitBrand<T, Cidr6PrefixArrBase> extends [infer Parts extends Cidr6PrefixArrBase, unknown]
     ? [Parts[0], NonNullable<ParseIpPrefix<Parts[1], 6>>] extends [infer I extends Ip6ArrBase, infer P extends IpPrefixBase]
       ? IsNever<P> extends true ? [] : [I, P]
       : []
-  : SplitBrand<T, Cidr4PrefixArrBase> extends [infer Parts extends Cidr4PrefixArrBase, infer _Brand]
+  : SplitBrand<T, Cidr4PrefixArrBase> extends [infer Parts extends Cidr4PrefixArrBase, unknown]
     ? [Parts[0], NonNullable<ParseIpPrefix<Parts[1], 4>>] extends [infer I extends Ip4ArrBase, infer P extends IpPrefixBase]
       ? IsNever<P> extends true ? [] : [I, P]
       : []

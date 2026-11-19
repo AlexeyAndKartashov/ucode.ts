@@ -15,12 +15,13 @@ type ToZoudKeyMismatch<Expected, Received> = ZoudCore & {
   }
 }
 
-declare const toZoudDummy: unique symbol
+declare const _toZoudDummy: unique symbol
 
 type ToZoudNormalize<T> =
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
   [T] extends [(...args: any[]) => any] ? T
   : [T] extends [object] ? { [K in keyof T]: ToZoudNormalize<T[K]> }
-  : T | typeof toZoudDummy
+  : T | typeof _toZoudDummy
 
 type ToZoudEqual<Output, T> =
   IsEqual<Output, T> extends true ? true

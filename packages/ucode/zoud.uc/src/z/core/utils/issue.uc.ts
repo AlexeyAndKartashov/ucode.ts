@@ -2,6 +2,7 @@ import type { OmitUnion, Pretty, TUnknownObject } from '@ucode-ts/types'
 import type { ZoudIssues } from 'zoud.uc'
 
 declare module 'zoud.uc' {
+  // eslint-disable-next-line @typescript-eslint/no-empty-object-type
   interface ZoudIssues {}
 }
 
@@ -23,7 +24,7 @@ type IssuePath = Array<PropertyKey>
 
 export type ZoudIssueData<C extends Issue['code']> = OmitUnion<Issue & { code: C }, 'code'>
 
-// @ts-expect-error
+// @ts-expect-error test unused
 type _IssueDataTest =
   // prettier-ignore
   IssueDataSchema<ZoudIssues>

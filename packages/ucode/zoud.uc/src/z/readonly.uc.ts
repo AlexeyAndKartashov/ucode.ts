@@ -29,6 +29,7 @@ declare module 'zoud.uc' {
   }
 }
 
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
 type BuiltIn = (((...args: any[]) => any) | (new (...args: any[]) => any)) | Error | Promise<unknown> | RegExp
 type MakeReadonly<T> =
   T extends [infer Head, ...infer Tail] ? readonly [Head, ...Tail]

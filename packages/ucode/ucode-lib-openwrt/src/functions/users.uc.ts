@@ -50,7 +50,7 @@ export function everyUser(iteratee: (user: User) => boolean): boolean {
 
   let res = true
 
-  let line: Maybe<string> = ''
+  let line: Maybe<string>
   while (isNonNullable((line = fd.read('line')))) {
     if (!iteratee(parsePasswdLine(line))) {
       res = false
@@ -103,7 +103,7 @@ export function userAdd(user: Partial<User> & Pick<User, 'name'>): number {
 
   return withSystemLock('passwd', () => {
     let uidExisted: Maybe<number> = null
-    let uids: number[] = []
+    const uids: number[] = []
     let nextUid = 32768
 
     everyUser((u) => {

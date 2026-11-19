@@ -49,10 +49,11 @@ export function isJson(arg: unknown, depth = 0): arg is Json {
 }
 
 function serialize(
-  arg: any,
-  replacer?: ReadonlyArray<number | string> | ((this: any, key: string, value: any) => any) | null,
+  arg: unknown,
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  replacer?: ReadonlyArray<number | string> | ((this: any, key: string, value: unknown) => unknown) | null,
   depth = 0,
-): any {
+): unknown {
   if (depth > JSON_MAX_DEPTH) {
     die('TypeError: Converting circular structure or extreme nested JSON to string')
   }
@@ -130,7 +131,8 @@ function serialize(
   return isJsonType(arg) ? arg : UNDEFINED
 }
 
-function deserialize(arg: any, reviver: (this: any, key: string, value: any) => any): any {
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
+function deserialize(arg: unknown, reviver: (this: any, key: string, value: unknown) => unknown): unknown {
   if (isArray(arg)) {
     return map(arg, (item, idx) => {
       // prettier-ignore
@@ -147,7 +149,7 @@ function deserialize(arg: any, reviver: (this: any, key: string, value: any) => 
   }
 
   if (isPlainObject(arg)) {
-    const result = {} as any
+    const result: TUnknownObject = {}
 
     for (const key of keys(arg)) {
       if (isSymbol(key)) continue
@@ -182,7 +184,8 @@ export type JSON = {
    * If a member contains nested objects, the nested objects are transformed before the parent object is.
    * @throws {Error} If `text` is not valid JSON.
    */
-  parse(arg: string, reviver?: (this: any, key: string, value: any) => any): Json
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  parse(arg: string, reviver?: (this: any, key: string, value: unknown) => any): Json
 
   /**
    * Converts a JavaScript value to a JavaScript Object Notation (JSON) string.
@@ -191,7 +194,8 @@ export type JSON = {
    * @param space Adds indentation, white space, and line break characters to the return-value JSON text to make it easier to read.
    * @throws {TypeError} If a circular reference or a BigInt value is found.
    */
-  stringify(value: any, replacer?: (this: any, key: string, value: any) => any, space?: number | null): string | null
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  stringify(value: any, replacer?: (this: any, key: string, value: unknown) => any, space?: number | null): string | null
   /**
    * Converts a JavaScript value to a JavaScript Object Notation (JSON) string.
    * @param value A JavaScript value, usually an object or array, to be converted.
@@ -199,13 +203,13 @@ export type JSON = {
    * @param space Adds indentation, white space, and line break characters to the return-value JSON text to make it easier to read.
    * @throws {TypeError} If a circular reference or a BigInt value is found.
    */
-  stringify(value: any, replacer?: ReadonlyArray<number | string> | null, space?: number | null): string | null
+  stringify(value: unknown, replacer?: ReadonlyArray<number | string> | null, space?: number | null): string | null
 }
 
 const ROOT_KEY = ''
 
 export const JSON: JSON = {
-  parse(arg: string, reviver?: (this: any, key: string, value: any) => any): Json {
+  parse(arg, reviver): Json {
     let result = json(arg)
 
     if (!isFunction(reviver)) {
@@ -226,11 +230,7 @@ export const JSON: JSON = {
     return isUndefined(result) ? null : result
   },
 
-  stringify(
-    value: any,
-    replacer?: ReadonlyArray<number | string> | ((this: any, key: string, value: any) => any) | null,
-    space?: number | null,
-  ): string | null {
+  stringify(value, replacer, space): string | null {
     let result
 
     if (isFunction(replacer)) {

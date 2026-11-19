@@ -1,4 +1,3 @@
-import type { Assign } from '@ucode-ts/types'
 import { partialPrototypeOf, setPrototypeOf } from 'ucode-loudash'
 import { _check, type _in } from '../core/core.uc.ts'
 import { type ZoudString, getStringProto } from '../strings/string.uc.ts'
@@ -11,13 +10,10 @@ declare module 'zoud.uc' {
   }
 }
 
-export interface ZoudCoercedString extends Assign<
-  ZoudString,
-  {
-    readonly name: typeof coercedStringName
-    [_in]: unknown
-  }
-> {}
+export interface ZoudCoercedString extends Omit<ZoudString, 'name' | typeof _in> {
+  readonly name: typeof coercedStringName
+  [_in]: unknown
+}
 
 let prototype: ReturnType<typeof getCoercedStringProto>
 

@@ -50,7 +50,7 @@ function _catchSchema(schema: ZoudCore, val: unknown): ZoudCatch {
   return addChecksToSchema(
     s,
     createCheck((ctx) => {
-      if (!!length(ctx.issues)) {
+      if (length(ctx.issues)) {
         ctx.value = isFunction(val) ? val(ctx) : val
         ctx.aborted = false
         resetCtx(ctx[_ctx], ctx.value)

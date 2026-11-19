@@ -46,8 +46,8 @@ declare module 'zoud.uc' {
 
 export type UnionArg = ReadonlyArray<ZoudCore>
 
-export type InferUnionOut<T extends ZoudCore> = T extends any ? InferOut<T> : never
-export type InferUnionIn<T extends ZoudCore> = T extends any ? InferIn<T> : never
+export type InferUnionOut<T extends ZoudCore> = T extends unknown ? InferOut<T> : never
+export type InferUnionIn<T extends ZoudCore> = T extends unknown ? InferIn<T> : never
 
 export interface ZoudUnion<T extends UnionArg = UnionArg> extends ZoudCore<InferUnionOut<T[number]>, InferUnionIn<T[number]>> {
   readonly name: typeof unionName

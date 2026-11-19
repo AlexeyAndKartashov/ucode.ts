@@ -14,7 +14,7 @@ import type {
   __Ip4Range,
 } from '../base/ipRange.uc.ts'
 
-// @ts-expect-error
+// @ts-expect-error tests is unused in product code
 type _IpRangeTest =
   // prettier-ignore
   Expects<

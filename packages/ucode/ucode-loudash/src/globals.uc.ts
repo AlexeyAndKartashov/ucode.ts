@@ -40,7 +40,7 @@ export function isStringSymbolPrefixed(str: unknown): str is symbol {
 
 let symbolsCount = 0
 
-// @ts-expect-error
+// @ts-expect-error: The polyfill installs the global once; consumers see it as readonly.
 global.Symbol = (description?: string | number): symbol => {
   return `${SymbolPrefix}${description || ''}${symbolsCount++}` as unknown as symbol
 }

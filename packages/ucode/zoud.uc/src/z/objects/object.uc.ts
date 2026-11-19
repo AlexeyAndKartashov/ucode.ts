@@ -64,6 +64,7 @@ export type ObjectShape = Readonly<{ [k: string]: ZoudCore }>
 // export type ObjectArgCatchAll = 'strip' | 'strict' | 'loose' | ZoudCore
 type ZoudObjectConfig = { [_out]: Record<string, unknown>; [_in]: Record<string, unknown> }
 
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
 type ObjectShapeLoose = Record<string, any>
 
 export type ConfigLoose = {
@@ -71,11 +72,15 @@ export type ConfigLoose = {
   [_in]: Record<string, unknown>
 }
 export type ConfigStrict = {
+  // eslint-disable-next-line @typescript-eslint/no-empty-object-type
   [_out]: {}
+  // eslint-disable-next-line @typescript-eslint/no-empty-object-type
   [_in]: {}
 }
 export type ConfigStrip = {
+  // eslint-disable-next-line @typescript-eslint/no-empty-object-type
   [_out]: {}
+  // eslint-disable-next-line @typescript-eslint/no-empty-object-type
   [_in]: {}
 }
 
@@ -120,7 +125,7 @@ export interface ZoudObject<S extends ObjectShape = ObjectShape, C extends ZoudO
   readonly shape: Writeable<S>
 
   [_config]: C
-  [_catchall]: ZoudCore | null
+  [_catchall]: (ZoudObjectConfig & ZoudCore) | null
 
   [_crossClonesState]: {
     propValues?: SchemaPropValues | null
@@ -205,6 +210,7 @@ function partial(this: ZoudObject, mask?: Mask | null | undefined): ZoudObject {
     }
   }
 
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
   return _object(shape as any, this[_catchall] as any)
 }
 
@@ -240,6 +246,7 @@ function exactPartial(this: ZoudObject, mask?: Mask | null | undefined): ZoudObj
     }
   }
 
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
   return _object(shape as any, this[_catchall] as any)
 }
 
@@ -273,6 +280,7 @@ function required(this: ZoudObject, mask?: Mask | null | undefined): ZoudObject 
     }
   }
 
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
   return _object(shape as any, this[_catchall] as any)
 }
 
@@ -393,6 +401,7 @@ function getObjectProto() {
     catchall(arg) {
       assert(isZoudType(arg), invalidZoudTypeMsg(objectName, 'catchall'))
 
+      // eslint-disable-next-line @typescript-eslint/no-explicit-any
       return _object(this.shape, arg as any)
     },
 
@@ -419,6 +428,7 @@ function getObjectProto() {
     required,
 
     keyof() {
+      // eslint-disable-next-line @typescript-eslint/no-explicit-any
       return enumSchema(filter(keys(this.shape), isString)) as any
     },
 
@@ -431,6 +441,7 @@ function getObjectProto() {
         }
       }
 
+      // eslint-disable-next-line @typescript-eslint/no-explicit-any
       return _object({ ...this.shape, ...shape } as any, this[_catchall] as any)
     },
 
@@ -453,6 +464,7 @@ function getObjectProto() {
         }
       }
 
+      // eslint-disable-next-line @typescript-eslint/no-explicit-any
       return _object(shape as any, this[_catchall] as any)
     },
 
@@ -469,14 +481,16 @@ function getObjectProto() {
         }
       }
 
+      // eslint-disable-next-line @typescript-eslint/no-explicit-any
       return _object(shape as any, this[_catchall] as any)
     },
   })
 }
 
-export let _object = objectFactory
-function objectFactory<const A extends ObjectShapeLoose, const E extends ZoudObjectConfig>(shape: A, catchall: E): ZoudObject<A, E>
-function objectFactory(shape: ObjectShapeLoose, catchall: ZoudObjectConfig): ZoudObject {
+export const _object = objectFactory
+
+function objectFactory<const A extends ObjectShapeLoose, const E extends ZoudObjectConfig>(shape: A, catchall: E | null): ZoudObject<A, E>
+function objectFactory(shape: ObjectShapeLoose, catchall: ZoudObjectConfig | null): ZoudObject {
   for (const key in shape) {
     assert(isZoudType(shape[key]), invalidZoudTypeMsg(objectName, key))
   }

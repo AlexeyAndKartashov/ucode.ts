@@ -1,8 +1,8 @@
 import type { Expects, IsEqual, IsExtends } from '@ucode-ts/types'
 import type { Ip4Prefix, Ip4PrefixMax, Ip6Prefix, Ip6PrefixMax, IpPrefix, IpPrefixMin, ParseIpPrefix } from '../base/ipPrefix.uc.ts'
 
-// @ts-expect-error
-type IpPrefixTest =
+// @ts-expect-error tests is unused in product code
+type _IpPrefixTest =
   // prettier-ignore
   Expects<
     IsExtends<Ip4Prefix, Ip6Prefix>,

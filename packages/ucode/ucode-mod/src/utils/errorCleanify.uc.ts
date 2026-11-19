@@ -4,8 +4,8 @@ const ORIGINAL_SYMBOL = '\x00__ucode_ts_original__\x00'
 
 // type SUPPORTED_MODULES = 'fs' | 'io' | 'resolv' | 'rtnl' | 'socket' | 'ubus' | 'uci' | 'uloop'
 
-export function errorCleanify<T>(arg: T): T
-export function errorCleanify(original: unknown): unknown {
+export function errorCleanify<T extends object>(arg: T): T
+export function errorCleanify(original: object): unknown {
   if ((!isPlainObject(original) && !isResource(original)) || ORIGINAL_SYMBOL in original) return original
 
   const properties = isResource(original) ? proto(original) : original
@@ -48,11 +48,11 @@ export function errorCleanify(original: unknown): unknown {
           // unwrap arguments
           for (let idx = 0; idx < len; idx++) {
             const arg = args[idx]
-            // @ts-expect-error
-            unwrappedArgs[idx] = arg && ORIGINAL_SYMBOL in arg ? arg[ORIGINAL_SYMBOL] : arg
+            unwrappedArgs[idx] = isPlainObject(arg) && ORIGINAL_SYMBOL in arg ? arg[ORIGINAL_SYMBOL] : arg
           }
 
           // clear previous errors
+          // eslint-disable-next-line no-empty
           while (call(errorHandler, original)) {}
 
           // call original method

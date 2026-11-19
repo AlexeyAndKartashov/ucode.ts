@@ -25,7 +25,7 @@
   ],
   "scripts": {
     "build": "tsc --build",
-    "check": "tsc --build && vitest run",
+    "check": "tsc --build && eslint --flag unstable_native_nodejs_ts_config src && vitest run",
     "cleanup": "rm -rf ./dist && tsc --build --clean",
     "prepublishOnly": "node --run cleanup && node --run check && node --run build"
   },
@@ -35,7 +35,9 @@
     "pathe": "catalog:"
   },
   "devDependencies": {
+    "@aak-core/eslint": "workspace:*",
     "@types/node": "catalog:",
+    "eslint": "catalog:",
     "remeda": "catalog:",
     "tsconfig.node": "workspace:*",
     "typescript": "catalog:",

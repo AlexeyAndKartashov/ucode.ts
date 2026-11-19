@@ -6,5 +6,13 @@
     "outDir": "${configDir}/dist"
   },
   "include": ["${configDir}/src/**/*.ts"],
-  "exlude": ["${configDir}/src/**/*.uc.ts"]
+  "exclude": [
+    "${configDir}/src/**/*.uc.ts",
+    "${configDir}/src/**/*.test.ts",
+    "${configDir}/src/**/*.spec.ts",
+    "${configDir}/src/**/__spec__",
+    "${configDir}/src/**/__tests__",
+    "${configDir}/src/**/__mocks__",
+    "${configDir}/src/**/__helpers__"
+  ]
 }

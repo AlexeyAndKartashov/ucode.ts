@@ -85,20 +85,20 @@ function parseValidateDataResult(validateResult: string) {
           switch (chr) {
             case ' ': // space
               if (isEscaped) {
-                data[varName] ??= []
+                data[varName] ??= [] as unknown[]
                 const realValue = getRealValue(value)
                 value = ''
 
-                // @ts-expect-error
+                // @ts-expect-error unknown
                 push(data[varName], realValue)
               }
               break
 
-            case ';':
+            case ';': {
               const realValue = getRealValue(value)
 
               if (isArray(data[varName])) {
-                // @ts-expect-error
+                // @ts-expect-error unknown
                 push(data[varName], realValue)
               } else {
                 data[varName] = realValue
@@ -112,6 +112,7 @@ function parseValidateDataResult(validateResult: string) {
               idx += 1
 
               break
+            }
           }
         }
         break
@@ -142,8 +143,8 @@ type TValidationRulesData<Rules extends TValidationRuleString> = {
   ]: MaybeArray<string | number | null>
 }
 
-// @ts-expect-error
-type TValidationServiceSectionRulesTest = Expects<
+// @ts-expect-error tests not used
+type _TValidationServiceSectionRulesTest = Expects<
   IsExtends<TValidationServiceSectionRules<TValidationRuleString>, TUbusServiceValidateRules>
 >
 

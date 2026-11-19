@@ -36,9 +36,11 @@ export function isFinite(arg: number): boolean {
 export const INT32_MIN = (-0x7fffffff - 1) as Int32
 export const INT32_MAX = 0x7fffffff as Int32
 export const UINT32_MAX = 0xffffffff as UInt32
+/* eslint-disable no-loss-of-precision -- js2uc preserves the raw literals for ucode's 64-bit integers. */
 export const UINT64_MAX = 0xffffffffffffffff as UInt64
 export const INT64_MIN = (-0x7fffffffffffffff - 1) as Int64
 export const INT64_MAX = 0x7fffffffffffffff as Int64
+/* eslint-enable no-loss-of-precision */
 
 export function isInt32(arg: unknown): arg is Int32 {
   return isInteger(arg) && arg >= INT32_MIN && arg <= INT32_MAX
@@ -79,12 +81,6 @@ export function isNumberLike(arg: string): arg is StrLikeNum {
   return !!match(arg, numRe)
 }
 
-const digitsRe = /^[0-9]+$/
-
-export function isDigitsOnly(arg: string): boolean {
-  return !!match(arg, digitsRe)
-}
-
 // export function isNumberLike(arg: unknown): arg is number | StrLikeNum {
 //   return (
 //     isNumber(arg) ? true
@@ -92,6 +88,12 @@ export function isDigitsOnly(arg: string): boolean {
 //     : false
 //   )
 // }
+
+const digitsRe = /^[0-9]+$/
+
+export function isDigitsOnly(arg: string): boolean {
+  return !!match(arg, digitsRe)
+}
 
 export function parseInt(arg: unknown, base?: number | null): Int | NaN {
   // prettier-ignore

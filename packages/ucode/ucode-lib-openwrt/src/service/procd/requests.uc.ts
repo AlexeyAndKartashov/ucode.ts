@@ -26,7 +26,7 @@ export function procdGetStatus(
   if (err) die(err)
 
   let status: string
-  let exitCode = 0
+  let exitCode: number
 
   const data = res?.[serviceName]
   if (!data) {

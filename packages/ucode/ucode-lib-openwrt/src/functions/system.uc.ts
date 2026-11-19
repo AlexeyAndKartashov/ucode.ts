@@ -63,7 +63,7 @@ export function getMacLabel(): Maybe<MacAddr> {
   return getMacLabelDt() ?? getMacLabelJson() ?? null
 }
 
-const macStripCharsRe = /["\s\.:-]/g
+const macStripCharsRe = /["\s.:-]/g
 const macInvalidCharsRe = /[^a-fA-F0-9]/
 
 /**
@@ -74,7 +74,7 @@ const macInvalidCharsRe = /[^a-fA-F0-9]/
 export function macAddrCanonicalize(mac: Maybe<undefined | string>): Maybe<MacAddr> {
   if (!mac) return null
 
-  let str = replace(mac, macStripCharsRe, '')
+  const str = replace(mac, macStripCharsRe, '')
 
   if (length(str) !== 12 || match(str, macInvalidCharsRe)) return null
 
@@ -124,7 +124,7 @@ export function getMacAscii(part: Maybe<undefined | string>, key: string): Maybe
   if (!fd) die(fs.error())
 
   let macDirty = null
-  let line: Maybe<string> = null
+  let line: Maybe<string>
 
   while (isNullable(macDirty) && isNonNullable((line = fd.read('line')))) {
     // prettier-ignore
@@ -188,7 +188,7 @@ export function mtdGetMacEncryptedArcadyan(mtdName: Maybe<undefined | string>): 
   const iv = '00000000000000000000000000000000'
   const key = '2A4B303D7644395C3B2B7053553C5200'
 
-  let decryptCmd = ''
+  let decryptCmd: string
   if (isExecutable('uencrypt')) {
     decryptCmd = `uencrypt -d -n -k ${key} -i ${iv}`
   } else if (isExecutable('openssl')) {
@@ -266,7 +266,7 @@ export function mtdGetPartSize(partName: Maybe<undefined | string>): Maybe<numbe
 
   let result: Maybe<number> = null
 
-  let line = null
+  let line: string | null
   while (isNullable(result) && isNonNullable((line = file.read('line')))) {
     const [_dev, size, _erasesize, name] = filter(split(' ', line), isNonEmpty)
     if (partName === trim(name, '"') && isNonNullable(size)) {

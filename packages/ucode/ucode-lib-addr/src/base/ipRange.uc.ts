@@ -52,7 +52,7 @@ type ExtractIpRangeParts<T extends string> =
 export type IpRange2Arr<T extends IpRangeRaw | null | undefined> =
   T extends null | undefined ? null
   : T extends IpRangeRaw
-    ? ExtractIpRangeParts<T> extends [infer Start extends string, infer End extends string, infer _Brand]
+    ? ExtractIpRangeParts<T> extends [infer Start extends string, infer End extends string, unknown]
       ? (Start | End) extends Ip4Base
         ? | __Ip4Range<
               [NonNullable<IpToArr<Start>>, NonNullable<IpToArr<End>>]
@@ -73,13 +73,13 @@ export type IpRange2Arr<T extends IpRangeRaw | null | undefined> =
 export type Arr2IpRange<T extends IpRangeArrRaw | null | undefined> =
   T extends null | undefined ? null
   : T extends IpRangeArrRaw
-    ? SplitBrand<T, Ip4RangeArrBase> extends [infer Range extends Ip4RangeArrBase, infer _Brand]
+    ? SplitBrand<T, Ip4RangeArrBase> extends [infer Range extends Ip4RangeArrBase, unknown]
       ? | __Ip4Range<
             `${NonNullable<ArrToIp<Range[0]>>}-${NonNullable<ArrToIp<Range[1]>>}`
             // ,(T extends IpRangeArr ? Brand : unknown)
           >
         | (T extends IpRangeArr ? never : null)
-    : SplitBrand<T, Ip6RangeArrBase> extends [infer Range extends Ip6RangeArrBase, infer _Brand]
+    : SplitBrand<T, Ip6RangeArrBase> extends [infer Range extends Ip6RangeArrBase, unknown]
       ? | __Ip6Range<
             `${NonNullable<ArrToIp<Range[0]>>}-${NonNullable<ArrToIp<Range[1]>>}`
             // ,(T extends IpRangeArr ? Brand : unknown)

@@ -1,0 +1,44 @@
+# @ucode-ts/eslint
+
+An ESLint flat config for TypeScript compiled to OpenWrt ucode. It extends
+`@aak-core/eslint` and checks for JavaScript syntax and APIs outside the ucode
+subset used by this toolchain: runtime `typeof`, `instanceof`, classes,
+accessors, async functions and `await`, generators, `using`, labels, and
+well-known symbols such as `Symbol.iterator`.
+
+Type-only queries such as `typeof value` in a type annotation, `.d.ts` files,
+ordinary `get()` and `set()` methods, and calls to a project-provided `Symbol()`
+are not subject to those restrictions. The config also allows the
+`import fs = require('fs')` form used for ucode modules and `self` as an alias
+for `this`. ESLint does not replace type checking: the project's ucode
+`tsconfig` determines the available globals and modules.
+
+```sh
+pnpm add -D @ucode-ts/eslint eslint typescript
+```
+
+For a ucode-only project, put this in `eslint.config.ts`:
+
+```ts
+import config from '@ucode-ts/eslint'
+
+export default config
+```
+
+On Node.js 24, run `pnpm exec eslint --flag unstable_native_nodejs_ts_config .`
+to load the TypeScript config natively.
+
+If a project also has Node.js tooling, use the shared config everywhere and
+apply the compatibility rules only to the files that run in ucode. Install
+`@aak-core/eslint` as a direct dev dependency as well:
+
+```ts
+import base from '@aak-core/eslint'
+import { compatibility } from '@ucode-ts/eslint'
+import { defineConfig } from 'eslint/config'
+
+export default defineConfig(base, {
+  files: ['src/**/*.ts'], // Adjust to match all ucode sources.
+  extends: [compatibility],
+})
+```

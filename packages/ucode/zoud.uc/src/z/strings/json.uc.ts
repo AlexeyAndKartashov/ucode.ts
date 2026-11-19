@@ -12,6 +12,7 @@ export type ZoudJson = ZoudLazy<
 >
 
 export function json(): ZoudJson {
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
   const jsonSchema: any = lazy(() => {
     return union([string(), number(), boolean(), nullSchema(), array(jsonSchema), record(string(), jsonSchema)])
   })

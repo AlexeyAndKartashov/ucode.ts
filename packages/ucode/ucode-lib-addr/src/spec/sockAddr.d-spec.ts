@@ -20,8 +20,8 @@ import type {
   __SockAddr6,
 } from '../base/sockAddr.uc.ts'
 
-// @ts-expect-error
-type SockAddrTest =
+// @ts-expect-error tests is unused in product code
+type _SockAddrTest =
   // prettier-ignore
   Expects<
     IsExtends<SockAddr4Any, SockAddr4>,
