@@ -1,0 +1,34 @@
+This package is part of the [ucode-ts](https://github.com/alexeyandkartashov/ucode-ts#readme) project.
+
+# @types-ucode/ucode-mod-debug
+
+Type declarations for the `debug` module of ucode. It provides memory dumps, stack traces, source positions, and inspection or modification of local and captured variables.
+
+This package is for **type checking only** and contains no runtime code.
+
+```sh
+pnpm add -D @types-ucode/ucode-mod-debug
+```
+
+```ts
+import { sourcepos, traceback } from 'debug'
+
+const pos = sourcepos()
+const frames = traceback(3)
+```
+
+The module is provided at runtime by the `ucode-mod-debug` package on OpenWrt.
+
+## Configuration
+
+See the main [README.md](https://github.com/alexeyandkartashov/ucode-ts#readme)
+for how to configure TypeScript to use the declaration packages.
+
+## API
+
+- `memdump(file)` — writes a memory dump report.
+- `traceback(level?)` — captures the call stack as `IStackTraceEntry[]`.
+- `sourcepos()` — returns the current source position.
+- `getinfo(value)` — describes the type and shape of a value.
+- `getlocal(level, variable)`, `setlocal(level, variable, value?)` — read or change a local variable in a stack frame.
+- `getupval(target, variable)`, `setupval(target, variable, value)` — read or change a captured variable.

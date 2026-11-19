@@ -17,7 +17,7 @@ export function yargsPrint0Log(str: string, opts?: UseYargsPrint0Opts & { isFirs
   const { print0, isFirst } = opts ?? {}
 
   if (print0) {
-    !isFirst && process.stdout.write('\\0')
+    !isFirst && process.stdout.write('\0')
     process.stdout.write(str)
   } else {
     process.stdout.write(`${str}\n`)

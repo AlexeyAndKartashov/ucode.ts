@@ -6,7 +6,7 @@
   ],
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/alexeyandkartashov/openwrt-typescript.git",
+    "url": "git+https://github.com/alexeyandkartashov/ucode-ts.git",
     "directory": "packages/@aak-utils/rolldown"
   },
   "license": "Apache-2.0",

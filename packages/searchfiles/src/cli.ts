@@ -20,6 +20,8 @@ export const example = `'glob/**/pattern' '!ignore/file/**/*.pattern' --ignore='
 
 const argv = await pipe(
   yargs(hideBin(process.argv))
+    // Keep the literal `--no-ignore-defaults` name instead of parsing it as a negation
+    .parserConfiguration({ 'boolean-negation': false })
     .option('ignore', {
       type: 'string',
       description: 'Ignore glob',
@@ -30,8 +32,7 @@ const argv = await pipe(
     })
     .option('no-ignore-defaults', {
       type: 'boolean',
-      description: `No ignore defaults ("${DEFAULT_IGNORE.join('", "')}")`,
-      default: false,
+      description: `Ignore defaults ("${DEFAULT_IGNORE.join('", "')}")`,
     })
     .option('only-files', {
       type: 'boolean',
@@ -59,11 +60,11 @@ const argv = await pipe(
   .version()
   .parse()
 
-const { _: pattern, ignore, onlyFiles, delete: isDelete, dry: isDryRun, ...rest } = argv
+const { _: pattern, ignore, noIgnoreDefaults, onlyFiles, delete: isDelete, dry: isDryRun, ...rest } = argv
 
 const searchOpts: SearchOptions = {
   pattern: pattern.map(String),
-  ignore: [...DEFAULT_IGNORE, ...(ignore ?? [])],
+  ignore: [...(noIgnoreDefaults ? [] : DEFAULT_IGNORE), ...(ignore ?? [])],
   ...rest,
 }
 

@@ -1,0 +1,34 @@
+This package is part of the [ucode-ts](https://github.com/alexeyandkartashov/ucode-ts#readme) project.
+
+# @types-ucode/ucode-mod-pkgen
+
+Type declarations for the `pkgen` module of ucode. It generates cryptographic keys and self-signed or CA-signed certificates and exports them as PEM, DER, or PKCS#12.
+
+This package is for **type checking only** and contains no runtime code.
+
+```sh
+pnpm add -D @types-ucode/ucode-mod-pkgen
+```
+
+```ts
+import { generate_key, load_key } from 'pkgen'
+
+const key = generate_key({ type: 'ec' })
+const loaded = load_key('-----BEGIN PRIVATE KEY-----...')
+```
+
+The module is provided at runtime by the `ucode-mod-pkgen` package on OpenWrt.
+
+## Configuration
+
+See the main [README.md](https://github.com/alexeyandkartashov/ucode-ts#readme)
+for how to configure TypeScript to use the declaration packages.
+
+## API
+
+- `load_key(key, pub?, passwd?)` — loads a PEM or DER key.
+- `generate_key({ type })` — creates an RSA or EC key. The result exposes `pem()` and `der()`.
+- `generate_cert(params)` — creates an X.509 certificate.
+- `cert_info(cert)` — returns version, issuer, subject, validity, and serial for one or more PEM certificates or a single DER certificate.
+- `generate_pkcs12(params)` — bundles a key and certificate with optional CA certificates.
+- `errno()`, `error()`.

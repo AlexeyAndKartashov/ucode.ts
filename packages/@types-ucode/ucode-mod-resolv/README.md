@@ -1,0 +1,33 @@
+This package is part of the [ucode-ts](https://github.com/alexeyandkartashov/ucode-ts#readme) project.
+
+# @types-ucode/ucode-mod-resolv
+
+Type declarations for the `resolv` module of ucode. It performs DNS queries for common record types.
+
+This package is for **type checking only** and contains no runtime code.
+
+```sh
+pnpm add -D @types-ucode/ucode-mod-resolv
+```
+
+```ts
+import { query } from 'resolv'
+
+const result = query('example.com', { type: ['A', 'AAAA'] })
+```
+
+The module is provided at runtime by the `ucode-mod-resolv` package on OpenWrt.
+
+## Configuration
+
+See the main [README.md](https://github.com/alexeyandkartashov/ucode-ts#readme)
+for how to configure TypeScript to use the declaration packages.
+
+## API
+
+- `query(names, options?)` — queries one or more domains. Returns records grouped by domain and record type, or a `rcode` for failed queries.
+- `error()` — returns and clears the last error message.
+
+Record types: `A`, `AAAA`, `CNAME`, `MX`, `NS`, `PTR`, `SOA`, `SRV`, `TXT`, `ANY`.
+
+The exported types describe the response shape and the per-record layouts: `TResolvResponse`, `IBaseRecords`, `IMXRecord`, `ISRVRecord`, `ISOARecord`, `TRecordType`, `TResponseCode`, and `IQueryOptions`.

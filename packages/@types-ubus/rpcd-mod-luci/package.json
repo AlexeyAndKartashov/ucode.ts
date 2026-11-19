@@ -8,7 +8,7 @@
   ],
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/alexeyandkartashov/openwrt-typescript.git",
+    "url": "git+https://github.com/alexeyandkartashov/ucode-ts.git",
     "directory": "packages/@types-ubus/rpcd-mod-luci"
   },
   "license": "Apache-2.0",
