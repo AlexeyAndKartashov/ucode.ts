@@ -28,7 +28,7 @@
   "scripts": {
     "build": "tsc --build",
     "check": "tsc --build && vitest run",
-    "cleanup": "tsc-clean",
+    "cleanup": "tsc --build --clean",
     "prepublishOnly": "node --run cleanup && node --run check && node --run build"
   },
   "dependencies": {
@@ -38,7 +38,6 @@
     "minimatch": "catalog:"
   },
   "devDependencies": {
-    "tsc-clean": "workspace:*",
     "tsconfig.node": "workspace:*",
     "typescript": "catalog:",
     "vitest": "catalog:"

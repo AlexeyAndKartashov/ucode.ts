@@ -29,7 +29,7 @@
   "scripts": {
     "build": "tsc --build",
     "check": "tsc --build && eslint --flag unstable_native_nodejs_ts_config src",
-    "cleanup": "tsc-clean",
+    "cleanup": "tsc --build --clean",
     "prepublishOnly": "node --run cleanup && node --run check && node --run build"
   },
   "dependencies": {
@@ -53,7 +53,6 @@
   "devDependencies": {
     "@ucode-ts/eslint": "workspace:*",
     "eslint": "catalog:",
-    "tsc-clean": "workspace:*",
     "tsconfig.node": "workspace:*",
     "tsconfig.ucode": "workspace:*",
     "typescript": "catalog:"

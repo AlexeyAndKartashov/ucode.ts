@@ -30,7 +30,7 @@
   "scripts": {
     "build": "rolldown -c rolldown.config.ts && tsc --build",
     "check": "tsc --build && vitest run",
-    "cleanup": "rolldown-clean-dir && tsc-clean",
+    "cleanup": "rolldown-clean-dir && tsc --build --clean",
     "prepublishOnly": "node --run cleanup && node --run check && node --run build"
   },
   "dependencies": {
@@ -60,7 +60,6 @@
     "rolldown": "catalog:",
     "rolldown-clean-dir": "workspace:*",
     "rolldown-external-internal": "workspace:*",
-    "tsc-clean": "workspace:*",
     "tsconfig.node": "workspace:*",
     "typescript": "catalog:",
     "vitest": "catalog:"

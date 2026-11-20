@@ -1,5 +1,6 @@
 {
   "name": "tsc-clean",
+  "prive": true,
   "version": "1.0.0",
   "description": "`tsc --build --clean` without `--build` (for non-composite projects)",
   "keywords": [

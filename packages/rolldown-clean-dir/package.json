@@ -39,7 +39,7 @@
   "scripts": {
     "build": "rolldown -c rolldown.config.ts",
     "check": "tsc --build",
-    "cleanup": "rm -rf ./dist && tsc-clean",
+    "cleanup": "rm -rf ./dist && tsc --build --clean",
     "prepublishOnly": "node --run cleanup && node --run check && node --run build"
   },
   "dependencies": {
@@ -56,7 +56,6 @@
     "remeda": "catalog:",
     "rolldown": "catalog:",
     "rolldown-find-config": "workspace:*",
-    "tsc-clean": "workspace:*",
     "tsconfig.node": "workspace:*",
     "typescript": "catalog:"
   },

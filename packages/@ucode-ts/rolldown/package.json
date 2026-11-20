@@ -32,7 +32,7 @@
   "scripts": {
     "build": "tsc --build",
     "check": "tsc --build",
-    "cleanup": "tsc-clean",
+    "cleanup": "tsc --build --clean",
     "prepublishOnly": "node --run cleanup && node --run check && node --run build"
   },
   "dependencies": {
@@ -47,7 +47,6 @@
     "vite-bundle-analyzer": "catalog:"
   },
   "devDependencies": {
-    "tsc-clean": "workspace:*",
     "tsconfig.node": "workspace:*",
     "typescript": "catalog:"
   },

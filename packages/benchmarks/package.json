@@ -7,7 +7,7 @@
   "scripts": {
     "build": "rolldown -c rolldown.config.ts",
     "check": "tsc --build && eslint --flag unstable_native_nodejs_ts_config src",
-    "cleanup": "rolldown-clean-dir && tsc-clean"
+    "cleanup": "rolldown-clean-dir && tsc --build --clean"
   },
   "dependencies": {
     "loudash.ucode": "workspace:*",
@@ -23,7 +23,6 @@
     "rolldown": "catalog:",
     "rolldown-clean-dir": "workspace:*",
     "rollup-plugin-shebang-bin": "catalog:",
-    "tsc-clean": "workspace:*",
     "tsconfig.node": "workspace:*",
     "tsconfig.ucode": "workspace:*"
   }
