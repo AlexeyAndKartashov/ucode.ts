@@ -267,13 +267,13 @@ by the calls' common control-flow location and block boundary.
 Disable it independently with
 `optimization: { reduceFunctionsCalling: false }`.
 
-### Example: `isEqual` from `ucode-loudash`
+### Example: `isEqual` from `loudash.ucode`
 
-The relevant helpers in `ucode-loudash` are small predicates; the primitive
+The relevant helpers in `loudash.ucode` are small predicates; the primitive
 operations `type`, `length`, `keys`, and `exists` below are ucode runtime
 globals, not JavaScript helper functions. The predicates come from
-[`numbers.uc.ts`](../../ucode/ucode-loudash/src/numbers.uc.ts) and
-[`loudash.uc.ts`](../../ucode/ucode-loudash/src/loudash.uc.ts):
+[`numbers.uc.ts`](../../ucode/loudash.ucode/src/numbers.uc.ts) and
+[`loudash.uc.ts`](../../ucode/loudash.ucode/src/loudash.uc.ts):
 
 ```js
 function isInteger(arg) {

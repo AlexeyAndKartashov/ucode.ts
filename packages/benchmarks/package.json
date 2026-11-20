@@ -10,9 +10,9 @@
     "cleanup": "rolldown-clean-dir && tsc-clean"
   },
   "dependencies": {
-    "ucode-loudash": "workspace:*",
+    "loudash.ucode": "workspace:*",
     "zod": "catalog:",
-    "zoud.uc": "workspace:*"
+    "zoud.ucode": "workspace:*"
   },
   "devDependencies": {
     "@aak-core/eslint": "workspace:*",

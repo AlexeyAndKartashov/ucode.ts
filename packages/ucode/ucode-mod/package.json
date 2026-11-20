@@ -76,9 +76,9 @@
     "@types-ucode/ucode-mod-uci": "workspace:*",
     "@types-ucode/ucode-mod-uloop": "workspace:*",
     "@ucode-ts/types": "workspace:*",
-    "ucode-lib": "workspace:*",
-    "ucode-lib-flatry": "workspace:*",
-    "ucode-loudash": "workspace:*"
+    "flatry.ucode": "workspace:*",
+    "loudash.ucode": "workspace:*",
+    "system.ucode": "workspace:*"
   },
   "devDependencies": {
     "@ucode-ts/eslint": "workspace:*",

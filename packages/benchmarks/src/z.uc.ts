@@ -1,5 +1,5 @@
-import { UINT64_MAX, isNaN, parseInt } from 'ucode-loudash'
-import { z } from 'zoud.uc'
+import { UINT64_MAX, isNaN, parseInt } from 'loudash.ucode'
+import { z } from 'zoud.ucode'
 
 const argsLen = length(ARGV)
 

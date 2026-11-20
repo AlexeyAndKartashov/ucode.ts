@@ -1,4 +1,4 @@
-import { includes, isFunction, isPlainObject, isResource } from 'ucode-loudash'
+import { includes, isFunction, isPlainObject, isResource } from 'loudash.ucode'
 
 const ORIGINAL_SYMBOL = '\x00__ucode_ts_original__\x00'
 

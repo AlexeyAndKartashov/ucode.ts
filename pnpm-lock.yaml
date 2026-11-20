@@ -2239,15 +2239,15 @@ importers:
 
   packages/benchmarks:
     dependencies:
-      ucode-loudash:
+      loudash.ucode:
         specifier: workspace:*
-        version: link:../ucode/ucode-loudash
+        version: link:../ucode/loudash.ucode
       zod:
         specifier: 'catalog:'
         version: 4.6.7
-      zoud.uc:
+      zoud.ucode:
         specifier: workspace:*
-        version: link:../ucode/zoud.uc
+        version: link:../ucode/zoud.ucode
     devDependencies:
       '@aak-core/eslint':
         specifier: workspace:*
@@ -2706,47 +2706,7 @@ importers:
         specifier: 'catalog:'
         version: 5.9.3
 
-  packages/ucode/ucode-lib:
-    dependencies:
-      '@types-owrt/owrt':
-        specifier: workspace:*
-        version: link:../../@types-owrt/owrt
-      '@types-ucode/ucode':
-        specifier: workspace:*
-        version: link:../../@types-ucode/ucode
-      '@types-ucode/ucode-mod-fs':
-        specifier: workspace:*
-        version: link:../../@types-ucode/ucode-mod-fs
-      '@ucode-ts/types':
-        specifier: workspace:*
-        version: link:../../@ucode-ts/types
-      node:
-        specifier: runtime:~24.16.0
-        version: runtime:24.16.0
-      ucode-loudash:
-        specifier: workspace:*
-        version: link:../ucode-loudash
-    devDependencies:
-      '@ucode-ts/eslint':
-        specifier: workspace:*
-        version: link:../../@ucode-ts/eslint
-      eslint:
-        specifier: 'catalog:'
-        version: 10.15.0(@types/eslint@9.6.1)(jiti@2.7.0)
-      tsc-clean:
-        specifier: workspace:*
-        version: link:../../tsc-clean
-      tsconfig.node:
-        specifier: workspace:*
-        version: link:../../../tsconfig.node
-      tsconfig.ucode:
-        specifier: workspace:*
-        version: link:../../../tsconfig.ucode
-      typescript:
-        specifier: 'catalog:'
-        version: 5.9.3
-
-  packages/ucode/ucode-lib-addr:
+  packages/ucode/address.ucode:
     dependencies:
       '@types-ucode/ucode':
         specifier: workspace:*
@@ -2754,12 +2714,12 @@ importers:
       '@ucode-ts/types':
         specifier: workspace:*
         version: link:../../@ucode-ts/types
+      loudash.ucode:
+        specifier: workspace:*
+        version: link:../loudash.ucode
       node:
         specifier: runtime:~24.16.0
         version: runtime:24.16.0
-      ucode-loudash:
-        specifier: workspace:*
-        version: link:../ucode-loudash
     devDependencies:
       '@ucode-ts/eslint':
         specifier: workspace:*
@@ -2780,20 +2740,20 @@ importers:
         specifier: 'catalog:'
         version: 5.9.3
 
-  packages/ucode/ucode-lib-flatry:
+  packages/ucode/flatry.ucode:
     dependencies:
       '@types-ucode/ucode':
         specifier: workspace:*
         version: link:../../@types-ucode/ucode
+      loudash.ucode:
+        specifier: workspace:*
+        version: link:../loudash.ucode
       node:
         specifier: runtime:~24.16.0
         version: runtime:24.16.0
-      ucode-lib:
+      system.ucode:
         specifier: workspace:*
-        version: link:../ucode-lib
-      ucode-loudash:
-        specifier: workspace:*
-        version: link:../ucode-loudash
+        version: link:../system.ucode
     devDependencies:
       '@ucode-ts/eslint':
         specifier: workspace:*
@@ -2814,7 +2774,38 @@ importers:
         specifier: 'catalog:'
         version: 5.9.3
 
-  packages/ucode/ucode-lib-openwrt:
+  packages/ucode/loudash.ucode:
+    dependencies:
+      '@types-ucode/ucode':
+        specifier: workspace:*
+        version: link:../../@types-ucode/ucode
+      '@ucode-ts/types':
+        specifier: workspace:*
+        version: link:../../@ucode-ts/types
+      node:
+        specifier: runtime:~24.16.0
+        version: runtime:24.16.0
+    devDependencies:
+      '@ucode-ts/eslint':
+        specifier: workspace:*
+        version: link:../../@ucode-ts/eslint
+      eslint:
+        specifier: 'catalog:'
+        version: 10.15.0(@types/eslint@9.6.1)(jiti@2.7.0)
+      tsc-clean:
+        specifier: workspace:*
+        version: link:../../tsc-clean
+      tsconfig.node:
+        specifier: workspace:*
+        version: link:../../../tsconfig.node
+      tsconfig.ucode:
+        specifier: workspace:*
+        version: link:../../../tsconfig.ucode
+      typescript:
+        specifier: 'catalog:'
+        version: 5.9.3
+
+  packages/ucode/openwrt.ucode:
     dependencies:
       '@types-ubus/blockd':
         specifier: workspace:*
@@ -2849,21 +2840,21 @@ importers:
       '@ucode-ts/types':
         specifier: workspace:*
         version: link:../../@ucode-ts/types
+      address.ucode:
+        specifier: workspace:*
+        version: link:../address.ucode
+      loudash.ucode:
+        specifier: workspace:*
+        version: link:../loudash.ucode
       node:
         specifier: runtime:~24.16.0
         version: runtime:24.16.0
-      ucode-lib:
+      path.ucode:
         specifier: workspace:*
-        version: link:../ucode-lib
-      ucode-lib-addr:
+        version: link:../path.ucode
+      system.ucode:
         specifier: workspace:*
-        version: link:../ucode-lib-addr
-      ucode-lib-path:
-        specifier: workspace:*
-        version: link:../ucode-lib-path
-      ucode-loudash:
-        specifier: workspace:*
-        version: link:../ucode-loudash
+        version: link:../system.ucode
       ucode-mod:
         specifier: workspace:*
         version: link:../ucode-mod
@@ -2887,7 +2878,7 @@ importers:
         specifier: 'catalog:'
         version: 5.9.3
 
-  packages/ucode/ucode-lib-path:
+  packages/ucode/path.ucode:
     dependencies:
       '@types-ucode/ucode':
         specifier: workspace:*
@@ -2898,12 +2889,12 @@ importers:
       '@ucode-ts/types':
         specifier: workspace:*
         version: link:../../@ucode-ts/types
+      loudash.ucode:
+        specifier: workspace:*
+        version: link:../loudash.ucode
       node:
         specifier: runtime:~24.16.0
         version: runtime:24.16.0
-      ucode-loudash:
-        specifier: workspace:*
-        version: link:../ucode-loudash
     devDependencies:
       '@ucode-ts/eslint':
         specifier: workspace:*
@@ -2930,14 +2921,23 @@ importers:
         specifier: 'catalog:'
         version: 5.9.3
 
-  packages/ucode/ucode-loudash:
+  packages/ucode/system.ucode:
     dependencies:
+      '@types-owrt/owrt':
+        specifier: workspace:*
+        version: link:../../@types-owrt/owrt
       '@types-ucode/ucode':
         specifier: workspace:*
         version: link:../../@types-ucode/ucode
+      '@types-ucode/ucode-mod-fs':
+        specifier: workspace:*
+        version: link:../../@types-ucode/ucode-mod-fs
       '@ucode-ts/types':
         specifier: workspace:*
         version: link:../../@ucode-ts/types
+      loudash.ucode:
+        specifier: workspace:*
+        version: link:../loudash.ucode
       node:
         specifier: runtime:~24.16.0
         version: runtime:24.16.0
@@ -2990,18 +2990,18 @@ importers:
       '@ucode-ts/types':
         specifier: workspace:*
         version: link:../../@ucode-ts/types
+      flatry.ucode:
+        specifier: workspace:*
+        version: link:../flatry.ucode
+      loudash.ucode:
+        specifier: workspace:*
+        version: link:../loudash.ucode
       node:
         specifier: runtime:~24.16.0
         version: runtime:24.16.0
-      ucode-lib:
+      system.ucode:
         specifier: workspace:*
-        version: link:../ucode-lib
-      ucode-lib-flatry:
-        specifier: workspace:*
-        version: link:../ucode-lib-flatry
-      ucode-loudash:
-        specifier: workspace:*
-        version: link:../ucode-loudash
+        version: link:../system.ucode
     devDependencies:
       '@ucode-ts/eslint':
         specifier: workspace:*
@@ -3022,7 +3022,7 @@ importers:
         specifier: 'catalog:'
         version: 5.9.3
 
-  packages/ucode/zoud.uc:
+  packages/ucode/zoud.ucode:
     dependencies:
       '@types-ucode/ucode':
         specifier: workspace:*
@@ -3030,15 +3030,15 @@ importers:
       '@ucode-ts/types':
         specifier: workspace:*
         version: link:../../@ucode-ts/types
+      address.ucode:
+        specifier: workspace:*
+        version: link:../address.ucode
+      loudash.ucode:
+        specifier: workspace:*
+        version: link:../loudash.ucode
       node:
         specifier: runtime:~24.16.0
         version: runtime:24.16.0
-      ucode-lib-addr:
-        specifier: workspace:*
-        version: link:../ucode-lib-addr
-      ucode-loudash:
-        specifier: workspace:*
-        version: link:../ucode-loudash
     devDependencies:
       '@ucode-ts/eslint':
         specifier: workspace:*

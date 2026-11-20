@@ -1,6 +1,6 @@
 import type { Maybe } from '@aak-core/types'
-import { Error } from 'ucode-lib'
-import { isNullable } from 'ucode-loudash'
+import { isNullable } from 'loudash.ucode'
+import { Error } from 'system.ucode'
 
 type TErrorAsNumeric = boolean | null | undefined
 

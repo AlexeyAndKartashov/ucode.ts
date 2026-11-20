@@ -1,7 +1,7 @@
 /// <reference types="@types-ucode/ucode-mod-uci" preserve="true" />
-import { Error } from 'ucode-lib'
-import { type Result, fail, ok } from 'ucode-lib-flatry'
-import { assign, isNonNullable, startsWith } from 'ucode-loudash'
+import { type Result, fail, ok } from 'flatry.ucode'
+import { assign, isNonNullable, startsWith } from 'loudash.ucode'
+import { Error } from 'system.ucode'
 import { errorCleanify } from './utils/errorCleanify.uc.ts'
 import { clearErrors, createError } from './utils/errors.uc.ts'
 
@@ -77,7 +77,7 @@ export { uciMod as uci }
 // } as const
 
 // import { Error } from 'ucode-lib-fixerr'
-// import { includes, isFunction, isPlainObject, isResource, startsWith } from 'ucode-loudash'
+// import { includes, isFunction, isPlainObject, isResource, startsWith } from 'loudash.ucode'
 
 // const NOT_FOUND_ERROR_MESSAGE = 'Entry not found'
 

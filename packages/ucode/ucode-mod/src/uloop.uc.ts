@@ -1,7 +1,7 @@
 /// <reference types="@types-ucode/ucode-mod-uloop" preserve="true" />
-import { Error } from 'ucode-lib'
-import { type Result, fail, ok } from 'ucode-lib-flatry'
-import { assign, isNonNullable } from 'ucode-loudash'
+import { type Result, fail, ok } from 'flatry.ucode'
+import { assign, isNonNullable } from 'loudash.ucode'
+import { Error } from 'system.ucode'
 import { errorCleanify } from './utils/errorCleanify.uc.ts'
 import { clearErrors, createError } from './utils/errors.uc.ts'
 
