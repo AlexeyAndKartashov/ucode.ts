@@ -19,7 +19,7 @@ function check(status) {
 
 The globals are available in rpcd ucode scripts; the package does not declare an importable module.
 
-## Configuration
+## How to use
 
 See the main [README.md](https://github.com/alexeyandkartashov/ucode-ts#readme)
 for how to configure TypeScript to use the declaration packages.

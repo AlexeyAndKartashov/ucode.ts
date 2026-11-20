@@ -213,7 +213,7 @@ export function max(...values: number[]): number {
 export function toFixed(num: number, digits?: number | null): string {
   assert(isNumber(num), 'Expected a number')
 
-  const d = digits !== null && digits !== undefined ? int(digits) : 0
+  const d = digits !== null ? int(digits) : 0
   assert(d >= 0 && d <= 100, 'toFixed() digits argument must be between 0 and 100')
 
   if (isNaN(num)) return 'NaN'

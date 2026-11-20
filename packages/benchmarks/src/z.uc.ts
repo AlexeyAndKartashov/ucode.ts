@@ -142,6 +142,7 @@ const dataWithExtraNestedKeys = {
 }
 
 while (runs--) {
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
   const dataWithMissingKey: any = { ...data }
   delete dataWithMissingKey.string
 

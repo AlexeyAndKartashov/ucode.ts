@@ -6,7 +6,7 @@
   "type": "module",
   "scripts": {
     "build": "rolldown -c rolldown.config.ts",
-    "check": "tsc --build",
+    "check": "tsc --build && eslint --flag unstable_native_nodejs_ts_config src",
     "cleanup": "rolldown-clean-dir && tsc-clean"
   },
   "dependencies": {
@@ -15,8 +15,11 @@
     "zoud.uc": "workspace:*"
   },
   "devDependencies": {
+    "@aak-core/eslint": "workspace:*",
     "@types-ucode/ucode": "workspace:*",
+    "@ucode-ts/eslint": "workspace:*",
     "@ucode-ts/rolldown": "workspace:*",
+    "eslint": "catalog:",
     "rolldown": "catalog:",
     "rolldown-clean-dir": "workspace:*",
     "rollup-plugin-shebang-bin": "catalog:",

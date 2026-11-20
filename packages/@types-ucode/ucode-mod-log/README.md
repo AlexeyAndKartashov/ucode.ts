@@ -20,7 +20,7 @@ ulog(LOG_INFO, 'value: %d', 42)
 
 The module is provided at runtime by the `ucode-mod-log` package on OpenWrt.
 
-## Configuration
+## How to use
 
 See the main [README.md](https://github.com/alexeyandkartashov/ucode-ts#readme)
 for how to configure TypeScript to use the declaration packages.

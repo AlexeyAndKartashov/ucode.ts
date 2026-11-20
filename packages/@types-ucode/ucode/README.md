@@ -17,7 +17,7 @@ const line = sprintf('%s: %d', 'count', length(args))
 
 The declarations describe the builtins of the `ucode` interpreter; no module import is needed.
 
-## Configuration
+## How to use
 
 See the main [README.md](https://github.com/alexeyandkartashov/ucode-ts#readme)
 for how to configure TypeScript to use the declaration packages.

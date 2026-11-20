@@ -40,6 +40,44 @@ describe('@ucode-ts/eslint', () => {
     expect(result?.messages).toMatchObject([{ ruleId: 'no-restricted-properties', severity: 2 }])
   })
 
+  it.each([
+    ['export const value = undefined', 'undefined'],
+    ['export function read() { return arguments[0] }', 'arguments'],
+    ['export const read = () => arguments[0]', 'arguments'],
+    ['export type Value = typeof undefined', 'undefined'],
+    ['export type Value = arguments', 'arguments'],
+  ])('rejects implicit %s references', async (code, name) => {
+    const [result] = await eslint.lintText(code, { filePath: 'example.uc.ts' })
+
+    expect(result?.messages).toContainEqual(
+      expect.objectContaining({
+        ruleId: 'ucode-ts/no-implicit-undefined-arguments',
+        message: expect.stringContaining(name),
+      }),
+    )
+  })
+
+  it('rejects var declarations', async () => {
+    const [result] = await eslint.lintText('var value = 1', { filePath: 'example.uc.ts' })
+
+    expect(result?.messages).toContainEqual(expect.objectContaining({ ruleId: 'no-var', severity: 2 }))
+  })
+
+  it('allows explicitly declared names and type-only undefined', async () => {
+    const [result] = await eslint.lintText(
+      `
+        const undefined = null
+        export const value = undefined
+        export function read(arguments: string[]) { return arguments[0] }
+        export type Maybe = undefined | null
+        export type ExplicitUndefined = typeof undefined
+      `,
+      { filePath: 'example.uc.ts' },
+    )
+
+    expect(result?.messages).toEqual([])
+  })
+
   it('allows type-only typeof, ordinary methods, and a project-provided Symbol()', async () => {
     const [result] = await eslint.lintText(
       `

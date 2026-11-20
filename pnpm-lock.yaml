@@ -2249,12 +2249,21 @@ importers:
         specifier: workspace:*
         version: link:../ucode/zoud.uc
     devDependencies:
+      '@aak-core/eslint':
+        specifier: workspace:*
+        version: link:../@aak-core/eslint
       '@types-ucode/ucode':
         specifier: workspace:*
         version: link:../@types-ucode/ucode
+      '@ucode-ts/eslint':
+        specifier: workspace:*
+        version: link:../@ucode-ts/eslint
       '@ucode-ts/rolldown':
         specifier: workspace:*
         version: link:../@ucode-ts/rolldown
+      eslint:
+        specifier: 'catalog:'
+        version: 10.15.0(@types/eslint@9.6.1)(jiti@2.7.0)
       rolldown:
         specifier: 'catalog:'
         version: 1.2.7
@@ -2978,9 +2987,6 @@ importers:
       '@types-ucode/ucode-mod-uloop':
         specifier: workspace:*
         version: link:../../@types-ucode/ucode-mod-uloop
-      '@types/node':
-        specifier: 'catalog:'
-        version: 25.9.4
       '@ucode-ts/types':
         specifier: workspace:*
         version: link:../../@ucode-ts/types

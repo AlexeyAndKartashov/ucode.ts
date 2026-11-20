@@ -19,7 +19,7 @@ const loaded = load_key('-----BEGIN PRIVATE KEY-----...')
 
 The module is provided at runtime by the `ucode-mod-pkgen` package on OpenWrt.
 
-## Configuration
+## How to use
 
 See the main [README.md](https://github.com/alexeyandkartashov/ucode-ts#readme)
 for how to configure TypeScript to use the declaration packages.

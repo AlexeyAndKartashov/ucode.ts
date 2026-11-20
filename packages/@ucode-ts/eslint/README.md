@@ -1,5 +1,7 @@
 # @ucode-ts/eslint
 
+This package is part of the [ucode-ts ecosystem](https://github.com/alexeyandkartashov/ucode-ts#readme).
+
 An ESLint flat config for TypeScript compiled to OpenWrt ucode. It extends
 `@aak-core/eslint` and checks for JavaScript syntax and APIs outside the ucode
 subset used by this toolchain: runtime `typeof`, `instanceof`, classes,

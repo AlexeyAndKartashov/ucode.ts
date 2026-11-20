@@ -15,7 +15,7 @@ pnpm add -D @types-ucode/ucode-mod-nl80211
 
 The module is provided at runtime by the `ucode-mod-nl80211` package on OpenWrt.
 
-## Configuration
+## How to use
 
 See the main [README.md](https://github.com/alexeyandkartashov/ucode-ts#readme)
 for how to configure TypeScript to use the declaration packages.

@@ -19,7 +19,7 @@ const address = sockaddr({ family: AF_INET6, address: '::1', port: 53 })
 
 The module is provided at runtime by the `ucode-mod-socket` package on OpenWrt.
 
-## Configuration
+## How to use
 
 See the main [README.md](https://github.com/alexeyandkartashov/ucode-ts#readme)
 for how to configure TypeScript to use the declaration packages.

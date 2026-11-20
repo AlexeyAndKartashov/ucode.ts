@@ -1,6 +1,57 @@
-import type { Linter } from 'eslint'
+import type { Linter, Rule } from 'eslint'
 import config from '@aak-core/eslint'
 import { defineConfig } from 'eslint/config'
+
+const noImplicitUndefinedArguments: Rule.RuleModule = {
+  meta: {
+    type: 'problem',
+    docs: {
+      description: 'Disallow implicit uses of undefined and arguments',
+    },
+    schema: [],
+    messages: {
+      undefined: 'Do not use the implicit global "undefined".',
+      arguments: 'Do not use the implicit "arguments" binding.',
+    },
+  },
+  create(context) {
+    const sourceCode = context.sourceCode
+
+    return {
+      'Program:exit'(program) {
+        const globalScope = sourceCode.getScope(program)
+        const scopes = [globalScope]
+
+        function reportReferences(references: typeof globalScope.through) {
+          for (const reference of references) {
+            const identifier = reference.identifier
+            const name = identifier.name
+
+            if (identifier.type !== 'Identifier' || (name !== 'undefined' && name !== 'arguments')) {
+              continue
+            }
+
+            context.report({ node: identifier, messageId: name })
+          }
+        }
+
+        while (scopes.length) {
+          const scope = scopes.pop()!
+
+          for (const variable of scope.variables) {
+            if ((variable.name === 'undefined' || variable.name === 'arguments') && variable.defs.length === 0) {
+              reportReferences(variable.references)
+            }
+          }
+
+          scopes.push(...scope.childScopes)
+        }
+
+        reportReferences(globalScope.through)
+      },
+    }
+  },
+}
 
 const wellKnownSymbols = [
   'asyncDispose',
@@ -24,14 +75,24 @@ const compatibility: Linter.Config = {
   name: '@ucode-ts/eslint/compatibility',
   files: ['**/*.{ts,cts,mts,tsx}'],
   ignores: ['**/*.d.{ts,cts,mts}'],
+  plugins: {
+    'ucode-ts': {
+      rules: {
+        'no-implicit-undefined-arguments': noImplicitUndefinedArguments,
+      },
+    },
+  },
   rules: {
     '@typescript-eslint/no-require-imports': ['error', { allowAsImport: true }],
     '@typescript-eslint/no-this-alias': ['error', { allowedNames: ['self', '_self'] }],
+    'no-shadow-restricted-names': 'off',
+    'no-var': 'error',
+    'ucode-ts/no-implicit-undefined-arguments': 'error',
     'no-restricted-syntax': [
       'error',
       {
         selector: 'UnaryExpression[operator="typeof"]',
-        message: 'ucode type names differ from JavaScript typeof results. Use type() or a ucode type guard.',
+        message: 'Ucode type names differ from JavaScript typeof results. Use type() or a ucode type guard.',
       },
       {
         selector: 'BinaryExpression[operator="instanceof"]',
