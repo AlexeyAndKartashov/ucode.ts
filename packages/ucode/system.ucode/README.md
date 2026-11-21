@@ -5,6 +5,15 @@ error wrapper and error checks, duration formatting, filesystem executable
 checks, user information, shell execution and quoting, signal helpers, and a
 `console`-style logging namespace.
 
+## Important: source is not ucode
+
+The source in this package is still JavaScript/TypeScript targeting ucode; it is
+not ready-to-run ucode. Transform it with
+[`js2uc`](https://github.com/alexeyandkartashov/ucode-ts/tree/master/packages/js2uc)
+or [`rolldown-plugin-js2uc`](https://github.com/alexeyandkartashov/ucode-ts/tree/master/packages/rolldown-plugin-js2uc).
+Prefer the plugin: it is already integrated and configured in
+[`@ucode-ts/rolldown`](https://github.com/alexeyandkartashov/ucode-ts/tree/master/packages/@ucode-ts/rolldown).
+
 ```sh
 pnpm add system.ucode
 ```

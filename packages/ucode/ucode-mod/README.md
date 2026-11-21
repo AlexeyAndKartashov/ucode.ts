@@ -5,6 +5,15 @@
 TypeScript: imports give you the native module's API together with its types,
 while the wrapper makes native error handling more consistent.
 
+## Important: source is not ucode
+
+The source in this package is still JavaScript/TypeScript targeting ucode; it is
+not ready-to-run ucode. Transform it with
+[`js2uc`](https://github.com/alexeyandkartashov/ucode-ts/tree/master/packages/js2uc)
+or [`rolldown-plugin-js2uc`](https://github.com/alexeyandkartashov/ucode-ts/tree/master/packages/rolldown-plugin-js2uc).
+Prefer the plugin: it is already integrated and configured in
+[`@ucode-ts/rolldown`](https://github.com/alexeyandkartashov/ucode-ts/tree/master/packages/@ucode-ts/rolldown).
+
 The package does not reimplement these APIs or provide Node.js equivalents.
 Calls still go to the corresponding native ucode/OpenWrt module, so the module
 must be installed and available in the target runtime.

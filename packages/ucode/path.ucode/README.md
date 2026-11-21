@@ -4,6 +4,15 @@ A [ucode](https://ucode.mein.io/) library with POSIX-style path helpers modeled
 after the Node.js `path` module. It is written in TypeScript and built for the
 **ucode runtime**, not Node.js. Paths use `/` separators only.
 
+## Important: source is not ucode
+
+The source in this package is still JavaScript/TypeScript targeting ucode; it is
+not ready-to-run ucode. Transform it with
+[`js2uc`](https://github.com/alexeyandkartashov/ucode-ts/tree/master/packages/js2uc)
+or [`rolldown-plugin-js2uc`](https://github.com/alexeyandkartashov/ucode-ts/tree/master/packages/rolldown-plugin-js2uc).
+Prefer the plugin: it is already integrated and configured in
+[`@ucode-ts/rolldown`](https://github.com/alexeyandkartashov/ucode-ts/tree/master/packages/@ucode-ts/rolldown).
+
 ```ts
 import { basename, join, normalize, resolve } from 'path.ucode'
 ```
