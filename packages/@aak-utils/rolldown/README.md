@@ -12,4 +12,19 @@ pnpm add @aak-utils/rolldown rolldown
 import { renameFileWithSourcemap } from '@aak-utils/rolldown'
 ```
 
-This is a Node.js build-tool utility, not a Rolldown plugin.
+This is a Node.js build-tool utility, not a Rolldown plugin. When using it in a
+Rolldown project, keep the complete build configuration in
+`rolldown.config.ts` at the project root, and add scripts to `package.json` to
+run the build:
+
+```json
+{
+  "scripts": {
+    "build": "rolldown -c",
+    "build:watch": "rolldown -c -w"
+  }
+}
+```
+
+Run `npm run build` for a one-off build or `npm run build:watch` to rebuild as
+watched files change. These scripts should be run from the project root.

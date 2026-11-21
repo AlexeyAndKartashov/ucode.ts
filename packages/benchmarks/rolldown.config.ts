@@ -21,6 +21,8 @@ export default [
   //     shebang: {
   //       include: [join('dist', getDeoptName(input))],
   //     },
+  //     // Benchmark-only deoptimization: disabling inlining can expose
+  //     // declaration-order failures that the repair plugin cannot always fix.
   //     js2uc: {
   //       optimization: false,
   //     },

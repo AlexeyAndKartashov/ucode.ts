@@ -45,7 +45,6 @@
     "@babel/plugin-syntax-typescript": "catalog:",
     "@ucode-ts/js2uc": "workspace:*",
     "es-toolkit": "catalog:",
-    "magic-string": "catalog:",
     "unplugin-utils": "catalog:"
   },
   "devDependencies": {

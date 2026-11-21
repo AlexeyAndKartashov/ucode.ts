@@ -24,6 +24,25 @@ import { defineConfigUcodeLibModule } from '@ucode-ts/rolldown'
 export default defineConfigUcodeLibModule({ input: 'src/index.ts' })
 ```
 
+## Run a build
+
+Put the complete Rolldown configuration in `rolldown.config.ts` at the root of
+your project. The configuration examples below are contents for that file.
+Add scripts to the project's `package.json` to run a normal or watch build:
+
+```json
+{
+  "scripts": {
+    "build": "rolldown -c rolldown.config.ts",
+    "build:watch": "rolldown -c rolldown.config.ts -w"
+  }
+}
+```
+
+Run them from the project root with `npm run build` or `npm run build:watch`
+(or `npm run build -- -w`), `pnpm run` works as well. The watch script keeps
+the process running and rebuilds when watched files change.
+
 ## Configuration helpers
 
 ### `defineConfigUcode`
@@ -62,13 +81,31 @@ matching config shape.
 ### `defineConfigUcodeProgram`
 
 Builds an executable ucode program as ESM, without declaration generation. It
-adds the `#!/usr/bin/env ucode` shebang by default; set `shebang: false` to
-disable it or pass the shebang plugin's options.
+adds the `#!/usr/bin/env ucode` shebang by default and make file executable `chmod +x`.
+Set `shebang: false` to disable it or pass the shebang plugin's options.
 
 ```ts
 import { defineConfigUcodeProgram } from '@ucode-ts/rolldown'
 
 export default defineConfigUcodeProgram({ input: 'src/main.ts' })
+```
+
+Passing multiple entry files in one config, for example
+`input: ['./src/entry1.uc.ts', './src/entry2.uc.ts']`, builds both entry points
+as one application build; Rolldown can put code shared by the entries into a
+common chunk. To build two or more independent script applications or modules,
+export an array of separate configs instead. `defineConfigUcodeLibRequirable`
+returns an array (the runtime and declaration builds), so spread its result to
+keep the exported config array flat:
+
+```ts
+import { defineConfigUcodeLibRequirable, defineConfigUcodeProgram } from '@ucode-ts/rolldown'
+
+export default [
+  defineConfigUcodeProgram({ input: './src/entry1.uc.ts' }),
+  defineConfigUcodeProgram({ input: './src/entry2.uc.ts' }),
+  ...defineConfigUcodeLibRequirable({ input: './src/module.uc.ts' }),
+]
 ```
 
 ### `defineConfigUcodeProgramRequirable`

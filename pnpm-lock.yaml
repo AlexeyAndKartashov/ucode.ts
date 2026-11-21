@@ -318,6 +318,9 @@ catalogs:
     '@trivago/prettier-plugin-sort-imports':
       specifier: ^6.0.2
       version: 6.0.2
+    '@tsconfig/node26':
+      specifier: ^26.0.2
+      version: 26.0.2
     '@types/babel__core':
       specifier: ^7.20.5
       version: 7.20.5
@@ -671,6 +674,9 @@ importers:
       '@tsconfig/node24':
         specifier: ^24.0.4
         version: 24.0.4
+      '@tsconfig/node26':
+        specifier: 'catalog:'
+        version: 26.0.2
       node:
         specifier: runtime:~24.16.0
         version: runtime:24.16.0
@@ -1007,9 +1013,6 @@ importers:
         specifier: runtime:~24.16.0
         version: runtime:24.16.0
     devDependencies:
-      tsc-clean:
-        specifier: workspace:*
-        version: link:../../tsc-clean
       tsconfig.node:
         specifier: workspace:*
         version: link:../../../tsconfig.node
@@ -2034,9 +2037,6 @@ importers:
         specifier: runtime:~24.16.0
         version: runtime:24.16.0
     devDependencies:
-      tsc-clean:
-        specifier: workspace:*
-        version: link:../../tsc-clean
       tsconfig.node:
         specifier: workspace:*
         version: link:../../../tsconfig.node
@@ -2147,9 +2147,6 @@ importers:
       rolldown-external-internal:
         specifier: workspace:*
         version: link:../../rolldown-external-internal
-      tsc-clean:
-        specifier: workspace:*
-        version: link:../../tsc-clean
       tsconfig.node:
         specifier: workspace:*
         version: link:../../../tsconfig.node
@@ -2196,9 +2193,6 @@ importers:
         specifier: 'catalog:'
         version: 1.3.6
     devDependencies:
-      tsc-clean:
-        specifier: workspace:*
-        version: link:../../tsc-clean
       tsconfig.node:
         specifier: workspace:*
         version: link:../../../tsconfig.node
@@ -2273,9 +2267,6 @@ importers:
       rollup-plugin-shebang-bin:
         specifier: 'catalog:'
         version: 0.1.0(patch_hash=cbff76803c2ead748ccffa5535bb92b54a0e8b184f3fde534eb524e83c516ea5)(rollup@4.57.1)
-      tsc-clean:
-        specifier: workspace:*
-        version: link:../tsc-clean
       tsconfig.node:
         specifier: workspace:*
         version: link:../../tsconfig.node
@@ -2292,9 +2283,6 @@ importers:
         specifier: runtime:~24.16.0
         version: runtime:24.16.0
     devDependencies:
-      tsc-clean:
-        specifier: workspace:*
-        version: link:../tsc-clean
       tsconfig.node:
         specifier: workspace:*
         version: link:../../tsconfig.node
@@ -2356,9 +2344,6 @@ importers:
         specifier: runtime:>=24.16.0
         version: runtime:26.6.0
     devDependencies:
-      tsc-clean:
-        specifier: workspace:*
-        version: link:../tsc-clean
       tsconfig.node:
         specifier: workspace:*
         version: link:../../tsconfig.node
@@ -2375,9 +2360,6 @@ importers:
         specifier: runtime:~24.16.0
         version: runtime:24.16.0
     devDependencies:
-      tsc-clean:
-        specifier: workspace:*
-        version: link:../tsc-clean
       tsconfig.node:
         specifier: workspace:*
         version: link:../../tsconfig.node
@@ -2424,9 +2406,6 @@ importers:
       rolldown-find-config:
         specifier: workspace:*
         version: link:../rolldown-find-config
-      tsc-clean:
-        specifier: workspace:*
-        version: link:../tsc-clean
       tsconfig.node:
         specifier: workspace:*
         version: link:../../tsconfig.node
@@ -2455,9 +2434,6 @@ importers:
         specifier: 'catalog:'
         version: 1.2.7
     devDependencies:
-      tsc-clean:
-        specifier: workspace:*
-        version: link:../tsc-clean
       tsconfig.node:
         specifier: workspace:*
         version: link:../../tsconfig.node
@@ -2480,9 +2456,6 @@ importers:
         specifier: 'catalog:'
         version: 1.2.7
     devDependencies:
-      tsc-clean:
-        specifier: workspace:*
-        version: link:../tsc-clean
       tsconfig.node:
         specifier: workspace:*
         version: link:../../tsconfig.node
@@ -2511,9 +2484,6 @@ importers:
         specifier: 'catalog:'
         version: 0.3.1
     devDependencies:
-      tsc-clean:
-        specifier: workspace:*
-        version: link:../tsc-clean
       tsconfig.node:
         specifier: workspace:*
         version: link:../../tsconfig.node
@@ -2547,9 +2517,6 @@ importers:
       es-toolkit:
         specifier: 'catalog:'
         version: 1.49.0
-      magic-string:
-        specifier: 'catalog:'
-        version: 0.30.21
       node:
         specifier: runtime:~24.16.0
         version: runtime:24.16.0
@@ -2566,9 +2533,6 @@ importers:
       '@types/babel__helper-plugin-utils':
         specifier: 'catalog:'
         version: 7.10.3
-      tsc-clean:
-        specifier: workspace:*
-        version: link:../tsc-clean
       tsconfig.node:
         specifier: workspace:*
         version: link:../../tsconfig.node
@@ -2585,9 +2549,6 @@ importers:
         specifier: 'catalog:'
         version: 1.2.7
     devDependencies:
-      tsc-clean:
-        specifier: workspace:*
-        version: link:../tsc-clean
       tsconfig.node:
         specifier: workspace:*
         version: link:../../tsconfig.node
@@ -2610,9 +2571,6 @@ importers:
         specifier: 'catalog:'
         version: 0.3.1
     devDependencies:
-      tsc-clean:
-        specifier: workspace:*
-        version: link:../tsc-clean
       tsconfig.node:
         specifier: workspace:*
         version: link:../../tsconfig.node
@@ -2647,9 +2605,6 @@ importers:
       rolldown-clean-dir:
         specifier: workspace:*
         version: link:../rolldown-clean-dir
-      tsc-clean:
-        specifier: workspace:*
-        version: link:../tsc-clean
       tsconfig.node:
         specifier: workspace:*
         version: link:../../tsconfig.node
@@ -2727,9 +2682,6 @@ importers:
       eslint:
         specifier: 'catalog:'
         version: 10.15.0(@types/eslint@9.6.1)(jiti@2.7.0)
-      tsc-clean:
-        specifier: workspace:*
-        version: link:../../tsc-clean
       tsconfig.node:
         specifier: workspace:*
         version: link:../../../tsconfig.node
@@ -2761,9 +2713,6 @@ importers:
       eslint:
         specifier: 'catalog:'
         version: 10.15.0(@types/eslint@9.6.1)(jiti@2.7.0)
-      tsc-clean:
-        specifier: workspace:*
-        version: link:../../tsc-clean
       tsconfig.node:
         specifier: workspace:*
         version: link:../../../tsconfig.node
@@ -2792,9 +2741,6 @@ importers:
       eslint:
         specifier: 'catalog:'
         version: 10.15.0(@types/eslint@9.6.1)(jiti@2.7.0)
-      tsc-clean:
-        specifier: workspace:*
-        version: link:../../tsc-clean
       tsconfig.node:
         specifier: workspace:*
         version: link:../../../tsconfig.node
@@ -2865,9 +2811,6 @@ importers:
       eslint:
         specifier: 'catalog:'
         version: 10.15.0(@types/eslint@9.6.1)(jiti@2.7.0)
-      tsc-clean:
-        specifier: workspace:*
-        version: link:../../tsc-clean
       tsconfig.node:
         specifier: workspace:*
         version: link:../../../tsconfig.node
@@ -2908,9 +2851,6 @@ importers:
       rolldown:
         specifier: 'catalog:'
         version: 1.2.7
-      tsc-clean:
-        specifier: workspace:*
-        version: link:../../tsc-clean
       tsconfig.node:
         specifier: workspace:*
         version: link:../../../tsconfig.node
@@ -2948,9 +2888,6 @@ importers:
       eslint:
         specifier: 'catalog:'
         version: 10.15.0(@types/eslint@9.6.1)(jiti@2.7.0)
-      tsc-clean:
-        specifier: workspace:*
-        version: link:../../tsc-clean
       tsconfig.node:
         specifier: workspace:*
         version: link:../../../tsconfig.node
@@ -3009,9 +2946,6 @@ importers:
       eslint:
         specifier: 'catalog:'
         version: 10.15.0(@types/eslint@9.6.1)(jiti@2.7.0)
-      tsc-clean:
-        specifier: workspace:*
-        version: link:../../tsc-clean
       tsconfig.node:
         specifier: workspace:*
         version: link:../../../tsconfig.node
@@ -3046,9 +2980,6 @@ importers:
       eslint:
         specifier: 'catalog:'
         version: 10.15.0(@types/eslint@9.6.1)(jiti@2.7.0)
-      tsc-clean:
-        specifier: workspace:*
-        version: link:../../tsc-clean
       tsconfig.node:
         specifier: workspace:*
         version: link:../../../tsconfig.node
@@ -4510,6 +4441,9 @@ packages:
 
   '@tsconfig/node24@24.0.4':
     resolution: {integrity: sha512-2A933l5P5oCbv6qSxHs7ckKwobs8BDAe9SJ/Xr2Hy+nDlwmLE1GhFh/g/vXGRZWgxBg9nX/5piDtHR9Dkw/XuA==}
+
+  '@tsconfig/node26@26.0.2':
+    resolution: {integrity: sha512-RIBSoNGQxUQ8r4hSrEzS6TrUneoKaCuX6BjL4zF3wqttGq2w06zCea4d8P1gRvM/HZyDT1FQJ8trZSyy/63oMg==}
 
   '@turbo/darwin-64@2.9.16':
     resolution: {integrity: sha512-jLjApWTSNd7JZ5JaLYfelW1ytnGQOvB7ivl+2RD1xQvJTbi8I9gBjzcga7tDZVPyaxpl10YTfJt3BrYXR18KDw==}
@@ -10631,6 +10565,8 @@ snapshots:
       - supports-color
 
   '@tsconfig/node24@24.0.4': {}
+
+  '@tsconfig/node26@26.0.2': {}
 
   '@turbo/darwin-64@2.9.16':
     optional: true

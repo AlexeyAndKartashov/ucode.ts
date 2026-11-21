@@ -20,7 +20,8 @@
   ],
   "scripts": {},
   "dependencies": {
-    "@tsconfig/node24": "^24.0.4"
+    "@tsconfig/node24": "^24.0.4",
+    "@tsconfig/node26": "catalog:"
   },
   "engines": {
     "runtime": {

@@ -76,12 +76,12 @@ Plugin names below identify the transforms used in the pipeline.
 - `pluginTransformUcodeFixLetConst` — normalizes declarations in loop headers
   and changes non-loop `let` declarations to `const` when their bindings are
   never reassigned.
-- `pluginTransformUcodeFixUsageBeforeDeclaration` — when one-line inlining is
-  disabled, moves declarations ahead of references that occur earlier in the
-  source while leaving initializer evaluation at its original point.
-- `pluginTransformUcodeFixInOperator` — rewrites JavaScript's `in` test to
-  account for ucode prototype lookup, and lowers `for...in` to walk the object
-  and its prototype chain.
+- `pluginTransformUcodeFixUsageBeforeDeclaration` — compensates for ucode's
+  lack of declaration hoisting when bundled code refers to a declaration that
+  appears later. See [Declaration order](#declaration-order).
+- `pluginTransformUcodeFixInOperator` — preserves JavaScript's prototype-aware
+  behavior for the `in` operator and lowers `for...in` to walk the object and
+  its prototype chain. See [JavaScript `in`](#javascript-in-operator).
 - `pluginTransformUcodeFixDollarInVariableName` — renames bindings containing
   `$` to generated identifiers and updates their references.
 - `pluginTransformUcodeFixImportMemberNew` — corrects imported constructor
@@ -173,22 +173,35 @@ operand is statically known to be a `double`, it adds `0.0` to the left
 operand. It then passes the result through a helper that converts whole-valued
 doubles to `int`, while leaving fractional results as `double`.
 
-For example:
+In ucode, the result type depends on the operand types. Without a transform,
+integer division truncates, while a double operand produces a double:
 
-```js
-5 / 2 // transformed to _d2iIfPsbl((5 + 0.0) / 2), result: 2.5 (double)
-5 / 5 // transformed to _d2iIfPsbl((5 + 0.0) / 5), result: 1 (int)
+```ucode
+5 / 5     // value: 1,   type: int
+5.0 / 5   // value: 1,   type: double
+5 / 2     // value: 2,   type: int
+5.0 / 2   // value: 2.5, type: double
 ```
+
+To preserve JavaScript's `/` behavior, js2uc emits double arithmetic and then
+converts whole-valued results back to `int`. The resulting ucode values and
+types are:
+
+| JavaScript expression | Transformed ucode expression | Value | `type()` |
+| --------------------- | ---------------------------- | ----: | -------- |
+| `5 / 2`               | `_d2iIfPsbl((5 + 0.0) / 2)`  | `2.5` | `double` |
+| `5 / 5`               | `_d2iIfPsbl((5 + 0.0) / 5)`  |   `1` | `int`    |
 
 For `%`, when both operands are statically known to be `int`, ucode's integer
 remainder already has the desired behavior and the expression is left alone.
 Otherwise, the result goes through the same helper: fractional remainders stay
-`double`, while whole-valued results become `int`.
+`double`, while whole-valued results become `int`. Their resulting values and
+types are:
 
-```js
-5 % 2 // remains 5 % 2, result: 1 (int)
-5.5 % 2 // transformed to _d2iIfPsbl(5.5 % 2), result: 1.5 (double)
-5 % 5.5 // transformed to _d2iIfPsbl(5 % 5.5), result: 0 (int)
+```ucode
+5 % 2   // remains 5 % 2; value: 1,   type: int
+5.5 % 2 // _d2iIfPsbl(5.5 % 2); value: 1.5, type: double
+5 % 5.5 // _d2iIfPsbl(5 % 5.5); value: 0,   type: int
 ```
 
 The generated helper is equivalent to:
@@ -202,10 +215,130 @@ function d2iIfPsbl(x) {
 For more `/` and `%` transformation cases, see the
 [division and remainder tests](src/babel/plugins/plugin-transform-ucode-fix-numbers-ops.spec.ts#L296).
 
+### JavaScript `in` operator
+
+In JavaScript, `key in object` is true when the property exists on the object
+itself **or anywhere in its prototype chain**. In ucode, `in` checks only the
+object's own properties, like the ucode runtime function `exists(object, key)`.
+Using ucode's operator directly would therefore change the result for inherited
+properties.
+
+`pluginTransformUcodeFixInOperator` rewrites JavaScript `in` expressions to a
+generated helper that checks the object and then walks its prototypes with
+ucode's `proto()` function. For example, a property such as `toString` inherited
+by a JavaScript object is still found:
+
+```js
+// JavaScript source
+const hasToString = 'toString' in obj
+```
+
+The transformed ucode is equivalent to:
+
+```js
+function _in(k, o) {
+  let _o = o
+  while (_o) {
+    /* js2uc-ignore */
+    if (k in _o) return true
+    _o = proto(_o)
+  }
+  return false
+}
+
+const hasToString = _in('toString', obj)
+```
+
+The helper checks each object's own properties with ucode's `in`, then advances
+to its prototype; this reproduces JavaScript's prototype-inclusive lookup. The
+helper name is generated (shown as `_in` here) and may differ if that name is
+already in use.
+
+The plugin also handles `for...in`. Since ucode's `for...in` visits only the
+current object's own properties, the transform emits a loop over the object and
+then each prototype:
+
+```js
+// JavaScript source
+for (let key in obj) {
+  print(key)
+  print(obj[key])
+}
+```
+
+Equivalent transformed ucode:
+
+```js
+let _obj = obj
+while (_obj) {
+  /* js2uc-ignore */
+  for (let key in _obj) {
+    print(key)
+    print(_obj[key])
+  }
+  _obj = proto(_obj)
+}
+```
+
+The `js2uc-ignore` comment keeps the inner `for...in` as a ucode own-property
+iteration; the outer `while` advances through the prototype chain.
+
 ## Optimizations
 
 `js2uc()` enables both optimizations by default. Set `optimization: false` to
 disable them together, or pass an object to switch them independently.
+Disabling inlining is generally **not recommended**: the declaration-order
+repair plugin cannot safely fix every function declaration moved behind its
+use in a bundle. Inlining eliminates a large share of such calls—and therefore
+many possible runtime failures—before the repair pass runs. If you need to
+disable an optimization, prefer turning off only call reduction while keeping
+inlining enabled, for example `optimization: { reduceFunctionsCalling: false }`.
+
+### Declaration order
+
+JavaScript hoists function declarations within their scope: a function can be
+called before its textual declaration. ucode does not hoist declarations; code
+that relies on JavaScript's behavior can fail when emitted as a sequential
+ucode script. This becomes especially relevant after bundling, where module
+concatenation can put a use before the function's declaration.
+
+`pluginTransformUcodeFixUsageBeforeDeclaration`
+([implementation](src/babel/plugins/plugin-transform-ucode-fix-usage-before-declaration.ts))
+is part of the default `js2uc()` pipeline. It runs after one-line function
+inlining when inlining is enabled, or in the standard transform pipeline when
+inlining is disabled. It tries to make remaining use-before-declaration cases
+safer:
+
+- For a variable with an earlier reference, it can introduce a `let` declaration
+  before that reference. The initializer or assignment stays at its original
+  point, so this does **not** move initialization earlier or guarantee that a
+  call observes the initialized value.
+- For a function declaration used earlier in the same scope, it can move the
+  declaration earlier when the move is safe with respect to variables captured
+  from that scope. This allows simple functions with no such dependencies to
+  appear before their calls.
+
+This is a targeted repair, **not JavaScript-style hoisting** and not a general
+solution for arbitrary bundle ordering. In particular, the plugin leaves a
+function declaration in place when moving it could make a captured variable
+unavailable at an earlier call site; it does not move variable initializers;
+and it skips variable declarations directly in `for` initializers. In those
+cases, the output may still depend on declaration order. Keep related
+declarations and their initialization order explicit, and do not rely on this
+plugin to preserve every JavaScript temporal-dead-zone or hoisting behavior.
+
+For example, a simple function declaration can be moved before its use:
+
+```js
+// Input order
+run()
+function run() {
+  print('ready')
+}
+```
+
+The transformed output can place `function run` before `run()`, so ucode sees
+the definition before the call.
 
 ### Inline short functions and clean up (`inliningOnelinerFunctions`)
 
@@ -230,9 +363,10 @@ selects a branch of a conditional expression with a statically known literal
 test; and expands array/object literal spreads. These are targeted transforms,
 not general dead-code or constant propagation.
 
-Disable only this optimization with
-`optimization: { inliningOnelinerFunctions: false }`. The generated-body limit
-can be adjusted independently:
+Inlining can be disabled with
+`optimization: { inliningOnelinerFunctions: false }`, but this is generally
+discouraged for the declaration-order reasons above. Adjust the generated-body
+limit instead to control which functions are inlined:
 
 ```ts
 js2uc(source, {
@@ -301,8 +435,11 @@ function isEqual(a, b) {
   if (a === b) return true
 
   if (isNumber(a) && isNumber(b)) {
+    // prettier-ignore
     // js2uc-ignore
-    return a !== a && b !== b ? true : a == b
+    return a !== a && b !== b // NaN && NaN
+      ? true
+      : a == b
   }
 
   if (type(a) !== type(b)) return false
