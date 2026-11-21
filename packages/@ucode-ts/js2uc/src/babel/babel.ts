@@ -1,6 +1,6 @@
 import type { Pretty } from '@aak-core/types'
 import { arrayItemsGuard, isNonNullable, isNullable, objectKeysGuard } from '@aak-core/_'
-import { type BabelFileResult, type TransformOptions, transformAsync } from '@babel/core'
+import { type BabelFileResult, type TransformOptions, parse, transformAsync } from '@babel/core'
 import pluginTransformDestructing from '@babel/plugin-transform-destructuring'
 import pluginTransformForOf from '@babel/plugin-transform-for-of'
 import pluginTransformLiterals from '@babel/plugin-transform-literals'
@@ -288,6 +288,35 @@ export async function js2uc(source: string, options?: Partial<Js2UcOptions> | nu
 
   if (isNullable(code)) return null
 
-  return { code, map }
-  // return { code: stripJs2UcIgnoreComments(code), map }
+  const formatted = spacesToTabs(code)
+
+  if (isNullable(formatted)) return null
+
+  return { code: formatted, map }
+}
+
+function spacesToTabs(code: string, spacesPerIndent = 2): string | null {
+  const ast = parse(code, { sourceType: 'unambiguous' })
+  if (!ast) return null
+
+  const ignoreRanges: Array<[number, number]> = (ast.comments ?? []).filter((c) => c.type === 'CommentBlock').map((c) => [c.start!, c.end!])
+
+  const walk = (node: any) => {
+    if (!node || typeof node !== 'object') return
+    if (node.type === 'TemplateLiteral') {
+      ignoreRanges.push([node.start, node.end])
+      return
+    }
+    for (const key of Object.keys(node)) {
+      if (Array.isArray(node[key])) node[key].forEach(walk)
+      else walk(node[key])
+    }
+  }
+  walk(ast.program)
+
+  return code.replace(/^( +)/gm, (match, spaces, index) => {
+    const isInsideIgnored = ignoreRanges.some(([start, end]) => index > start && index < end)
+    if (isInsideIgnored) return match
+    return '\t'.repeat(Math.floor(spaces.length / spacesPerIndent)) + ' '.repeat(spaces.length % spacesPerIndent)
+  })
 }
