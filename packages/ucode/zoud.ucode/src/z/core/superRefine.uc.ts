@@ -1,3 +1,7 @@
+/*
+ * SPDX-License-Identifier: Apache-2.0
+ * Copyright (c) 2026 AlexeyAndKartashov <alexey.and.kartashov@gmail.com>
+ */
 import { type ZoudCheck, type ZoudCheckCtx, type ZoudCheckWhen, createCheck } from './check.uc.ts'
 
 export type ZoudSuperRefineFn<T> = (value: T, ctx: ZoudCheckCtx<T>) => void

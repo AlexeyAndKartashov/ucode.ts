@@ -1,3 +1,7 @@
+/*
+ * SPDX-License-Identifier: Apache-2.0
+ * Copyright (c) 2026 AlexeyAndKartashov <alexey.and.kartashov@gmail.com>
+ */
 /// <reference types="@types-ucode/ucode-mod-uci" preserve="true" />
 import { type Result, fail, ok } from 'flatry.ucode'
 import { assign, isNonNullable, startsWith } from 'loudash.ucode'

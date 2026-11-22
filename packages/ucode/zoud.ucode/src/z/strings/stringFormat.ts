@@ -1,3 +1,7 @@
+/*
+ * SPDX-License-Identifier: Apache-2.0
+ * Copyright (c) 2026 AlexeyAndKartashov <alexey.and.kartashov@gmail.com>
+ */
 import { isFunction, isRegExp, isString, partialPrototypeOf, setPrototypeOf } from 'loudash.ucode'
 import { type ZoudBrand, type ZoudCore, ZoudCoreProto, type ZoudIssueData, _check, createIssue } from '../core/core.uc.ts'
 

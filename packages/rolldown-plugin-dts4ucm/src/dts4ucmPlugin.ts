@@ -1,3 +1,7 @@
+/*
+ * SPDX-License-Identifier: Apache-2.0
+ * Copyright (c) 2026 AlexeyAndKartashov <alexey.and.kartashov@gmail.com>
+ */
 import type { SourceMap } from 'magic-string'
 import type { Plugin } from 'rolldown'
 import { joinContentAndSourcemap, mergeSourceMaps, splitContentAndSourcemap } from '@aak-utils/sourcemap'

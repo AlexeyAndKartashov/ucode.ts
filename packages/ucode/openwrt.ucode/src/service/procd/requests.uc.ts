@@ -1,3 +1,7 @@
+/*
+ * Copyright (c) 2026 AlexeyAndKartashov <alexey.and.kartashov@gmail.com>
+ * SPDX-License-Identifier: Apache-2.0
+ */
 import { filterObject } from 'loudash.ucode'
 import { type TSignalArg, sigCode } from 'system.ucode'
 import { ubus } from 'ucode-mod/ubus'

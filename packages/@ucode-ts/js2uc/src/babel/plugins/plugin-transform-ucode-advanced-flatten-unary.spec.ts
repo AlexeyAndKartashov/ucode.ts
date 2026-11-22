@@ -1,3 +1,7 @@
+/*
+ * SPDX-License-Identifier: Apache-2.0
+ * Copyright (c) 2026 AlexeyAndKartashov <alexey.and.kartashov@gmail.com>
+ */
 import { describe, expect, it } from 'vitest'
 import { ucTransform } from './__helpers__/babelTransform.ts'
 import { pluginTransformUcodeAdvancedFlattenUnary } from './plugin-transform-ucode-advanced-flatten-unary.ts'

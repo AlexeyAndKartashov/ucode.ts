@@ -1,3 +1,7 @@
+/*
+ * SPDX-License-Identifier: Apache-2.0
+ * Copyright (c) 2026 AlexeyAndKartashov <alexey.and.kartashov@gmail.com>
+ */
 import { JS2UC_IGNORE_COMMENT, /* isUcodeNode, */ JS2UC_IGNORE_COMMENT_RE } from '@ucode-ts/js2uc'
 
 // import { snakeCase } from 'es-toolkit'

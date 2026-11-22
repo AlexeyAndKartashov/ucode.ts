@@ -1,3 +1,7 @@
+/*
+ * SPDX-License-Identifier: Apache-2.0
+ * Copyright (c) 2026 AlexeyAndKartashov <alexey.and.kartashov@gmail.com>
+ */
 import type { KeyofUnion, MaybeArray } from '@aak-core/types'
 import type { OutputOptions, RolldownOptions } from 'rolldown'
 import { objectKeysGuard } from '@aak-core/_'

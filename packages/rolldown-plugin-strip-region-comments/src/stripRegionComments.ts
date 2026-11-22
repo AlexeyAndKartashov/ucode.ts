@@ -1,3 +1,7 @@
+/*
+ * Copyright (c) 2026 AlexeyAndKartashov
+ * SPDX-License-Identifier: Apache-2.0
+ */
 import MagicString, { type SourceMap } from 'magic-string'
 
 export function stripRegionComments(magicString: MagicString): MagicString

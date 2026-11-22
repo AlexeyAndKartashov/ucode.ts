@@ -1,3 +1,8 @@
+/*
+ * SPDX-License-Identifier: Apache-2.0
+ * Copyright (c) 2026 AlexeyAndKartashov <alexey.and.kartashov@gmail.com>
+ */
+
 export function setsIntersection<T>(a: Set<T>, b: Set<T>): Set<T> {
   if (typeof a.intersection === 'function') return a.intersection(b)
 

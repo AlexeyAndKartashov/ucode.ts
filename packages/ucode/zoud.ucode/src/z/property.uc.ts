@@ -1,3 +1,7 @@
+/*
+ * SPDX-License-Identifier: Apache-2.0
+ * Copyright (c) 2026 AlexeyAndKartashov <alexey.and.kartashov@gmail.com>
+ */
 import type { TUnknownObject } from '@ucode-ts/types'
 import { isPlainObject } from 'loudash.ucode'
 import type { ZoudCheck } from './core/check.uc.ts'

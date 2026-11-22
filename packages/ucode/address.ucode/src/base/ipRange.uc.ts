@@ -1,3 +1,7 @@
+/*
+ * SPDX-License-Identifier: Apache-2.0
+ * Copyright (c) 2026 AlexeyAndKartashov <alexey.and.kartashov@gmail.com>
+ */
 import type { LiteralUnion, Maybe, Pretty, SplitBrand, UnwrapTpl } from '@ucode-ts/types'
 import { every, isArray, isString } from 'loudash.ucode'
 import { compareIps } from '../utils/ip.uc.ts'

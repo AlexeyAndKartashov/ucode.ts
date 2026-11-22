@@ -1,3 +1,7 @@
+/*
+ * SPDX-License-Identifier: Apache-2.0
+ * Copyright (c) 2026 AlexeyAndKartashov <alexey.and.kartashov@gmail.com>
+ */
 import type { LiteralUnion, Maybe } from '@aak-core/types'
 
 type BoolYes = 'y' | 'Yes' | 'On' | 'true' | 'True' | 'Enabled'

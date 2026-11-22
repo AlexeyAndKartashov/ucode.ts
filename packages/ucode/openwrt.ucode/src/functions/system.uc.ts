@@ -1,3 +1,7 @@
+/*
+ * SPDX-License-Identifier: Apache-2.0
+ * Copyright (c) 2026 AlexeyAndKartashov <alexey.and.kartashov@gmail.com>
+ */
 import type { Brand, Maybe } from '@ucode-ts/types'
 import { sha256_file } from 'digest'
 import { find, includes, isNonEmpty, isNonNullable, isNullable, isString, mapJoin, preallocArray } from 'loudash.ucode'

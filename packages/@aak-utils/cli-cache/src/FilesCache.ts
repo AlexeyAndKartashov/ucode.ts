@@ -1,3 +1,7 @@
+/*
+ * SPDX-License-Identifier: Apache-2.0
+ * Copyright (c) 2026 AlexeyAndKartashov <alexey.and.kartashov@gmail.com>
+ */
 import type { Maybe, TUnknownObject } from '@aak-core/types'
 import { stringify } from '@aak-core/_'
 import { createHash } from '@aak-utils/create-hash'

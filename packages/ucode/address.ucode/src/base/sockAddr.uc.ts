@@ -1,3 +1,7 @@
+/*
+ * SPDX-License-Identifier: Apache-2.0
+ * Copyright (c) 2026 AlexeyAndKartashov <alexey.and.kartashov@gmail.com>
+ */
 import type { LiteralUnion, Maybe, ParseInt, Pretty, SplitBrand } from '@ucode-ts/types'
 import { includes, isArray, isString, parseInt, startsWith } from 'loudash.ucode'
 import { isIp4Arr, isIp4Like, isIp6Arr, isIp6Like, isIpArr, isIpStart } from './ip.uc.ts'

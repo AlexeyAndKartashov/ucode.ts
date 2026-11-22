@@ -1,3 +1,7 @@
+/*
+ * SPDX-License-Identifier: Apache-2.0
+ * Copyright (c) 2026 AlexeyAndKartashov <alexey.and.kartashov@gmail.com>
+ */
 import type { Brand, Expects, IsEqual, Satisfies } from '@ucode-ts/types'
 import type { Port, PortSystem } from '../base/port.uc.ts'
 import type { Arr2PortRange, ParsePortRange, PortRange, PortRange2Arr, PortRangeArr } from '../base/portRange.uc.ts'

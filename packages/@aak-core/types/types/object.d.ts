@@ -1,3 +1,7 @@
+/*
+ * SPDX-License-Identifier: Apache-2.0
+ * Copyright (c) 2026 AlexeyAndKartashov <alexey.and.kartashov@gmail.com>
+ */
 import type { IsArray, IsTuple } from './array'
 import type { LiteralUnion, TPrimitive } from './base'
 import type { IsFunction } from './function'

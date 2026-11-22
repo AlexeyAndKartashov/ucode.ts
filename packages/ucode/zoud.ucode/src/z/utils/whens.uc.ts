@@ -1,3 +1,7 @@
+/*
+ * SPDX-License-Identifier: Apache-2.0
+ * Copyright (c) 2026 AlexeyAndKartashov <alexey.and.kartashov@gmail.com>
+ */
 import { isArray, isFinite, isNumber, isPlainObject, isString } from 'loudash.ucode'
 import type { ZoudCheckCtx } from '../core/check.uc.ts'
 

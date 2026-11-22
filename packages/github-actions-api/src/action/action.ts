@@ -1,3 +1,7 @@
+/*
+ * SPDX-License-Identifier: Apache-2.0
+ * Copyright (c) 2026 AlexeyAndKartashov <alexey.and.kartashov@gmail.com>
+ */
 import * as core from '../core.ts'
 
 const IS_POST_KEY = '__IS_ACTION_POST__'

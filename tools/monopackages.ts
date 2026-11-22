@@ -1,5 +1,8 @@
 #!/usr/bin/env -S node --experimental-strip-types --disable-warning=ExperimentalWarning
-
+/*
+ * SPDX-License-Identifier: Apache-2.0
+ * Copyright (c) 2026 AlexeyAndKartashov <alexey.and.kartashov@gmail.com>
+ */
 import { formatPath } from '@aak-utils/path'
 import { getPackages } from '@manypkg/get-packages'
 import chalk from 'chalk'

@@ -1,3 +1,7 @@
+/*
+ * SPDX-License-Identifier: Apache-2.0
+ * Copyright (c) 2026 AlexeyAndKartashov <alexey.and.kartashov@gmail.com>
+ */
 import { isFunction, reallocArray } from 'loudash.ucode'
 import { whenAlwaysTrue } from '../utils/whens.uc.ts'
 import type { InferOut, ZoudCore } from './core.uc.ts'

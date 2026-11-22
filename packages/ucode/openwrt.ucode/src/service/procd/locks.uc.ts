@@ -1,3 +1,7 @@
+/*
+ * SPDX-License-Identifier: Apache-2.0
+ * Copyright (c) 2026 AlexeyAndKartashov <alexey.and.kartashov@gmail.com>
+ */
 import { type IFsFile, open } from 'fs'
 import { isNonNullable } from 'loudash.ucode'
 import { getInstRoot } from '../../functions.uc.ts'

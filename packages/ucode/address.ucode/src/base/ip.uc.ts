@@ -1,3 +1,7 @@
+/*
+ * SPDX-License-Identifier: Apache-2.0
+ * Copyright (c) 2026 AlexeyAndKartashov <alexey.and.kartashov@gmail.com>
+ */
 import type { JoinBrand, Maybe } from '@ucode-ts/types'
 import { UINT32_MAX, includes, isArray, isNumber, isString, isUInt32 } from 'loudash.ucode'
 

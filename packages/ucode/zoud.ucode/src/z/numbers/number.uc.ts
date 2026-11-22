@@ -1,3 +1,7 @@
+/*
+ * SPDX-License-Identifier: Apache-2.0
+ * Copyright (c) 2026 AlexeyAndKartashov <alexey.and.kartashov@gmail.com>
+ */
 import { isInfinite, isNaN, isNumber, partialPrototypeOf, setPrototypeOf } from 'loudash.ucode'
 import { type ZoudCore, ZoudCoreProto, _check, createIssue } from '../core/core.uc.ts'
 import type {

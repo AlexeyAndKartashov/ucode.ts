@@ -1,3 +1,7 @@
+/*
+ * SPDX-License-Identifier: Apache-2.0
+ * Copyright (c) 2026 AlexeyAndKartashov <alexey.and.kartashov@gmail.com>
+ */
 import type { OctokitOptions } from '@octokit/core'
 import type { OctokitPlugin } from '@octokit/core/types'
 import { getOctokit } from '@actions/github'

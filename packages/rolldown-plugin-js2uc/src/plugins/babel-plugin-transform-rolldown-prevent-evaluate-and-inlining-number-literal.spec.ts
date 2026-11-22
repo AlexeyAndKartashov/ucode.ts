@@ -1,3 +1,7 @@
+/*
+ * SPDX-License-Identifier: Apache-2.0
+ * Copyright (c) 2026 AlexeyAndKartashov <alexey.and.kartashov@gmail.com>
+ */
 import { babelUc } from '@ucode-ts/js2uc'
 import { describe, expect, it } from 'vitest'
 import { babelPluginTransformRolldownPreventEvaluateAndInliningNumberLiteral } from './babel-plugin-transform-rolldown-prevent-evaluate-and-inlining-number-literal.ts'

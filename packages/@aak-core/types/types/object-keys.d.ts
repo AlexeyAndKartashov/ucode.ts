@@ -1,3 +1,7 @@
+/*
+ * SPDX-License-Identifier: Apache-2.0
+ * Copyright (c) 2026 AlexeyAndKartashov <alexey.and.kartashov@gmail.com>
+ */
 import type { ExtractArrayDuplicates, IsTuple } from './array'
 import type { TStringified } from './base'
 import type { IsNever } from './is'

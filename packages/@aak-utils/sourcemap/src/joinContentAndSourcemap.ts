@@ -1,3 +1,7 @@
+/*
+ * SPDX-License-Identifier: Apache-2.0
+ * Copyright (c) 2026 AlexeyAndKartashov <alexey.and.kartashov@gmail.com>
+ */
 import type { IsNever, IsUnknown, Maybe, MaybePromise, TUnknownObject } from '@aak-core/types'
 import { isThenable } from '@aak-core/_'
 import convert from 'convert-source-map'

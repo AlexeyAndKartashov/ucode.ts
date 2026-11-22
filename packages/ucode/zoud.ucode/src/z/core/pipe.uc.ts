@@ -1,3 +1,7 @@
+/*
+ * SPDX-License-Identifier: Apache-2.0
+ * Copyright (c) 2026 AlexeyAndKartashov <alexey.and.kartashov@gmail.com>
+ */
 import { partialPrototypeOf, setPrototypeOf } from 'loudash.ucode'
 import { type InferIn, type InferOut, type ZoudCore, ZoudCoreProto } from './core.uc.ts'
 import { invalidZoudTypeMsg, isZoudType } from './type.uc.ts'

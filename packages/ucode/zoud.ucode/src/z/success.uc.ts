@@ -1,3 +1,7 @@
+/*
+ * SPDX-License-Identifier: Apache-2.0
+ * Copyright (c) 2026 AlexeyAndKartashov <alexey.and.kartashov@gmail.com>
+ */
 import { assertIs, partialPrototypeOf, setPrototypeOf } from 'loudash.ucode'
 import { handleChecks } from './core/check.uc.ts'
 import {

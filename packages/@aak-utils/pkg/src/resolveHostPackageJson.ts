@@ -1,3 +1,7 @@
+/*
+ * SPDX-License-Identifier: Apache-2.0
+ * Copyright (c) 2026 AlexeyAndKartashov <alexey.and.kartashov@gmail.com>
+ */
 import { dirname } from 'node:path'
 import { type NormalizeOptions, type NormalizedPackageJson, type PackageJson, readPackage, readPackageSync } from 'read-pkg'
 import { type FindHostPackageJsonOptions, findHostPackageJson, findHostPackageJsonSync } from './findHostPackageJson.ts'

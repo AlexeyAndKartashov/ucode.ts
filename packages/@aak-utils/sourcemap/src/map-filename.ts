@@ -1,3 +1,8 @@
+/*
+ * SPDX-License-Identifier: Apache-2.0
+ * Copyright (c) 2026 AlexeyAndKartashov <alexey.and.kartashov@gmail.com>
+ */
+
 type NameWithoutMap<T extends string> = T extends `${infer R}.map` ? NameWithoutMap<R> : T
 
 export function stripMapExtension<const T extends string>(fileName: T): NameWithoutMap<T> {

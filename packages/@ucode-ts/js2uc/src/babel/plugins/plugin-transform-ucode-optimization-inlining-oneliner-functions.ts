@@ -1,3 +1,8 @@
+/*
+ * SPDX-License-Identifier: Apache-2.0
+ * Copyright (c) 2026 AlexeyAndKartashov <alexey.and.kartashov@gmail.com>
+ */
+
 import { guardNever, isNonNullable } from '@aak-core/_'
 import { type NodePath, types as t, traverse } from '@babel/core'
 import { type GeneratorOptions, generate } from '@babel/generator'

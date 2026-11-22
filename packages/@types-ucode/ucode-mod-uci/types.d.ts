@@ -1,3 +1,8 @@
+/*
+ * SPDX-License-Identifier: Apache-2.0
+ * Copyright (c) 2026 AlexeyAndKartashov <alexey.and.kartashov@gmail.com>
+ */
+
 /**
  * An uci change record is a plain array containing the change operation name as
  * first element, the affected section ID as second argument and an optional

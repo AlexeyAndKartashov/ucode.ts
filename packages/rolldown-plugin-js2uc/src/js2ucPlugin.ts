@@ -1,3 +1,8 @@
+/*
+ * SPDX-License-Identifier: Apache-2.0
+ * Copyright (c) 2026 AlexeyAndKartashov <alexey.and.kartashov@gmail.com>
+ */
+
 import type { Plugin } from 'rolldown'
 import { renameFileWithSourcemap } from '@aak-utils/rolldown'
 import babelPluginSyntaxTypescript from '@babel/plugin-syntax-typescript'

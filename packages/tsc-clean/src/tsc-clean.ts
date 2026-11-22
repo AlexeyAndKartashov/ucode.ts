@@ -1,3 +1,7 @@
+/*
+ * SPDX-License-Identifier: Apache-2.0
+ * Copyright (c) 2026 AlexeyAndKartashov <alexey.and.kartashov@gmail.com>
+ */
 import * as ts from 'typescript'
 import { isNonNullable, setsDifference, setsIntersection } from '@aak-core/_'
 import { isNodeError } from '@aak-utils/node'

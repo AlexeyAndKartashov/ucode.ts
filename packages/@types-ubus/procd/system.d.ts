@@ -1,3 +1,7 @@
+/*
+ * SPDX-License-Identifier: Apache-2.0
+ * Copyright (c) 2026 AlexeyAndKartashov <alexey.and.kartashov@gmail.com>
+ */
 /// <reference types="@types-owrt/owrt" />
 import type { TSignalCode } from '@types-owrt/owrt/types'
 import type { DeclareHandler } from '@types-ubus/ubus/types'

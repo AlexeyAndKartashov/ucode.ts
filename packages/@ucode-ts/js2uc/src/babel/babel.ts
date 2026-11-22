@@ -1,3 +1,8 @@
+/*
+ * SPDX-License-Identifier: Apache-2.0
+ * Copyright (c) 2026 AlexeyAndKartashov <alexey.and.kartashov@gmail.com>
+ */
+
 import type { Pretty } from '@aak-core/types'
 import { arrayItemsGuard, isNonNullable, isNullable, objectKeysGuard } from '@aak-core/_'
 import { type BabelFileResult, type TransformOptions, parse, types as t, transformAsync } from '@babel/core'

@@ -1,3 +1,7 @@
+/*
+ * Copyright (c) 2026 AlexeyAndKartashov <alexey.and.kartashov@gmail.com>
+ * SPDX-License-Identifier: Apache-2.0
+ */
 import type { TLiteral, Writeable } from '@ucode-ts/types'
 import type { UNDEFINED } from './consts.uc.ts'
 import type { Issue } from './issue.uc.ts'

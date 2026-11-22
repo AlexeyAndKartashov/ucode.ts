@@ -1,3 +1,7 @@
+/*
+ * SPDX-License-Identifier: Apache-2.0
+ * Copyright (c) 2026 AlexeyAndKartashov <alexey.and.kartashov@gmail.com>
+ */
 import * as fs from 'fs'
 import { isBoolean, isString } from 'loudash.ucode'
 import { exec } from '../shell.uc.ts'

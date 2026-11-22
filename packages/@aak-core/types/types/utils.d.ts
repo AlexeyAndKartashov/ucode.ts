@@ -1,3 +1,7 @@
+/*
+ * SPDX-License-Identifier: Apache-2.0
+ * Copyright (c) 2026 AlexeyAndKartashov <alexey.and.kartashov@gmail.com>
+ */
 import type { Brand } from './brand'
 import type { IsNever } from './is'
 import type { Expects, IsEqual } from './tests'

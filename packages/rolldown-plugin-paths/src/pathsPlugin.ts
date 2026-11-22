@@ -1,3 +1,7 @@
+/*
+ * SPDX-License-Identifier: Apache-2.0
+ * Copyright (c) 2026 AlexeyAndKartashov <alexey.and.kartashov@gmail.com>
+ */
 import type { Plugin } from 'rolldown'
 
 export function pathsPlugin(replacements: Record<string, string>): Plugin {

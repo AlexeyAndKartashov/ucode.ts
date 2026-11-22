@@ -1,3 +1,7 @@
+/*
+ * SPDX-License-Identifier: Apache-2.0
+ * Copyright (c) 2026 AlexeyAndKartashov <alexey.and.kartashov@gmail.com>
+ */
 import type { IsAny, IsEqual } from '@ucode-ts/types'
 import type { Infer, ZoudCore } from './core/core.uc.ts'
 import type { ZoudObject } from './objects/object.uc.ts'

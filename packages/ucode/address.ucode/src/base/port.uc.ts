@@ -1,3 +1,7 @@
+/*
+ * SPDX-License-Identifier: Apache-2.0
+ * Copyright (c) 2026 AlexeyAndKartashov <alexey.and.kartashov@gmail.com>
+ */
 import type { Brand, LiteralUnion, Maybe, ParseInt } from '@ucode-ts/types'
 import { isDigitsOnly, isInteger, isNumber, isString, parseInt } from 'loudash.ucode'
 

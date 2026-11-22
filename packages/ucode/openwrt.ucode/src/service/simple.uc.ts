@@ -1,3 +1,7 @@
+/*
+ * SPDX-License-Identifier: Apache-2.0
+ * Copyright (c) 2026 AlexeyAndKartashov <alexey.and.kartashov@gmail.com>
+ */
 import { glob, lstat, symlink, unlink } from 'fs'
 import { arrayItemsGuard, assign, isInteger, isNumber, omit, padStart } from 'loudash.ucode'
 import { sigCode } from 'system.ucode'

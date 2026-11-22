@@ -1,3 +1,7 @@
+/*
+ * Copyright (c) 2026 AlexeyAndKartashov <alexey.and.kartashov@gmail.com>
+ * SPDX-License-Identifier: Apache-2.0
+ */
 import { type NodePath, types as t } from '@babel/core'
 import template from '@babel/template'
 import { getGlobalHelperId, injectGlobalHelper } from '../utils/globalHelpers.ts'

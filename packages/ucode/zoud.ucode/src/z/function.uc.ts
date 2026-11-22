@@ -1,3 +1,7 @@
+/*
+ * SPDX-License-Identifier: Apache-2.0
+ * Copyright (c) 2026 AlexeyAndKartashov <alexey.and.kartashov@gmail.com>
+ */
 import { assertIs, isArray, isFunction, partialPrototypeOf, setPrototypeOf } from 'loudash.ucode'
 import { array } from './arrays/array.uc.ts'
 import { type TupleArg, type ZoudTuple, tuple } from './arrays/tuple.uc.ts'

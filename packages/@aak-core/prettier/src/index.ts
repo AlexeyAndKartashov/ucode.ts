@@ -1,4 +1,8 @@
 /*
+ * SPDX-License-Identifier: Apache-2.0
+ * Copyright (c) 2026 AlexeyAndKartashov <alexey.and.kartashov@gmail.com>
+ */
+/*
  * Copyright 2026 Your Name
  * Licensed under the Apache License, Version 2.0
  * apache.org

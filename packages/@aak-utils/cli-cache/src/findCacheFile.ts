@@ -1,3 +1,7 @@
+/*
+ * SPDX-License-Identifier: Apache-2.0
+ * Copyright (c) 2026 AlexeyAndKartashov <alexey.and.kartashov@gmail.com>
+ */
 import { isJson } from '@aak-core/_'
 import findCacheDirectory from 'find-cache-directory'
 import fs from 'node:fs'

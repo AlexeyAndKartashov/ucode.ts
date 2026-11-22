@@ -1,3 +1,7 @@
+/*
+ * SPDX-License-Identifier: Apache-2.0
+ * Copyright (c) 2026 AlexeyAndKartashov <alexey.and.kartashov@gmail.com>
+ */
 import { getterGet } from 'zoud.ucode'
 import * as z from '../../z.uc.ts'
 import { type RequiredExpected, type ZoudCore, _schema, _values } from '../core/core.uc.ts'

@@ -1,3 +1,7 @@
+/*
+ * Copyright (c) 2026 AlexeyAndKartashov <alexey.and.kartashov@gmail.com>
+ * SPDX-License-Identifier: Apache-2.0
+ */
 import { guardNever } from '@aak-core/_'
 import { NodePath, types as t } from '@babel/core'
 import { getGlobalHelperId } from '../utils/globalHelpers.ts'

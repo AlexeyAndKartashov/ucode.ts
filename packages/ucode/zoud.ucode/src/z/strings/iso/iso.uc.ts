@@ -1,3 +1,7 @@
+/*
+ * Copyright (c) 2026 AlexeyAndKartashov <alexey.and.kartashov@gmail.com>
+ * SPDX-License-Identifier: Apache-2.0
+ */
 import { regexes } from '../../regexes/index.uc.ts'
 import { stringFormat } from '../stringFormat.ts'
 

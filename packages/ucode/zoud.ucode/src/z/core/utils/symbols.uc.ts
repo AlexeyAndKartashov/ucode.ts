@@ -1,3 +1,8 @@
+/*
+ * Copyright (c) 2026 AlexeyAndKartashov <alexey.and.kartashov@gmail.com>
+ * SPDX-License-Identifier: Apache-2.0
+ */
+
 export const _out: unique symbol = Symbol('out')
 export const _in: unique symbol = Symbol('in')
 export const _ctx: unique symbol = Symbol('ctx')

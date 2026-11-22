@@ -1,3 +1,8 @@
+/*
+ * SPDX-License-Identifier: Apache-2.0
+ * Copyright (c) 2026 AlexeyAndKartashov <alexey.and.kartashov@gmail.com>
+ */
+
 export type { Options as WriteFileAtomicOptions } from 'write-file-atomic'
 export { default as writeFileAtomic, sync as writeFileAtomicSync } from 'write-file-atomic'
 

@@ -1,3 +1,8 @@
+/*
+ * SPDX-License-Identifier: Apache-2.0
+ * Copyright (c) 2026 AlexeyAndKartashov <alexey.and.kartashov@gmail.com>
+ */
+
 export type TFunction = (...args: any[]) => any
 
 export type IsFunction<T> = T extends TFunction ? true : false

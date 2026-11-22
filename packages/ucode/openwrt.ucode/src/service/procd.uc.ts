@@ -1,3 +1,7 @@
+/*
+ * SPDX-License-Identifier: Apache-2.0
+ * Copyright (c) 2026 AlexeyAndKartashov <alexey.and.kartashov@gmail.com>
+ */
 import { arrayItemsGuard, assign, isFunction, omit } from 'loudash.ucode'
 import { ubus } from 'ucode-mod/ubus'
 import { type TProcdServiceConfigLoose, defineProcdServiceConfig } from './procd/configs.uc.ts'

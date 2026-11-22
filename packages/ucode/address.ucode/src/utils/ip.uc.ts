@@ -1,3 +1,7 @@
+/*
+ * SPDX-License-Identifier: Apache-2.0
+ * Copyright (c) 2026 AlexeyAndKartashov <alexey.and.kartashov@gmail.com>
+ */
 import type { Maybe } from '@ucode-ts/types'
 import { isArray, isString, preallocArray } from 'loudash.ucode'
 import { type Hostname, IP6_ARR_LENGTH, isIp4Arr } from '../index.uc.ts'

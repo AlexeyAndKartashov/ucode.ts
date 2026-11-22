@@ -1,3 +1,7 @@
+/*
+ * SPDX-License-Identifier: Apache-2.0
+ * Copyright (c) 2026 AlexeyAndKartashov <alexey.and.kartashov@gmail.com>
+ */
 import { type ZoudArray, array } from '../arrays/array.uc.ts'
 import { type ZoudBoolean, boolean } from '../boolean.uc.ts'
 import { type ZoudUnion, union } from '../core/union.uc.ts'

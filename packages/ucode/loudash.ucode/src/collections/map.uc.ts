@@ -1,3 +1,7 @@
+/*
+ * SPDX-License-Identifier: Apache-2.0
+ * Copyright (c) 2026 AlexeyAndKartashov <alexey.and.kartashov@gmail.com>
+ */
 import { preallocArray, reallocArray, setPrototypeOf, toString } from '../loudash.uc.ts'
 
 const _entries: unique symbol = Symbol('entries')

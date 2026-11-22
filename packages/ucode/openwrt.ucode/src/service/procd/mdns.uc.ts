@@ -1,3 +1,7 @@
+/*
+ * SPDX-License-Identifier: Apache-2.0
+ * Copyright (c) 2026 AlexeyAndKartashov <alexey.and.kartashov@gmail.com>
+ */
 import { isNonEmpty } from 'loudash.ucode'
 
 export function procdMdnsService(serviceName: string, proto: string, port: number, ...txt: string[]): IUbusProcdServiceData['mdns'] {

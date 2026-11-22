@@ -1,5 +1,8 @@
 #!/usr/bin/env -S node --experimental-strip-types --disable-warning=ExperimentalWarning
-
+/*
+ * SPDX-License-Identifier: Apache-2.0
+ * Copyright (c) 2026 AlexeyAndKartashov <alexey.and.kartashov@gmail.com>
+ */
 import { useYargsConcurrency, useYargsPrint0, useYargsPrintPath, yargsPrint0Log, yargsPrintPathFormat } from '@aak-utils/cli-yargs'
 import { pipe } from 'remeda'
 import { findConfigSync } from 'rolldown-find-config'

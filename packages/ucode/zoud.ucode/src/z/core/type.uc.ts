@@ -1,3 +1,7 @@
+/*
+ * SPDX-License-Identifier: Apache-2.0
+ * Copyright (c) 2026 AlexeyAndKartashov <alexey.and.kartashov@gmail.com>
+ */
 import type { ZoudTypes } from 'zoud.ucode'
 import { isNonNullable, isPlainObject } from 'loudash.ucode'
 import { _check } from './utils/symbols.uc.ts'

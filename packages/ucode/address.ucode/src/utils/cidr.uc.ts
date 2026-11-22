@@ -1,3 +1,7 @@
+/*
+ * SPDX-License-Identifier: Apache-2.0
+ * Copyright (c) 2026 AlexeyAndKartashov <alexey.and.kartashov@gmail.com>
+ */
 import type { Maybe } from '@ucode-ts/types'
 import { UINT32_MAX, UINT64_MAX, fill, forEachObject, isArray, isInteger, preallocArray } from 'loudash.ucode'
 import {

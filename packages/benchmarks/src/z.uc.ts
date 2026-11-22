@@ -1,3 +1,7 @@
+/*
+ * Copyright (c) 2026 AlexeyAndKartashov
+ * SPDX-License-Identifier: Apache-2.0
+ */
 import { UINT64_MAX, isNaN, parseInt } from 'loudash.ucode'
 import { z } from 'zoud.ucode'
 

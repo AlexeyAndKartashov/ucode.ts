@@ -1,3 +1,7 @@
+/*
+ * SPDX-License-Identifier: Apache-2.0
+ * Copyright (c) 2026 AlexeyAndKartashov <alexey.and.kartashov@gmail.com>
+ */
 import type { Maybe } from '@ucode-ts/types'
 import { type Cidr4, type Cidr4Pool, type Cidr4Raw, calculateCidr4Pool } from 'address.ucode'
 import { readfile } from 'fs'

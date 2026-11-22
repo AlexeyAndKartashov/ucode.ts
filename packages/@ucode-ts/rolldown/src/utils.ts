@@ -1,3 +1,7 @@
+/*
+ * SPDX-License-Identifier: Apache-2.0
+ * Copyright (c) 2026 AlexeyAndKartashov <alexey.and.kartashov@gmail.com>
+ */
 import type { MaybeArray } from '@aak-core/types'
 import type { OutputOptions } from 'rolldown'
 import { isNonNullable } from '@aak-core/_'

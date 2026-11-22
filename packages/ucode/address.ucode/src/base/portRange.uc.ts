@@ -1,3 +1,7 @@
+/*
+ * SPDX-License-Identifier: Apache-2.0
+ * Copyright (c) 2026 AlexeyAndKartashov <alexey.and.kartashov@gmail.com>
+ */
 import type { Brand, LiteralUnion, Maybe, ParseInt, SplitBrand } from '@ucode-ts/types'
 import { isArray, isString, parseInt } from 'loudash.ucode'
 import { type ParsePort, type Port, type PortBase, isPort } from './port.uc.ts'

@@ -1,3 +1,7 @@
+/*
+ * SPDX-License-Identifier: Apache-2.0
+ * Copyright (c) 2026 AlexeyAndKartashov <alexey.and.kartashov@gmail.com>
+ */
 import type { Expects, IsEqual } from '@ucode-ts/types'
 import type { ParseIp, ParseNetmask } from '../base/ip.uc.ts'
 

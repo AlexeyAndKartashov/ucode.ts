@@ -1,3 +1,7 @@
+/*
+ * SPDX-License-Identifier: Apache-2.0
+ * Copyright (c) 2026 AlexeyAndKartashov <alexey.and.kartashov@gmail.com>
+ */
 import type { Expects, IsEqual } from './tests'
 
 export type IsAny<T> = 0 extends 1 & T ? true : false

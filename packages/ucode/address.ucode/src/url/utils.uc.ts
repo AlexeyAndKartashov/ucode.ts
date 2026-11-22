@@ -1,3 +1,7 @@
+/*
+ * SPDX-License-Identifier: Apache-2.0
+ * Copyright (c) 2026 AlexeyAndKartashov <alexey.and.kartashov@gmail.com>
+ */
 import { endsWith, includes, isArray, startsWith } from 'loudash.ucode'
 import { isHostname } from '../base/hostname.uc.ts'
 import { isIp4Like, isIp6Like, parseIp } from '../base/ip.uc.ts'

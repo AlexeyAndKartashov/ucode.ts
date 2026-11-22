@@ -1,3 +1,7 @@
+/*
+ * Copyright (c) 2026 AlexeyAndKartashov
+ * SPDX-License-Identifier: Apache-2.0
+ */
 import type { Plugin } from 'rolldown'
 import { type FilterPattern, createFilter } from 'unplugin-utils'
 import { stripRegionComments } from './stripRegionComments.ts'

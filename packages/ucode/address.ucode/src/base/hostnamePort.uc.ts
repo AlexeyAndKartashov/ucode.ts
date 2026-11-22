@@ -1,3 +1,7 @@
+/*
+ * SPDX-License-Identifier: Apache-2.0
+ * Copyright (c) 2026 AlexeyAndKartashov <alexey.and.kartashov@gmail.com>
+ */
 import type { LiteralUnion, Maybe } from '@ucode-ts/types'
 import { isArray, isString, parseInt } from 'loudash.ucode'
 import { type Hostname, type HostnameExample, type HostnameRaw, isHostname } from './hostname.uc.ts'

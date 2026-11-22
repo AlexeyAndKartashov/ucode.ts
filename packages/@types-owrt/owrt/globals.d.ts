@@ -1,3 +1,8 @@
+/*
+ * SPDX-License-Identifier: Apache-2.0
+ * Copyright (c) 2026 AlexeyAndKartashov <alexey.and.kartashov@gmail.com>
+ */
+
 interface ISystem {
   // prettier-ignore
   packages: import('@aak-core/types').LiteralUnion<

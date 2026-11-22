@@ -1,3 +1,7 @@
+/*
+ * SPDX-License-Identifier: Apache-2.0
+ * Copyright (c) 2026 AlexeyAndKartashov <alexey.and.kartashov@gmail.com>
+ */
 import type { MaybePromise } from '@aak-core/types'
 import { isThenable } from '@aak-core/_'
 import { __dirname } from '@aak-utils/path'

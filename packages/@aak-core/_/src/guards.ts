@@ -1,3 +1,8 @@
+/*
+ * SPDX-License-Identifier: Apache-2.0
+ * Copyright (c) 2026 AlexeyAndKartashov <alexey.and.kartashov@gmail.com>
+ */
+
 export { arrayItemsGuard } from './guards/arrayItemsGuard.ts'
 export { objectKeysGuard } from './guards/objectKeysGuard.ts'
 export { assertNever } from './guards/assertNever.ts'

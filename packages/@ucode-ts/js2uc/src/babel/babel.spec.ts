@@ -1,3 +1,8 @@
+/*
+ * SPDX-License-Identifier: Apache-2.0
+ * Copyright (c) 2026 AlexeyAndKartashov <alexey.and.kartashov@gmail.com>
+ */
+
 import pluginTransformDestructing from '@babel/plugin-transform-destructuring'
 import pluginTransformParameters from '@babel/plugin-transform-parameters'
 import { describe, expect, it } from 'vitest'

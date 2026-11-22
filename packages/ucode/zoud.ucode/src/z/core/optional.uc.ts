@@ -1,3 +1,7 @@
+/*
+ * SPDX-License-Identifier: Apache-2.0
+ * Copyright (c) 2026 AlexeyAndKartashov <alexey.and.kartashov@gmail.com>
+ */
 import { assertIs, includes, partialPrototypeOf, setPrototypeOf } from 'loudash.ucode'
 import { type GetterGet, getterGet } from '../utils/getter.uc.ts'
 import { type InferIn, type InferOut, type ZoudCore, ZoudCoreProto, type ZoudCoreWrapper } from './core.uc.ts'

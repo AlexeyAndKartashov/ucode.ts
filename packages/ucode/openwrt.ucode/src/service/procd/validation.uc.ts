@@ -1,3 +1,7 @@
+/*
+ * SPDX-License-Identifier: Apache-2.0
+ * Copyright (c) 2026 AlexeyAndKartashov <alexey.and.kartashov@gmail.com>
+ */
 import type { TUbusServiceValidate, TUbusServiceValidateRules } from '@types-ubus/procd/service'
 import type { Expects, IsExtends, Maybe, MaybeArray } from '@ucode-ts/types'
 import { forEach, forEachObject, isArray, isEmpty, isNonNullable, reduce } from 'loudash.ucode'

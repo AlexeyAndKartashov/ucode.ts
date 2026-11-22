@@ -1,3 +1,7 @@
+/*
+ * SPDX-License-Identifier: Apache-2.0
+ * Copyright (c) 2026 AlexeyAndKartashov <alexey.and.kartashov@gmail.com>
+ */
 import type { Linter } from 'eslint'
 import js from '@eslint/js'
 import prettier from 'eslint-config-prettier/flat'

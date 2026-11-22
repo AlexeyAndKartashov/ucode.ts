@@ -1,3 +1,7 @@
+/*
+ * SPDX-License-Identifier: Apache-2.0
+ * Copyright (c) 2026 AlexeyAndKartashov <alexey.and.kartashov@gmail.com>
+ */
 import { Error } from 'system.ucode'
 
 export type Result<V = null, E extends Error = Error> = ResultOk<V> | ResultFail<E>

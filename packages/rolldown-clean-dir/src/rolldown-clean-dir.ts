@@ -1,3 +1,7 @@
+/*
+ * SPDX-License-Identifier: Apache-2.0
+ * Copyright (c) 2026 AlexeyAndKartashov <alexey.and.kartashov@gmail.com>
+ */
 import type { RolldownOptions } from 'rolldown'
 import { isNonNullable, isNullable } from '@aak-core/_'
 import { isNodeError } from '@aak-utils/node'

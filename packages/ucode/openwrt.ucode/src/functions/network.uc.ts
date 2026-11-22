@@ -1,3 +1,7 @@
+/*
+ * SPDX-License-Identifier: Apache-2.0
+ * Copyright (c) 2026 AlexeyAndKartashov <alexey.and.kartashov@gmail.com>
+ */
 import type { TIfaceStatusDump, TUbusNetworkInterface } from '@types-ubus/netifd/network.interface'
 import type { Maybe } from '@ucode-ts/types'
 import { type Cidr4Prefix, type Cidr6Prefix, type Hostname, IP4_START, IP6_START, cidr2arr, isIp6LinkLocal, isIp6Ula } from 'address.ucode'

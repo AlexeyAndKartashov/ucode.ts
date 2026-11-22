@@ -1,3 +1,7 @@
+/*
+ * SPDX-License-Identifier: Apache-2.0
+ * Copyright (c) 2026 AlexeyAndKartashov <alexey.and.kartashov@gmail.com>
+ */
 import fs from 'node:fs'
 import os from 'node:os'
 import { isNodeError } from '../isNodeError.ts'

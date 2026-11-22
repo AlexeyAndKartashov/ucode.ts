@@ -1,3 +1,7 @@
+/*
+ * SPDX-License-Identifier: Apache-2.0
+ * Copyright (c) 2026 AlexeyAndKartashov <alexey.and.kartashov@gmail.com>
+ */
 import { isFunction } from 'loudash.ucode'
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any

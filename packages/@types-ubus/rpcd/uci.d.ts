@@ -1,3 +1,7 @@
+/*
+ * SPDX-License-Identifier: Apache-2.0
+ * Copyright (c) 2026 AlexeyAndKartashov <alexey.and.kartashov@gmail.com>
+ */
 import type { Prettify, RequiredAtLeastOneProperty } from '@aak-core/types'
 import type { DeclareHandler, DeclareHandlerWithAuth } from '@types-ubus/ubus/types'
 import type { TUciChangesRecord } from '@types-ucode/ucode-mod-uci/types'

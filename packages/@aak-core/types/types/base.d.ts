@@ -1,3 +1,8 @@
+/*
+ * SPDX-License-Identifier: Apache-2.0
+ * Copyright (c) 2026 AlexeyAndKartashov <alexey.and.kartashov@gmail.com>
+ */
+
 export type TPrimitive = string | number | boolean | symbol | bigint
 
 export type TLiteral = string | number | boolean | null

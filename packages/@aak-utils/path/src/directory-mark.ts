@@ -1,3 +1,7 @@
+/*
+ * SPDX-License-Identifier: Apache-2.0
+ * Copyright (c) 2026 AlexeyAndKartashov <alexey.and.kartashov@gmail.com>
+ */
 import path from 'node:path'
 
 export function isMarkedAsDirectory(entry: string, sep?: typeof path.sep): boolean {

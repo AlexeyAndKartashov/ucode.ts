@@ -1,3 +1,7 @@
+/*
+ * Copyright (c) 2026 AlexeyAndKartashov <alexey.and.kartashov@gmail.com>
+ * SPDX-License-Identifier: Apache-2.0
+ */
 import { isNaN, isSymbol } from 'loudash.ucode'
 
 export function getParsedType(data: unknown): string {

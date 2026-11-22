@@ -1,3 +1,7 @@
+/*
+ * Copyright (c) 2026 AlexeyAndKartashov <alexey.and.kartashov@gmail.com>
+ * SPDX-License-Identifier: Apache-2.0
+ */
 import type { TProcdJsonScript, TProcdTrigger, TProcdTriggerEventNamesWildcard } from '@types-ubus/procd/service'
 import type { MatchStringByWildcard, Maybe, MaybeArray } from '@ucode-ts/types'
 import { forEach, isArray, isNonNullable, isString, parseInt, startsWith, toArray } from 'loudash.ucode'

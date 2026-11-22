@@ -1,3 +1,7 @@
+/*
+ * SPDX-License-Identifier: Apache-2.0
+ * Copyright (c) 2026 AlexeyAndKartashov <alexey.and.kartashov@gmail.com>
+ */
 import type { Json } from '@aak-core/types'
 import path from 'pathe'
 import { existsFileSync, getCompressedFilePath, getSourceFilePath, readFile, saveFile, unlinkFile } from './fs.ts'

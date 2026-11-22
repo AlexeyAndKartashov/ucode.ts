@@ -1,3 +1,7 @@
+/*
+ * SPDX-License-Identifier: Apache-2.0
+ * Copyright (c) 2026 AlexeyAndKartashov <alexey.and.kartashov@gmail.com>
+ */
 import type { TProcdServiceConfig, TProcdServiceInstanceConfig, TProcdServiceRespawnConfig } from '@types-ubus/procd/service'
 import * as uci from 'uci'
 import { entries, forEach, forEachObject, isArray, isNullable, isString, parseBoolean, parseInt } from 'loudash.ucode'
