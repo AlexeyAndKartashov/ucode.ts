@@ -329,3 +329,19 @@ The workspace uses pnpm and Turborepo. With the repository's supported Node.js a
 pnpm check
 pnpm build
 ```
+
+### Releasing packages
+
+This workspace uses [Changesets](https://github.com/changesets/changesets) to
+version and publish packages independently. For each user-facing package
+change, run `pnpm changeset`, select the affected packages and bump type
+(`patch`, `minor`, or `major`), and commit the generated changeset file with
+your change. Choose `patch` for fixes, `minor` for backward-compatible
+features, and `major` for breaking changes.
+
+After changesets reach `master`, the `release` workflow opens or updates a
+version pull request with package version and changelog updates. Review and
+merge that PR to publish the changed public packages to npm. Private workspace
+packages are excluded. The workflow requires an `NPM_TOKEN` repository secret
+with permission to publish the project packages. See [`.changeset/README.md`](.changeset/README.md)
+for the local preview command.
