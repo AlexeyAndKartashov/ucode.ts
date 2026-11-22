@@ -139,6 +139,25 @@ For detailed configuration and options, see the READMEs for
 [`@aak-core/eslint`](https://github.com/alexeyandkartashov/ucode-ts/tree/master/packages/@aak-core/eslint/README.md), and
 [`@ucode-ts/eslint`](https://github.com/alexeyandkartashov/ucode-ts/tree/master/packages/@ucode-ts/eslint/README.md).
 
+## Runtime compatibility fixes
+
+`@ucode-ts/js2uc` adapts JavaScript code to ucode and applies small optimizations:
+
+- Preserves JavaScript number behavior: `5 / 2` stays fractional, and
+  `0.1 - 0.1 === 0` evaluates to `true` across ucode's integer and double types.
+- Makes `in` and `for...in` include inherited properties, and ensures `finally`
+  runs on exits such as `return` and `throw`.
+- Maps `throw value` to ucode's `die(value)` and `undefined` to `null`.
+- Inlines eligible short functions at their call sites, which can also expose
+  repeated calls for optimization.
+- Reuses repeated calls to selected pure ucode globals, for example caching
+  `type(value)` when it is called multiple times with the same stable argument.
+- and more.
+
+These are targeted transforms, not full JavaScript runtime compatibility. For
+more details, see the
+[`@ucode-ts/js2uc` README](https://github.com/alexeyandkartashov/ucode-ts/tree/master/packages/@ucode-ts/js2uc/README.md).
+
 ## Ecosystem
 
 ### Runtime libraries
@@ -163,7 +182,7 @@ before deploying it.
   executable checks, users, and signals.
 - [`address.ucode`](https://github.com/alexeyandkartashov/ucode-ts/tree/master/packages/ucode/address.ucode/README.md) — parsing and
   validation for IP addresses, prefixes, CIDRs, ports, hostnames, socket
-  addresses, and URLs.
+  addresses, and URLs (with `URL` polyfill).
 - [`path.ucode`](https://github.com/alexeyandkartashov/ucode-ts/tree/master/packages/ucode/path.ucode/README.md) — POSIX-style path
   helpers, including normalization, resolution, joining, and path segments.
 - [`flatry.ucode`](https://github.com/alexeyandkartashov/ucode-ts/tree/master/packages/ucode/flatry.ucode/README.md) — wraps callbacks in
