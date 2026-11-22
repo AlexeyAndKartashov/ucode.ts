@@ -50,6 +50,9 @@ jobs:
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
 
+      - name: Disable telemetry
+        run: pnpm telemetry:off
+
       - name: Create release pull request or publish
         uses: changesets/action@v1
         with:
