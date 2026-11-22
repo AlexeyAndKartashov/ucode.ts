@@ -1,0 +1,51 @@
+name: Bug report
+description: Report a reproducible bug.
+title: 'bug: '
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Before submitting, please check whether this bug has already been reported.
+
+  - type: textarea
+    id: summary
+    attributes:
+      label: What happened?
+      description: Describe the issue and what you expected to happen.
+      placeholder: A clear, concise description of the problem.
+    validations:
+      required: true
+
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Steps to reproduce
+      description: Include the smallest example that reproduces the issue.
+      placeholder: |
+        1. Configure ...
+        2. Run ...
+        3. Observe ...
+    validations:
+      required: true
+
+  - type: textarea
+    id: environment
+    attributes:
+      label: Environment
+      description: Include relevant runtime, package, and OpenWrt/ucode versions.
+      placeholder: |
+        - Node.js:
+        - pnpm:
+        - Package:
+        - OpenWrt/ucode (if relevant):
+    validations:
+      required: false
+
+  - type: textarea
+    id: logs
+    attributes:
+      label: Logs or screenshots
+      description: Add relevant output. Remove secrets and personal data.
+      render: text
+    validations:
+      required: false
