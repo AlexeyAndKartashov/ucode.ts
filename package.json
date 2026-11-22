@@ -19,9 +19,9 @@
   "files": [],
   "scripts": {
     "build": "turbo build",
-    "check": "run-p --continue-on-error check:packages check:lint",
-    "check:lint": "eslint --flag unstable_native_nodejs_ts_config '*.ts' 'tools/**/*.ts'",
+    "check": "run-s check:packages check:lint",
     "check:packages": "turbo check",
+    "check:lint": "eslint --flag unstable_native_nodejs_ts_config --no-config-lookup --config eslint.config.ts",
     "ci": "pnpm install --frozen-lockfile",
     "dev": "turbo watch build",
     "format": "node --run format:prettier --",
