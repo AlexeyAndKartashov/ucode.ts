@@ -31,7 +31,9 @@ export function ensureFileDirSync(filePath: string): void {
 export function unlinkFile(filePath: string): void {
   try {
     fs.unlinkSync(filePath)
-  } catch {}
+  } catch {
+    // File removal is best-effort cleanup.
+  }
 }
 
 export function existsFileSync(filePath: string): boolean {

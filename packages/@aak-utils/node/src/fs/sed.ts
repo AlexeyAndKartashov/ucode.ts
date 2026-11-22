@@ -81,7 +81,7 @@ export async function sed(targetPath: PathLike, mapFn: MapFn, opts?: { backup?: 
 
       const isLastChunk = totalBytesRead === originalStats.size
 
-      let chunk = leftover + buffer.toString('utf8', 0, bytesRead)
+      const chunk = leftover + buffer.toString('utf8', 0, bytesRead)
 
       const lines = chunk.split(lineEnding)
 
@@ -143,18 +143,22 @@ export async function sed(targetPath: PathLike, mapFn: MapFn, opts?: { backup?: 
   } finally {
     try {
       await fhs?.close()
+      // eslint-disable-next-line no-empty
     } catch {}
     try {
       await fht?.close()
+      // eslint-disable-next-line no-empty
     } catch {}
 
     if (!isSuccess || !hasChanges) {
       try {
         await fsp.unlink(tempPath)
+        // eslint-disable-next-line no-empty
       } catch {}
 
       try {
         backupPath && (await fsp.unlink(backupPath))
+        // eslint-disable-next-line no-empty
       } catch {}
     }
 

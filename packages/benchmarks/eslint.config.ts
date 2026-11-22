@@ -14,4 +14,11 @@ export default defineConfig(
     files: ['**/*.uc.ts'],
     extends: [base, compatibility],
   },
+  {
+    languageOptions: {
+      parserOptions: {
+        tsconfigRootDir: import.meta.dirname,
+      },
+    },
+  },
 )

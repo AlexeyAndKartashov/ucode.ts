@@ -151,7 +151,7 @@ export const pluginTransformUcodeOptimizationInliningOnelinerFunctions = (
                           case test.isBooleanLiteral():
                           case test.isStringLiteral():
                           case test.isNumericLiteral():
-                            return !!test.node.value ? consequent : alternate
+                            return test.node.value ? consequent : alternate
                           case test.isNullLiteral():
                             return alternate
                           case test.isTemplateLiteral():
@@ -372,7 +372,7 @@ function getInliningFunction(path: NodePath<t.Node | null | undefined>, maxLengt
           const path = p as NodePath<t.FunctionExpression | t.ArrowFunctionExpression>
           const fnBody = path.node.body
 
-          let isOneLinerFn = false
+          let isOneLinerFn: boolean
           if (fnBody.type === 'BlockStatement') {
             const blockBody = fnBody.body
             isOneLinerFn =

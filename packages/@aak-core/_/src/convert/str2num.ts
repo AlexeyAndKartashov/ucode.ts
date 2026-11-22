@@ -4,10 +4,10 @@ const DOT = '.'
 const COMMA = ','
 
 export function str2num(str: string): number | null {
-  let maybeNum = str.replaceAll(' ', '')
+  const maybeNum = str.replaceAll(' ', '')
   if (!maybeNum || !maybeNumericRE.test(maybeNum)) return null
 
-  let num = Number.NaN
+  let num
 
   const hasDot = maybeNum.includes(DOT)
   const hasComma = maybeNum.includes(COMMA)
@@ -36,5 +36,5 @@ export function str2num(str: string): number | null {
       : Number(maybeNum.replaceAll(COMMA, ''))
   }
 
-  return Number.isNaN(num) ? null : num
+  return num
 }

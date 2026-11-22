@@ -496,6 +496,9 @@ importers:
       '@aak-core/_':
         specifier: workspace:*
         version: link:packages/@aak-core/_
+      '@aak-core/eslint':
+        specifier: workspace:*
+        version: link:packages/@aak-core/eslint
       '@aak-core/prettier':
         specifier: workspace:*
         version: link:packages/@aak-core/prettier
@@ -520,12 +523,18 @@ importers:
       chalk:
         specifier: 'catalog:'
         version: 5.6.2
+      eslint:
+        specifier: 'catalog:'
+        version: 10.15.0(@types/eslint@9.6.1)(jiti@2.7.0)
       jiti:
         specifier: 'catalog:'
         version: 2.7.0
       lefthook:
         specifier: 'catalog:'
         version: 2.1.4
+      npm-run-all2:
+        specifier: 'catalog:'
+        version: 9.1.0
       pathe:
         specifier: 'catalog:'
         version: 2.0.3
@@ -575,6 +584,15 @@ importers:
         specifier: 'catalog:'
         version: 2.5.0
     devDependencies:
+      '@aak-core/eslint':
+        specifier: workspace:*
+        version: link:../eslint
+      eslint:
+        specifier: 'catalog:'
+        version: 10.15.0(@types/eslint@9.6.1)(jiti@2.7.0)
+      npm-run-all2:
+        specifier: 'catalog:'
+        version: 9.1.0
       tsconfig.node:
         specifier: workspace:*
         version: link:../../../tsconfig.node
@@ -590,9 +608,6 @@ importers:
       '@types/node':
         specifier: 'catalog:'
         version: 25.9.4
-      eslint:
-        specifier: 'catalog:'
-        version: 10.15.0(@types/eslint@9.6.1)(jiti@2.7.0)
       eslint-config-prettier:
         specifier: 'catalog:'
         version: 10.1.8(eslint@10.15.0(@types/eslint@9.6.1)(jiti@2.7.0))
@@ -606,6 +621,12 @@ importers:
         specifier: 'catalog:'
         version: 8.73.0(@types/eslint@9.6.1)(eslint@10.15.0(@types/eslint@9.6.1)(jiti@2.7.0))(typescript@5.9.3)
     devDependencies:
+      eslint:
+        specifier: 'catalog:'
+        version: 10.15.0(@types/eslint@9.6.1)(jiti@2.7.0)
+      npm-run-all2:
+        specifier: 'catalog:'
+        version: 9.1.0
       tsconfig.node:
         specifier: workspace:*
         version: link:../../../tsconfig.node
@@ -631,6 +652,15 @@ importers:
         specifier: 'catalog:'
         version: 0.5.8
     devDependencies:
+      '@aak-core/eslint':
+        specifier: workspace:*
+        version: link:../eslint
+      eslint:
+        specifier: 'catalog:'
+        version: 10.15.0(@types/eslint@9.6.1)(jiti@2.7.0)
+      npm-run-all2:
+        specifier: 'catalog:'
+        version: 9.1.0
       tsconfig.node:
         specifier: workspace:*
         version: link:../../../tsconfig.node
@@ -665,6 +695,15 @@ importers:
         specifier: 'catalog:'
         version: 1.3.6
     devDependencies:
+      '@aak-core/eslint':
+        specifier: workspace:*
+        version: link:../eslint
+      eslint:
+        specifier: 'catalog:'
+        version: 10.15.0(@types/eslint@9.6.1)(jiti@2.7.0)
+      npm-run-all2:
+        specifier: 'catalog:'
+        version: 9.1.0
       tsconfig.node:
         specifier: workspace:*
         version: link:../../../tsconfig.node
@@ -730,6 +769,15 @@ importers:
         specifier: runtime:~24.16.0
         version: runtime:24.16.0
     devDependencies:
+      '@aak-core/eslint':
+        specifier: workspace:*
+        version: link:../../@aak-core/eslint
+      eslint:
+        specifier: 'catalog:'
+        version: 10.15.0(@types/eslint@9.6.1)(jiti@2.7.0)
+      npm-run-all2:
+        specifier: 'catalog:'
+        version: 9.1.0
       tsconfig.node:
         specifier: workspace:*
         version: link:../../../tsconfig.node
@@ -755,6 +803,15 @@ importers:
         specifier: 'catalog:'
         version: 18.0.0
     devDependencies:
+      '@aak-core/eslint':
+        specifier: workspace:*
+        version: link:../../@aak-core/eslint
+      eslint:
+        specifier: 'catalog:'
+        version: 10.15.0(@types/eslint@9.6.1)(jiti@2.7.0)
+      npm-run-all2:
+        specifier: 'catalog:'
+        version: 9.1.0
       tsconfig.node:
         specifier: workspace:*
         version: link:../../../tsconfig.node
@@ -771,6 +828,15 @@ importers:
         specifier: 'catalog:'
         version: 3.0.0
     devDependencies:
+      '@aak-core/eslint':
+        specifier: workspace:*
+        version: link:../../@aak-core/eslint
+      eslint:
+        specifier: 'catalog:'
+        version: 10.15.0(@types/eslint@9.6.1)(jiti@2.7.0)
+      npm-run-all2:
+        specifier: 'catalog:'
+        version: 9.1.0
       tsconfig.node:
         specifier: workspace:*
         version: link:../../../tsconfig.node
@@ -814,6 +880,15 @@ importers:
         specifier: 'catalog:'
         version: 2.33.6
     devDependencies:
+      '@aak-core/eslint':
+        specifier: workspace:*
+        version: link:../../@aak-core/eslint
+      eslint:
+        specifier: 'catalog:'
+        version: 10.15.0(@types/eslint@9.6.1)(jiti@2.7.0)
+      npm-run-all2:
+        specifier: 'catalog:'
+        version: 9.1.0
       tsconfig.node:
         specifier: workspace:*
         version: link:../../../tsconfig.node
@@ -845,6 +920,15 @@ importers:
         specifier: runtime:~24.16.0
         version: runtime:24.16.0
     devDependencies:
+      '@aak-core/eslint':
+        specifier: workspace:*
+        version: link:../../@aak-core/eslint
+      eslint:
+        specifier: 'catalog:'
+        version: 10.15.0(@types/eslint@9.6.1)(jiti@2.7.0)
+      npm-run-all2:
+        specifier: 'catalog:'
+        version: 9.1.0
       tsconfig.node:
         specifier: workspace:*
         version: link:../../../tsconfig.node
@@ -861,6 +945,15 @@ importers:
         specifier: 'catalog:'
         version: 2.0.3
     devDependencies:
+      '@aak-core/eslint':
+        specifier: workspace:*
+        version: link:../../@aak-core/eslint
+      eslint:
+        specifier: 'catalog:'
+        version: 10.15.0(@types/eslint@9.6.1)(jiti@2.7.0)
+      npm-run-all2:
+        specifier: 'catalog:'
+        version: 9.1.0
       tsconfig.node:
         specifier: workspace:*
         version: link:../../../tsconfig.node
@@ -892,6 +985,15 @@ importers:
         specifier: 'catalog:'
         version: 7.0.0
     devDependencies:
+      '@aak-core/eslint':
+        specifier: workspace:*
+        version: link:../../@aak-core/eslint
+      eslint:
+        specifier: 'catalog:'
+        version: 10.15.0(@types/eslint@9.6.1)(jiti@2.7.0)
+      npm-run-all2:
+        specifier: 'catalog:'
+        version: 9.1.0
       tsconfig.node:
         specifier: workspace:*
         version: link:../../../tsconfig.node
@@ -963,6 +1065,15 @@ importers:
         specifier: 'catalog:'
         version: 10.1.0
     devDependencies:
+      '@aak-core/eslint':
+        specifier: workspace:*
+        version: link:../../@aak-core/eslint
+      eslint:
+        specifier: 'catalog:'
+        version: 10.15.0(@types/eslint@9.6.1)(jiti@2.7.0)
+      npm-run-all2:
+        specifier: 'catalog:'
+        version: 9.1.0
       tsconfig.node:
         specifier: workspace:*
         version: link:../../../tsconfig.node
@@ -985,6 +1096,15 @@ importers:
         specifier: runtime:~24.16.0
         version: runtime:24.16.0
     devDependencies:
+      '@aak-core/eslint':
+        specifier: workspace:*
+        version: link:../../@aak-core/eslint
+      eslint:
+        specifier: 'catalog:'
+        version: 10.15.0(@types/eslint@9.6.1)(jiti@2.7.0)
+      npm-run-all2:
+        specifier: 'catalog:'
+        version: 9.1.0
       rolldown:
         specifier: 'catalog:'
         version: 1.2.7
@@ -1019,6 +1139,15 @@ importers:
         specifier: runtime:~24.16.0
         version: runtime:24.16.0
     devDependencies:
+      '@aak-core/eslint':
+        specifier: workspace:*
+        version: link:../../@aak-core/eslint
+      eslint:
+        specifier: 'catalog:'
+        version: 10.15.0(@types/eslint@9.6.1)(jiti@2.7.0)
+      npm-run-all2:
+        specifier: 'catalog:'
+        version: 9.1.0
       tsconfig.node:
         specifier: workspace:*
         version: link:../../../tsconfig.node
@@ -2043,6 +2172,15 @@ importers:
         specifier: runtime:~24.16.0
         version: runtime:24.16.0
     devDependencies:
+      '@aak-core/eslint':
+        specifier: workspace:*
+        version: link:../../@aak-core/eslint
+      eslint:
+        specifier: 'catalog:'
+        version: 10.15.0(@types/eslint@9.6.1)(jiti@2.7.0)
+      npm-run-all2:
+        specifier: 'catalog:'
+        version: 9.1.0
       tsconfig.node:
         specifier: workspace:*
         version: link:../../../tsconfig.node
@@ -2058,9 +2196,6 @@ importers:
       '@types/node':
         specifier: 'catalog:'
         version: 25.9.4
-      eslint:
-        specifier: 'catalog:'
-        version: 10.15.0(@types/eslint@9.6.1)(jiti@2.7.0)
       node:
         specifier: runtime:~24.16.0
         version: runtime:24.16.0
@@ -2068,6 +2203,12 @@ importers:
         specifier: 'catalog:'
         version: 5.9.3
     devDependencies:
+      eslint:
+        specifier: 'catalog:'
+        version: 10.15.0(@types/eslint@9.6.1)(jiti@2.7.0)
+      npm-run-all2:
+        specifier: 'catalog:'
+        version: 9.1.0
       tsconfig.node:
         specifier: workspace:*
         version: link:../../../tsconfig.node
@@ -2087,6 +2228,9 @@ importers:
       '@aak-core/_':
         specifier: workspace:*
         version: link:../../@aak-core/_
+      '@aak-core/eslint':
+        specifier: workspace:*
+        version: link:../../@aak-core/eslint
       '@aak-core/rolldown':
         specifier: workspace:*
         version: link:../../@aak-core/rolldown
@@ -2144,6 +2288,12 @@ importers:
       es-toolkit:
         specifier: 'catalog:'
         version: 1.49.0
+      eslint:
+        specifier: 'catalog:'
+        version: 10.15.0(@types/eslint@9.6.1)(jiti@2.7.0)
+      npm-run-all2:
+        specifier: 'catalog:'
+        version: 9.1.0
       rolldown:
         specifier: 'catalog:'
         version: 1.2.7
@@ -2199,6 +2349,15 @@ importers:
         specifier: 'catalog:'
         version: 1.3.6
     devDependencies:
+      '@aak-core/eslint':
+        specifier: workspace:*
+        version: link:../../@aak-core/eslint
+      eslint:
+        specifier: 'catalog:'
+        version: 10.15.0(@types/eslint@9.6.1)(jiti@2.7.0)
+      npm-run-all2:
+        specifier: 'catalog:'
+        version: 9.1.0
       tsconfig.node:
         specifier: workspace:*
         version: link:../../../tsconfig.node
@@ -2292,6 +2451,15 @@ importers:
         specifier: runtime:~24.16.0
         version: runtime:24.16.0
     devDependencies:
+      '@aak-core/eslint':
+        specifier: workspace:*
+        version: link:../@aak-core/eslint
+      eslint:
+        specifier: 'catalog:'
+        version: 10.15.0(@types/eslint@9.6.1)(jiti@2.7.0)
+      npm-run-all2:
+        specifier: 'catalog:'
+        version: 9.1.0
       tsconfig.node:
         specifier: workspace:*
         version: link:../../tsconfig.node
@@ -2353,6 +2521,15 @@ importers:
         specifier: runtime:>=24.16.0
         version: runtime:26.6.0
     devDependencies:
+      '@aak-core/eslint':
+        specifier: workspace:*
+        version: link:../@aak-core/eslint
+      eslint:
+        specifier: 'catalog:'
+        version: 10.15.0(@types/eslint@9.6.1)(jiti@2.7.0)
+      npm-run-all2:
+        specifier: 'catalog:'
+        version: 9.1.0
       tsconfig.node:
         specifier: workspace:*
         version: link:../../tsconfig.node
@@ -2369,6 +2546,15 @@ importers:
         specifier: runtime:~24.16.0
         version: runtime:24.16.0
     devDependencies:
+      '@aak-core/eslint':
+        specifier: workspace:*
+        version: link:../@aak-core/eslint
+      eslint:
+        specifier: 'catalog:'
+        version: 10.15.0(@types/eslint@9.6.1)(jiti@2.7.0)
+      npm-run-all2:
+        specifier: 'catalog:'
+        version: 9.1.0
       tsconfig.node:
         specifier: workspace:*
         version: link:../../tsconfig.node
@@ -2391,6 +2577,9 @@ importers:
       '@aak-core/_':
         specifier: workspace:*
         version: link:../@aak-core/_
+      '@aak-core/eslint':
+        specifier: workspace:*
+        version: link:../@aak-core/eslint
       '@aak-core/rolldown':
         specifier: workspace:*
         version: link:../@aak-core/rolldown
@@ -2403,6 +2592,12 @@ importers:
       '@aak-utils/path':
         specifier: workspace:*
         version: link:../@aak-utils/path
+      eslint:
+        specifier: 'catalog:'
+        version: 10.15.0(@types/eslint@9.6.1)(jiti@2.7.0)
+      npm-run-all2:
+        specifier: 'catalog:'
+        version: 9.1.0
       p-map:
         specifier: 'catalog:'
         version: 7.0.4
@@ -2443,6 +2638,15 @@ importers:
         specifier: 'catalog:'
         version: 1.2.7
     devDependencies:
+      '@aak-core/eslint':
+        specifier: workspace:*
+        version: link:../@aak-core/eslint
+      eslint:
+        specifier: 'catalog:'
+        version: 10.15.0(@types/eslint@9.6.1)(jiti@2.7.0)
+      npm-run-all2:
+        specifier: 'catalog:'
+        version: 9.1.0
       tsconfig.node:
         specifier: workspace:*
         version: link:../../tsconfig.node
@@ -2465,6 +2669,15 @@ importers:
         specifier: 'catalog:'
         version: 1.2.7
     devDependencies:
+      '@aak-core/eslint':
+        specifier: workspace:*
+        version: link:../@aak-core/eslint
+      eslint:
+        specifier: 'catalog:'
+        version: 10.15.0(@types/eslint@9.6.1)(jiti@2.7.0)
+      npm-run-all2:
+        specifier: 'catalog:'
+        version: 9.1.0
       tsconfig.node:
         specifier: workspace:*
         version: link:../../tsconfig.node
@@ -2493,6 +2706,15 @@ importers:
         specifier: 'catalog:'
         version: 0.3.1
     devDependencies:
+      '@aak-core/eslint':
+        specifier: workspace:*
+        version: link:../@aak-core/eslint
+      eslint:
+        specifier: 'catalog:'
+        version: 10.15.0(@types/eslint@9.6.1)(jiti@2.7.0)
+      npm-run-all2:
+        specifier: 'catalog:'
+        version: 9.1.0
       tsconfig.node:
         specifier: workspace:*
         version: link:../../tsconfig.node
@@ -2536,18 +2758,30 @@ importers:
         specifier: 'catalog:'
         version: 0.3.1
     devDependencies:
+      '@aak-core/eslint':
+        specifier: workspace:*
+        version: link:../@aak-core/eslint
       '@types/babel__core':
         specifier: 'catalog:'
         version: 7.20.5
       '@types/babel__helper-plugin-utils':
         specifier: 'catalog:'
         version: 7.10.3
+      eslint:
+        specifier: 'catalog:'
+        version: 10.15.0(@types/eslint@9.6.1)(jiti@2.7.0)
+      npm-run-all2:
+        specifier: 'catalog:'
+        version: 9.1.0
       tsconfig.node:
         specifier: workspace:*
         version: link:../../tsconfig.node
       typescript:
         specifier: 'catalog:'
         version: 5.9.3
+      vitest:
+        specifier: 'catalog:'
+        version: 4.0.18(@types/jsdom@28.0.3)(@types/node@26.1.0)(happy-dom@20.10.6)(jiti@2.7.0)(jsdom@29.1.1)(yaml@2.8.2)
 
   packages/rolldown-plugin-paths:
     dependencies:
@@ -2558,6 +2792,15 @@ importers:
         specifier: 'catalog:'
         version: 1.2.7
     devDependencies:
+      '@aak-core/eslint':
+        specifier: workspace:*
+        version: link:../@aak-core/eslint
+      eslint:
+        specifier: 'catalog:'
+        version: 10.15.0(@types/eslint@9.6.1)(jiti@2.7.0)
+      npm-run-all2:
+        specifier: 'catalog:'
+        version: 9.1.0
       tsconfig.node:
         specifier: workspace:*
         version: link:../../tsconfig.node
@@ -2580,6 +2823,15 @@ importers:
         specifier: 'catalog:'
         version: 0.3.1
     devDependencies:
+      '@aak-core/eslint':
+        specifier: workspace:*
+        version: link:../@aak-core/eslint
+      eslint:
+        specifier: 'catalog:'
+        version: 10.15.0(@types/eslint@9.6.1)(jiti@2.7.0)
+      npm-run-all2:
+        specifier: 'catalog:'
+        version: 9.1.0
       tsconfig.node:
         specifier: workspace:*
         version: link:../../tsconfig.node
@@ -2593,6 +2845,9 @@ importers:
         specifier: runtime:~24.16.0
         version: runtime:24.16.0
     devDependencies:
+      '@aak-core/eslint':
+        specifier: workspace:*
+        version: link:../@aak-core/eslint
       '@aak-core/rolldown':
         specifier: workspace:*
         version: link:../@aak-core/rolldown
@@ -2605,6 +2860,12 @@ importers:
       '@types/yargs':
         specifier: 'catalog:'
         version: 17.0.35
+      eslint:
+        specifier: 'catalog:'
+        version: 10.15.0(@types/eslint@9.6.1)(jiti@2.7.0)
+      npm-run-all2:
+        specifier: 'catalog:'
+        version: 9.1.0
       remeda:
         specifier: 'catalog:'
         version: 2.33.6
@@ -2642,6 +2903,9 @@ importers:
         specifier: 'catalog:'
         version: 18.0.0
     devDependencies:
+      '@aak-core/eslint':
+        specifier: workspace:*
+        version: link:../@aak-core/eslint
       '@aak-core/rolldown':
         specifier: workspace:*
         version: link:../@aak-core/rolldown
@@ -2654,6 +2918,12 @@ importers:
       '@aak-utils/node':
         specifier: workspace:*
         version: link:../@aak-utils/node
+      eslint:
+        specifier: 'catalog:'
+        version: 10.15.0(@types/eslint@9.6.1)(jiti@2.7.0)
+      npm-run-all2:
+        specifier: 'catalog:'
+        version: 9.1.0
       p-map:
         specifier: 'catalog:'
         version: 7.0.4

@@ -58,7 +58,7 @@ export const pluginTransformUcodeFixExportFrom = declare((api) => {
           path.node.specifiers.forEach((spec) => {
             if (!t.isExportSpecifier(spec)) return
 
-            const localName = t.isIdentifier(spec.local) ? spec.local.name : (spec.local as any).value
+            const localName = spec.local.name
             const isDefault = localName === 'default'
 
             const importedIdent = path.scope.generateUidIdentifier(`${sourceValue}_${localName}`)

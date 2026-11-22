@@ -77,7 +77,6 @@ describe('plugin-transform-ucode-advanced-import-strip-scripts-extname', () => {
   })
 
   it('should remove ".[mc]?[jt]s" extentions from "loadfile()"', async () => {
-    it.each
     await expect.soft(
       transform(`
       const js = loadfile('a.js');

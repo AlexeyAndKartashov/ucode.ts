@@ -70,7 +70,7 @@ export class FilesCache {
   }
 
   getFileDescriptor(filePath: string, cacheExtraData?: IEntryCacheExtraData, options?: GetFileDescriptorOptions): FileDescriptorWithData {
-    // @ts-expect-error
+    // @ts-expect-error -- file-entry-cache types omit the supported cacheExtraData argument
     return this.#fileEntryCache.getFileDescriptor(filePath, options, cacheExtraData) as FileDescriptorWithData
   }
 

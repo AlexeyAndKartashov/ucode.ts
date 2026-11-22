@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/no-explicit-any */
 import type { NodePath, PluginObj, PluginPass } from '@babel/core'
 
 export function ucodePlugin<State = unknown>(obj: PluginObj<State & PluginPass>): PluginObj<PluginPass> {

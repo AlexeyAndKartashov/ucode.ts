@@ -260,7 +260,7 @@ export type TUcodeNode = // t.Node
 
 // type test = t.Statement extends t.Node ? true : false
 
-type ToNodePath<T> = T extends any ? NodePath<T> : never
+type ToNodePath<T> = T extends unknown ? NodePath<T> : never
 
 export function isUcodeNode(node: t.Node | t.TSTypeElement | null | undefined): node is TUcodeNode
 // export function isUcodeNode(path: NodePath<t.Node | null | undefined> | null | undefined): path is ToNodePath<TUcodeNode>
@@ -298,6 +298,7 @@ export function isUcodeNode(
     case 'ExportSpecifier':
     case 'ExpressionStatement':
     // case 'File':
+    // eslint-disable-next-line no-fallthrough
     case 'ForInStatement':
     case 'ForStatement':
     case 'FunctionDeclaration':
@@ -323,6 +324,7 @@ export function isUcodeNode(
     case 'OptionalMemberExpression':
     case 'ParenthesizedExpression':
     // case 'Program':
+    // eslint-disable-next-line no-fallthrough
     case 'RegExpLiteral':
     case 'RestElement':
     case 'ReturnStatement':
@@ -343,8 +345,8 @@ export function isUcodeNode(
       return true
 
     default:
-      // @ts-expect-error
-      type NodeTest =
+      // @ts-expect-error tests unused
+      type _NodeTest =
         // prettier-ignore
         Expect<IsEqual<typeof node, Exclude<t.Node, TUcodeNode>>>
       return false

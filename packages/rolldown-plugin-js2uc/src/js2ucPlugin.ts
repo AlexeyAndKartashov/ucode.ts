@@ -30,7 +30,7 @@ export function js2ucPlugin(options?: Js2UcPluginOptions): Plugin {
     }),
 
     async load(id) {
-      let source = await fsp.readFile(id, 'utf8')
+      const source = await fsp.readFile(id, 'utf8')
       if (!source) return null
 
       return (

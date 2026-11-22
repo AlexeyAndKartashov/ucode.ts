@@ -21,7 +21,7 @@ export function parseBoolean(arg: Maybe<undefined | boolean | number | LiteralUn
       case 'disabled':
         return false
       default:
-        !!parseInt(str)
+        return !!parseInt(str)
     }
   }
 

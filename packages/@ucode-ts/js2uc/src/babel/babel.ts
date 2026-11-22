@@ -1,6 +1,6 @@
 import type { Pretty } from '@aak-core/types'
 import { arrayItemsGuard, isNonNullable, isNullable, objectKeysGuard } from '@aak-core/_'
-import { type BabelFileResult, type TransformOptions, parse, transformAsync } from '@babel/core'
+import { type BabelFileResult, type TransformOptions, parse, types as t, transformAsync } from '@babel/core'
 import pluginTransformDestructing from '@babel/plugin-transform-destructuring'
 import pluginTransformForOf from '@babel/plugin-transform-for-of'
 import pluginTransformLiterals from '@babel/plugin-transform-literals'
@@ -301,15 +301,18 @@ function spacesToTabs(code: string, spacesPerIndent = 2): string | null {
 
   const ignoreRanges: Array<[number, number]> = (ast.comments ?? []).filter((c) => c.type === 'CommentBlock').map((c) => [c.start!, c.end!])
 
-  const walk = (node: any) => {
+  const walk = (node: t.Node) => {
     if (!node || typeof node !== 'object') return
-    if (node.type === 'TemplateLiteral') {
+    if (node.type === 'TemplateLiteral' && isNonNullable(node.start) && isNonNullable(node.end)) {
       ignoreRanges.push([node.start, node.end])
       return
     }
     for (const key of Object.keys(node)) {
-      if (Array.isArray(node[key])) node[key].forEach(walk)
-      else walk(node[key])
+      // @ts-expect-error walk throgh any
+      // eslint-disable-next-line @typescript-eslint/no-explicit-any
+      const val = node[key] as any
+      if (Array.isArray(val)) val.forEach(walk)
+      else walk(val)
     }
   }
   walk(ast.program)

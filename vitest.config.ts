@@ -1,6 +1,7 @@
 import { defineConfig } from 'vitest/config'
 
 declare global {
+  // eslint-disable-next-line @typescript-eslint/no-namespace
   namespace NodeJS {
     interface ProcessEnv {
       CI?: string

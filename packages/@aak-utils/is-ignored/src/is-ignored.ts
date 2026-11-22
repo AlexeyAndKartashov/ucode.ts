@@ -85,6 +85,6 @@ export async function readIgnoreFile(file: File): Promise<Maybe<IgnoreRule>> {
       throw err
     }
 
-    throw new Error(`Unable to read '${file}': ${(err as Error).message}`)
+    throw new Error(`Unable to read '${file}': ${(err as Error).message}`, { cause: err })
   }
 }

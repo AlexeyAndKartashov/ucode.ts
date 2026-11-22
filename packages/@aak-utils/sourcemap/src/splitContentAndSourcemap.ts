@@ -16,9 +16,9 @@ type Result<SM extends SourceMap> = {
 type IsLoaderAsync<T> =
   IsEqual<T, SourceMapLoader> extends true
     ? false
-    : T extends (...args: any[]) => infer Returned
+    : T extends (...args: unknown[]) => infer Returned
       ? IsLoaderAsync<Returned>
-      : Promise<any> extends T
+      : Promise<unknown> extends T
         ? T extends TUnknownObject
           ? false
           : true
@@ -56,7 +56,7 @@ export function splitContentAndSourcemap<
       } else {
         converter = convert.fromMapFileSource(
           content,
-          // @ts-expect-error
+          // @ts-expect-error overload mismatch
           (sourcemapFileName) => {
             sourceMapFileName = sourcemapFileName
             const originalSourceMapFromFile = sourceMapLoader(sourcemapFileName)

@@ -30,7 +30,7 @@ function findHostPackageJsonImpl(
     return packageUpImpl({ cwd: opts.cwd })
   }
 
-  let hostScriptUrlOrPath: string | null = null
+  let hostScriptUrlOrPath: string | null
   try {
     const err = new Error()
     Error.captureStackTrace(err, findHostPackageJson)
@@ -49,6 +49,7 @@ function findHostPackageJsonImpl(
       if (hostScriptDirnamePath !== '.') {
         hostPkgPath = packageUpImpl({ cwd: hostScriptDirnamePath })
       }
+      // eslint-disable-next-line no-empty
     } catch {}
   }
 

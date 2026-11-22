@@ -1,7 +1,7 @@
-/// <reference path="./babel.plugins.d.ts" />
 import pluginTransformDestructing from '@babel/plugin-transform-destructuring'
 import pluginTransformParameters from '@babel/plugin-transform-parameters'
 import { describe, expect, it } from 'vitest'
+import './babel.plugins.d.ts'
 import { ucTransform } from './plugins/__helpers__/babelTransform.ts'
 import { pluginTransformUcodeFixLetConst } from './plugins/plugin-transform-ucode-fix-let-const.ts'
 

@@ -25,7 +25,9 @@
   ],
   "scripts": {
     "build": "tsc --build",
-    "check": "tsc --build",
+    "check:types": "tsc --build",
+    "check:lint": "eslint --flag unstable_native_nodejs_ts_config src",
+    "check": "run-p --continue-on-error check:types check:lint",
     "cleanup": "rm -rf ./dist && tsc --build --clean",
     "prepublishOnly": "node --run cleanup && node --run check && node --run build"
   },
@@ -33,6 +35,9 @@
     "pathe": "catalog:"
   },
   "devDependencies": {
+    "@aak-core/eslint": "workspace:*",
+    "eslint": "catalog:",
+    "npm-run-all2": "catalog:",
     "tsconfig.node": "workspace:*",
     "typescript": "catalog:"
   },

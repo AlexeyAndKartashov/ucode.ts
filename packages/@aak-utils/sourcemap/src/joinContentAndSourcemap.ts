@@ -17,8 +17,8 @@ type Splitted = {
 }
 // prettier-ignore
 type IsWriterAsync<T> =
-  T extends (...args: any[]) => infer Returned
-    ? Returned extends Promise<any>
+  T extends (...args: unknown[]) => infer Returned
+    ? Returned extends Promise<unknown>
       ? true
       : false
     : false

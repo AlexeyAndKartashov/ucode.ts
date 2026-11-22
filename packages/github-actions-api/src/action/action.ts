@@ -15,8 +15,8 @@ type PostFn<S = void> = (state: S) => MaybePromise<void>
 export function action<M extends MainFn, const State extends Awaited<ReturnType<M>>, P extends PostFn<State>>(
   mainFn: M,
   postFn?: P,
-): ReturnType<M> extends Promise<any> ? Promise<void>
-: ReturnType<P> extends Promise<any> ? Promise<void>
+): ReturnType<M> extends Promise<unknown> ? Promise<void>
+: ReturnType<P> extends Promise<unknown> ? Promise<void>
 : void
 export function action(mainFn: MainFn, postFn?: PostFn): MaybePromise<void> {
   if (!IS_POST) {
@@ -77,6 +77,7 @@ function savePostActionState(state: unknown): void {
   }
 }
 
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
 function loadPostActionState(): any {
   const rawState = core.getState(STATE_KEY)
   if (!rawState) return

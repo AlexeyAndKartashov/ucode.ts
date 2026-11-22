@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/no-explicit-any */
 import { NodePath, types as t } from '@babel/core'
 
 const sym = Symbol.for('generatedIdentifiers')

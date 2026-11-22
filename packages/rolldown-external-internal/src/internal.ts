@@ -10,7 +10,7 @@ export const PATTERN_PEER_DEPENDENCIES = '[:peerDependencies:]'
 export const PATTERN_RELATIVES = '[:relatives:]'
 
 const relativeModulesRe = /^\./
-const relativeModulesResolvedRe = /^(?:\/|[a-zA-Z]:[\\\/])/ // absolute posix and windows
+const relativeModulesResolvedRe = /^(?:\/|[a-zA-Z]:[\\/])/ // absolute posix and windows
 const RELATIVE_MODULES_RE_SOURCES = [relativeModulesRe.source, relativeModulesResolvedRe.source]
 
 // prettier-ignore

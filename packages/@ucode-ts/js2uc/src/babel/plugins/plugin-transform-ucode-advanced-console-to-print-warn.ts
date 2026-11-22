@@ -27,10 +27,10 @@ export const pluginTransformUcodeAdvancedConsoleToPrintWarn = declare((api) => {
           }
 
           if (targetFunc) {
-            const finalArgs: any[] = []
+            const finalArgs: (t.ArgumentPlaceholder | t.SpreadElement | t.Expression)[] = []
 
             for (let i = 0; i < args.length; i++) {
-              const arg = args[i]
+              const arg = args[i]!
 
               if (t.isSpreadElement(arg)) {
                 // `...arr` => `arr.join(' ')`

@@ -1,6 +1,7 @@
 import { getState, saveState } from '../core.ts'
 
 declare global {
+  // eslint-disable-next-line @typescript-eslint/no-empty-object-type
   interface ActionState {}
 }
 
@@ -30,7 +31,7 @@ export class State<T extends ActionState = ActionState> {
     return this.#stateKey
   }
 
-  set<K extends keyof T>(data: Partial<T>): void
+  set(data: Partial<T>): void
   set<K extends keyof T>(key: keyof T, val: T[K]): void
   set(arg1: keyof T | Partial<T>, arg2?: unknown): void {
     if (typeof arg1 === 'object' && arg1 !== null) {
