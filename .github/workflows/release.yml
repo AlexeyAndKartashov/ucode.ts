@@ -3,6 +3,9 @@ name: Release
 on:
   push:
     branches: [master]
+    paths:
+      - '.changeset/**'
+      - 'packages/**/package.json'
 
 permissions:
   contents: write
