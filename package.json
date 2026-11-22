@@ -28,7 +28,7 @@
     "packages:list": "node ./tools/monopackages.ts",
     "changeset": "changeset",
     "version-packages": "changeset version",
-    "release": "node --run sync-packages-json && node --run check && node --run build && changeset publish",
+    "release": "node --run check && node --run build && node --run sync-packages-json && changeset publish",
     "publish": "node --run release",
     "sync-packages-json": "node ./tools/sync-package-json.ts",
     "telemetry:off": "turbo telemetry disable",
