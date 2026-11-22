@@ -1,6 +1,6 @@
-This package is part of the [ucode-ts](https://github.com/alexeyandkartashov/ucode-ts#readme) project.
+This package is part of the [ucode-ts](https://github.com/alexeyandkartashov/ucode-ts/tree/master/#readme) ecosystem; for a quick start, see the [Quick start](https://github.com/alexeyandkartashov/ucode-ts/tree/master/#quick-start) section.
 
-# @types-ucode/ucode-mod-debug
+# `@types-ucode/ucode-mod-debug`
 
 Type declarations for the `debug` module of ucode. It provides memory dumps, stack traces, source positions, and inspection or modification of local and captured variables.
 
@@ -21,7 +21,7 @@ The module is provided at runtime by the `ucode-mod-debug` package on OpenWrt.
 
 ## How to use
 
-See the main [README.md](https://github.com/alexeyandkartashov/ucode-ts#readme)
+See the main [README.md](https://github.com/alexeyandkartashov/ucode-ts/tree/master/#readme)
 for how to configure TypeScript to use the declaration packages.
 
 ## API

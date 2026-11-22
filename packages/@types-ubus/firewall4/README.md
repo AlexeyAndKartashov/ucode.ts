@@ -1,6 +1,6 @@
-# @types-ubus/firewall4
+# `@types-ubus/firewall4`
 
-This package is part of the [ucode-ts ecosystem](https://github.com/alexeyandkartashov/ucode-ts#readme).
+This package is part of the [ucode-ts](https://github.com/alexeyandkartashov/ucode-ts/tree/master/#readme) ecosystem; for a quick start, see the [Quick start](https://github.com/alexeyandkartashov/ucode-ts/tree/master/#quick-start) section.
 
 Type declarations for OpenWrt's `firewall4` package metadata and its procd
 service configuration data. This package is for **type checking only** and

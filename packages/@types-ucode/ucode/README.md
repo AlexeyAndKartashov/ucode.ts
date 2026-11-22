@@ -1,6 +1,6 @@
-This package is part of the [ucode-ts](https://github.com/alexeyandkartashov/ucode-ts#readme) project.
+This package is part of the [ucode-ts](https://github.com/alexeyandkartashov/ucode-ts/tree/master/#readme) ecosystem; for a quick start, see the [Quick start](https://github.com/alexeyandkartashov/ucode-ts/tree/master/#quick-start) section.
 
-# @types-ucode/ucode
+# `@types-ucode/ucode`
 
 Type declarations for the [ucode](https://ucode.mein.io/) language: builtin globals and functions, plus runtime-specific types such as `Int`, `Ip`, `TType`, and `TimeSpec`.
 
@@ -19,7 +19,7 @@ The declarations describe the builtins of the `ucode` interpreter; no module imp
 
 ## How to use
 
-See the main [README.md](https://github.com/alexeyandkartashov/ucode-ts#readme)
+See the main [README.md](https://github.com/alexeyandkartashov/ucode-ts/tree/master/#readme)
 for how to configure TypeScript to use the declaration packages.
 
 ## API

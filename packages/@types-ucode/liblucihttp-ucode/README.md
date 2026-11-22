@@ -1,6 +1,6 @@
-This package is part of the [ucode-ts](https://github.com/alexeyandkartashov/ucode-ts#readme) project.
+This package is part of the [ucode-ts](https://github.com/alexeyandkartashov/ucode-ts/tree/master/#readme) ecosystem; for a quick start, see the [Quick start](https://github.com/alexeyandkartashov/ucode-ts/tree/master/#quick-start) section.
 
-# @types-ucode/liblucihttp-ucode
+# `@types-ucode/liblucihttp-ucode`
 
 Type declarations for the `lucihttp` module of the [ucode](https://ucode.mein.io/) runtime. The module parses `multipart/form-data` and `application/x-www-form-urlencoded` bodies and encodes or decodes URL data.
 
@@ -21,7 +21,7 @@ The module is provided at runtime by the `liblucihttp-ucode` package on OpenWrt.
 
 ## How to use
 
-See the main [README.md](https://github.com/alexeyandkartashov/ucode-ts#readme)
+See the main [README.md](https://github.com/alexeyandkartashov/ucode-ts/tree/master/#readme)
 for how to configure TypeScript to use the declaration packages.
 
 ## API

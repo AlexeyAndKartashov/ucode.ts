@@ -1,6 +1,6 @@
-This package is part of the [ucode-ts](https://github.com/alexeyandkartashov/ucode-ts#readme) project.
+This package is part of the [ucode-ts](https://github.com/alexeyandkartashov/ucode-ts/tree/master/#readme) ecosystem; for a quick start, see the [Quick start](https://github.com/alexeyandkartashov/ucode-ts/tree/master/#quick-start) section.
 
-# @types-ucode/luci-base
+# `@types-ucode/luci-base`
 
 Type declarations for the base modules of [LuCI](https://github.com/openwrt/luci): `luci.core`, `luci.dispatcher`, `luci.http`, `luci.runtime`, `luci.sys`, `luci.version`, and `luci.zoneinfo`.
 
@@ -20,7 +20,7 @@ The module is provided at runtime by the `luci-base` package on OpenWrt.
 
 ## How to use
 
-See the main [README.md](https://github.com/alexeyandkartashov/ucode-ts#readme)
+See the main [README.md](https://github.com/alexeyandkartashov/ucode-ts/tree/master/#readme)
 for how to configure TypeScript to use the declaration packages.
 
 ## API

@@ -1,7 +1,7 @@
 # @aak-core/types
 
 For full documentation of the utility types, see the
-[`@ucode-ts/types` README](https://github.com/alexeyandkartashov/ucode-ts/blob/master/packages/@ucode-ts/types/README.md).
+[`@ucode-ts/types` README](https://github.com/alexeyandkartashov/ucode-ts/tree/master/packages/@ucode-ts/types/README.md).
 
 Reusable TypeScript-only utility types. The root entry re-exports types for
 arrays, functions, JSON, string and object manipulation, type predicates,

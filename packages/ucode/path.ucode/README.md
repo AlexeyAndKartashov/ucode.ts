@@ -1,8 +1,10 @@
-# path.ucode
+# `path.ucode`
 
-A [ucode](https://ucode.mein.io/) library with POSIX-style path helpers modeled
+This package is part of the [ucode-ts](https://github.com/alexeyandkartashov/ucode-ts/tree/master/#readme) ecosystem; for a quick start, see the [Quick start](https://github.com/alexeyandkartashov/ucode-ts/tree/master/#quick-start) section.
+
+A ucode library with POSIX-style path helpers modeled
 after the Node.js `path` module. It is written in TypeScript and built for the
-**ucode runtime**, not Node.js. Paths use `/` separators only.
+**[ucode](https://ucode.mein.io/) runtime**, not Node.js. Paths use `/` separators only.
 
 ## Important: source is not ucode
 

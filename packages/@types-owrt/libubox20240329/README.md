@@ -1,4 +1,6 @@
-# @types-owrt/libubox20240329
+# `@types-owrt/libubox20240329`
+
+This package is part of the [ucode-ts](https://github.com/alexeyandkartashov/ucode-ts/tree/master/#readme) ecosystem; for a quick start, see the [Quick start](https://github.com/alexeyandkartashov/ucode-ts/tree/master/#quick-start) section.
 
 Type declarations for selected [libubox](https://git.openwrt.org/project/libubox/)
 APIs used by OpenWrt, including the `json_script` format. This package is for

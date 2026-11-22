@@ -1,5 +1,7 @@
 # @ucode-ts/tsconfig
 
+This package is part of the [ucode-ts](https://github.com/alexeyandkartashov/ucode-ts/tree/master/#readme) ecosystem; for a quick start, see the [Quick start](https://github.com/alexeyandkartashov/ucode-ts/tree/master/#quick-start) section.
+
 TypeScript configuration presets for projects targeting the ucode runtime.
 Choose a preset for the kind of ucode artifact you are writing: a standalone
 program, an importable library/module, or declaration files describing ucode

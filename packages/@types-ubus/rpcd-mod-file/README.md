@@ -1,6 +1,6 @@
-# @types-ubus/rpcd-mod-file
+# `@types-ubus/rpcd-mod-file`
 
-This package is part of the [ucode-ts ecosystem](https://github.com/alexeyandkartashov/ucode-ts#readme).
+This package is part of the [ucode-ts](https://github.com/alexeyandkartashov/ucode-ts/tree/master/#readme) ecosystem; for a quick start, see the [Quick start](https://github.com/alexeyandkartashov/ucode-ts/tree/master/#quick-start) section.
 
 Type declarations for the `file` ubus object from OpenWrt's `rpcd-mod-file`.
 They describe authenticated file operations such as `read`, `write`, `list`,

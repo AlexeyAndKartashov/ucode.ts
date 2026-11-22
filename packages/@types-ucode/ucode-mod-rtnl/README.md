@@ -1,10 +1,10 @@
-This package is part of the [ucode-ts](https://github.com/alexeyandkartashov/ucode-ts#readme) project.
+This package is part of the [ucode-ts](https://github.com/alexeyandkartashov/ucode-ts/tree/master/#readme) ecosystem; for a quick start, see the [Quick start](https://github.com/alexeyandkartashov/ucode-ts/tree/master/#quick-start) section.
 
 > **STUB: the declarations for this module are incomplete.** Requests and
 > netlink message payloads are typed as `unknown`, and the command, group, and
 > attribute constants are not exported yet.
 
-# @types-ucode/ucode-mod-rtnl
+# `@types-ucode/ucode-mod-rtnl`
 
 Type declarations for the `rtnl` module of ucode. It provides access to the Linux routing netlink API.
 
@@ -25,7 +25,7 @@ The module is provided at runtime by the `ucode-mod-rtnl` package on OpenWrt.
 
 ## How to use
 
-See the main [README.md](https://github.com/alexeyandkartashov/ucode-ts#readme)
+See the main [README.md](https://github.com/alexeyandkartashov/ucode-ts/tree/master/#readme)
 for how to configure TypeScript to use the declaration packages.
 
 ## API

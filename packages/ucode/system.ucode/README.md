@@ -1,6 +1,8 @@
-# system.ucode
+# `system.ucode`
 
-General-purpose helper library for the **ucode runtime**. It provides an
+This package is part of the [ucode-ts](https://github.com/alexeyandkartashov/ucode-ts/tree/master/#readme) ecosystem; for a quick start, see the [Quick start](https://github.com/alexeyandkartashov/ucode-ts/tree/master/#quick-start) section.
+
+General-purpose helper library for the **[ucode](https://ucode.mein.io/) runtime**. It provides an
 error wrapper and error checks, duration formatting, filesystem executable
 checks, user information, shell execution and quoting, signal helpers, and a
 `console`-style logging namespace.

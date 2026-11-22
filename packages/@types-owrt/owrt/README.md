@@ -1,4 +1,6 @@
-# @types-owrt/owrt
+# `@types-owrt/owrt`
+
+This package is part of the [ucode-ts](https://github.com/alexeyandkartashov/ucode-ts/tree/master/#readme) ecosystem; for a quick start, see the [Quick start](https://github.com/alexeyandkartashov/ucode-ts/tree/master/#quick-start) section.
 
 Type declarations for shared OpenWrt and ucode-specific globals and types. This
 package is for **type checking only**; it does not provide runtime code.

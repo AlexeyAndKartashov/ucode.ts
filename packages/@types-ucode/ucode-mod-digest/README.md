@@ -1,6 +1,6 @@
-This package is part of the [ucode-ts](https://github.com/alexeyandkartashov/ucode-ts#readme) project.
+This package is part of the [ucode-ts](https://github.com/alexeyandkartashov/ucode-ts/tree/master/#readme) ecosystem; for a quick start, see the [Quick start](https://github.com/alexeyandkartashov/ucode-ts/tree/master/#quick-start) section.
 
-# @types-ucode/ucode-mod-digest
+# `@types-ucode/ucode-mod-digest`
 
 Type declarations for the `digest` module of ucode. It calculates message digests for strings and files.
 
@@ -21,7 +21,7 @@ The module is provided at runtime by the `ucode-mod-digest` package on OpenWrt.
 
 ## How to use
 
-See the main [README.md](https://github.com/alexeyandkartashov/ucode-ts#readme)
+See the main [README.md](https://github.com/alexeyandkartashov/ucode-ts/tree/master/#readme)
 for how to configure TypeScript to use the declaration packages.
 
 ## API

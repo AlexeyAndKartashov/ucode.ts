@@ -1,7 +1,10 @@
-# flatry.ucode
+# `flatry.ucode`
 
-Small result-based error-handling helper for the **ucode runtime**. `flatry`
-executes a callback and returns a tuple containing either its value or a
+This package is part of the [ucode-ts](https://github.com/alexeyandkartashov/ucode-ts/tree/master/#readme) ecosystem; for a quick start, see the [Quick start](https://github.com/alexeyandkartashov/ucode-ts/tree/master/#quick-start) section.
+
+Small result-based error-handling helper for the **[ucode](https://ucode.mein.io/) runtime**.
+
+`flatry` executes a callback and returns a tuple containing either its value or a
 normalized `Error`; `ok` and `fail` construct the corresponding results.
 
 ## Important: source is not ucode

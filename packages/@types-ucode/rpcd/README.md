@@ -1,6 +1,6 @@
-This package is part of the [ucode-ts](https://github.com/alexeyandkartashov/ucode-ts#readme) project.
+This package is part of the [ucode-ts](https://github.com/alexeyandkartashov/ucode-ts/tree/master/#readme) ecosystem; for a quick start, see the [Quick start](https://github.com/alexeyandkartashov/ucode-ts/tree/master/#quick-start) section.
 
-# @types-ucode/rpcd
+# `@types-ucode/rpcd`
 
 Type declarations for the ucode environment provided by [rpcd](https://github.com/openwrt/rpcd): the global `UBUS_STATUS_*` constants and the `RPCD` object map type.
 
@@ -21,7 +21,7 @@ The globals are available in rpcd ucode scripts; the package does not declare an
 
 ## How to use
 
-See the main [README.md](https://github.com/alexeyandkartashov/ucode-ts#readme)
+See the main [README.md](https://github.com/alexeyandkartashov/ucode-ts/tree/master/#readme)
 for how to configure TypeScript to use the declaration packages.
 
 ## API

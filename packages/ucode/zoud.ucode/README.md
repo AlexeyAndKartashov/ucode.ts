@@ -1,7 +1,9 @@
-# zoud.ucode
+# `zoud.ucode`
+
+This package is part of the [ucode-ts](https://github.com/alexeyandkartashov/ucode-ts/tree/master/#readme) ecosystem; for a quick start, see the [Quick start](https://github.com/alexeyandkartashov/ucode-ts/tree/master/#quick-start) section.
 
 An implementation of [Zod](https://github.com/colinhacks/zod) for the
-**ucode runtime**. It provides schemas for primitive values, arrays, objects,
+**[ucode](https://ucode.mein.io/) runtime**. It provides schemas for primitive values, arrays, objects,
 unions, numbers, strings, and OpenWrt address formats, with parsing, safe
 parsing, refinement, transformation, and inferred input/output types. Its API
 follows Zod where that fits ucode, with platform-driven differences described
@@ -114,5 +116,5 @@ than leaking the internal sentinel `z.UNDEFINED`.
 
 ## Benchmarks
 
-See the [`benchmarks` package README](https://github.com/alexeyandkartashov/ucode-ts/blob/master/packages/benchmarks/README.md)
+See the [`benchmarks` package README](https://github.com/alexeyandkartashov/ucode-ts/tree/master/packages/benchmarks/README.md)
 for instructions to build and run the ucode and JavaScript benchmarks.

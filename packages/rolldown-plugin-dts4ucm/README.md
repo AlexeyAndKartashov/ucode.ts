@@ -1,5 +1,7 @@
 # rolldown-plugin-dts4ucm
 
+This package is part of the [ucode-ts](https://github.com/alexeyandkartashov/ucode-ts/tree/master/#readme) ecosystem; for a quick start, see the [Quick start](https://github.com/alexeyandkartashov/ucode-ts/tree/master/#quick-start) section.
+
 Rolldown plugin that converts generated TypeScript declaration files into ucode
 module declarations (UCM) as part of a build.
 
@@ -22,4 +24,4 @@ and its `Dts4UcmPluginOptions` type. It is build tooling for Node.js; the
 generated UCM files are intended for ucode.
 
 For full documentation of the declaration converter, see the
-[`@ucode-ts/dts4ucm` README](https://github.com/alexeyandkartashov/ucode-ts/blob/master/packages/@ucode-ts/dts4ucm/README.md).
+[`@ucode-ts/dts4ucm` README](https://github.com/alexeyandkartashov/ucode-ts/tree/master/packages/@ucode-ts/dts4ucm/README.md).

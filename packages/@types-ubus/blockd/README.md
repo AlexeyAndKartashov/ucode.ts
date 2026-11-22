@@ -1,6 +1,6 @@
-# @types-ubus/blockd
+# `@types-ubus/blockd`
 
-This package is part of the [ucode-ts ecosystem](https://github.com/alexeyandkartashov/ucode-ts#readme).
+This package is part of the [ucode-ts](https://github.com/alexeyandkartashov/ucode-ts/tree/master/#readme) ecosystem; for a quick start, see the [Quick start](https://github.com/alexeyandkartashov/ucode-ts/tree/master/#quick-start) section.
 
 Type declarations for the `block` ubus object provided by OpenWrt's
 `blockd` service. The `block` method types cover storage hotplug, mount,

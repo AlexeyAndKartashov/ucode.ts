@@ -1,7 +1,9 @@
-# ucode-mod
+# `ucode-mod`
+
+This package is part of the [ucode-ts](https://github.com/alexeyandkartashov/ucode-ts/tree/master/#readme) ecosystem; for a quick start, see the [Quick start](https://github.com/alexeyandkartashov/ucode-ts/tree/master/#quick-start) section.
 
 `ucode-mod` provides typed wrappers for optional native modules exposed by the
-**ucode runtime** on OpenWrt. It is intended for ucode programs written in
+**[ucode](https://ucode.mein.io/) runtime** on OpenWrt. It is intended for ucode programs written in
 TypeScript: imports give you the native module's API together with its types,
 while the wrapper makes native error handling more consistent.
 

@@ -1,6 +1,6 @@
-# @types-ubus/ubus
+# `@types-ubus/ubus`
 
-This package is part of the [ucode-ts ecosystem](https://github.com/alexeyandkartashov/ucode-ts#readme).
+This package is part of the [ucode-ts](https://github.com/alexeyandkartashov/ucode-ts/tree/master/#readme) ecosystem; for a quick start, see the [Quick start](https://github.com/alexeyandkartashov/ucode-ts/tree/master/#quick-start) section.
 
 Shared type declarations for ubus method signatures, notifications, and RPC
 sessions. Other `@types-ubus/*` packages build on this package to add the

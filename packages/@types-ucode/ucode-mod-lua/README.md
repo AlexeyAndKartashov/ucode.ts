@@ -1,9 +1,9 @@
-This package is part of the [ucode-ts](https://github.com/alexeyandkartashov/ucode-ts#readme) project.
+This package is part of the [ucode-ts](https://github.com/alexeyandkartashov/ucode-ts/tree/master/#readme) ecosystem; for a quick start, see the [Quick start](https://github.com/alexeyandkartashov/ucode-ts/tree/master/#quick-start) section.
 
 > **STUB: the declarations for this module are not implemented yet.** Only the
 > module itself is declared, so its API is not typed.
 
-# @types-ucode/ucode-mod-lua
+# `@types-ucode/ucode-mod-lua`
 
 Type declarations for the `lua` module, which bridges ucode and Lua.
 
@@ -17,5 +17,5 @@ The module is provided at runtime by the `ucode-mod-lua` package on OpenWrt.
 
 ## How to use
 
-See the main [README.md](https://github.com/alexeyandkartashov/ucode-ts#readme)
+See the main [README.md](https://github.com/alexeyandkartashov/ucode-ts/tree/master/#readme)
 for how to configure TypeScript to use the declaration packages.
