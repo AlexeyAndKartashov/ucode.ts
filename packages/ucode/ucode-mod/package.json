@@ -57,8 +57,9 @@
     }
   },
   "files": [
+    "src",
     "dist",
-    "!dist/**/*.map"
+    "!dist/**/*.js.map"
   ],
   "scripts": {
     "build": "tsc --build",
