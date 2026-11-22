@@ -1,6 +1,6 @@
 # @ucode-ts/js2uc
 
-This package is part of the [ucode-ts](https://github.com/alexeyandkartashov/ucode-ts/tree/master/#readme) ecosystem; for a quick start, see the [Quick start](https://github.com/alexeyandkartashov/ucode-ts/tree/master/#quick-start) section.
+This package is part of the [ucode-ts](https://github.com/alexeyandkartashov/ucode-ts#readme) ecosystem; for a quick start, see the [Quick start](https://github.com/alexeyandkartashov/ucode-ts/tree/master/#quick-start) section.
 
 Node.js library that transforms a supported subset of JavaScript and
 TypeScript into source for the ucode runtime. Its default pipeline combines

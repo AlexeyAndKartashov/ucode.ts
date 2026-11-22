@@ -132,6 +132,38 @@ built-ins, add their matching `@types-ucode/*`, `@types-ubus/*`, or
 `@types-owrt/*` package as a development dependency; declarations provide types
 only, not the router-side implementation.
 
+### Installing runtime packages on OpenWrt
+
+Type declaration packages are installed on the development machine for
+type-checking; they do not install anything on the router. Install the runtime
+package that provides each API you use. Programs running in ucode require the
+`ucode` interpreter on the router; ucode module declarations may also name an
+additional `ucode-mod-*` or LuCI runtime package. Check each declaration
+package's README for the corresponding runtime package. These packages may
+already be installed by the firmware.
+
+In LuCI, open **System → Software**, update the package lists, then search for
+and install the required package names.
+
+Over SSH, use the package manager provided by your OpenWrt release. For example,
+to install ucode and its filesystem module:
+
+```sh
+opkg update
+opkg install ucode ucode-mod-fs
+```
+
+On releases using `apk` (OpenWrt >= 25.15), run:
+
+```sh
+apk -U add ucode ucode-mod-fs
+```
+
+Replace `ucode-mod-fs` with the runtime package named by the declaration
+package. For ubus and other OpenWrt declarations, install the package providing
+the service or API described in that package's README; the ucode interpreter
+is only required when the program itself runs in ucode.
+
 For detailed configuration and options, see the READMEs for
 [`@ucode-ts/tsconfig`](https://github.com/alexeyandkartashov/ucode-ts/tree/master/packages/@ucode-ts/tsconfig/README.md),
 [`@aak-core/tsconfig`](https://github.com/alexeyandkartashov/ucode-ts/tree/master/packages/@aak-core/tsconfig/README.md),
@@ -329,6 +361,22 @@ The workspace uses pnpm and Turborepo. With the repository's supported Node.js a
 pnpm check
 pnpm build
 ```
+
+To check one package, filter by its `name` from `package.json`:
+
+```sh
+pnpm --filter @aak-utils/path check
+```
+
+For packages that declare Vitest as a development dependency, run tests directly
+without watch mode with:
+
+```sh
+pnpm --filter @aak-utils/path exec vitest run
+```
+
+Some packages include tests in their `check` script; inspect that package's
+`package.json` to see which checks it runs.
 
 ### Releasing packages
 

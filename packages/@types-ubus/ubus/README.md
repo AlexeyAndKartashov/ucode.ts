@@ -1,6 +1,6 @@
 # `@types-ubus/ubus`
 
-This package is part of the [ucode-ts](https://github.com/alexeyandkartashov/ucode-ts/tree/master/#readme) ecosystem; for a quick start, see the [Quick start](https://github.com/alexeyandkartashov/ucode-ts/tree/master/#quick-start) section.
+This package is part of the [ucode-ts](https://github.com/alexeyandkartashov/ucode-ts#readme) ecosystem; for a quick start, see the [Quick start](https://github.com/alexeyandkartashov/ucode-ts/tree/master/#quick-start) section.
 
 Shared type declarations for ubus method signatures, notifications, and RPC
 sessions. Other `@types-ubus/*` packages build on this package to add the
@@ -10,6 +10,10 @@ only**.
 ```sh
 pnpm add -D @types-ubus/ubus
 ```
+
+**OpenWrt runtime:** `ubus` provides the service/API described here. This package supplies
+types only.
+See [installation instructions](https://github.com/alexeyandkartashov/ucode-ts/tree/master/README.md#installing-runtime-packages-on-openwrt).
 
 The `@types-ubus/ubus/types` subpath exports helpers such as `DeclareHandler`,
 `DeclareHandlerWithAuth`, `UbusHandler`, and `UbusEventData`. The root entry

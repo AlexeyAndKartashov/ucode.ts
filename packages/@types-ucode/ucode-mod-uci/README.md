@@ -1,4 +1,4 @@
-This package is part of the [ucode-ts](https://github.com/alexeyandkartashov/ucode-ts/tree/master/#readme) ecosystem; for a quick start, see the [Quick start](https://github.com/alexeyandkartashov/ucode-ts/tree/master/#quick-start) section.
+This package is part of the [ucode-ts](https://github.com/alexeyandkartashov/ucode-ts#readme) ecosystem; for a quick start, see the [Quick start](https://github.com/alexeyandkartashov/ucode-ts/tree/master/#quick-start) section.
 
 # `@types-ucode/ucode-mod-uci`
 
@@ -12,6 +12,11 @@ describes the module as implemented by `ucode-mod-uci` on OpenWrt.
 ```sh
 pnpm add -D @types-ucode/ucode-mod-uci
 ```
+
+**OpenWrt runtime:** `ucode`, `ucode-mod-uci`. The `ucode` interpreter must be installed
+on the router to run ucode programs; install the module package too if it is not already
+present.
+See [installation instructions](https://github.com/alexeyandkartashov/ucode-ts/tree/master/README.md#installing-runtime-packages-on-openwrt).
 
 The declarations use `declare module 'uci'`, so importing the module is enough
 for the types to apply:
@@ -35,7 +40,7 @@ The module is provided at runtime by the `ucode-mod-uci` package on OpenWrt.
 
 ## How to use
 
-See the main [README.md](https://github.com/alexeyandkartashov/ucode-ts/tree/master/#readme)
+See the main [README.md](https://github.com/alexeyandkartashov/ucode-ts#readme)
 for how to configure TypeScript to use the declaration packages.
 
 ## API

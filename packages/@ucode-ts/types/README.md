@@ -1,6 +1,6 @@
 # @ucode-ts/types
 
-This package is part of the [ucode-ts](https://github.com/alexeyandkartashov/ucode-ts/tree/master/#readme) ecosystem; for a quick start, see the [Quick start](https://github.com/alexeyandkartashov/ucode-ts/tree/master/#quick-start) section.
+This package is part of the [ucode-ts](https://github.com/alexeyandkartashov/ucode-ts#readme) ecosystem; for a quick start, see the [Quick start](https://github.com/alexeyandkartashov/ucode-ts/tree/master/#quick-start) section.
 
 TypeScript-only utility types designed to work in both JavaScript/TypeScript
 projects and projects targeting the **[ucode](https://ucode.mein.io/) runtime**. The package re-exports

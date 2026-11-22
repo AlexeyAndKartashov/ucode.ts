@@ -1,6 +1,6 @@
 # `openwrt.ucode`
 
-This package is part of the [ucode-ts](https://github.com/alexeyandkartashov/ucode-ts/tree/master/#readme) ecosystem; for a quick start, see the [Quick start](https://github.com/alexeyandkartashov/ucode-ts/tree/master/#quick-start) section.
+This package is part of the [ucode-ts](https://github.com/alexeyandkartashov/ucode-ts#readme) ecosystem; for a quick start, see the [Quick start](https://github.com/alexeyandkartashov/ucode-ts/tree/master/#quick-start) section.
 
 OpenWrt-specific utility library for the **[ucode](https://ucode.mein.io/) runtime**. It groups helpers
 for board information, network and storage queries, users and groups, LEDs,
