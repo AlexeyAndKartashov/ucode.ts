@@ -1,8 +1,8 @@
-**English** | [Russian](https://github.com/alexeyandkartashov/ucode-ts/blob/master/packages/@ucode-ts/rolldown/README.ru.md)
+**English** | [Russian](https://github.com/alexeyandkartashov/ucode.ts/blob/master/packages/@ucode-ts/rolldown/README.ru.md)
 
 # @ucode-ts/rolldown
 
-This package is part of the [ucode-ts](https://github.com/alexeyandkartashov/ucode-ts#readme) ecosystem; for a quick start, see the [Quick start](https://github.com/alexeyandkartashov/ucode-ts/tree/master/#quick-start) section.
+This package is part of the [ucode.ts](https://github.com/alexeyandkartashov/ucode.ts#readme) ecosystem; for a quick start, see the [Quick start](https://github.com/alexeyandkartashov/ucode.ts/tree/master/#quick-start) section.
 
 Rolldown configuration helpers for building ucode programs and libraries from
 TypeScript sources. Choose a helper based on the artifact you need:
@@ -65,13 +65,13 @@ export default defineConfigUcode({
 It enables TypeScript config discovery, treats `.uc` and `.ucode` files as
 JavaScript input, and configures the build for ucode output. By default it
 uses the `dist` directory, `dce-only` minification, and no source maps. It
-installs the [`js2uc`](https://github.com/alexeyandkartashov/ucode-ts/tree/master/packages/@ucode-ts/js2uc)
-transform and [strips region comments](https://github.com/alexeyandkartashov/ucode-ts/tree/master/packages/rolldown-plugin-strip-region-comments)
+installs the [`js2uc`](https://github.com/alexeyandkartashov/ucode.ts/tree/master/packages/@ucode-ts/js2uc)
+transform and [strips region comments](https://github.com/alexeyandkartashov/ucode.ts/tree/master/packages/rolldown-plugin-strip-region-comments)
 by default. Tree-shaking treats known ambient ucode modules as side-effect-free.
 
 Base options include:
 
-- `js2uc` — options passed to the [`js2uc`](https://github.com/alexeyandkartashov/ucode-ts/tree/master/packages/@ucode-ts/js2uc)
+- `js2uc` — options passed to the [`js2uc`](https://github.com/alexeyandkartashov/ucode.ts/tree/master/packages/@ucode-ts/js2uc)
   transform.
 - `stripRegionComments` — enables comment stripping (default `true`) or
   configures its include/exclude filters.
@@ -166,4 +166,4 @@ runtime and declaration builds.
 
 Diagram to help understand how modules work in ucode:
 
-![Flowchart illustrating ucode module loading](https://raw.githubusercontent.com/alexeyandkartashov/ucode-ts/master/packages/@ucode-ts/rolldown/assets/ucode-modules.drawio.png)
+![Flowchart illustrating ucode module loading](https://raw.githubusercontent.com/alexeyandkartashov/ucode.ts/master/packages/@ucode-ts/rolldown/assets/ucode-modules.drawio.png)

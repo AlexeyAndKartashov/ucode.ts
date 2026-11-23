@@ -1,8 +1,8 @@
-[English](https://github.com/alexeyandkartashov/ucode-ts/blob/master/packages/@ucode-ts/eslint/README.md) | **Russian**
+[English](https://github.com/alexeyandkartashov/ucode.ts/blob/master/packages/@ucode-ts/eslint/README.md) | **Russian**
 
 # @ucode-ts/eslint
 
-Этот пакет входит в экосистему [ucode-ts](https://github.com/alexeyandkartashov/ucode-ts#readme). Краткое руководство приведено в разделе [«Быстрый старт»](https://github.com/alexeyandkartashov/ucode-ts/tree/master/#quick-start).
+Этот пакет входит в экосистему [ucode.ts](https://github.com/alexeyandkartashov/ucode.ts#readme). Краткое руководство приведено в разделе [«Быстрый старт»](https://github.com/alexeyandkartashov/ucode.ts/tree/master/#quick-start).
 
 Плоская конфигурация ESLint для TypeScript, компилируемого в OpenWrt ucode. Она расширяет `@aak-core/eslint` и обнаруживает синтаксис и API JavaScript за пределами подмножества ucode, используемого этим инструментарием: `typeof` во время выполнения, `instanceof`, классы, аксессоры, асинхронные функции и `await`, генераторы, `using`, метки и стандартные символы, например `Symbol.iterator`.
 

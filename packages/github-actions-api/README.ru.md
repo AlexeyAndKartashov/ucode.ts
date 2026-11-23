@@ -1,4 +1,4 @@
-[English](https://github.com/alexeyandkartashov/ucode-ts/blob/master/packages/github-actions-api/README.md) | **Russian**
+[English](https://github.com/alexeyandkartashov/ucode.ts/blob/master/packages/github-actions-api/README.md) | **Russian**
 
 # github-actions-api
 

@@ -1,4 +1,4 @@
-**English** | [Russian](https://github.com/alexeyandkartashov/ucode-ts/blob/master/packages/@aak-core/eslint/README.ru.md)
+**English** | [Russian](https://github.com/alexeyandkartashov/ucode.ts/blob/master/packages/@aak-core/eslint/README.ru.md)
 
 # @aak-core/eslint
 

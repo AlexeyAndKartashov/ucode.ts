@@ -1,6 +1,6 @@
-[English](https://github.com/alexeyandkartashov/ucode-ts/blob/master/packages/@types-ucode/rpcd/README.md) | **Russian**
+[English](https://github.com/alexeyandkartashov/ucode.ts/blob/master/packages/@types-ucode/rpcd/README.md) | **Russian**
 
-Этот пакет входит в экосистему [ucode-ts](https://github.com/alexeyandkartashov/ucode-ts#readme). Краткое руководство приведено в разделе [«Быстрый старт»](https://github.com/alexeyandkartashov/ucode-ts/tree/master/#quick-start).
+Этот пакет входит в экосистему [ucode.ts](https://github.com/alexeyandkartashov/ucode.ts#readme). Краткое руководство приведено в разделе [«Быстрый старт»](https://github.com/alexeyandkartashov/ucode.ts/tree/master/#quick-start).
 
 # `@types-ucode/rpcd`
 
@@ -12,7 +12,7 @@
 npm i -D @types-ucode/rpcd
 ```
 
-**Рантайм OpenWrt:** нужны `ucode` и `rpcd`. Для запуска программ ucode на маршрутизаторе установите интерпретатор `ucode`; пакет `rpcd` также должен быть установлен. См. [инструкции по установке](https://github.com/alexeyandkartashov/ucode-ts/tree/master/README.md#installing-runtime-packages-on-openwrt).
+**Рантайм OpenWrt:** нужны `ucode` и `rpcd`. Для запуска программ ucode на маршрутизаторе установите интерпретатор `ucode`; пакет `rpcd` также должен быть установлен. См. [инструкции по установке](https://github.com/alexeyandkartashov/ucode.ts/tree/master/README.md#installing-runtime-packages-on-openwrt).
 
 ```ts
 function check(status) {
@@ -25,7 +25,7 @@ function check(status) {
 
 ## Использование
 
-О том, как настроить TypeScript для работы с пакетами объявлений типов, см. основной [README](https://github.com/alexeyandkartashov/ucode-ts#readme).
+О том, как настроить TypeScript для работы с пакетами объявлений типов, см. основной [README](https://github.com/alexeyandkartashov/ucode.ts#readme).
 
 ## API
 

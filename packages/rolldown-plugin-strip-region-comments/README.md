@@ -1,4 +1,4 @@
-**English** | [Russian](https://github.com/alexeyandkartashov/ucode-ts/blob/master/packages/rolldown-plugin-strip-region-comments/README.ru.md)
+**English** | [Russian](https://github.com/alexeyandkartashov/ucode.ts/blob/master/packages/rolldown-plugin-strip-region-comments/README.ru.md)
 
 # rolldown-plugin-strip-region-comments
 

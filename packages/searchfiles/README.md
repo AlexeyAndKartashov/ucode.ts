@@ -1,4 +1,4 @@
-**English** | [Russian](https://github.com/alexeyandkartashov/ucode-ts/blob/master/packages/searchfiles/README.ru.md)
+**English** | [Russian](https://github.com/alexeyandkartashov/ucode.ts/blob/master/packages/searchfiles/README.ru.md)
 
 # searchfiles
 

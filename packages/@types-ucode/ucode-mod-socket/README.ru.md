@@ -1,6 +1,6 @@
-[English](https://github.com/alexeyandkartashov/ucode-ts/blob/master/packages/@types-ucode/ucode-mod-socket/README.md) | **Russian**
+[English](https://github.com/alexeyandkartashov/ucode.ts/blob/master/packages/@types-ucode/ucode-mod-socket/README.md) | **Russian**
 
-Этот пакет входит в экосистему [ucode-ts](https://github.com/alexeyandkartashov/ucode-ts#readme). Краткое руководство приведено в разделе [«Быстрый старт»](https://github.com/alexeyandkartashov/ucode-ts/tree/master/#quick-start).
+Этот пакет входит в экосистему [ucode.ts](https://github.com/alexeyandkartashov/ucode.ts#readme). Краткое руководство приведено в разделе [«Быстрый старт»](https://github.com/alexeyandkartashov/ucode.ts/tree/master/#quick-start).
 
 # `@types-ucode/ucode-mod-socket`
 
@@ -12,7 +12,7 @@
 npm i -D @types-ucode/ucode-mod-socket
 ```
 
-**Рантайм OpenWrt:** `ucode`, `ucode-mod-socket`. Для запуска программ ucode на маршрутизаторе нужен интерпретатор `ucode`; также установите пакет модуля, если его ещё нет. См. [инструкции по установке](https://github.com/alexeyandkartashov/ucode-ts/tree/master/README.md#installing-runtime-packages-on-openwrt).
+**Рантайм OpenWrt:** `ucode`, `ucode-mod-socket`. Для запуска программ ucode на маршрутизаторе нужен интерпретатор `ucode`; также установите пакет модуля, если его ещё нет. См. [инструкции по установке](https://github.com/alexeyandkartashov/ucode.ts/tree/master/README.md#installing-runtime-packages-on-openwrt).
 
 ```ts
 import { AF_INET6, IPPROTO_UDP, SOCK_DGRAM, create, sockaddr } from 'socket'
@@ -25,7 +25,7 @@ const address = sockaddr({ family: AF_INET6, address: '::1', port: 53 })
 
 ## Использование
 
-О том, как настроить TypeScript для работы с пакетами объявлений типов, см. основной [README](https://github.com/alexeyandkartashov/ucode-ts#readme).
+О том, как настроить TypeScript для работы с пакетами объявлений типов, см. основной [README](https://github.com/alexeyandkartashov/ucode.ts#readme).
 
 ## API
 

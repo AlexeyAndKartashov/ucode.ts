@@ -1,4 +1,4 @@
-[English](https://github.com/alexeyandkartashov/ucode-ts/blob/master/packages/rolldown-find-config/README.md) | **Russian**
+[English](https://github.com/alexeyandkartashov/ucode.ts/blob/master/packages/rolldown-find-config/README.md) | **Russian**
 
 # rolldown-find-config
 

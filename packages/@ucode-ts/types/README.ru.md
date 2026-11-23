@@ -1,14 +1,14 @@
-[English](https://github.com/alexeyandkartashov/ucode-ts/blob/master/packages/@ucode-ts/types/README.md) | **Russian**
+[English](https://github.com/alexeyandkartashov/ucode.ts/blob/master/packages/@ucode-ts/types/README.md) | **Russian**
 
 # @ucode-ts/types
 
-Этот пакет входит в экосистему [ucode-ts](https://github.com/alexeyandkartashov/ucode-ts#readme). Краткое руководство приведено в разделе [«Быстрый старт»](https://github.com/alexeyandkartashov/ucode-ts/tree/master/#quick-start).
+Этот пакет входит в экосистему [ucode.ts](https://github.com/alexeyandkartashov/ucode.ts#readme). Краткое руководство приведено в разделе [«Быстрый старт»](https://github.com/alexeyandkartashov/ucode.ts/tree/master/#quick-start).
 
 Вспомогательные типы TypeScript, предназначенные для проектов JavaScript/TypeScript и проектов, нацеленных на рантайм **[ucode](https://ucode.mein.io/)**. Пакет повторно экспортирует общие определения из `@aak-core/types` и добавляет хэлперы для ucode.
 
 ## Зачем нужен этот пакет
 
-Универсальные библиотеки вспомогательных типов, например Type-Fest, рассчитаны на стандартную среду типов JavaScript. Их определения могут зависеть от специфичных для JavaScript глобальных объектов и API — например, `Date`, API `Promise` или свойств вроде `.length`, — которые в ucode отсутствуют или работают иначе. Эффективная среда TypeScript для ucode определяется его собственными глобальными объектами и модулями, объявленными в [`@types-ucode/ucode`](https://github.com/alexeyandkartashov/ucode-ts/tree/master/packages/@types-ucode/ucode/README.ru.md).
+Универсальные библиотеки вспомогательных типов, например Type-Fest, рассчитаны на стандартную среду типов JavaScript. Их определения могут зависеть от специфичных для JavaScript глобальных объектов и API — например, `Date`, API `Promise` или свойств вроде `.length`, — которые в ucode отсутствуют или работают иначе. Эффективная среда TypeScript для ucode определяется его собственными глобальными объектами и модулями, объявленными в [`@types-ucode/ucode`](https://github.com/alexeyandkartashov/ucode.ts/tree/master/packages/@types-ucode/ucode/README.ru.md).
 
 Вместо того чтобы подключать к коду ucode ambient-типы JavaScript ради обычных вспомогательных типов, этот пакет предлагает набор, работающий в обеих средах. В нём только объявления: пакет не добавляет функции времени выполнения, полифилы JavaScript или модули ucode.
 
@@ -47,8 +47,8 @@ import type { ObjectPaths } from '@ucode-ts/types/object'
 
 Большинство утилит снабжено проверками типов рядом с определениями. В этих проверках показаны характерные входные данные и точные типы, получаемые каждой утилитой; их можно использовать как примеры при выборе и применении типа. Это проверки типов TypeScript, а не тесты времени выполнения.
 
-- [Общие определения утилит и тесты](https://github.com/alexeyandkartashov/ucode-ts/tree/master/packages/@aak-core/types/types)
-- [Определение и тесты `ObjectPaths`](https://github.com/alexeyandkartashov/ucode-ts/tree/master/packages/@ucode-ts/types/types/object.d.ts)
+- [Общие определения утилит и тесты](https://github.com/alexeyandkartashov/ucode.ts/tree/master/packages/@aak-core/types/types)
+- [Определение и тесты `ObjectPaths`](https://github.com/alexeyandkartashov/ucode.ts/tree/master/packages/@ucode-ts/types/types/object.d.ts)
 
 ## Использование с ucode
 

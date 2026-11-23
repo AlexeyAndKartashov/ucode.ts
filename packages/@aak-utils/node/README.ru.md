@@ -1,4 +1,4 @@
-[English](https://github.com/alexeyandkartashov/ucode-ts/blob/master/packages/@aak-utils/node/README.md) | **Russian**
+[English](https://github.com/alexeyandkartashov/ucode.ts/blob/master/packages/@aak-utils/node/README.md) | **Russian**
 
 # @aak-utils/node
 

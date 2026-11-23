@@ -1,8 +1,8 @@
-**English** | [Russian](https://github.com/alexeyandkartashov/ucode-ts/blob/master/packages/ucode/ucode-mod/README.ru.md)
+**English** | [Russian](https://github.com/alexeyandkartashov/ucode.ts/blob/master/packages/ucode/ucode-mod/README.ru.md)
 
 # `ucode-mod`
 
-This package is part of the [ucode-ts](https://github.com/alexeyandkartashov/ucode-ts#readme) ecosystem; for a quick start, see the [Quick start](https://github.com/alexeyandkartashov/ucode-ts/tree/master/#quick-start) section.
+This package is part of the [ucode.ts](https://github.com/alexeyandkartashov/ucode.ts#readme) ecosystem; for a quick start, see the [Quick start](https://github.com/alexeyandkartashov/ucode.ts/tree/master/#quick-start) section.
 
 `ucode-mod` provides typed wrappers for optional native modules exposed by the
 **[ucode](https://ucode.mein.io/) runtime** on OpenWrt. It is intended for ucode programs written in
@@ -13,10 +13,10 @@ while the wrapper makes native error handling more consistent.
 
 The source in this package is still JavaScript/TypeScript targeting ucode; it is
 not ready-to-run ucode. Transform it with
-[`js2uc`](https://github.com/alexeyandkartashov/ucode-ts/tree/master/packages/js2uc)
-or [`rolldown-plugin-js2uc`](https://github.com/alexeyandkartashov/ucode-ts/tree/master/packages/rolldown-plugin-js2uc).
+[`js2uc`](https://github.com/alexeyandkartashov/ucode.ts/tree/master/packages/js2uc)
+or [`rolldown-plugin-js2uc`](https://github.com/alexeyandkartashov/ucode.ts/tree/master/packages/rolldown-plugin-js2uc).
 Prefer the plugin: it is already integrated and configured in
-[`@ucode-ts/rolldown`](https://github.com/alexeyandkartashov/ucode-ts/tree/master/packages/@ucode-ts/rolldown).
+[`@ucode-ts/rolldown`](https://github.com/alexeyandkartashov/ucode.ts/tree/master/packages/@ucode-ts/rolldown).
 
 The package does not reimplement these APIs or provide Node.js equivalents.
 Calls still go to the corresponding native ucode/OpenWrt module, so the module

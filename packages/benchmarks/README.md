@@ -1,4 +1,4 @@
-**English** | [Russian](https://github.com/alexeyandkartashov/ucode-ts/blob/master/packages/benchmarks/README.ru.md)
+**English** | [Russian](https://github.com/alexeyandkartashov/ucode.ts/blob/master/packages/benchmarks/README.ru.md)
 
 ```sh
 $ pnpm build
@@ -8,4 +8,4 @@ Deploy benchmarks files from `./dist` to your machine with [`ucode`](https://uco
 
 ## Results
 
-For benchmarking refer to [`zoud.ucode`](https://github.com/alexeyandkartashov/ucode-ts/blob/master/packages/ucode/zoud.ucode#benchmarks) documentation.
+For benchmarking refer to [`zoud.ucode`](https://github.com/alexeyandkartashov/ucode.ts/blob/master/packages/ucode/zoud.ucode#benchmarks) documentation.

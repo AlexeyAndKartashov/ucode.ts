@@ -1,4 +1,4 @@
-[English](https://github.com/alexeyandkartashov/ucode-ts/blob/master/packages/rolldown-external-internal/README.md) | **Russian**
+[English](https://github.com/alexeyandkartashov/ucode.ts/blob/master/packages/rolldown-external-internal/README.md) | **Russian**
 
 # rolldown-external-internal
 

@@ -1,8 +1,8 @@
-[English](https://github.com/alexeyandkartashov/ucode-ts/blob/master/packages/@ucode-ts/rolldown/README.md) | **Russian**
+[English](https://github.com/alexeyandkartashov/ucode.ts/blob/master/packages/@ucode-ts/rolldown/README.md) | **Russian**
 
 # @ucode-ts/rolldown
 
-Этот пакет входит в экосистему [ucode-ts](https://github.com/alexeyandkartashov/ucode-ts#readme). Краткое руководство приведено в разделе [«Быстрый старт»](https://github.com/alexeyandkartashov/ucode-ts/tree/master/#quick-start).
+Этот пакет входит в экосистему [ucode.ts](https://github.com/alexeyandkartashov/ucode.ts#readme). Краткое руководство приведено в разделе [«Быстрый старт»](https://github.com/alexeyandkartashov/ucode.ts/tree/master/#quick-start).
 
 Хэлперы конфигурации Rolldown для сборки программ и библиотек ucode из исходников TypeScript. Выберите хэлпер в соответствии с нужным артефактом:
 
@@ -55,11 +55,11 @@ export default defineConfigUcode({
 })
 ```
 
-Функция включает поиск конфигурации TypeScript, обрабатывает файлы `.uc` и `.ucode` как входные JavaScript-файлы и настраивает сборку для ucode. По умолчанию используется каталог `dist`, минификация `dce-only` и отключены карты исходного кода. Также по умолчанию подключается преобразование [`js2uc`](https://github.com/alexeyandkartashov/ucode-ts/tree/master/packages/@ucode-ts/js2uc/README.ru.md) и [удаление комментариев областей](https://github.com/alexeyandkartashov/ucode-ts/tree/master/packages/rolldown-plugin-strip-region-comments/README.ru.md). При tree-shaking известные ambient-модули ucode считаются не имеющими побочных эффектов.
+Функция включает поиск конфигурации TypeScript, обрабатывает файлы `.uc` и `.ucode` как входные JavaScript-файлы и настраивает сборку для ucode. По умолчанию используется каталог `dist`, минификация `dce-only` и отключены карты исходного кода. Также по умолчанию подключается преобразование [`js2uc`](https://github.com/alexeyandkartashov/ucode.ts/tree/master/packages/@ucode-ts/js2uc/README.ru.md) и [удаление комментариев областей](https://github.com/alexeyandkartashov/ucode.ts/tree/master/packages/rolldown-plugin-strip-region-comments/README.ru.md). При tree-shaking известные ambient-модули ucode считаются не имеющими побочных эффектов.
 
 Основные параметры:
 
-- `js2uc` — параметры преобразования [`js2uc`](https://github.com/alexeyandkartashov/ucode-ts/tree/master/packages/@ucode-ts/js2uc/README.ru.md).
+- `js2uc` — параметры преобразования [`js2uc`](https://github.com/alexeyandkartashov/ucode.ts/tree/master/packages/@ucode-ts/js2uc/README.ru.md).
 - `stripRegionComments` — включает удаление комментариев (по умолчанию `true`) или задаёт фильтры `include`/`exclude`.
 - `analyzer` — включает анализатор бандла или передаёт ему параметры.
 
@@ -130,4 +130,4 @@ export default defineConfigUcodeLibRequirable({ input: 'src/index.ts' })
 
 Схема, поясняющая работу модулей в ucode:
 
-![Схема загрузки модулей ucode](https://raw.githubusercontent.com/alexeyandkartashov/ucode-ts/master/packages/@ucode-ts/rolldown/assets/ucode-modules.drawio.png)
+![Схема загрузки модулей ucode](https://raw.githubusercontent.com/alexeyandkartashov/ucode.ts/master/packages/@ucode-ts/rolldown/assets/ucode-modules.drawio.png)

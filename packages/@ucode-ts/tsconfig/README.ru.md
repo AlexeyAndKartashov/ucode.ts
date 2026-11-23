@@ -1,8 +1,8 @@
-[English](https://github.com/alexeyandkartashov/ucode-ts/blob/master/packages/@ucode-ts/tsconfig/README.md) | **Russian**
+[English](https://github.com/alexeyandkartashov/ucode.ts/blob/master/packages/@ucode-ts/tsconfig/README.md) | **Russian**
 
 # @ucode-ts/tsconfig
 
-Этот пакет входит в экосистему [ucode-ts](https://github.com/alexeyandkartashov/ucode-ts#readme). Краткое руководство приведено в разделе [«Быстрый старт»](https://github.com/alexeyandkartashov/ucode-ts/tree/master/#quick-start).
+Этот пакет входит в экосистему [ucode.ts](https://github.com/alexeyandkartashov/ucode.ts#readme). Краткое руководство приведено в разделе [«Быстрый старт»](https://github.com/alexeyandkartashov/ucode.ts/tree/master/#quick-start).
 
 Готовые конфигурации TypeScript для проектов, рассчитанных на рантайм ucode. Выберите вариант в зависимости от создаваемого артефакта ucode: отдельная программа, импортируемая библиотека/модуль или файлы объявлений для API ucode. Эти настройки предназначены для ucode, а не для Node.js или браузеров.
 

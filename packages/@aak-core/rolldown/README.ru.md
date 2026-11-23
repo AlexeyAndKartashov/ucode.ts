@@ -1,4 +1,4 @@
-[English](https://github.com/alexeyandkartashov/ucode-ts/blob/master/packages/@aak-core/rolldown/README.md) | **Russian**
+[English](https://github.com/alexeyandkartashov/ucode.ts/blob/master/packages/@aak-core/rolldown/README.md) | **Russian**
 
 # @aak-core/rolldown
 

@@ -1,8 +1,8 @@
-**English** | [Russian](https://github.com/alexeyandkartashov/ucode-ts/blob/master/packages/ucode/address.ucode/README.ru.md)
+**English** | [Russian](https://github.com/alexeyandkartashov/ucode.ts/blob/master/packages/ucode/address.ucode/README.ru.md)
 
 # `address.ucode`
 
-This package is part of the [ucode-ts](https://github.com/alexeyandkartashov/ucode-ts#readme) ecosystem; for a quick start, see the [Quick start](https://github.com/alexeyandkartashov/ucode-ts/tree/master/#quick-start) section.
+This package is part of the [ucode.ts](https://github.com/alexeyandkartashov/ucode.ts#readme) ecosystem; for a quick start, see the [Quick start](https://github.com/alexeyandkartashov/ucode.ts/tree/master/#quick-start) section.
 
 Address and URL utilities for the **[ucode](https://ucode.mein.io/) runtime**. The package parses and
 validates IP addresses, prefixes, CIDRs, port ranges, hostnames, and socket
@@ -12,10 +12,10 @@ addresses; it also provides address comparison and URL/URLSearchParams helpers.
 
 The source in this package is still JavaScript/TypeScript targeting ucode; it is
 not ready-to-run ucode. Transform it with
-[`js2uc`](https://github.com/alexeyandkartashov/ucode-ts/tree/master/packages/js2uc)
-or [`rolldown-plugin-js2uc`](https://github.com/alexeyandkartashov/ucode-ts/tree/master/packages/rolldown-plugin-js2uc).
+[`js2uc`](https://github.com/alexeyandkartashov/ucode.ts/tree/master/packages/js2uc)
+or [`rolldown-plugin-js2uc`](https://github.com/alexeyandkartashov/ucode.ts/tree/master/packages/rolldown-plugin-js2uc).
 Prefer the plugin: it is already integrated and configured in
-[`@ucode-ts/rolldown`](https://github.com/alexeyandkartashov/ucode-ts/tree/master/packages/@ucode-ts/rolldown).
+[`@ucode-ts/rolldown`](https://github.com/alexeyandkartashov/ucode.ts/tree/master/packages/@ucode-ts/rolldown).
 
 ```sh
 npm i address.ucode

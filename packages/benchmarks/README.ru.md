@@ -1,4 +1,4 @@
-[English](https://github.com/alexeyandkartashov/ucode-ts/blob/master/packages/benchmarks/README.md) | **Russian**
+[English](https://github.com/alexeyandkartashov/ucode.ts/blob/master/packages/benchmarks/README.md) | **Russian**
 
 ```sh
 $ pnpm build
@@ -8,4 +8,4 @@ $ pnpm build
 
 ## Результаты
 
-Результаты замеров доступны в документации [`zoud.ucode`](https://github.com/alexeyandkartashov/ucode-ts/blob/master/packages/ucode/zoud.ucode#benchmarks)
+Результаты замеров доступны в документации [`zoud.ucode`](https://github.com/alexeyandkartashov/ucode.ts/blob/master/packages/ucode/zoud.ucode#benchmarks)

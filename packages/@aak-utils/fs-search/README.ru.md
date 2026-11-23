@@ -1,4 +1,4 @@
-[English](https://github.com/alexeyandkartashov/ucode-ts/blob/master/packages/@aak-utils/fs-search/README.md) | **Russian**
+[English](https://github.com/alexeyandkartashov/ucode.ts/blob/master/packages/@aak-utils/fs-search/README.md) | **Russian**
 
 # @aak-utils/fs-search
 

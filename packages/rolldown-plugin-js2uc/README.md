@@ -1,8 +1,8 @@
-**English** | [Russian](https://github.com/alexeyandkartashov/ucode-ts/blob/master/packages/rolldown-plugin-js2uc/README.ru.md)
+**English** | [Russian](https://github.com/alexeyandkartashov/ucode.ts/blob/master/packages/rolldown-plugin-js2uc/README.ru.md)
 
 # rolldown-plugin-js2uc
 
-This package is part of the [ucode-ts](https://github.com/alexeyandkartashov/ucode-ts#readme) ecosystem; for a quick start, see the [Quick start](https://github.com/alexeyandkartashov/ucode-ts/tree/master/#quick-start) section.
+This package is part of the [ucode.ts](https://github.com/alexeyandkartashov/ucode.ts#readme) ecosystem; for a quick start, see the [Quick start](https://github.com/alexeyandkartashov/ucode.ts/tree/master/#quick-start) section.
 
 Rolldown plugin that converts supported JavaScript/TypeScript bundle output into
 ucode-compatible source. It runs in the Node.js build process; it does not
@@ -23,8 +23,8 @@ export default defineConfig({
 ```
 
 The plugin delegates JavaScript-to-ucode conversion to
-[`@ucode-ts/js2uc`](https://github.com/alexeyandkartashov/ucode-ts/tree/master/packages/%40ucode-ts/js2uc).
-See that package's [README](https://github.com/alexeyandkartashov/ucode-ts/tree/master/packages/%40ucode-ts/js2uc/README.md)
+[`@ucode-ts/js2uc`](https://github.com/alexeyandkartashov/ucode.ts/tree/master/packages/%40ucode-ts/js2uc).
+See that package's [README](https://github.com/alexeyandkartashov/ucode.ts/tree/master/packages/%40ucode-ts/js2uc/README.md)
 for details on the supported syntax and ucode-specific transforms.
 
 ## Options
@@ -54,7 +54,7 @@ used by `@ucode-ts/js2uc` cannot safely move every function declaration that a
 bundle places after its use. Inlining removes many such calls before that repair
 runs, eliminating a large share of potential runtime failures caused by
 declaration order. See the
-[`@ucode-ts/js2uc` declaration-order notes](https://github.com/alexeyandkartashov/ucode-ts/tree/master/packages/%40ucode-ts/js2uc/README.md#declaration-order)
+[`@ucode-ts/js2uc` declaration-order notes](https://github.com/alexeyandkartashov/ucode.ts/tree/master/packages/%40ucode-ts/js2uc/README.md#declaration-order)
 for the plugin's behavior and limitations.
 
 If you need to disable an optimization, prefer disabling call reduction while
@@ -109,7 +109,7 @@ complete, its `rollback` pass restores the original numeric expressions in
   sourcemaps are enabled.
 - Removes the empty `export {};` that Rolldown may add to ES-format entry
   chunks. For how modules work in ucode, see the
-  [`ucode modules` section in `@ucode-ts/js2uc`](https://github.com/alexeyandkartashov/ucode-ts/tree/master/packages/%40ucode-ts/rolldown/README.md#ucode-module-loading).
+  [`ucode modules` section in `@ucode-ts/js2uc`](https://github.com/alexeyandkartashov/ucode.ts/tree/master/packages/%40ucode-ts/rolldown/README.md#ucode-module-loading).
 - For CommonJS output, removes Rolldown's generated `__toESM` wrappers, which
   are not needed by ucode.
 - Applies the configured source-extension stripping to emitted filenames.

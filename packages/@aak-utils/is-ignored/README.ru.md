@@ -1,4 +1,4 @@
-[English](https://github.com/alexeyandkartashov/ucode-ts/blob/master/packages/@aak-utils/is-ignored/README.md) | **Russian**
+[English](https://github.com/alexeyandkartashov/ucode.ts/blob/master/packages/@aak-utils/is-ignored/README.md) | **Russian**
 
 # @aak-utils/is-ignored
 

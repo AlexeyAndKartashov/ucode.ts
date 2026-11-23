@@ -1,8 +1,8 @@
-**English** | [Russian](https://github.com/alexeyandkartashov/ucode-ts/blob/master/packages/@ucode-ts/types/README.ru.md)
+**English** | [Russian](https://github.com/alexeyandkartashov/ucode.ts/blob/master/packages/@ucode-ts/types/README.ru.md)
 
 # @ucode-ts/types
 
-This package is part of the [ucode-ts](https://github.com/alexeyandkartashov/ucode-ts#readme) ecosystem; for a quick start, see the [Quick start](https://github.com/alexeyandkartashov/ucode-ts/tree/master/#quick-start) section.
+This package is part of the [ucode.ts](https://github.com/alexeyandkartashov/ucode.ts#readme) ecosystem; for a quick start, see the [Quick start](https://github.com/alexeyandkartashov/ucode.ts/tree/master/#quick-start) section.
 
 TypeScript-only utility types designed to work in both JavaScript/TypeScript
 projects and projects targeting the **[ucode](https://ucode.mein.io/) runtime**. The package re-exports
@@ -15,7 +15,7 @@ standard JavaScript type environment. Their definitions can depend on
 JavaScript-specific globals and APIs — such as `Date`, `Promise` APIs, or
 members like `.length` — that are unavailable or behave differently in ucode.
 The effective TypeScript environment for ucode instead comes from its own
-globals and modules, declared in [`@types-ucode/ucode`](https://github.com/alexeyandkartashov/ucode-ts/tree/master/packages/@types-ucode/ucode/README.md).
+globals and modules, declared in [`@types-ucode/ucode`](https://github.com/alexeyandkartashov/ucode.ts/tree/master/packages/@types-ucode/ucode/README.md).
 
 Rather than make ucode code adopt JavaScript ambient types just to use common
 type utilities, this package provides a set intended to work seamlessly in
@@ -89,8 +89,8 @@ assertions show representative inputs and the exact types each utility
 produces, so they can also serve as examples when choosing or applying a type.
 They are TypeScript type checks, not runtime tests.
 
-- [Shared utility definitions and tests](https://github.com/alexeyandkartashov/ucode-ts/tree/master/packages/@aak-core/types/types)
-- [`ObjectPaths` definition and tests](https://github.com/alexeyandkartashov/ucode-ts/tree/master/packages/@ucode-ts/types/types/object.d.ts)
+- [Shared utility definitions and tests](https://github.com/alexeyandkartashov/ucode.ts/tree/master/packages/@aak-core/types/types)
+- [`ObjectPaths` definition and tests](https://github.com/alexeyandkartashov/ucode.ts/tree/master/packages/@ucode-ts/types/types/object.d.ts)
 
 ## Using with ucode
 

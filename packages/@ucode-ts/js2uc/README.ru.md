@@ -1,8 +1,8 @@
-[English](https://github.com/alexeyandkartashov/ucode-ts/blob/master/packages/@ucode-ts/js2uc/README.md) | **Russian**
+[English](https://github.com/alexeyandkartashov/ucode.ts/blob/master/packages/@ucode-ts/js2uc/README.md) | **Russian**
 
 # @ucode-ts/js2uc
 
-Этот пакет входит в экосистему [ucode-ts](https://github.com/alexeyandkartashov/ucode-ts#readme). Краткое руководство приведено в разделе [«Быстрый старт»](https://github.com/alexeyandkartashov/ucode-ts/tree/master/#quick-start).
+Этот пакет входит в экосистему [ucode.ts](https://github.com/alexeyandkartashov/ucode.ts#readme). Краткое руководство приведено в разделе [«Быстрый старт»](https://github.com/alexeyandkartashov/ucode.ts/tree/master/#quick-start).
 
 Библиотека Node.js, преобразующая поддерживаемое подмножество JavaScript в исходный код для рантайма ucode. Конвейер по умолчанию сочетает преобразования синтаксиса Babel с плагинами, учитывающими различия между JavaScript и ucode.
 
@@ -84,7 +84,7 @@ function looseEqIfNums(eq, l, r, tl, tr) {
 
 Например, в `function isZero(value) { return value === 0 }` статический тип параметра неизвестен, поэтому строгое сравнение заменяется вызовом `looseEqIfNums`. Если `value` числовой, он сравнивается численно между типами `int` и `double`; для других типов сохраняется строгое равенство. Параметр `eq` выбирает равенство (`true`) или неравенство (`false`), а `tl`/`tr` передают типы операндов, если преобразование уже смогло их определить.
 
-Другие варианты преобразований сравнений приведены в [тестах](https://github.com/alexeyandkartashov/ucode-ts/tree/master/packages/@ucode-ts/js2uc/src/babel/plugins/plugin-transform-ucode-fix-numbers-ops.spec.ts#L9).
+Другие варианты преобразований сравнений приведены в [тестах](https://github.com/alexeyandkartashov/ucode.ts/tree/master/packages/@ucode-ts/js2uc/src/babel/plugins/plugin-transform-ucode-fix-numbers-ops.spec.ts#L9).
 
 ### Деление и остаток
 
@@ -124,7 +124,7 @@ function d2iIfPsbl(x) {
 }
 ```
 
-Другие варианты преобразования `/` и `%` приведены в [тестах деления и остатка](https://github.com/alexeyandkartashov/ucode-ts/tree/master/packages/@ucode-ts/js2uc/src/babel/plugins/plugin-transform-ucode-fix-numbers-ops.spec.ts#L296).
+Другие варианты преобразования `/` и `%` приведены в [тестах деления и остатка](https://github.com/alexeyandkartashov/ucode.ts/tree/master/packages/@ucode-ts/js2uc/src/babel/plugins/plugin-transform-ucode-fix-numbers-ops.spec.ts#L296).
 
 ### Оператор JavaScript `in`
 
@@ -215,7 +215,7 @@ js2uc(source, {
 
 ### Повторное использование вызовов чистых глобальных функций ucode (`reduceFunctionsCalling`)
 
-`pluginTransformUcodeOptimizationReduceFunctionsCalling` избегает повторных вызовов некоторых глобальных функций ucode с одним аргументом, когда аргумент — стабильная привязка либо строковый, числовой или логический литерал. Список разрешённых функций задан в [`KNOWN_PURE_GLOBALS`](https://github.com/alexeyandkartashov/ucode-ts/tree/master/packages/@ucode-ts/js2uc/src/babel/plugins/plugin-transform-ucode-optimization-reduce-functions-calling.ts). Вызовы с несколькими аргументами, функции вне списка, локально переопределённые имена и привязки, которые могут быть переназначены, не кэшируются. Оптимизация не считает произвольные функции JavaScript чистыми.
+`pluginTransformUcodeOptimizationReduceFunctionsCalling` избегает повторных вызовов некоторых глобальных функций ucode с одним аргументом, когда аргумент — стабильная привязка либо строковый, числовой или логический литерал. Список разрешённых функций задан в [`KNOWN_PURE_GLOBALS`](https://github.com/alexeyandkartashov/ucode.ts/tree/master/packages/@ucode-ts/js2uc/src/babel/plugins/plugin-transform-ucode-optimization-reduce-functions-calling.ts). Вызовы с несколькими аргументами, функции вне списка, локально переопределённые имена и привязки, которые могут быть переназначены, не кэшируются. Оптимизация не считает произвольные функции JavaScript чистыми.
 
 Список чистых глобальных функций: `b64dec`, `b64enc`, `chr`, `gmtime`, `hex`, `hexdec`, `hexenc`, `int`, `iptoarr`, `lc`, `loadstring`, `localtime`, `ltrim`, `ord`, `regexp`, `require`, `reverse`, `rtrim`, `sprintf`, `trim`, `type`, `uc` и `uchr`.
 
@@ -225,7 +225,7 @@ js2uc(source, {
 
 ### Пример: `isEqual` из `loudash.ucode`
 
-Показательные хэлперы в `loudash.ucode` — это короткие предикаты. Использованные ниже `type`, `length`, `keys` и `exists` — встроенные глобальные функции ucode, а не вспомогательные функции JavaScript. Предикаты взяты из [`numbers.uc.ts`](https://github.com/alexeyandkartashov/ucode-ts/tree/master/packages/ucode/loudash.ucode/src/numbers.uc.ts) и [`loudash.uc.ts`](https://github.com/alexeyandkartashov/ucode-ts/tree/master/packages/ucode/loudash.uc.ts).
+Показательные хэлперы в `loudash.ucode` — это короткие предикаты. Использованные ниже `type`, `length`, `keys` и `exists` — встроенные глобальные функции ucode, а не вспомогательные функции JavaScript. Предикаты взяты из [`numbers.uc.ts`](https://github.com/alexeyandkartashov/ucode.ts/tree/master/packages/ucode/loudash.ucode/src/numbers.uc.ts) и [`loudash.uc.ts`](https://github.com/alexeyandkartashov/ucode.ts/tree/master/packages/ucode/loudash.uc.ts).
 
 После встраивания коротких предикатов повторяющиеся вызовы `type(a)` и `type(b)` становятся заметны оптимизации сокращения повторных вызовов. Результат эквивалентен коду, в котором типы кэшируются после раннего выхода `if (a === b) return true`, а затем используются при проверке чисел, массивов и объектов. Кэширование расположено именно после раннего выхода: вычисление типов раньше выполняло бы лишнюю работу, когда первое сравнение уже успешно.
 
@@ -259,4 +259,4 @@ if (value === 0) {
 
 ## Модули ucode
 
-Схему загрузки модулей ucode и её объяснение см. в документации [`@ucode-ts/rolldown`](https://github.com/alexeyandkartashov/ucode-ts/tree/master/packages/@ucode-ts/rolldown/README.ru.md#ucode-module-loading).
+Схему загрузки модулей ucode и её объяснение см. в документации [`@ucode-ts/rolldown`](https://github.com/alexeyandkartashov/ucode.ts/tree/master/packages/@ucode-ts/rolldown/README.ru.md#ucode-module-loading).

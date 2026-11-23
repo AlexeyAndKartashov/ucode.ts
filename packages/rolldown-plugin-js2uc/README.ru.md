@@ -1,8 +1,8 @@
-[English](https://github.com/alexeyandkartashov/ucode-ts/blob/master/packages/rolldown-plugin-js2uc/README.md) | **Russian**
+[English](https://github.com/alexeyandkartashov/ucode.ts/blob/master/packages/rolldown-plugin-js2uc/README.md) | **Russian**
 
 # rolldown-plugin-js2uc
 
-Этот пакет входит в экосистему [ucode-ts](https://github.com/alexeyandkartashov/ucode-ts#readme). Краткое руководство приведено в разделе [«Быстрый старт»](https://github.com/alexeyandkartashov/ucode-ts/tree/master/#quick-start).
+Этот пакет входит в экосистему [ucode.ts](https://github.com/alexeyandkartashov/ucode.ts#readme). Краткое руководство приведено в разделе [«Быстрый старт»](https://github.com/alexeyandkartashov/ucode.ts/tree/master/#quick-start).
 
 Плагин Rolldown, который преобразует выходной код бандла JavaScript/TypeScript в исходный код, совместимый с ucode. Он работает во время сборки в Node.js и не предоставляет интерпретатор JavaScript для рантайма ucode.
 
@@ -20,7 +20,7 @@ export default defineConfig({
 })
 ```
 
-Плагин передаёт преобразование JavaScript в ucode пакету [`@ucode-ts/js2uc`](https://github.com/alexeyandkartashov/ucode-ts/tree/master/packages/%40ucode-ts/js2uc/README.ru.md). Подробности о поддерживаемом синтаксисе и преобразованиях для ucode см. в его [README](https://github.com/alexeyandkartashov/ucode-ts/tree/master/packages/%40ucode-ts/js2uc/README.ru.md).
+Плагин передаёт преобразование JavaScript в ucode пакету [`@ucode-ts/js2uc`](https://github.com/alexeyandkartashov/ucode.ts/tree/master/packages/%40ucode-ts/js2uc/README.ru.md). Подробности о поддерживаемом синтаксисе и преобразованиях для ucode см. в его [README](https://github.com/alexeyandkartashov/ucode.ts/tree/master/packages/%40ucode-ts/js2uc/README.ru.md).
 
 ## Параметры
 
@@ -38,7 +38,7 @@ export default defineConfig({
 
 Допускаются и другие параметры преобразования Babel, кроме перечисленных выше параметров, которыми управляет сам плагин. Пользовательские плагины Babel передавайте через `prePlugins` или `postPlugins`.
 
-В обычных сборках не рекомендуется отключать встраивание функций. ucode не поднимает объявления, а исправление `pluginTransformUcodeFixUsageBeforeDeclaration`, используемое `@ucode-ts/js2uc`, не может безопасно переместить каждое объявление функции, оказавшееся в бандле после места использования. Встраивание устраняет многие такие вызовы до запуска исправления и тем самым предотвращает значительную часть возможных ошибок времени выполнения из-за порядка объявлений. Поведение и ограничения описаны в разделе о [порядке объявлений](https://github.com/alexeyandkartashov/ucode-ts/tree/master/packages/%40ucode-ts/js2uc/README.ru.md#declaration-order).
+В обычных сборках не рекомендуется отключать встраивание функций. ucode не поднимает объявления, а исправление `pluginTransformUcodeFixUsageBeforeDeclaration`, используемое `@ucode-ts/js2uc`, не может безопасно переместить каждое объявление функции, оказавшееся в бандле после места использования. Встраивание устраняет многие такие вызовы до запуска исправления и тем самым предотвращает значительную часть возможных ошибок времени выполнения из-за порядка объявлений. Поведение и ограничения описаны в разделе о [порядке объявлений](https://github.com/alexeyandkartashov/ucode.ts/tree/master/packages/%40ucode-ts/js2uc/README.ru.md#declaration-order).
 
 Если нужно отключить одну из оптимизаций, предпочтительно отключить сокращение повторных вызовов, оставив встраивание включённым:
 
@@ -71,6 +71,6 @@ js2uc({
 ## Прочие изменения бандла
 
 - Сохраняет комментарии и использует скрытые карты исходного кода, если в Rolldown включены sourcemap.
-- Удаляет пустой `export {};`, который Rolldown может добавить в точки входа формата ES. О работе модулей ucode см. раздел о [модулях ucode в `@ucode-ts/rolldown`](https://github.com/alexeyandkartashov/ucode-ts/tree/master/packages/%40ucode-ts/rolldown/README.ru.md#ucode-module-loading).
+- Удаляет пустой `export {};`, который Rolldown может добавить в точки входа формата ES. О работе модулей ucode см. раздел о [модулях ucode в `@ucode-ts/rolldown`](https://github.com/alexeyandkartashov/ucode.ts/tree/master/packages/%40ucode-ts/rolldown/README.ru.md#ucode-module-loading).
 - Для вывода CommonJS удаляет созданные Rolldown обёртки `__toESM`, не нужные ucode.
 - Применяет заданное удаление расширений исходных файлов к именам выходных файлов.

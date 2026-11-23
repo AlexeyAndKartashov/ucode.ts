@@ -8,7 +8,7 @@
   ],
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/alexeyandkartashov/ucode-ts.git",
+    "url": "git+https://github.com/alexeyandkartashov/ucode.ts.git",
     "directory": "packages/@types-ucode/ucode-mod-debug"
   },
   "license": "Apache-2.0",

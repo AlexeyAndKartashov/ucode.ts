@@ -9,7 +9,7 @@
   ],
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/alexeyandkartashov/ucode-ts.git",
+    "url": "git+https://github.com/alexeyandkartashov/ucode.ts.git",
     "directory": "packages/rolldown-clean-dir"
   },
   "license": "Apache-2.0",

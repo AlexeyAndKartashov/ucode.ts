@@ -1,4 +1,4 @@
-[English](https://github.com/alexeyandkartashov/ucode-ts/blob/master/.changeset/README.md) | **Russian**
+[English](https://github.com/alexeyandkartashov/ucode.ts/blob/master/.changeset/README.md) | **Russian**
 
 # Changesets
 

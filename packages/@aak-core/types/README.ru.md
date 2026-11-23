@@ -1,8 +1,8 @@
-[English](https://github.com/alexeyandkartashov/ucode-ts/blob/master/packages/@aak-core/types/README.md) | **Russian**
+[English](https://github.com/alexeyandkartashov/ucode.ts/blob/master/packages/@aak-core/types/README.md) | **Russian**
 
 # @aak-core/types
 
-Полная документация по вспомогательным типам приведена в [README `@ucode-ts/types`](https://github.com/alexeyandkartashov/ucode-ts/tree/master/packages/@ucode-ts/types/README.ru.md).
+Полная документация по вспомогательным типам приведена в [README `@ucode-ts/types`](https://github.com/alexeyandkartashov/ucode.ts/tree/master/packages/@ucode-ts/types/README.ru.md).
 
 Переиспользуемые вспомогательные типы только для TypeScript. Корневая точка входа повторно экспортирует типы для работы с массивами и функциями, JSON, строками и объектами, предикатами типов, литеральными значениями, брендингом и проверками во время компиляции.
 

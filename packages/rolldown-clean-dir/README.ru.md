@@ -1,4 +1,4 @@
-[English](https://github.com/alexeyandkartashov/ucode-ts/blob/master/packages/rolldown-clean-dir/README.md) | **Russian**
+[English](https://github.com/alexeyandkartashov/ucode.ts/blob/master/packages/rolldown-clean-dir/README.md) | **Russian**
 
 # rolldown-clean-dir
 

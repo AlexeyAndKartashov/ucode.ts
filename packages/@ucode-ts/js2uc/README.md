@@ -1,8 +1,8 @@
-**English** | [Russian](https://github.com/alexeyandkartashov/ucode-ts/blob/master/packages/@ucode-ts/js2uc/README.ru.md)
+**English** | [Russian](https://github.com/alexeyandkartashov/ucode.ts/blob/master/packages/@ucode-ts/js2uc/README.ru.md)
 
 # @ucode-ts/js2uc
 
-This package is part of the [ucode-ts](https://github.com/alexeyandkartashov/ucode-ts#readme) ecosystem; for a quick start, see the [Quick start](https://github.com/alexeyandkartashov/ucode-ts/tree/master/#quick-start) section.
+This package is part of the [ucode.ts](https://github.com/alexeyandkartashov/ucode.ts#readme) ecosystem; for a quick start, see the [Quick start](https://github.com/alexeyandkartashov/ucode.ts/tree/master/#quick-start) section.
 
 Node.js library that transforms a supported subset of JavaScript
 into source for the ucode runtime. Its default pipeline combines
@@ -163,7 +163,7 @@ other types it retains strict equality. The `eq` argument selects equality
 known to the transform when available.
 
 For more comparison transformation cases, see the
-[equality tests](https://github.com/alexeyandkartashov/ucode-ts/tree/master/packages/@ucode-ts/js2uc/src/babel/plugins/plugin-transform-ucode-fix-numbers-ops.spec.ts#L9).
+[equality tests](https://github.com/alexeyandkartashov/ucode.ts/tree/master/packages/@ucode-ts/js2uc/src/babel/plugins/plugin-transform-ucode-fix-numbers-ops.spec.ts#L9).
 
 ### Division and remainder
 
@@ -215,7 +215,7 @@ function d2iIfPsbl(x) {
 ```
 
 For more `/` and `%` transformation cases, see the
-[division and remainder tests](https://github.com/alexeyandkartashov/ucode-ts/tree/master/packages/@ucode-ts/js2uc/src/babel/plugins/plugin-transform-ucode-fix-numbers-ops.spec.ts#L296).
+[division and remainder tests](https://github.com/alexeyandkartashov/ucode.ts/tree/master/packages/@ucode-ts/js2uc/src/babel/plugins/plugin-transform-ucode-fix-numbers-ops.spec.ts#L296).
 
 ### JavaScript `in` operator
 
@@ -305,7 +305,7 @@ ucode script. This becomes especially relevant after bundling, where module
 concatenation can put a use before the function's declaration.
 
 `pluginTransformUcodeFixUsageBeforeDeclaration`
-([implementation](https://github.com/alexeyandkartashov/ucode-ts/tree/master/packages/@ucode-ts/js2uc/src/babel/plugins/plugin-transform-ucode-fix-usage-before-declaration.ts))
+([implementation](https://github.com/alexeyandkartashov/ucode.ts/tree/master/packages/@ucode-ts/js2uc/src/babel/plugins/plugin-transform-ucode-fix-usage-before-declaration.ts))
 is part of the default `js2uc()` pipeline. It runs after one-line function
 inlining when inlining is enabled, or in the standard transform pipeline when
 inlining is disabled. It tries to make remaining use-before-declaration cases
@@ -382,7 +382,7 @@ js2uc(source, {
 `pluginTransformUcodeOptimizationReduceFunctionsCalling` avoids repeating
 selected one-argument ucode global calls when the argument is a stable binding
 or a string, number, or boolean literal. The exact allowlist is maintained in
-[`KNOWN_PURE_GLOBALS`](https://github.com/alexeyandkartashov/ucode-ts/tree/master/packages/@ucode-ts/js2uc/src/babel/plugins/plugin-transform-ucode-optimization-reduce-functions-calling.ts).
+[`KNOWN_PURE_GLOBALS`](https://github.com/alexeyandkartashov/ucode.ts/tree/master/packages/@ucode-ts/js2uc/src/babel/plugins/plugin-transform-ucode-optimization-reduce-functions-calling.ts).
 Calls with multiple arguments, non-allowlisted functions, locally shadowed
 names, and bindings that may be reassigned are not cached. This optimization
 does not assume that arbitrary JavaScript functions are pure.
@@ -408,8 +408,8 @@ Disable it independently with
 The relevant helpers in `loudash.ucode` are small predicates; the primitive
 operations `type`, `length`, `keys`, and `exists` below are ucode runtime
 globals, not JavaScript helper functions. The predicates come from
-[`numbers.uc.ts`](https://github.com/alexeyandkartashov/ucode-ts/tree/master/packages/ucode/loudash.ucode/src/numbers.uc.ts) and
-[`loudash.uc.ts`](https://github.com/alexeyandkartashov/ucode-ts/tree/master/packages/ucode/loudash.ucode/src/loudash.uc.ts):
+[`numbers.uc.ts`](https://github.com/alexeyandkartashov/ucode.ts/tree/master/packages/ucode/loudash.ucode/src/numbers.uc.ts) and
+[`loudash.uc.ts`](https://github.com/alexeyandkartashov/ucode.ts/tree/master/packages/ucode/loudash.ucode/src/loudash.uc.ts):
 
 ```js
 function isInteger(arg) {
@@ -563,4 +563,4 @@ The package also exports `JS2UC_IGNORE_COMMENT`, `JS2UC_IGNORE_COMMENT_RE`, and
 ## ucode modules
 
 For a diagram to help understand how modules work in ucode, see the
-[module-loading documentation in `@ucode-ts/rolldown`](https://github.com/alexeyandkartashov/ucode-ts/tree/master/packages/@ucode-ts/rolldown#ucode-module-loading).
+[module-loading documentation in `@ucode-ts/rolldown`](https://github.com/alexeyandkartashov/ucode.ts/tree/master/packages/@ucode-ts/rolldown#ucode-module-loading).

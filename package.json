@@ -1,12 +1,12 @@
 {
-  "name": "wizard",
+  "name": "ucode.ts",
   "version": "1.0.0",
   "private": true,
-  "description": "",
+  "description": "TypeScript tooling and type declarations for ucode and OpenWrt.",
   "keywords": [],
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/alexeyandkartashov/ucode-ts.git"
+    "url": "git+https://github.com/alexeyandkartashov/ucode.ts.git"
   },
   "license": "Apache-2.0",
   "author": {

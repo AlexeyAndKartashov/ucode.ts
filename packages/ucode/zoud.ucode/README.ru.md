@@ -1,14 +1,14 @@
-[English](https://github.com/alexeyandkartashov/ucode-ts/blob/master/packages/ucode/zoud.ucode/README.md) | **Russian**
+[English](https://github.com/alexeyandkartashov/ucode.ts/blob/master/packages/ucode/zoud.ucode/README.md) | **Russian**
 
 # `zoud.ucode`
 
-Этот пакет входит в экосистему [ucode-ts](https://github.com/alexeyandkartashov/ucode-ts#readme). Краткое руководство приведено в разделе [«Быстрый старт»](https://github.com/alexeyandkartashov/ucode-ts/tree/master/#quick-start).
+Этот пакет входит в экосистему [ucode.ts](https://github.com/alexeyandkartashov/ucode.ts#readme). Краткое руководство приведено в разделе [«Быстрый старт»](https://github.com/alexeyandkartashov/ucode.ts/tree/master/#quick-start).
 
 Реализация [Zod](https://github.com/colinhacks/zod) для рантайма **[ucode](https://ucode.mein.io/)**. Она предоставляет схемы примитивных значений, массивов, объектов, объединений, чисел, строк и адресных форматов OpenWrt, а также разбор, безопасный разбор, уточнение и преобразование данных и выводимые типы входных и выходных данных. API следует Zod там, где это совместимо с ucode; отличия, обусловленные платформой, описаны ниже. Справочник исходного API см. в [документации Zod](https://zod.dev/api).
 
 ## Важно: исходный код ещё не является кодом ucode
 
-Исходники этого пакета написаны на JavaScript/TypeScript с расчётом на ucode; их нельзя запускать в ucode напрямую. Преобразуйте их с помощью [`js2uc`](https://github.com/alexeyandkartashov/ucode-ts/tree/master/packages/js2uc/README.ru.md) или [`rolldown-plugin-js2uc`](https://github.com/alexeyandkartashov/ucode-ts/tree/master/packages/rolldown-plugin-js2uc/README.ru.md). Рекомендуется плагин: он уже интегрирован и настроен в [`@ucode-ts/rolldown`](https://github.com/alexeyandkartashov/ucode-ts/tree/master/packages/@ucode-ts/rolldown/README.ru.md).
+Исходники этого пакета написаны на JavaScript/TypeScript с расчётом на ucode; их нельзя запускать в ucode напрямую. Преобразуйте их с помощью [`js2uc`](https://github.com/alexeyandkartashov/ucode.ts/tree/master/packages/js2uc/README.ru.md) или [`rolldown-plugin-js2uc`](https://github.com/alexeyandkartashov/ucode.ts/tree/master/packages/rolldown-plugin-js2uc/README.ru.md). Рекомендуется плагин: он уже интегрирован и настроен в [`@ucode-ts/rolldown`](https://github.com/alexeyandkartashov/ucode.ts/tree/master/packages/@ucode-ts/rolldown/README.ru.md).
 
 ```sh
 npm i zoud.ucode
@@ -42,13 +42,13 @@ const result = z.safeParse(schema, input)
 - Не реализованы `z.object({}).safeExtend()`, `z.void()`, `z.string().normalize()`, `z.emoji()` и `z.templateLiteral()`. В ucode нет встроенной нормализации Unicode, движок регулярных выражений не поддерживает модификатор `u`. Хотя шаблонные строки вроде `` `str${value}` `` поддерживаются, JavaScript-теги шаблонных строк вида `` tag`str${value}` `` не поддерживаются.
 - `z.bigint()` не реализован: в ucode нет целых чисел произвольной точности. Для собственных разрядностей целых используйте `z.int32()`, `z.uint32()`, `z.int64()` или `z.uint64()`. `z.infinity()` проверяет как положительную, так и отрицательную бесконечность.
 - Схема `z.date()` и её методы `.min()`/`.max()` отсутствуют: этот API для ucode не имеет аналога JavaScript `Date`. Вместо неё `z.iso.date()` проверяет строку с датой в формате ISO.
-- Схемы `z.map()` и `z.set()` отсутствуют, хотя [`loudash.ucode`](https://github.com/alexeyandkartashov/ucode-ts/tree/master/packages/ucode/loudash.ucode/README.ru.md) предоставляет полифилы `Map` и `Set`. Также отсутствуют `z.file()`, `z.promise()` и `z.instanceof()`, поскольку им нет соответствий в рантайме ucode.
+- Схемы `z.map()` и `z.set()` отсутствуют, хотя [`loudash.ucode`](https://github.com/alexeyandkartashov/ucode.ts/tree/master/packages/ucode/loudash.ucode/README.ru.md) предоставляет полифилы `Map` и `Set`. Также отсутствуют `z.file()`, `z.promise()` и `z.instanceof()`, поскольку им нет соответствий в рантайме ucode.
 - API кодеков (`z.codec()`, `z.invertCodec()`, `z.encode()` и `z.decode()`) не реализовано. `z.input<typeof Schema>` и `z.output<typeof Schema>` доступны только на **уровне типов**, как и `z.infer<typeof Schema>`.
 - `z.readonly()` делает выводимые типы входных и выходных данных `readonly`, но не замораживает значения в рантайме: в ucode нет аналога `Object.freeze()`.
 
 ### Валидаторы для ucode
 
-- `z.symbol()` проверяет символы, предоставляемые полифилом из [`loudash.ucode`](https://github.com/alexeyandkartashov/ucode-ts/tree/master/packages/ucode/loudash.ucode/README.ru.md); в самом ucode собственного типа символов нет.
+- `z.symbol()` проверяет символы, предоставляемые полифилом из [`loudash.ucode`](https://github.com/alexeyandkartashov/ucode.ts/tree/master/packages/ucode/loudash.ucode/README.ru.md); в самом ucode собственного типа символов нет.
 - Для схем URL, IP, CIDR, префиксов, диапазонов и адресов сокетов используются специализированные валидаторы `address.ucode`, а не перенесённые регулярные выражения из Zod. Реализация специально адаптирована к этим форматам для более точной и быстрой проверки.
 
 ## Представление `undefined` и отсутствующих свойств
@@ -71,7 +71,7 @@ const name = z.string().nullable().optional().parse(value)
 
 ## Бенчмарки
 
-Инструкции по сборке и запуску бенчмарков для ucode и JavaScript приведены в [README пакета `benchmarks`](https://github.com/alexeyandkartashov/ucode-ts/tree/master/packages/benchmarks/README.ru.md).
+Инструкции по сборке и запуску бенчмарков для ucode и JavaScript приведены в [README пакета `benchmarks`](https://github.com/alexeyandkartashov/ucode.ts/tree/master/packages/benchmarks/README.ru.md).
 
 Одна и та же задача проверки схем, одни и те же данные, одинаковые настройки бандлинга и запуск на одной машине.
 Результаты показывают среднее время выполнения и потребления оперативной памяти.
@@ -91,7 +91,7 @@ hyperfine --warmup 3 \
 - `zod`: `163.9 ms` / `42.2 MiB`
 - `zod` с `z.compile()`: `159.7 ms` / `42.2 MiB`
 
-![Benchmark results comparing zoud.ucode and Zod .validate()](https://raw.githubusercontent.com/alexeyandkartashov/ucode-ts/master/packages/ucode/zoud.ucode/assets/validate.png)
+![Benchmark results comparing zoud.ucode and Zod .validate()](https://raw.githubusercontent.com/alexeyandkartashov/ucode.ts/master/packages/ucode/zoud.ucode/assets/validate.png)
 
 #### `.safeParse()`
 
@@ -106,7 +106,7 @@ hyperfine --warmup 3 \
 - `zod`: `161.9 ms` / `42.5 MiB`
 - `zod` с `z.compile()`: `167.4 ms` / `42.6 MiB`
 
-![Benchmark results comparing zoud.ucode and Zod .parse()](https://raw.githubusercontent.com/alexeyandkartashov/ucode-ts/master/packages/ucode/zoud.ucode/assets/parse.png)
+![Benchmark results comparing zoud.ucode and Zod .parse()](https://raw.githubusercontent.com/alexeyandkartashov/ucode.ts/master/packages/ucode/zoud.ucode/assets/parse.png)
 
 #### `.validate()` и `.safeParse()`
 
@@ -121,10 +121,10 @@ hyperfine --warmup 3 \
 - `zod`: `162.2 ms` / `42.6 MiB`
 - `zod` с `z.compile()`: `165.4 ms` / `42.6 MiB`
 
-![Benchmark results comparing zoud.ucode and Zod .validate() and .parse()](https://raw.githubusercontent.com/alexeyandkartashov/ucode-ts/master/packages/ucode/zoud.ucode/assets/all.png)
+![Benchmark results comparing zoud.ucode and Zod .validate() and .parse()](https://raw.githubusercontent.com/alexeyandkartashov/ucode.ts/master/packages/ucode/zoud.ucode/assets/all.png)
 
 ### Bundle size
 
 Бандл `zoud.ucode` примерно в **4.4× меньше**, чем бандл `zod` (`52,788` vs. `233,826` байт):
 
-![Benchmark results comparing zoud.ucode and Zod bundled code](https://raw.githubusercontent.com/alexeyandkartashov/ucode-ts/master/packages/ucode/zoud.ucode/assets/size.png)
+![Benchmark results comparing zoud.ucode and Zod bundled code](https://raw.githubusercontent.com/alexeyandkartashov/ucode.ts/master/packages/ucode/zoud.ucode/assets/size.png)

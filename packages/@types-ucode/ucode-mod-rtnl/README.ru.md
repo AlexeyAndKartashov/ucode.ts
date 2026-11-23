@@ -1,6 +1,6 @@
-[English](https://github.com/alexeyandkartashov/ucode-ts/blob/master/packages/@types-ucode/ucode-mod-rtnl/README.md) | **Russian**
+[English](https://github.com/alexeyandkartashov/ucode.ts/blob/master/packages/@types-ucode/ucode-mod-rtnl/README.md) | **Russian**
 
-Этот пакет входит в экосистему [ucode-ts](https://github.com/alexeyandkartashov/ucode-ts#readme). Краткое руководство приведено в разделе [«Быстрый старт»](https://github.com/alexeyandkartashov/ucode-ts/tree/master/#quick-start).
+Этот пакет входит в экосистему [ucode.ts](https://github.com/alexeyandkartashov/ucode.ts#readme). Краткое руководство приведено в разделе [«Быстрый старт»](https://github.com/alexeyandkartashov/ucode.ts/tree/master/#quick-start).
 
 > **НЕПОЛНАЯ РЕАЛИЗАЦИЯ:** объявления этого модуля пока охватывают не весь API. Запросы и полезные данные сообщений netlink имеют тип `unknown`; константы команд, групп и атрибутов пока не экспортируются.
 
@@ -14,7 +14,7 @@
 npm i -D @types-ucode/ucode-mod-rtnl
 ```
 
-**Рантайм OpenWrt:** `ucode`, `ucode-mod-rtnl`. Для запуска программ ucode на маршрутизаторе нужен интерпретатор `ucode`; также установите пакет модуля, если его ещё нет. См. [инструкции по установке](https://github.com/alexeyandkartashov/ucode-ts/tree/master/README.md#installing-runtime-packages-on-openwrt).
+**Рантайм OpenWrt:** `ucode`, `ucode-mod-rtnl`. Для запуска программ ucode на маршрутизаторе нужен интерпретатор `ucode`; также установите пакет модуля, если его ещё нет. См. [инструкции по установке](https://github.com/alexeyandkartashov/ucode.ts/tree/master/README.md#installing-runtime-packages-on-openwrt).
 
 ```ts
 import { error, request } from 'rtnl'
@@ -27,7 +27,7 @@ if (result == null) warn(error())
 
 ## Использование
 
-О том, как настроить TypeScript для работы с пакетами объявлений типов, см. основной [README](https://github.com/alexeyandkartashov/ucode-ts#readme).
+О том, как настроить TypeScript для работы с пакетами объявлений типов, см. основной [README](https://github.com/alexeyandkartashov/ucode.ts#readme).
 
 ## API
 
