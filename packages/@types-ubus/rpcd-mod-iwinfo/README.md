@@ -1,3 +1,5 @@
+**English** | [Russian](https://github.com/alexeyandkartashov/ucode-ts/blob/master/packages/@types-ubus/rpcd-mod-iwinfo/README.ru.md)
+
 # `@types-ubus/rpcd-mod-iwinfo`
 
 This package is part of the [ucode-ts](https://github.com/alexeyandkartashov/ucode-ts#readme) ecosystem; for a quick start, see the [Quick start](https://github.com/alexeyandkartashov/ucode-ts/tree/master/#quick-start) section.
@@ -7,7 +9,7 @@ Type declarations for the `iwinfo` ubus object from OpenWrt's
 results, and related radio details.
 
 ```sh
-pnpm add -D @types-ubus/rpcd-mod-iwinfo
+npm i -D @types-ubus/rpcd-mod-iwinfo
 ```
 
 **OpenWrt runtime:** `rpcd-mod-iwinfo` provides the service/API described here. This

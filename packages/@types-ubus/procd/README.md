@@ -1,3 +1,5 @@
+**English** | [Russian](https://github.com/alexeyandkartashov/ucode-ts/blob/master/packages/@types-ubus/procd/README.ru.md)
+
 # `@types-ubus/procd`
 
 This package is part of the [ucode-ts](https://github.com/alexeyandkartashov/ucode-ts#readme) ecosystem; for a quick start, see the [Quick start](https://github.com/alexeyandkartashov/ucode-ts/tree/master/#quick-start) section.
@@ -7,7 +9,7 @@ service management, system information and control, container operations, and
 hotplug events.
 
 ```sh
-pnpm add -D @types-ubus/procd
+npm i -D @types-ubus/procd
 ```
 
 **OpenWrt runtime:** `procd` provides the service/API described here. This package

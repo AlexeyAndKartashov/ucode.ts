@@ -1,3 +1,5 @@
+**English** | [Russian](https://github.com/alexeyandkartashov/ucode-ts/blob/master/README.ru.md)
+
 # ucode-ts
 
 [ucode](https://ucode.mein.io/) is a small, synchronous scripting language for
@@ -29,8 +31,7 @@ Each package directory contains its own README with package-specific setup, expo
 
 ## Quick start
 
-This example builds a small standalone ucode program from TypeScript on your
-development machine. Install [Node.js 24.16.x](https://nodejs.org/) and pnpm
+Install [Node.js 24.16.x](https://nodejs.org/) and pnpm
 11.11.x (for example, with `npm install --global pnpm@11.11.0`), then create a
 project and add the compiler, ucode declarations, and build tools:
 
@@ -38,7 +39,7 @@ project and add the compiler, ucode declarations, and build tools:
 mkdir router-script
 cd router-script
 pnpm init
-pnpm add -D typescript @types/node @types-ucode/ucode @aak-core/tsconfig @aak-core/eslint @ucode-ts/tsconfig @ucode-ts/eslint @ucode-ts/rolldown eslint rolldown
+npm i -D typescript @types/node @types-ucode/ucode @aak-core/tsconfig @aak-core/eslint @ucode-ts/tsconfig @ucode-ts/eslint @ucode-ts/rolldown eslint rolldown
 ```
 
 Set `"type": "module"` in `package.json` and add scripts to check the projects
@@ -105,15 +106,17 @@ export default defineConfig(base, {
 
 This keeps the Rolldown config linted with the shared TypeScript rules without
 applying ucode restrictions to Node.js tooling. To lint manually, run
-`pnpm exec eslint --flag unstable_native_nodejs_ts_config .`; the Node.js flag
-enables native loading of `eslint.config.ts`.
+`npx eslint --flag unstable_native_nodejs_ts_config .` (or `pnpm exec` instead of `npx`);
+the Node.js flag enables native loading of `eslint.config.ts`.
 
 Create `rolldown.config.ts` to bundle an executable ucode program:
 
 ```ts
 import { defineConfigUcodeProgram } from '@ucode-ts/rolldown'
 
-export default defineConfigUcodeProgram({ input: 'src/main.ts' })
+export default defineConfigUcodeProgram({ input: 'src/app.ts' })
+// for multi-app build:
+// export default [defineConfigUcodeProgram({ input: 'src/app.ts' }), defineConfigUcodeProgram({ input: 'src/service.ts' })]
 ```
 
 Add `src/main.ts`:
@@ -124,7 +127,7 @@ print('Hello from OpenWrt')
 
 Add the relevant [`@types-ucode/*`](https://github.com/alexeyandkartashov/ucode-ts/tree/master/packages/@types-ucode/) [`@types-ubus/*`](https://github.com/alexeyandkartashov/ucode-ts/tree/master/packages/@types-ubus/) or [`@types-owrt/*`](https://github.com/alexeyandkartashov/ucode-ts/tree/master/packages/@types-owrt/) packages to the project as needed. These presets target the ucode environment, whose globals and modules differ from Node.js and browsers.
 
-Type-check and build with `pnpm check` and `pnpm build`. Rolldown writes the
+Type-check and build with `npm check` and `npm build`. Rolldown writes the
 bundled program to `dist/` with a ucode shebang; copy it to the router and run
 it with `ucode` (or execute it directly). Install `ucode` and any runtime
 modules your program imports on the router. When using APIs beyond ucode's
@@ -177,8 +180,8 @@ For detailed configuration and options, see the READMEs for
 
 - Preserves JavaScript number behavior: `5 / 2` stays fractional, and
   `0.1 - 0.1 === 0` evaluates to `true` across ucode's integer and double types.
-- Makes `in` and `for...in` include inherited properties, and ensures `finally`
-  runs on exits such as `return` and `throw`.
+- Makes `in` and `for...in` include inherited properties.
+- Add support for `trye {} finally {}`.
 - Maps `throw value` to ucode's `die(value)` and `undefined` to `null`.
 - Inlines eligible short functions at their call sites, which can also expose
   repeated calls for optimization.
@@ -353,11 +356,26 @@ provide the ubus services themselves.
   files; [`rolldown-plugin-dts4ucm`](https://github.com/alexeyandkartashov/ucode-ts/tree/master/packages/rolldown-plugin-dts4ucm/README.md)
   integrates that conversion into a Rolldown build.
 
+## Benchmarks
+
+See the [`zoud.ucode` benchmarks](https://github.com/alexeyandkartashov/ucode-ts/tree/master/packages/ucode/zoud.ucode/README.md#benchmarks) for the comparison with Zod on Node.js.
+
+![Benchmark results comparing zoud.ucode and Zod](https://raw.githubusercontent.com/alexeyandkartashov/ucode-ts/master/packages/ucode/zoud.ucode/assets/all.png)
+
 ## Development
 
-The workspace uses pnpm and Turborepo. With the repository's supported Node.js and pnpm versions installed, run checks and builds from the repository root:
+The workspace uses pnpm and Turborepo.
+
+Install pnpm first:
 
 ```sh
+npm install -g pnpm
+```
+
+With the repository's supported Node.js and pnpm versions installed, run checks and builds from the repository root.
+
+```sh
+pnpm ci
 pnpm check
 pnpm build
 ```

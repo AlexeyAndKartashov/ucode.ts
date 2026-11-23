@@ -1,3 +1,5 @@
+**English** | [Russian](https://github.com/alexeyandkartashov/ucode-ts/blob/master/packages/rolldown-plugin-js2uc/README.ru.md)
+
 # rolldown-plugin-js2uc
 
 This package is part of the [ucode-ts](https://github.com/alexeyandkartashov/ucode-ts#readme) ecosystem; for a quick start, see the [Quick start](https://github.com/alexeyandkartashov/ucode-ts/tree/master/#quick-start) section.
@@ -7,7 +9,7 @@ ucode-compatible source. It runs in the Node.js build process; it does not
 provide a JavaScript interpreter for the ucode runtime.
 
 ```sh
-pnpm add -D rolldown-plugin-js2uc rolldown
+npm i -D rolldown-plugin-js2uc rolldown
 ```
 
 ```ts

@@ -1,3 +1,5 @@
+**English** | [Russian](https://github.com/alexeyandkartashov/ucode-ts/blob/master/packages/@ucode-ts/types/README.ru.md)
+
 # @ucode-ts/types
 
 This package is part of the [ucode-ts](https://github.com/alexeyandkartashov/ucode-ts#readme) ecosystem; for a quick start, see the [Quick start](https://github.com/alexeyandkartashov/ucode-ts/tree/master/#quick-start) section.
@@ -21,7 +23,7 @@ both environments. It contains declarations only: it adds no runtime
 functions, JavaScript polyfills, or ucode modules.
 
 ```sh
-pnpm add -D @ucode-ts/types
+npm i -D @ucode-ts/types
 ```
 
 ```ts

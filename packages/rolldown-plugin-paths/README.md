@@ -1,3 +1,5 @@
+**English** | [Russian](https://github.com/alexeyandkartashov/ucode-ts/blob/master/packages/rolldown-plugin-paths/README.ru.md)
+
 # rolldown-plugin-paths
 
 A [Rolldown](https://rolldown.rs/) plugin that rewrites module IDs in the
@@ -5,7 +7,7 @@ bundle output. Use it when a dependency is published under one specifier but
 must be imported under another one at runtime, for example `node:fs` → `fs`.
 
 ```sh
-pnpm add -D rolldown-plugin-paths rolldown
+npm i -D rolldown-plugin-paths rolldown
 ```
 
 `rolldown` is an optional peer dependency, so install the version your project

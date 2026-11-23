@@ -1,3 +1,5 @@
+**English** | [Russian](https://github.com/alexeyandkartashov/ucode-ts/blob/master/packages/ucode/zoud.ucode/README.ru.md)
+
 # `zoud.ucode`
 
 This package is part of the [ucode-ts](https://github.com/alexeyandkartashov/ucode-ts#readme) ecosystem; for a quick start, see the [Quick start](https://github.com/alexeyandkartashov/ucode-ts/tree/master/#quick-start) section.
@@ -19,7 +21,7 @@ Prefer the plugin: it is already integrated and configured in
 [`@ucode-ts/rolldown`](https://github.com/alexeyandkartashov/ucode-ts/tree/master/packages/@ucode-ts/rolldown).
 
 ```sh
-pnpm add zoud.ucode
+npm i zoud.ucode
 ```
 
 ```ts
@@ -56,7 +58,7 @@ embedded systems like OpenWrt.
 
 ### Schemas unavailable or adapted for ucode
 
-- `safeExtend()`, `z.void()`, `z.string().normalize()`, `z.emoji()`, and
+- `z.object({}).safeExtend()`, `z.void()`, `z.string().normalize()`, `z.emoji()`, and
   `z.templateLiteral()` are not implemented. ucode has no built-in Unicode
   normalization, its regular-expression engine has no `u` modifier, and
   although it supports template literals such as `` `str${value}` ``, it does
@@ -69,7 +71,8 @@ embedded systems like OpenWrt.
   ucode-oriented API has no JavaScript `Date` schema. `z.iso.date()` validates
   an ISO date string instead.
 - `z.map()` and `z.set()` schemas are not provided, even though
-  `loudash.ucode` supplies Map and Set polyfills. `z.file()`, `z.promise()`,
+  [`loudash.ucode`](https://github.com/alexeyandkartashov/ucode-ts/tree/master/packages/ucode/loudash.ucode)
+  supplies `Map` and `Set` polyfills. `z.file()`, `z.promise()`,
   and `z.instanceof()` are also absent because they do not map to ucode runtime
   concepts.
 - Codec APIs (`z.codec()`, `z.invertCodec()`, `z.encode()`, and `z.decode()`)
@@ -81,8 +84,8 @@ embedded systems like OpenWrt.
 
 ### ucode-specific validators
 
-- `z.symbol()` validates symbols provided by the `loudash.ucode` compatibility
-  polyfill; ucode itself has no native symbol type.
+- `z.symbol()` validates symbols provided by the [`loudash.ucode`](https://github.com/alexeyandkartashov/ucode-ts/tree/master/packages/ucode/loudash.ucode)
+  compatibility polyfill; ucode itself has no native symbol type.
 - URL, IP, CIDR, prefix, range, and socket-address schemas use the dedicated
   validators from `address.ucode` instead of porting Zod's regular
   expressions. That implementation is tailored to these formats for more
@@ -118,3 +121,59 @@ than leaking the internal sentinel `z.UNDEFINED`.
 
 See the [`benchmarks` package README](https://github.com/alexeyandkartashov/ucode-ts/tree/master/packages/benchmarks/README.md)
 for instructions to build and run the ucode and JavaScript benchmarks.
+
+The same schema-validation workload, same data, bundled with the same settings and measured on the same machine.
+Result shows mean running time and amount of RAM used.
+
+### Validation
+
+#### `.validate()`
+
+```sh
+hyperfine --warmup 3 \
+  './z.uc --runs 10 --type validate' \
+  './z.js --runs 10 --type validate' \
+  './z.js --runs 10 --type validate --compile 1'
+```
+
+- `zoud.ucode`: `21.4 ms` (**7.6× faster**) / `1.2 MiB` (**33.8× less**)
+- `zod`: `163.9 ms` / `42.2 MiB`
+- `zod` with `z.compile()`: `159.7 ms` / `42.2 MiB`
+
+![Benchmark results comparing zoud.ucode and Zod .validate()](https://raw.githubusercontent.com/alexeyandkartashov/ucode-ts/master/packages/ucode/zoud.ucode/assets/validate.png)
+
+#### `.safeParse()`
+
+```sh
+hyperfine --warmup 3 \
+  './z.uc --runs 10 --type parse' \
+  './z.js --runs 10 --type parse' \
+  './z.js --runs 10 --type parse --compile 1'
+```
+
+- `zoud.ucode`: `24.8 ms` (**6.6× faster**) / `1.4 MiB` (**31× less**)
+- `zod`: `161.9 ms` / `42.5 MiB`
+- `zod` with `z.compile()`: `167.4 ms` / `42.6 MiB`
+
+![Benchmark results comparing zoud.ucode and Zod .parse()](https://raw.githubusercontent.com/alexeyandkartashov/ucode-ts/master/packages/ucode/zoud.ucode/assets/parse.png)
+
+#### `.validate()` and `.safeParse()`
+
+```sh
+hyperfine --warmup 3 \
+  './z.uc --runs 10' \
+  './z.js --runs 10' \
+  './z.js --runs 10 --compile 1'
+```
+
+- `zoud.ucode`: `39.4 ms` (**4.1× faster**) / `1.2 MiB` (**34× less**)
+- `zod`: `162.2 ms` / `42.6 MiB`
+- `zod` with `z.compile()`: `165.4 ms` / `42.6 MiB`
+
+![Benchmark results comparing zoud.ucode and Zod .validate() and .parse()](https://raw.githubusercontent.com/alexeyandkartashov/ucode-ts/master/packages/ucode/zoud.ucode/assets/all.png)
+
+### Bundle size
+
+`zoud.ucode` producing a bundle about **4.4× smaller** than `zod` (`52,788` vs. `233,826` bytes):
+
+![Benchmark results comparing zoud.ucode and Zod bundled code](https://raw.githubusercontent.com/alexeyandkartashov/ucode-ts/master/packages/ucode/zoud.ucode/assets/size.png)

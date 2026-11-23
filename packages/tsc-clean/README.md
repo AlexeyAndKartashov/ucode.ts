@@ -1,3 +1,5 @@
+**English** | [Russian](https://github.com/alexeyandkartashov/ucode-ts/blob/master/packages/tsc-clean/README.ru.md)
+
 # tsc-clean
 
 Removes TypeScript build artifacts described by a `tsconfig` project,
@@ -5,7 +7,7 @@ including build-info files and output files. It provides a Node.js API and the
 `tsc-clean` command-line program.
 
 ```sh
-pnpm add -D tsc-clean typescript
+npm i -D tsc-clean typescript
 pnpm exec tsc-clean
 ```
 

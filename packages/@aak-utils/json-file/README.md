@@ -1,3 +1,5 @@
+**English** | [Russian](https://github.com/alexeyandkartashov/ucode-ts/blob/master/packages/@aak-utils/json-file/README.ru.md)
+
 # @aak-utils/json-file
 
 Node.js helper for reading and writing JSON files, with optional `.zst`
@@ -6,7 +8,7 @@ saving, checking file existence, and switching between compressed and plain
 file representations.
 
 ```sh
-pnpm add @aak-utils/json-file
+npm i @aak-utils/json-file
 ```
 
 ```ts

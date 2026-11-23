@@ -1,3 +1,5 @@
+**English** | [Russian](https://github.com/alexeyandkartashov/ucode-ts/blob/master/packages/@types-ucode/ucode-mod-uloop/README.ru.md)
+
 This package is part of the [ucode-ts](https://github.com/alexeyandkartashov/ucode-ts#readme) ecosystem; for a quick start, see the [Quick start](https://github.com/alexeyandkartashov/ucode-ts/tree/master/#quick-start) section.
 
 # `@types-ucode/ucode-mod-uloop`
@@ -7,7 +9,7 @@ Type declarations for the `uloop` module of ucode. It integrates with the OpenWr
 This package is for **type checking only** and contains no runtime code.
 
 ```sh
-pnpm add -D @types-ucode/ucode-mod-uloop
+npm i -D @types-ucode/ucode-mod-uloop
 ```
 
 **OpenWrt runtime:** `ucode`, `ucode-mod-uloop`. The `ucode` interpreter must be installed

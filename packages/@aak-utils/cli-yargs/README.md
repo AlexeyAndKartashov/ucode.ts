@@ -1,10 +1,12 @@
+**English** | [Russian](https://github.com/alexeyandkartashov/ucode-ts/blob/master/packages/@aak-utils/cli-yargs/README.ru.md)
+
 # @aak-utils/cli-yargs
 
 Composable helpers for adding common options to a `yargs` command-line parser:
 glob ignores, working directory, concurrency, and path-output formatting.
 
 ```sh
-pnpm add @aak-utils/cli-yargs yargs
+npm i @aak-utils/cli-yargs yargs
 ```
 
 ```ts

@@ -1,3 +1,5 @@
+**English** | [Russian](https://github.com/alexeyandkartashov/ucode-ts/blob/master/packages/@aak-utils/pkg/README.ru.md)
+
 # @aak-utils/pkg
 
 Node.js helpers for locating and reading the host project's `package.json`.
@@ -5,7 +7,7 @@ They are useful in tools that run from a dependency but need metadata from the
 calling project.
 
 ```sh
-pnpm add @aak-utils/pkg
+npm i @aak-utils/pkg
 ```
 
 ```ts

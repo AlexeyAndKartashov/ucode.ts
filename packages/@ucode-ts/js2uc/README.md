@@ -1,14 +1,16 @@
+**English** | [Russian](https://github.com/alexeyandkartashov/ucode-ts/blob/master/packages/@ucode-ts/js2uc/README.ru.md)
+
 # @ucode-ts/js2uc
 
 This package is part of the [ucode-ts](https://github.com/alexeyandkartashov/ucode-ts#readme) ecosystem; for a quick start, see the [Quick start](https://github.com/alexeyandkartashov/ucode-ts/tree/master/#quick-start) section.
 
-Node.js library that transforms a supported subset of JavaScript and
-TypeScript into source for the ucode runtime. Its default pipeline combines
+Node.js library that transforms a supported subset of JavaScript
+into source for the ucode runtime. Its default pipeline combines
 Babel syntax transforms with plugins that account for differences between
 JavaScript and ucode.
 
 ```sh
-pnpm add @ucode-ts/js2uc
+npm i @ucode-ts/js2uc
 ```
 
 ```ts
@@ -166,8 +168,8 @@ For more comparison transformation cases, see the
 ### Division and remainder
 
 ucode chooses integer or floating-point arithmetic based on the operand types.
-In particular, dividing two integers performs integer division, which can
-discard a fractional part; JavaScript's `/` produces a `Number` and keeps it.
+In particular, dividing two integers performs integer division, which
+discard a fractional part.
 The transform ensures division is performed as double arithmetic: if neither
 operand is statically known to be a `double`, it adds `0.0` to the left
 operand. It then passes the result through a helper that converts whole-valued

@@ -1,3 +1,5 @@
+**English** | [Russian](https://github.com/alexeyandkartashov/ucode-ts/blob/master/packages/@aak-utils/rolldown/README.ru.md)
+
 # @aak-utils/rolldown
 
 Utilities for working with Rolldown output. `renameFileWithSourcemap` renames a
@@ -5,7 +7,7 @@ generated file and keeps its associated source-map file and map metadata in
 sync.
 
 ```sh
-pnpm add @aak-utils/rolldown rolldown
+npm i @aak-utils/rolldown rolldown
 ```
 
 ```ts

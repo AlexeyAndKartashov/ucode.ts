@@ -1,3 +1,5 @@
+**English** | [Russian](https://github.com/alexeyandkartashov/ucode-ts/blob/master/packages/@types-ubus/luci-base/README.ru.md)
+
 # `@types-ubus/luci-base`
 
 This package is part of the [ucode-ts](https://github.com/alexeyandkartashov/ucode-ts#readme) ecosystem; for a quick start, see the [Quick start](https://github.com/alexeyandkartashov/ucode-ts/tree/master/#quick-start) section.
@@ -7,7 +9,7 @@ Type declarations for ubus methods and events provided by OpenWrt's
 **type checking only**; it does not contain LuCI runtime code.
 
 ```sh
-pnpm add -D @types-ubus/luci-base
+npm i -D @types-ubus/luci-base
 ```
 
 **OpenWrt runtime:** `luci-base` provides the service/API described here. This package

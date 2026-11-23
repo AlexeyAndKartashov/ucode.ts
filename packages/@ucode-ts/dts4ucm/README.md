@@ -1,3 +1,5 @@
+**English** | [Russian](https://github.com/alexeyandkartashov/ucode-ts/blob/master/packages/@ucode-ts/dts4ucm/README.ru.md)
+
 # @ucode-ts/dts4ucm
 
 This package is part of the [ucode-ts](https://github.com/alexeyandkartashov/ucode-ts#readme) ecosystem; for a quick start, see the [Quick start](https://github.com/alexeyandkartashov/ucode-ts/tree/master/#quick-start) section.
@@ -7,7 +9,7 @@ files. This Node.js tooling package can generate a UCM file from declaration
 content and derive UCM names and index-file content.
 
 ```sh
-pnpm add -D @ucode-ts/dts4ucm
+npm i -D @ucode-ts/dts4ucm
 ```
 
 ```ts

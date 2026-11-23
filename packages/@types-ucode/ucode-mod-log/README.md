@@ -1,3 +1,5 @@
+**English** | [Russian](https://github.com/alexeyandkartashov/ucode-ts/blob/master/packages/@types-ucode/ucode-mod-log/README.ru.md)
+
 This package is part of the [ucode-ts](https://github.com/alexeyandkartashov/ucode-ts#readme) ecosystem; for a quick start, see the [Quick start](https://github.com/alexeyandkartashov/ucode-ts/tree/master/#quick-start) section.
 
 # `@types-ucode/ucode-mod-log`
@@ -7,7 +9,7 @@ Type declarations for the `log` module of ucode. It provides the syslog and Open
 This package is for **type checking only** and contains no runtime code.
 
 ```sh
-pnpm add -D @types-ucode/ucode-mod-log
+npm i -D @types-ucode/ucode-mod-log
 ```
 
 **OpenWrt runtime:** `ucode`, `ucode-mod-log`. The `ucode` interpreter must be installed

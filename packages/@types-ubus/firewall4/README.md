@@ -1,3 +1,5 @@
+**English** | [Russian](https://github.com/alexeyandkartashov/ucode-ts/blob/master/packages/@types-ubus/firewall4/README.ru.md)
+
 # `@types-ubus/firewall4`
 
 This package is part of the [ucode-ts](https://github.com/alexeyandkartashov/ucode-ts#readme) ecosystem; for a quick start, see the [Quick start](https://github.com/alexeyandkartashov/ucode-ts/tree/master/#quick-start) section.
@@ -7,7 +9,7 @@ service configuration data. This package is for **type checking only** and
 does not provide firewall functionality.
 
 ```sh
-pnpm add -D @types-ubus/firewall4
+npm i -D @types-ubus/firewall4
 ```
 
 **OpenWrt runtime:** `firewall4` provides the service/API described here. This package

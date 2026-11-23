@@ -1,3 +1,5 @@
+**English** | [Russian](https://github.com/alexeyandkartashov/ucode-ts/blob/master/packages/@types-ucode/ucode-mod-nl80211/README.ru.md)
+
 This package is part of the [ucode-ts](https://github.com/alexeyandkartashov/ucode-ts#readme) ecosystem; for a quick start, see the [Quick start](https://github.com/alexeyandkartashov/ucode-ts/tree/master/#quick-start) section.
 
 > **STUB: the declarations for this module are not implemented yet.** Only the
@@ -10,7 +12,7 @@ Type declarations for the `nl80211` module. The plugin exposes the Linux wireles
 This package is for **type checking only** and contains no runtime code.
 
 ```sh
-pnpm add -D @types-ucode/ucode-mod-nl80211
+npm i -D @types-ucode/ucode-mod-nl80211
 ```
 
 **OpenWrt runtime:** `ucode`, `ucode-mod-nl80211`. The `ucode` interpreter must be

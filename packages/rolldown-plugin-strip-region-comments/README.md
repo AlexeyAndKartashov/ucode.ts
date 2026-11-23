@@ -1,3 +1,5 @@
+**English** | [Russian](https://github.com/alexeyandkartashov/ucode-ts/blob/master/packages/rolldown-plugin-strip-region-comments/README.ru.md)
+
 # rolldown-plugin-strip-region-comments
 
 Utility and Rolldown plugin for removing region-marker comments from generated
@@ -5,7 +7,7 @@ source. Use `strip` directly on content or `stripRegionComments` in a build
 configuration.
 
 ```sh
-pnpm add -D rolldown-plugin-strip-region-comments rolldown
+npm i -D rolldown-plugin-strip-region-comments rolldown
 ```
 
 ```ts

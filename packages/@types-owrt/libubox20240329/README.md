@@ -1,3 +1,5 @@
+**English** | [Russian](https://github.com/alexeyandkartashov/ucode-ts/blob/master/packages/@types-owrt/libubox20240329/README.ru.md)
+
 # `@types-owrt/libubox20240329`
 
 This package is part of the [ucode-ts](https://github.com/alexeyandkartashov/ucode-ts#readme) ecosystem; for a quick start, see the [Quick start](https://github.com/alexeyandkartashov/ucode-ts/tree/master/#quick-start) section.
@@ -7,7 +9,7 @@ APIs used by OpenWrt, including the `json_script` format. This package is for
 **type checking only** and contains no runtime implementation.
 
 ```sh
-pnpm add -D @types-owrt/libubox20240329
+npm i -D @types-owrt/libubox20240329
 ```
 
 **OpenWrt runtime:** The declarations describe libubox APIs. Install the matching

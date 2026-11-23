@@ -1,3 +1,5 @@
+**English** | [Russian](https://github.com/alexeyandkartashov/ucode-ts/blob/master/packages/ucode/openwrt.ucode/README.ru.md)
+
 # `openwrt.ucode`
 
 This package is part of the [ucode-ts](https://github.com/alexeyandkartashov/ucode-ts#readme) ecosystem; for a quick start, see the [Quick start](https://github.com/alexeyandkartashov/ucode-ts/tree/master/#quick-start) section.
@@ -16,7 +18,7 @@ Prefer the plugin: it is already integrated and configured in
 [`@ucode-ts/rolldown`](https://github.com/alexeyandkartashov/ucode-ts/tree/master/packages/@ucode-ts/rolldown).
 
 ```sh
-pnpm add openwrt.ucode
+npm i openwrt.ucode
 ```
 
 ```ts

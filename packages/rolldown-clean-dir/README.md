@@ -1,10 +1,12 @@
+**English** | [Russian](https://github.com/alexeyandkartashov/ucode-ts/blob/master/packages/rolldown-clean-dir/README.ru.md)
+
 # rolldown-clean-dir
 
 Removes generated output paths described by a Rolldown configuration. It
 provides both a Node.js API and the `rolldown-clean-dir` command-line program.
 
 ```sh
-pnpm add -D rolldown-clean-dir rolldown
+npm i -D rolldown-clean-dir rolldown
 pnpm exec rolldown-clean-dir
 ```
 

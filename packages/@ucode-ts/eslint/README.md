@@ -1,3 +1,5 @@
+**English** | [Russian](https://github.com/alexeyandkartashov/ucode-ts/blob/master/packages/@ucode-ts/eslint/README.ru.md)
+
 # @ucode-ts/eslint
 
 This package is part of the [ucode-ts](https://github.com/alexeyandkartashov/ucode-ts#readme) ecosystem; for a quick start, see the [Quick start](https://github.com/alexeyandkartashov/ucode-ts/tree/master/#quick-start) section.
@@ -16,7 +18,7 @@ for `this`. ESLint does not replace type checking: the project's ucode
 `tsconfig` determines the available globals and modules.
 
 ```sh
-pnpm add -D @ucode-ts/eslint eslint typescript
+npm i -D @ucode-ts/eslint eslint typescript
 ```
 
 For a ucode-only project, put this in `eslint.config.ts`:

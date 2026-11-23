@@ -1,3 +1,5 @@
+**English** | [Russian](https://github.com/alexeyandkartashov/ucode-ts/blob/master/packages/@types-ubus/ubus/README.ru.md)
+
 # `@types-ubus/ubus`
 
 This package is part of the [ucode-ts](https://github.com/alexeyandkartashov/ucode-ts#readme) ecosystem; for a quick start, see the [Quick start](https://github.com/alexeyandkartashov/ucode-ts/tree/master/#quick-start) section.
@@ -8,7 +10,7 @@ methods and events of individual OpenWrt services. It is for **type checking
 only**.
 
 ```sh
-pnpm add -D @types-ubus/ubus
+npm i -D @types-ubus/ubus
 ```
 
 **OpenWrt runtime:** `ubus` provides the service/API described here. This package supplies

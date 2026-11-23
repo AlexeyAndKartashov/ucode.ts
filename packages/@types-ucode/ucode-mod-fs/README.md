@@ -1,3 +1,5 @@
+**English** | [Russian](https://github.com/alexeyandkartashov/ucode-ts/blob/master/packages/@types-ucode/ucode-mod-fs/README.ru.md)
+
 This package is part of the [ucode-ts](https://github.com/alexeyandkartashov/ucode-ts#readme) ecosystem; for a quick start, see the [Quick start](https://github.com/alexeyandkartashov/ucode-ts/tree/master/#quick-start) section.
 
 # `@types-ucode/ucode-mod-fs`
@@ -7,7 +9,7 @@ Type declarations for the `fs` module of ucode. It provides file, directory, and
 This package is for **type checking only** and contains no runtime code.
 
 ```sh
-pnpm add -D @types-ucode/ucode-mod-fs
+npm i -D @types-ucode/ucode-mod-fs
 ```
 
 **OpenWrt runtime:** `ucode`, `ucode-mod-fs`. The `ucode` interpreter must be installed on

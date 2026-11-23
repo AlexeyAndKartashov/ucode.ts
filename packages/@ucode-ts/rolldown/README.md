@@ -1,3 +1,5 @@
+**English** | [Russian](https://github.com/alexeyandkartashov/ucode-ts/blob/master/packages/@ucode-ts/rolldown/README.ru.md)
+
 # @ucode-ts/rolldown
 
 This package is part of the [ucode-ts](https://github.com/alexeyandkartashov/ucode-ts#readme) ecosystem; for a quick start, see the [Quick start](https://github.com/alexeyandkartashov/ucode-ts/tree/master/#quick-start) section.
@@ -15,7 +17,7 @@ TypeScript sources. Choose a helper based on the artifact you need:
 The four helpers share `defineConfigUcode` for common ucode build settings.
 
 ```sh
-pnpm add -D @ucode-ts/rolldown rolldown
+npm i -D @ucode-ts/rolldown rolldown
 ```
 
 ```ts
@@ -164,4 +166,4 @@ runtime and declaration builds.
 
 Diagram to help understand how modules work in ucode:
 
-![Flowchart illustrating ucode module loading](assets/ucode-modules.drawio.png)
+![Flowchart illustrating ucode module loading](https://raw.githubusercontent.com/alexeyandkartashov/ucode-ts/master/packages/@ucode-ts/rolldown/assets/ucode-modules.drawio.png)

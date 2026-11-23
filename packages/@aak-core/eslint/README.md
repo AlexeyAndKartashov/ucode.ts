@@ -1,3 +1,5 @@
+**English** | [Russian](https://github.com/alexeyandkartashov/ucode-ts/blob/master/packages/@aak-core/eslint/README.ru.md)
+
 # @aak-core/eslint
 
 An ESLint flat config for JavaScript and TypeScript. It uses the recommended
@@ -5,7 +7,7 @@ ESLint and typescript-eslint rules and disables rules that conflict with
 Prettier. It does not run Prettier or require a TypeScript project to lint.
 
 ```sh
-pnpm add -D @aak-core/eslint eslint typescript
+npm i -D @aak-core/eslint eslint typescript
 ```
 
 In `eslint.config.ts`:

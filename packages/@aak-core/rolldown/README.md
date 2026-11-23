@@ -1,10 +1,12 @@
+**English** | [Russian](https://github.com/alexeyandkartashov/ucode-ts/blob/master/packages/@aak-core/rolldown/README.ru.md)
+
 # @aak-core/rolldown
 
 Reusable Rolldown configuration helpers for Node.js packages and command-line
 applications.
 
 ```sh
-pnpm add -D @aak-core/rolldown rolldown
+npm i -D @aak-core/rolldown rolldown
 ```
 
 ```ts

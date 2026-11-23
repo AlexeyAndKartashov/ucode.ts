@@ -1,3 +1,5 @@
+**English** | [Russian](https://github.com/alexeyandkartashov/ucode-ts/blob/master/packages/github-actions-api/README.ru.md)
+
 # github-actions-api
 
 Node.js wrapper package that exposes the GitHub Actions toolkit APIs through
@@ -5,7 +7,7 @@ individual package subpaths. Use it in a GitHub Action instead of installing
 each `@actions/*` module directly.
 
 ```sh
-pnpm add github-actions-api
+npm i github-actions-api
 ```
 
 ```ts

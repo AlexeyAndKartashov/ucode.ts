@@ -1,3 +1,5 @@
+**English** | [Russian](https://github.com/alexeyandkartashov/ucode-ts/blob/master/packages/searchfiles/README.ru.md)
+
 # searchfiles
 
 A Node.js CLI for searching files by glob patterns with gitignore-style ignore
@@ -5,7 +7,7 @@ rules and optional deletion of matches. It is built on `fast-glob` and is meant
 to replace one-off `find`/`rm` chains in scripts.
 
 ```sh
-pnpm add -D searchfiles
+npm i -D searchfiles
 pnpm exec searchfiles 'src/**/*.ts'
 ```
 

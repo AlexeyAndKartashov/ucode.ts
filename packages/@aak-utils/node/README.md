@@ -1,9 +1,11 @@
+**English** | [Russian](https://github.com/alexeyandkartashov/ucode-ts/blob/master/packages/@aak-utils/node/README.ru.md)
+
 # @aak-utils/node
 
 Node.js-specific helpers for filesystem and error handling.
 
 ```sh
-pnpm add @aak-utils/node
+npm i @aak-utils/node
 ```
 
 ```ts

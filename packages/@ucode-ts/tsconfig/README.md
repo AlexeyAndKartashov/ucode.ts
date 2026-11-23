@@ -1,3 +1,5 @@
+**English** | [Russian](https://github.com/alexeyandkartashov/ucode-ts/blob/master/packages/@ucode-ts/tsconfig/README.ru.md)
+
 # @ucode-ts/tsconfig
 
 This package is part of the [ucode-ts](https://github.com/alexeyandkartashov/ucode-ts#readme) ecosystem; for a quick start, see the [Quick start](https://github.com/alexeyandkartashov/ucode-ts/tree/master/#quick-start) section.
@@ -10,7 +12,7 @@ APIs. These are ucode-runtime settings, not Node.js or browser configurations.
 ## Install
 
 ```sh
-pnpm add -D @ucode-ts/tsconfig typescript
+npm i -D @ucode-ts/tsconfig typescript
 ```
 
 The presets are JSON files, so extend the appropriate public

@@ -1,3 +1,5 @@
+**English** | [Russian](https://github.com/alexeyandkartashov/ucode-ts/blob/master/packages/@aak-core/types/README.ru.md)
+
 # @aak-core/types
 
 For full documentation of the utility types, see the
@@ -8,7 +10,7 @@ arrays, functions, JSON, string and object manipulation, type predicates,
 literal values, branding, and compile-time assertions.
 
 ```sh
-pnpm add -D @aak-core/types
+npm i -D @aak-core/types
 ```
 
 ```ts

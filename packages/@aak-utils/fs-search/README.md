@@ -1,3 +1,5 @@
+**English** | [Russian](https://github.com/alexeyandkartashov/ucode-ts/blob/master/packages/@aak-utils/fs-search/README.ru.md)
+
 # @aak-utils/fs-search
 
 Node.js asynchronous file search built on `fast-glob`. The `search` async
@@ -6,7 +8,7 @@ directory, and a concurrency limit. It yields matching paths without following
 symbolic links and removes duplicate results.
 
 ```sh
-pnpm add @aak-utils/fs-search
+npm i @aak-utils/fs-search
 ```
 
 ```ts

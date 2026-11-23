@@ -1,3 +1,5 @@
+**English** | [Russian](https://github.com/alexeyandkartashov/ucode-ts/blob/master/packages/ucode/ucode-mod/README.ru.md)
+
 # `ucode-mod`
 
 This package is part of the [ucode-ts](https://github.com/alexeyandkartashov/ucode-ts#readme) ecosystem; for a quick start, see the [Quick start](https://github.com/alexeyandkartashov/ucode-ts/tree/master/#quick-start) section.
@@ -21,7 +23,7 @@ Calls still go to the corresponding native ucode/OpenWrt module, so the module
 must be installed and available in the target runtime.
 
 ```sh
-pnpm add ucode-mod
+npm i ucode-mod
 ```
 
 Import the subpath for the module you need:

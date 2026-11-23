@@ -1,3 +1,5 @@
+**English** | [Russian](https://github.com/alexeyandkartashov/ucode-ts/blob/master/packages/@aak-utils/path/README.ru.md)
+
 # @aak-utils/path
 
 Path helpers for Node.js. It converts file URLs to paths, formats paths for
@@ -5,7 +7,7 @@ POSIX, Windows, or the current system, works with trailing directory marks, and
 checks whether one directory contains another.
 
 ```sh
-pnpm add @aak-utils/path
+npm i @aak-utils/path
 ```
 
 ```ts

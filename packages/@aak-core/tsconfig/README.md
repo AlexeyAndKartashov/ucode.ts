@@ -1,3 +1,5 @@
+**English** | [Russian](https://github.com/alexeyandkartashov/ucode-ts/blob/master/packages/@aak-core/tsconfig/README.ru.md)
+
 # @aak-core/tsconfig
 
 Shared TypeScript configuration presets for Node.js projects. The presets cover
@@ -8,7 +10,7 @@ They configure TypeScript; they do not run a build or install Node.js types.
 ## Install
 
 ```sh
-pnpm add -D @aak-core/tsconfig typescript
+npm i -D @aak-core/tsconfig typescript
 ```
 
 The presets are JSON files and can be extended directly from your project's

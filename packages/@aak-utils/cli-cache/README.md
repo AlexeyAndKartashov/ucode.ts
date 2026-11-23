@@ -1,3 +1,5 @@
+**English** | [Russian](https://github.com/alexeyandkartashov/ucode-ts/blob/master/packages/@aak-utils/cli-cache/README.ru.md)
+
 # @aak-utils/cli-cache
 
 Node.js helpers for caching per-file processing results in command-line tools.
@@ -5,7 +7,7 @@ Node.js helpers for caching per-file processing results in command-line tools.
 detection and optional extra data that participates in the cache key.
 
 ```sh
-pnpm add @aak-utils/cli-cache
+npm i @aak-utils/cli-cache
 ```
 
 ```ts

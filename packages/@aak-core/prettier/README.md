@@ -1,3 +1,5 @@
+**English** | [Russian](https://github.com/alexeyandkartashov/ucode-ts/blob/master/packages/@aak-core/prettier/README.ru.md)
+
 # @aak-core/prettier
 
 Shared Prettier configuration for the ucode-ts workspace. It exports a default
@@ -5,7 +7,7 @@ configuration with single quotes, no semicolons, shell formatting, and import
 sorting.
 
 ```sh
-pnpm add -D @aak-core/prettier prettier
+npm i -D @aak-core/prettier prettier
 ```
 
 Use it from a Prettier configuration file:

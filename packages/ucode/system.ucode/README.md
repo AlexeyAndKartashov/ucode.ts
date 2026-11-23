@@ -1,3 +1,5 @@
+**English** | [Russian](https://github.com/alexeyandkartashov/ucode-ts/blob/master/packages/ucode/system.ucode/README.ru.md)
+
 # `system.ucode`
 
 This package is part of the [ucode-ts](https://github.com/alexeyandkartashov/ucode-ts#readme) ecosystem; for a quick start, see the [Quick start](https://github.com/alexeyandkartashov/ucode-ts/tree/master/#quick-start) section.
@@ -17,7 +19,7 @@ Prefer the plugin: it is already integrated and configured in
 [`@ucode-ts/rolldown`](https://github.com/alexeyandkartashov/ucode-ts/tree/master/packages/@ucode-ts/rolldown).
 
 ```sh
-pnpm add system.ucode
+npm i system.ucode
 ```
 
 ```ts

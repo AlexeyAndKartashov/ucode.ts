@@ -1,3 +1,5 @@
+**English** | [Russian](https://github.com/alexeyandkartashov/ucode-ts/blob/master/packages/@types-ubus/acme-common/README.ru.md)
+
 # `@types-ubus/acme-common`
 
 This package is part of the [ucode-ts](https://github.com/alexeyandkartashov/ucode-ts#readme) ecosystem; for a quick start, see the [Quick start](https://github.com/alexeyandkartashov/ucode-ts/tree/master/#quick-start) section.
@@ -7,7 +9,7 @@ The package augments the shared `IUbusProcdServiceEvents` type with the
 `acme.renew` and `acme.issue` events. It is for **type checking only**.
 
 ```sh
-pnpm add -D @types-ubus/acme-common
+npm i -D @types-ubus/acme-common
 ```
 
 **OpenWrt runtime:** `acme-common` provides the service/API described here. This package

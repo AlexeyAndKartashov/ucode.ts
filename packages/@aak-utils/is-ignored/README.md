@@ -1,3 +1,5 @@
+**English** | [Russian](https://github.com/alexeyandkartashov/ucode-ts/blob/master/packages/@aak-utils/is-ignored/README.ru.md)
+
 # @aak-utils/is-ignored
 
 Node.js helpers for evaluating `.gitignore`-style patterns against file paths.
@@ -5,7 +7,7 @@ Ignore files and inline patterns are supported; later inline rules can
 re-include paths excluded by an ignore file.
 
 ```sh
-pnpm add @aak-utils/is-ignored
+npm i @aak-utils/is-ignored
 ```
 
 ```ts

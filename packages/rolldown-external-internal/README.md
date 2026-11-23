@@ -1,3 +1,5 @@
+**English** | [Russian](https://github.com/alexeyandkartashov/ucode-ts/blob/master/packages/rolldown-external-internal/README.ru.md)
+
 # rolldown-external-internal
 
 Node.js helper that builds a `RegExp` for Rolldown's `external` option. It
@@ -5,7 +7,7 @@ expands package-manifest macros and glob patterns once when the configuration
 is evaluated; pass the returned regular expression directly to Rolldown.
 
 ```sh
-pnpm add -D rolldown-external-internal rolldown
+npm i -D rolldown-external-internal rolldown
 ```
 
 ```ts
