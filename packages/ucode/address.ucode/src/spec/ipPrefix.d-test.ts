@@ -2,7 +2,7 @@
  * SPDX-License-Identifier: Apache-2.0
  * Copyright (c) 2026 AlexeyAndKartashov <alexey.and.kartashov@gmail.com>
  */
-import type { Expects, IsEqual, IsExtends } from '@ucode-ts/types'
+import type { Expects, IsEqual, IsExtends } from 'loudash.ucode/types'
 import type { Ip4Prefix, Ip4PrefixMax, Ip6Prefix, Ip6PrefixMax, IpPrefix, IpPrefixMin, ParseIpPrefix } from '../base/ipPrefix.uc.ts'
 
 // @ts-expect-error tests is unused in product code

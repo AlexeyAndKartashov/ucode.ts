@@ -2945,9 +2945,6 @@ importers:
       '@types-ucode/ucode':
         specifier: workspace:*
         version: link:../../@types-ucode/ucode
-      '@ucode-ts/types':
-        specifier: workspace:*
-        version: link:../../@ucode-ts/types
       loudash.ucode:
         specifier: workspace:*
         version: link:../loudash.ucode
@@ -3166,9 +3163,6 @@ importers:
       '@types-ucode/ucode-mod-fs':
         specifier: workspace:*
         version: link:../../@types-ucode/ucode-mod-fs
-      '@ucode-ts/types':
-        specifier: workspace:*
-        version: link:../../@ucode-ts/types
       loudash.ucode:
         specifier: workspace:*
         version: link:../loudash.ucode
@@ -3261,9 +3255,6 @@ importers:
       '@types-ucode/ucode':
         specifier: workspace:*
         version: link:../../@types-ucode/ucode
-      '@ucode-ts/types':
-        specifier: workspace:*
-        version: link:../../@ucode-ts/types
       address.ucode:
         specifier: workspace:*
         version: link:../address.ucode

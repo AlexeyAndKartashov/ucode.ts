@@ -13,7 +13,6 @@ import type {
   PartialNullable,
   PartialNullableDeep,
   Prettify,
-  Pretty,
   StringWithWildcardVariants,
   TUnknownObject,
   UnionToIntersection,

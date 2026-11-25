@@ -2,7 +2,7 @@
  * SPDX-License-Identifier: Apache-2.0
  * Copyright (c) 2026 AlexeyAndKartashov <alexey.and.kartashov@gmail.com>
  */
-import type { Maybe, RequiredAtLeastOneProperty } from '@ucode-ts/types'
+import type { Maybe, RequiredAtLeastOneProperty } from 'loudash.ucode/types'
 import { includes, isEmpty, isNonEmpty, isNonNullable, isNullable, mapJoinNonEmpty, parseInt } from 'loudash.ucode'
 import { exec } from 'system.ucode'
 import { fs } from 'ucode-mod/fs'

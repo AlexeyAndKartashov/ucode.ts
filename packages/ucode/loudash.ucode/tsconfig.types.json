@@ -1,0 +1,3 @@
+{
+  "extends": "tsconfig.ucode/@types.json"
+}

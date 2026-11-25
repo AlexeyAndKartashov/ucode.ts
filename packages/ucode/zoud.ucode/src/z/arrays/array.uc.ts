@@ -2,7 +2,7 @@
  * SPDX-License-Identifier: Apache-2.0
  * Copyright (c) 2026 AlexeyAndKartashov <alexey.and.kartashov@gmail.com>
  */
-import type { RequiredAtLeastOneProperty } from '@ucode-ts/types'
+import type { RequiredAtLeastOneProperty } from 'loudash.ucode/types'
 import { isArray, partialPrototypeOf, preallocArray, setPrototypeOf } from 'loudash.ucode'
 import {
   type InferIn,

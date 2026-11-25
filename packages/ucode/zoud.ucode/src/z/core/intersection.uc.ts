@@ -2,7 +2,7 @@
  * SPDX-License-Identifier: Apache-2.0
  * Copyright (c) 2026 AlexeyAndKartashov <alexey.and.kartashov@gmail.com>
  */
-import type { TUnknownObject } from '@ucode-ts/types'
+import type { TUnknownObject } from 'loudash.ucode/types'
 import { assertIs, every, includes, isArray, isPlainObject, partialPrototypeOf, preallocArray, setPrototypeOf } from 'loudash.ucode'
 import { type MaybeGetter, getterGet } from '../utils/getter.uc.ts'
 import {

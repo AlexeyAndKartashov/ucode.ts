@@ -2,7 +2,7 @@
  * Copyright (c) 2026 AlexeyAndKartashov <alexey.and.kartashov@gmail.com>
  * SPDX-License-Identifier: Apache-2.0
  */
-import type { OmitUnion, Pretty, TUnknownObject } from '@ucode-ts/types'
+import type { OmitUnion, Pretty, TUnknownObject } from 'loudash.ucode/types'
 import type { ZoudIssues } from 'zoud.ucode'
 
 declare module 'zoud.ucode' {

@@ -35,7 +35,6 @@
   },
   "dependencies": {
     "@types-ucode/ucode": "workspace:*",
-    "@ucode-ts/types": "workspace:*",
     "loudash.ucode": "workspace:*"
   },
   "devDependencies": {

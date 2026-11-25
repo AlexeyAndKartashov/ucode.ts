@@ -2,7 +2,7 @@
  * SPDX-License-Identifier: Apache-2.0
  * Copyright (c) 2026 AlexeyAndKartashov <alexey.and.kartashov@gmail.com>
  */
-import type { Json, TUnknownObject } from '@ucode-ts/types'
+import type { Json, TUnknownObject } from '../types'
 import { UNDEFINED, every, isArray, isFunction, isNullable, isPlainObject, isString, isSymbol, isUndefined } from './loudash.uc.ts'
 import { isInfinite, isNaN, isNumber, toIeee754Number } from './numbers.uc.ts'
 

@@ -2,7 +2,7 @@
  * SPDX-License-Identifier: Apache-2.0
  * Copyright (c) 2026 AlexeyAndKartashov <alexey.and.kartashov@gmail.com>
  */
-import type { Brand, LiteralUnion, Maybe, ParseInt } from '@ucode-ts/types'
+import type { Brand, LiteralUnion, Maybe, ParseInt } from 'loudash.ucode/types'
 import { UINT32_MAX, isInteger, isNaN, isNonNullable, isUInt32, parseInt } from 'loudash.ucode'
 import { IP4_END, IP4_START, ip4ToNum, isUint32Contiguous, numToIp4 } from './ip.uc.ts'
 

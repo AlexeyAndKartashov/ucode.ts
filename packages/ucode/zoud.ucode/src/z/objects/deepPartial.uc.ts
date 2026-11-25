@@ -2,7 +2,7 @@
  * SPDX-License-Identifier: Apache-2.0
  * Copyright (c) 2026 AlexeyAndKartashov <alexey.and.kartashov@gmail.com>
  */
-import type { Writeable } from '@ucode-ts/types'
+import type { Writeable } from 'loudash.ucode/types'
 import { preallocArray } from 'loudash.ucode'
 import type * as z from '../../z.uc.ts'
 import { array } from '../arrays/array.uc.ts'

@@ -2,7 +2,7 @@
  * SPDX-License-Identifier: Apache-2.0
  * Copyright (c) 2026 AlexeyAndKartashov <alexey.and.kartashov@gmail.com>
  */
-import type { IsNever, LiteralUnion, Maybe, ParseInt, Pretty, SplitBrand, UnwrapTpl } from '@ucode-ts/types'
+import type { IsNever, LiteralUnion, Maybe, ParseInt, Pretty, SplitBrand, UnwrapTpl } from 'loudash.ucode/types'
 import { UINT32_MAX, isArray, isInteger, isNullable, isString, isUInt32 } from 'loudash.ucode'
 import { compareIps } from '../utils/ip.uc.ts'
 import {

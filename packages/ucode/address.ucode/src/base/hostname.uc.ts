@@ -2,7 +2,7 @@
  * SPDX-License-Identifier: Apache-2.0
  * Copyright (c) 2026 AlexeyAndKartashov <alexey.and.kartashov@gmail.com>
  */
-import type { Brand, LiteralUnion, Maybe } from '@ucode-ts/types'
+import type { Brand, LiteralUnion, Maybe } from 'loudash.ucode/types'
 import { endsWith, isString, startsWith } from 'loudash.ucode'
 
 /**

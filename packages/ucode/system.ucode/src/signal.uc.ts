@@ -3,7 +3,7 @@
  * Copyright (c) 2026 AlexeyAndKartashov <alexey.and.kartashov@gmail.com>
  */
 import type { TSig, TSigCode, TSigName, TSignal, TSignalArg, TSignalCode, TSignalName } from '@types-owrt/owrt/types'
-import type { Pretty, UnionToTuple } from '@ucode-ts/types'
+import type { Pretty, UnionToTuple } from 'loudash.ucode/types'
 import { assertNever, findMap, isNullable, isNumber, isString, startsWith } from 'loudash.ucode'
 
 export type { TSig, TSigCode, TSigName, TSignal, TSignalArg, TSignalCode, TSignalName } from '@types-owrt/owrt/types'

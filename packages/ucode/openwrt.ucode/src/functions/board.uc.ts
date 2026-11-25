@@ -2,7 +2,7 @@
  * SPDX-License-Identifier: Apache-2.0
  * Copyright (c) 2026 AlexeyAndKartashov <alexey.and.kartashov@gmail.com>
  */
-import type { Maybe, PartialDeep, TUnknownObject } from '@ucode-ts/types'
+import type { Maybe, PartialDeep, TUnknownObject } from 'loudash.ucode/types'
 import { readfile } from 'fs'
 
 type Board = PartialDeep<{

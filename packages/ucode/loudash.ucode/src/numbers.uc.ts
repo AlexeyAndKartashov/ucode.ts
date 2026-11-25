@@ -2,7 +2,7 @@
  * SPDX-License-Identifier: Apache-2.0
  * Copyright (c) 2026 AlexeyAndKartashov <alexey.and.kartashov@gmail.com>
  */
-import type { Brand } from '@ucode-ts/types'
+import type { Brand } from '../types'
 import { isArray, isNonNullable, isNullable, toString } from './loudash.uc.ts'
 
 export function isInteger(arg: unknown): arg is Int {

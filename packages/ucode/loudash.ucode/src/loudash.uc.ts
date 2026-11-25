@@ -2,14 +2,12 @@
  * SPDX-License-Identifier: Apache-2.0
  * Copyright (c) 2026 AlexeyAndKartashov <alexey.and.kartashov@gmail.com>
  */
-////// <reference path="./globals.d.ts" />
 import type {
   Assign,
   AssignDeep,
   Defaults,
   DefaultsDeep,
   GuardedType,
-  // InferenceWithoutExtraProps,
   IntersectUnions,
   KeyofUnion,
   LiteralUnion,
@@ -31,7 +29,7 @@ import type {
   TUnknownObject,
   ToArray,
   UnwrapArray,
-} from '@ucode-ts/types'
+} from '../types'
 import { isStringSymbolPrefixed } from './globals.uc.ts'
 import { ceil, floor, isInfinite, isInteger, isNumber, isUInt64, parseInt } from './numbers.uc.ts'
 

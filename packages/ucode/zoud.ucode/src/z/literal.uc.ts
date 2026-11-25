@@ -2,7 +2,7 @@
  * SPDX-License-Identifier: Apache-2.0
  * Copyright (c) 2026 AlexeyAndKartashov <alexey.and.kartashov@gmail.com>
  */
-import type { MaybeArray, TLiteral, Writeable } from '@ucode-ts/types'
+import type { MaybeArray, TLiteral, Writeable } from 'loudash.ucode/types'
 import { assertIs, includes, isEqual, partialPrototypeOf, setPrototypeOf, toArray } from 'loudash.ucode'
 import { type ZoudCore, ZoudCoreProto, _check, _crossClonesState, _nullable, _out, _values, createIssue } from './core/core.uc.ts'
 

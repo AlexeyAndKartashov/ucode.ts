@@ -35,6 +35,7 @@ declare global {
     readonly Symbol: typeof Symbol
   }
 }
+
 export const SymbolPrefix = '\x01-symbol-\x01-'
 
 const SymbolPrefixLen = length(SymbolPrefix)

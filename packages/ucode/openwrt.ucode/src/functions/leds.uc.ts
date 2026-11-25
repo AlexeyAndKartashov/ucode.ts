@@ -2,7 +2,7 @@
  * SPDX-License-Identifier: Apache-2.0
  * Copyright (c) 2026 AlexeyAndKartashov <alexey.and.kartashov@gmail.com>
  */
-import type { Maybe } from '@ucode-ts/types'
+import type { Maybe } from 'loudash.ucode/types'
 import { open, readfile } from 'fs'
 import { isEmpty, isNonEmpty, isNonNullable, isNullable, parseBoolean } from 'loudash.ucode'
 import { basename, join } from 'path.ucode'

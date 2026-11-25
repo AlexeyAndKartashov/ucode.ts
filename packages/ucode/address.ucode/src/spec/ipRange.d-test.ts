@@ -2,7 +2,7 @@
  * SPDX-License-Identifier: Apache-2.0
  * Copyright (c) 2026 AlexeyAndKartashov <alexey.and.kartashov@gmail.com>
  */
-import type { Expects, IsEqual, Satisfies } from '@ucode-ts/types'
+import type { Expects, IsEqual, Satisfies } from 'loudash.ucode/types'
 import type {
   Arr2IpRange,
   Ip4Range,

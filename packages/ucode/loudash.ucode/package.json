@@ -24,10 +24,15 @@
     "./globals": {
       "types": "./dist/globals.uc.d.ts",
       "default": "./dist/globals.uc.js"
+    },
+    "./types": {
+      "types": "./types/index.d.ts",
+      "default": "./types/index.d.ts"
     }
   },
   "files": [
     "src",
+    "types",
     "dist",
     "!dist/**/*.js.map"
   ],

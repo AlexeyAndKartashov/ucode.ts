@@ -3,7 +3,7 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 import type { TProcdJsonScript, TProcdTrigger, TProcdTriggerEventNamesWildcard } from '@types-ubus/procd/service'
-import type { MatchStringByWildcard, Maybe, MaybeArray } from '@ucode-ts/types'
+import type { MatchStringByWildcard, Maybe, MaybeArray } from 'loudash.ucode/types'
 import { forEach, isArray, isNonNullable, isString, parseInt, startsWith, toArray } from 'loudash.ucode'
 import { uci } from 'ucode-mod/uci'
 

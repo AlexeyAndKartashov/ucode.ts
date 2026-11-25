@@ -2,7 +2,7 @@
  * SPDX-License-Identifier: Apache-2.0
  * Copyright (c) 2026 AlexeyAndKartashov <alexey.and.kartashov@gmail.com>
  */
-import type { GuardedType } from '@ucode-ts/types'
+import type { GuardedType } from 'loudash.ucode/types'
 import type { ZoudIssues } from 'zoud.ucode'
 import { isBoolean, partialPrototypeOf, setPrototypeOf } from 'loudash.ucode'
 import { type ZoudCore, ZoudCoreProto, _check, _out, _parse, _schema, createIssue } from './core/core.uc.ts'

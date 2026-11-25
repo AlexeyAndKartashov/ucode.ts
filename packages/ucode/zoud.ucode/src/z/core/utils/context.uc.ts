@@ -2,7 +2,7 @@
  * Copyright (c) 2026 AlexeyAndKartashov <alexey.and.kartashov@gmail.com>
  * SPDX-License-Identifier: Apache-2.0
  */
-import type { ObjectMethods } from '@ucode-ts/types'
+import type { ObjectMethods } from 'loudash.ucode/types'
 import { reallocArray, setPrototypeOf } from 'loudash.ucode'
 import type { Issue } from './issue.uc.ts'
 

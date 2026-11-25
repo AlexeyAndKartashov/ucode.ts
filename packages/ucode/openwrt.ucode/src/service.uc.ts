@@ -2,7 +2,7 @@
  * SPDX-License-Identifier: Apache-2.0
  * Copyright (c) 2026 AlexeyAndKartashov <alexey.and.kartashov@gmail.com>
  */
-import type { InferenceSatisfies } from '@ucode-ts/types'
+import type { InferenceSatisfies } from 'loudash.ucode/types'
 import { entries, isBoolean, isFunction, isNumber, mapJoinNonEmpty } from 'loudash.ucode'
 import { console } from 'system.ucode'
 import {

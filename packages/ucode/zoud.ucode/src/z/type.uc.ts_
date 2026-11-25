@@ -1,4 +1,4 @@
-import type { IsLiteral, IsNever, IsNull, IsUnion, Literals, UnionToTuple } from '@ucode-ts/types'
+import type { IsLiteral, IsNever, IsNull, IsUnion, Literals, UnionToTuple } from 'loudash.ucode/types'
 import type { Array } from './array.uc.ts'
 import type { ZoudBoolean } from './boolean.uc.ts'
 import type { UnionArg, ZoudUnion } from './core/union.uc.ts'

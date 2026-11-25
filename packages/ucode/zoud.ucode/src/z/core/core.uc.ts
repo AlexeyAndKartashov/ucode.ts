@@ -2,7 +2,7 @@
  * SPDX-License-Identifier: Apache-2.0
  * Copyright (c) 2026 AlexeyAndKartashov <alexey.and.kartashov@gmail.com>
  */
-import type { MaybeArray, TUnknownObject } from '@ucode-ts/types'
+import type { MaybeArray, TUnknownObject } from 'loudash.ucode/types'
 import { assertIs, clone, isArray, isPlainObject } from 'loudash.ucode'
 import { buildExpected } from '../utils/buildExpectedString.ts'
 import { type GetterGet, type MaybeGetter, getterGet } from '../utils/getter.uc.ts'

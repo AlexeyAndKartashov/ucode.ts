@@ -2,7 +2,7 @@
  * SPDX-License-Identifier: Apache-2.0
  * Copyright (c) 2026 AlexeyAndKartashov <alexey.and.kartashov@gmail.com>
  */
-import type { Pretty, Writeable } from '@ucode-ts/types'
+import type { Pretty, Writeable } from 'loudash.ucode/types'
 import { assertIs, includes, isArray, isEqual, isNumber, partialPrototypeOf, setPrototypeOf, toString } from 'loudash.ucode'
 import { type ZoudCore, ZoudCoreProto, _check, _nullable, _out, _values, createIssue } from './core/core.uc.ts'
 

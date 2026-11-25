@@ -2,7 +2,7 @@
  * SPDX-License-Identifier: Apache-2.0
  * Copyright (c) 2026 AlexeyAndKartashov <alexey.and.kartashov@gmail.com>
  */
-import type { Brand, Writeable } from '@ucode-ts/types'
+import type { Brand, Writeable } from 'loudash.ucode/types'
 import { isNonNullable, isPlainObject, isString, startsWith, toString } from 'loudash.ucode'
 import { type Port, parsePort } from '../index.uc.ts'
 import { type URLSearchParams, _entries, _fromString, _sync as _spSync, newURLSearchParams } from './URLSearchParams.uc.ts'

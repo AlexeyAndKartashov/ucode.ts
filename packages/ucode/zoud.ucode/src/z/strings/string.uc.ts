@@ -2,7 +2,7 @@
  * SPDX-License-Identifier: Apache-2.0
  * Copyright (c) 2026 AlexeyAndKartashov <alexey.and.kartashov@gmail.com>
  */
-import type { ParametersTail, RequiredAtLeastOneProperty } from '@ucode-ts/types'
+import type { ParametersTail, RequiredAtLeastOneProperty } from 'loudash.ucode/types'
 import { endsWith, includes, isString, partialPrototypeOf, setPrototypeOf, startsWith } from 'loudash.ucode'
 import { type ZoudCore, ZoudCoreProto, _check, createIssue } from '../core/core.uc.ts'
 import type {
