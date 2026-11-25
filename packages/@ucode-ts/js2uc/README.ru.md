@@ -43,8 +43,9 @@ if (result) {
 - `pluginTransformUcodeFixMemberExpressionNumber` — преобразует числовые ключи свойств объектов в строки, как ожидает ucode.
 - `pluginTransformUcodeFixNumbers` — удаляет разделители в числах, нормализует десятичные дроби с ведущей точкой (например, `.5`) и нормализует запись десятичных чисел. Суффикс `n` у BigInt-литералов удаляется, а значения преобразуются в JavaScript `Number`; поведение целых произвольной точности при этом **не сохраняется**.
 - `pluginTransformUcodeFixNumbersOperations` — согласует единый тип JavaScript `Number` с различием `int` и `double` в ucode. При необходимости преобразует сравнение чисел, деление и остаток, чтобы сохранить поведение JavaScript. Правила сравнения см. в разделе [«Числовое равенство»](#числовое-равенство).
-- `pluginTransformUcodeFixUndefinedToNull` — преобразует несвязанное `undefined` и `void 0` в `null` ucode.
-- `pluginTransformUcodeFixThrow2Die` — переписывает `throw value` в `die(value)`.
+- `pluginTransformUcodeFixTypeofToType` — преобразует оператор `typeof value` во время выполнения в вызов `type(value)`.
+- `pluginTransformUcodeFixUndefinedToNull` — преобразует несвязанное `undefined` и `void 0` в `null`.
+- `pluginTransformUcodeFixThrowToDie` — переписывает `throw value` в `die(value)`.
 - `pluginTransformUcodeFixTryFinally` — преобразует блоки `finally` и обеспечивает выполнение их операторов при обычном выходе, `return`, `break`, `continue` и ошибках.
 - `pluginTransformUcodeFixLetConst` — нормализует объявления в заголовках циклов и заменяет `let` вне циклов на `const`, если переменная не переназначается.
 - `pluginTransformUcodeFixUsageBeforeDeclaration` — компенсирует отсутствие поднятия объявлений в ucode, когда собранный код использует объявление, расположенное ниже. См. раздел [«Порядок объявлений»](#порядок-объявлений).

@@ -35,7 +35,7 @@ export {
   pluginTransformUcodeFixModuleExportsToReturn,
   pluginTransformUcodeFixNumbers,
   pluginTransformUcodeFixNumbersOperations,
-  pluginTransformUcodeFixThrow2Die,
+  pluginTransformUcodeFixThrowToDie,
   pluginTransformUcodeFixTryFinally,
   pluginTransformUcodeFixUndefinedToNull,
   // pluginTransformUcodeFixVarLetConst,

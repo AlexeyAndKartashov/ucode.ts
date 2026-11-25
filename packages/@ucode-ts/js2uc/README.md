@@ -68,9 +68,11 @@ Plugin names below identify the transforms used in the pipeline.
   equality and division/remainder results where needed to preserve
   JavaScript-like behavior. See [Numeric equality](#numeric-equality) for how
   it handles comparisons.
+- `pluginTransformUcodeFixTypeofToType` — rewrites runtime `typeof value`
+  expressions to ucode's `type(value)` call.
 - `pluginTransformUcodeFixUndefinedToNull` — maps an unbound `undefined` and
   `void 0` to ucode's `null`.
-- `pluginTransformUcodeFixThrow2Die` — rewrites `throw value` to ucode's
+- `pluginTransformUcodeFixThrowToDie` — rewrites `throw value` to ucode's
   `die(value)`.
 - `pluginTransformUcodeFixTryFinally` — lowers `finally` blocks and ensures
   their statements are emitted on normal exits, `return`, `break`, `continue`,

@@ -35,7 +35,7 @@ import { pluginTransformUcodeFixMemberExpressionNumber } from './plugins/plugin-
 import { pluginTransformUcodeFixModuleExportsToReturn } from './plugins/plugin-transform-ucode-fix-module-exports-to-return.ts'
 import { pluginTransformUcodeFixNumbersOperations } from './plugins/plugin-transform-ucode-fix-numbers-ops.ts'
 import { pluginTransformUcodeFixNumbers } from './plugins/plugin-transform-ucode-fix-numbers.ts'
-import { pluginTransformUcodeFixThrow2Die } from './plugins/plugin-transform-ucode-fix-throw-to-die.ts'
+import { pluginTransformUcodeFixThrowToDie } from './plugins/plugin-transform-ucode-fix-throw-to-die.ts'
 import { pluginTransformUcodeFixTryFinally } from './plugins/plugin-transform-ucode-fix-try-finally.ts'
 import { pluginTransformUcodeFixUndefinedToNull } from './plugins/plugin-transform-ucode-fix-undefined-to-null.ts'
 import { pluginTransformUcodeFixUsageBeforeDeclaration } from './plugins/plugin-transform-ucode-fix-usage-before-declaration.ts'
@@ -44,6 +44,7 @@ import {
   pluginTransformUcodeOptimizationInliningOnelinerFunctions,
 } from './plugins/plugin-transform-ucode-optimization-inlining-oneliner-functions.ts'
 import { pluginTransformUcodeOptimizationReduceFunctionsCalling } from './plugins/plugin-transform-ucode-optimization-reduce-functions-calling.ts'
+import { pluginTransformUcodeFixTypeofToType } from './plugins/plugin-transform-ucode-fix-typeof-to-type.ts'
 
 // import { pluginTransformUcodeOptimizationRemoveUnused } from './plugins/plugin-transform-ucode-optimization-remove-unused.ts'
 
@@ -74,7 +75,8 @@ export {
   pluginTransformUcodeFixModuleExportsToReturn,
   pluginTransformUcodeFixNumbers,
   pluginTransformUcodeFixNumbersOperations,
-  pluginTransformUcodeFixThrow2Die,
+  pluginTransformUcodeFixThrowToDie,
+  pluginTransformUcodeFixTypeofToType,
   pluginTransformUcodeFixTryFinally,
   pluginTransformUcodeFixUndefinedToNull,
   // pluginTransformUcodeFixVarLetConst,
@@ -229,7 +231,8 @@ export function getBabelUcPlugins(opts?: BabelUcPluginsOptions | null): NonNulla
     pluginTransformUcodeFixInOperator,
     pluginTransformUcodeFixLetConst,
     pluginTransformUcodeFixDollarInVariableName,
-    pluginTransformUcodeFixThrow2Die,
+    pluginTransformUcodeFixThrowToDie,
+    pluginTransformUcodeFixTypeofToType,
     optimization.inliningOnelinerFunctions ? null : pluginTransformUcodeFixUsageBeforeDeclaration,
     // pluginTransformUcodeAdvancedConsoleToPrintWarn,
   ].filter(isNonNullable)

@@ -1,6 +1,6 @@
 /*
- * Copyright (c) 2026 AlexeyAndKartashov
  * SPDX-License-Identifier: Apache-2.0
+ * Copyright (c) 2026 AlexeyAndKartashov <alexey.and.kartashov@gmail.com>
  */
 
 /**
@@ -31,16 +31,16 @@ type FdOrHandle = number | { fileno: () => number | null }
 declare const __number: unique symbol
 
 type Int = number & { readonly [__number]: 'Int' | 'Ieee754Int' | 'Int32' | 'UInt32' | 'Int64' | 'UInt64' }
-type Float = number & { readonly [__number]: 'Float' | 'NaN' }
+type Double = number & { readonly [__number]: 'Double' | 'NaN' }
 type NaN = number & { readonly [__number]: 'NaN' }
 
-type Int32 = number & { readonly [__number]: 'Int32' | 'UInt32' }
-type Int64 = number & { readonly [__number]: 'Int64' | 'Int32' | 'UInt32' }
+type Int32 = number & { readonly [__number]: 'Int32' }
+type Int64 = number & { readonly [__number]: 'Int64' | 'Int32' | 'UInt32' | 'Ieee754Int' }
 type UInt32 = number & { readonly [__number]: 'UInt32' }
 type UInt64 = number & { readonly [__number]: 'UInt64' | 'UInt32' }
 
 type Ieee754Int = number & { readonly [__number]: 'Ieee754Int' | 'Int32' | 'UInt32' }
-type Ieee754Number = Ieee754Int | Float
+type Ieee754 = Ieee754Int | Double
 
 /**
  * Print any of the given values to stdout.
@@ -467,6 +467,7 @@ declare function join(sep: string, arr: ReadonlyArray<unknown>): string
  *
  * @returns {?Array}
  */
+declare function keys<T extends object>(obj: import('@aak-core/types').IsEqual<T, object> extends true ? T : never): string[]
 declare function keys<T extends object>(obj: T): import('@aak-core/types').KeyofUnion<T>[]
 
 /**
