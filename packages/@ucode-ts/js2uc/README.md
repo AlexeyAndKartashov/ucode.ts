@@ -59,6 +59,11 @@ Plugin names below identify the transforms used in the pipeline.
   `+`/`-` operators to one operator.
 - `pluginTransformUcodeFixMemberExpressionNumber` — turns numeric object
   property keys into string keys, as expected by ucode.
+- `pluginTransformUcodeFixPowOrder` — adds parentheses to the right-hand
+  exponentiation expression so chained `**` expressions retain JavaScript's
+  right-to-left evaluation order.
+- `pluginTransformUcodeFixForInitScope` — preserves per-iteration values for
+  functions that capture `let` bindings declared in a loop initializer.
 - `pluginTransformUcodeFixNumbers` — removes numeric separators, normalizes
   leading-dot decimals such as `.5`, and cleans decimal spellings. BigInt
   literals lose the `n` suffix and are converted to a JavaScript `Number`;
@@ -112,6 +117,54 @@ Plugin names below identify the transforms used in the pipeline.
   `await import(...)`, which becomes a synchronous module load. Other
   `await` expressions and `async` functions produce an error because ucode
   does not support Promises or asynchronous functions.
+
+### Exponentiation order
+
+JavaScript evaluates chained exponentiation from right to left: `2 ** 3 ** 4`
+means `2 ** (3 ** 4)`. `pluginTransformUcodeFixPowOrder` makes that grouping
+explicit by parenthesizing a right-hand exponentiation expression:
+
+```js
+2 **
+  (3 **
+    (4 **
+      (5(
+        // becomes 2 ** (3 ** (4 ** 5))
+        2 ** 3,
+      ) **
+        4))) // remains (2 ** 3) ** 4
+```
+
+### Captured `let` bindings in loop initializers
+
+In JavaScript, a function created inside a loop with a `let` initializer
+captures that iteration's binding. `pluginTransformUcodeFixForInitScope`
+preserves this behavior for functions that reference those bindings by wrapping
+the function in an immediately invoked arrow function and passing the current
+loop value:
+
+```js
+for (let i = 0; i < 3; i++) {
+  callbacks.push(() => i)
+}
+```
+
+The callback is transformed like this:
+
+```js
+callbacks.push(
+  (
+    (i) => () =>
+      i
+  )(i),
+)
+```
+
+The transform also handles `for...in` and `for...of` loops with `let`
+declarations, destructured loop bindings, and function expressions and methods.
+It leaves functions that do not capture a loop binding unchanged. It applies
+only to `let` declarations in loop initializers; it does not provide this
+per-iteration capture behavior for `var` or `const`.
 
 ### Numeric equality
 
