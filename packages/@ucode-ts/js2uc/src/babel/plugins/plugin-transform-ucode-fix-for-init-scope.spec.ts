@@ -13,66 +13,84 @@ describe('plugin-transform-ucode-fix-for-init-scope', () => {
   it('should works correctly', async () => {
     await expect.soft(
       transform(`
-for (let i = 0, j = 10, [k, { m }] = getPair(); i < 3; i++) {
-  push(fns, () => i + j + k + m);
+for (let i = 0; i < 3; i++) {
+  setTimeout(() => console.log(i), 100);
+  setTimeout(function () {
+    console.log(i);
+  }, 100);
 }
-      `),
+        `),
     ).resolves.toMatchInlineSnapshot(`
-"for (let i = 0, j = 10, [k, {
-    m
-  }] = getPair(); i < 3; i++) {
-  push(fns, ((i, j, k, m) => () => i + j + k + m)(i, j, k, m));
-}"
+        "for (let i = 0; i < 3; i++) {
+          setTimeout((i => () => console.log(i))(i), 100);
+          setTimeout((i => function () {
+            console.log(i);
+          })(i), 100);
+        }"
+      `)
+
+    await expect.soft(
+      transform(`
+for (let i = 0, j = 10, [k, { m }] = getPair(); i < 3; i++) {
+  fns.push(() => i + j + k + m);
+}
+        `),
+    ).resolves.toMatchInlineSnapshot(`
+        "for (let i = 0, j = 10, [k, {
+            m
+          }] = getPair(); i < 3; i++) {
+          fns.push(((i, j, k, m) => () => i + j + k + m)(i, j, k, m));
+        }"
       `)
 
     await expect.soft(
       transform(`
 for (let key in obj) {
-  push(fns, () => console.log(key));
+  fns.push(() => console.log(key));
 }
-      `),
+        `),
     ).resolves.toMatchInlineSnapshot(`
-"for (let key in obj) {
-  push(fns, (key => () => console.log(key))(key));
-}"
+        "for (let key in obj) {
+          fns.push((key => () => console.log(key))(key));
+        }"
       `)
 
     await expect.soft(
       transform(`
 for (let [index, item] of items.entries()) {
-  push(fns, () => console.log(index, item));
+  fns.push(() => console.log(index, item));
 }
-      `),
+        `),
     ).resolves.toMatchInlineSnapshot(`
-"for (let [index, item] of items.entries()) {
-  push(fns, ((index, item) => () => console.log(index, item))(index, item));
-}"
+        "for (let [index, item] of items.entries()) {
+          fns.push(((index, item) => () => console.log(index, item))(index, item));
+        }"
       `)
 
     await expect.soft(
       transform(`
 for (let i = 0; i < 3; i++) {
-  push(fns, () => {
+  fns.push(() => {
     return function inner() {
       return () => console.log(i);
     };
   });
 }
-      `),
+        `),
     ).resolves.toMatchInlineSnapshot(`
-"for (let i = 0; i < 3; i++) {
-  push(fns, (i => () => {
-    return function inner() {
-      return () => console.log(i);
-    };
-  })(i));
-}"
+        "for (let i = 0; i < 3; i++) {
+          fns.push((i => () => {
+            return function inner() {
+              return () => console.log(i);
+            };
+          })(i));
+        }"
       `)
 
     await expect.soft(
       transform(`
 for (let i = 0; i < 3; i++) {
-  push(handlers, {
+  handlers.push({
     method() {
       console.log(this, i);
     },
@@ -91,88 +109,88 @@ for (let i = 0; i < 3; i++) {
     propArrow: () => console.log(i),
   });
 }
-      `),
+        `),
     ).resolves.toMatchInlineSnapshot(`
-"for (let i = 0; i < 3; i++) {
-  push(handlers, {
-    method: (i => function () {
-      console.log(this, i);
-    })(i),
-    asyncMethod: (i => async function () {
-      return await fetch(i);
-    })(i),
-    genMethod: (i => function* () {
-      yield i;
-    })(i),
-    ['computed_' + i]: (i => function () {
-      console.log(i);
-    })(i),
-    propFn: (i => function () {
-      console.log(i);
-    })(i),
-    propArrow: (i => () => console.log(i))(i)
-  });
-}"
+        "for (let i = 0; i < 3; i++) {
+          handlers.push({
+            method: (i => function () {
+              console.log(this, i);
+            })(i),
+            asyncMethod: (i => async function () {
+              return await fetch(i);
+            })(i),
+            genMethod: (i => function* () {
+              yield i;
+            })(i),
+            ['computed_' + i]: (i => function () {
+              console.log(i);
+            })(i),
+            propFn: (i => function () {
+              console.log(i);
+            })(i),
+            propArrow: (i => () => console.log(i))(i)
+          });
+        }"
       `)
 
     await expect.soft(
       transform(`
 for (let i = 0; i < 5; i++) {
   if (i === 2) i++;
-  push(fns, () => {
+  fns.push(() => {
     i += 10;
     return i;
   });
 }
-      `),
+        `),
     ).resolves.toMatchInlineSnapshot(`
-"for (let i = 0; i < 5; i++) {
-  if (i === 2) i++;
-  push(fns, (i => () => {
-    i += 10;
-    return i;
-  })(i));
-}"
+        "for (let i = 0; i < 5; i++) {
+          if (i === 2) i++;
+          fns.push((i => () => {
+            i += 10;
+            return i;
+          })(i));
+        }"
       `)
 
     await expect.soft(
       transform(`
 for (let i = 0, j = 0; i < 3; i++) {
-  push(fns, function (i) {
+  fns.push(function (i) {
     console.log(i, j);
   });
 }
-      `),
+        `),
     ).resolves.toMatchInlineSnapshot(`
-"for (let i = 0, j = 0; i < 3; i++) {
-  push(fns, (j => function (i) {
-    console.log(i, j);
-  })(j));
-}"
+        "for (let i = 0, j = 0; i < 3; i++) {
+          fns.push((j => function (i) {
+            console.log(i, j);
+          })(j));
+        }"
       `)
 
-    await expect.soft(
-      transform(`
-for (let i = 0; i < 3; i++) push(fns, () => i);
-      `),
-    ).resolves.toMatchInlineSnapshot(`
-"for (let i = 0; i < 3; i++) push(fns, (i => () => i)(i));"
-      `)
+    await expect
+      .soft(
+        transform(`
+for (let i = 0; i < 3; i++) fns.push(() => i);
+        `),
+      )
+      .resolves.toMatchInlineSnapshot(`"for (let i = 0; i < 3; i++) fns.push((i => () => i)(i));"`)
 
     await expect.soft(
       transform(`
 for (let i = 0; i < 3; i++) {
   for (let j = 0; j < 3; j++) {
-    push(fns, () => console.log(i, j));
+    fns.push(() => console.log(i, j));
   }
 }
-      `),
+        `),
     ).resolves.toMatchInlineSnapshot(`
-"for (let i = 0; i < 3; i++) {
-  for (let j = 0; j < 3; j++) {
-    push(fns, ((i, j) => () => console.log(i, j))(i, j));
-  }
-}"
+        "for (let i = 0; i < 3; i++) {
+          for (let j = 0; j < 3; j++) {
+            fns.push((i => () => console.log(i, j))(i));
+          }
+        }"
       `)
   })
 
@@ -181,14 +199,14 @@ for (let i = 0; i < 3; i++) {
       transform(`
 for (let i = 0; i < 3; i++) {
   console.log(i);
-  push(fns, () => console.log('no ref'));
+  fns.push(() => console.log('no ref'));
 }
-      `),
+        `),
     ).resolves.toMatchInlineSnapshot(`
-"for (let i = 0; i < 3; i++) {
-  console.log(i);
-  push(fns, () => console.log('no ref'));
-}"
+        "for (let i = 0; i < 3; i++) {
+          console.log(i);
+          fns.push(() => console.log('no ref'));
+        }"
       `)
 
     await expect.soft(
@@ -197,8 +215,34 @@ for (let i = 0; i < 3; i++) {}
 const afterLoop = () => console.log(i);
         `),
     ).resolves.toMatchInlineSnapshot(`
-"for (let i = 0; i < 3; i++) {}
-const afterLoop = () => console.log(i);"
+        "for (let i = 0; i < 3; i++) {}
+        const afterLoop = () => console.log(i);"
+      `)
+
+    await expect.soft(
+      transform(`
+for (let i = 0; i < 3; i++) {
+  function hoisted() {
+    return i;
+  }
+  const objWithAccessor = {
+    get value() {
+      return i;
+    },
+  }
+}
+        `),
+    ).resolves.toMatchInlineSnapshot(`
+        "for (let i = 0; i < 3; i++) {
+          function hoisted() {
+            return i;
+          }
+          const objWithAccessor = {
+            get value() {
+              return i;
+            }
+          };
+        }"
       `)
   })
 })

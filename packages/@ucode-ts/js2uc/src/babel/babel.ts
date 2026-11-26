@@ -24,6 +24,7 @@ import { pluginTransformUcodeAdvancedStripImportAwait } from './plugins/plugin-t
 import { pluginTransformUcodeFixDollarInVariableName } from './plugins/plugin-transform-ucode-fix-dollar-in-variable-name.ts'
 import { pluginTransformUcodeFixExportFrom } from './plugins/plugin-transform-ucode-fix-export-from.ts'
 import { pluginTransformUcodeFixExportFunction } from './plugins/plugin-transform-ucode-fix-export-function.ts'
+import { pluginTransformUcodeFixForInitScope } from './plugins/plugin-transform-ucode-fix-for-init-scope.ts'
 import {
   pluginTransformUcodeFixImportMemberNew,
   transformImportMemberNewReplacementsDefaults,
@@ -68,6 +69,7 @@ export {
   pluginTransformUcodeAdvancedStripImportAwait,
   pluginTransformUcodeFixDollarInVariableName,
   pluginTransformUcodeFixPowOrder,
+  pluginTransformUcodeFixForInitScope,
   pluginTransformUcodeFixExportFrom,
   pluginTransformUcodeFixExportFunction,
   transformImportMemberNewReplacementsDefaults,
@@ -233,6 +235,7 @@ export function getBabelUcPlugins(opts?: BabelUcPluginsOptions | null): NonNulla
     pluginTransformUcodeFixLetConst,
     pluginTransformUcodeFixDollarInVariableName,
     pluginTransformUcodeFixPowOrder,
+    pluginTransformUcodeFixForInitScope,
     pluginTransformUcodeFixThrowToDie,
     pluginTransformUcodeFixTypeofToType,
     optimization.inliningOnelinerFunctions ? null : pluginTransformUcodeFixUsageBeforeDeclaration,
