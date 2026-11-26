@@ -372,12 +372,13 @@ Install pnpm first:
 npm install -g pnpm
 ```
 
-With the repository's supported Node.js and pnpm versions installed, run checks and builds from the repository root.
+With the repository's supported Node.js and pnpm versions installed, install dependencies, git hooks and run builds and checks from the repository root.
 
 ```sh
 pnpm ci
-pnpm check
+pnpm lefthook install
 pnpm build
+pnpm check
 ```
 
 To check one package, filter by its `name` from `package.json`:

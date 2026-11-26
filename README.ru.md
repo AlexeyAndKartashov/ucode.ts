@@ -244,12 +244,13 @@ Install pnpm first:
 npm install -g pnpm
 ```
 
-Установите зависимости и запустите проверки и сборку из корня репозитория:
+Установите зависимости, git-хуки и запустите сборку и проверки из корня репозитория:
 
 ```sh
 pnpm ci
-pnpm check
+pnpm lefthook install
 pnpm build
+pnpm check
 ```
 
 Чтобы проверить один пакет, укажите его поле `name` из `package.json`:
