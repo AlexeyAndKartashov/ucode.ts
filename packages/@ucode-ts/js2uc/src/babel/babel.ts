@@ -2,7 +2,6 @@
  * SPDX-License-Identifier: Apache-2.0
  * Copyright (c) 2026 AlexeyAndKartashov <alexey.and.kartashov@gmail.com>
  */
-
 import type { Pretty } from '@aak-core/types'
 import { arrayItemsGuard, isNonNullable, isNullable, objectKeysGuard } from '@aak-core/_'
 import { type BabelFileResult, type TransformOptions, parse, types as t, transformAsync } from '@babel/core'
@@ -35,8 +34,10 @@ import { pluginTransformUcodeFixMemberExpressionNumber } from './plugins/plugin-
 import { pluginTransformUcodeFixModuleExportsToReturn } from './plugins/plugin-transform-ucode-fix-module-exports-to-return.ts'
 import { pluginTransformUcodeFixNumbersOperations } from './plugins/plugin-transform-ucode-fix-numbers-ops.ts'
 import { pluginTransformUcodeFixNumbers } from './plugins/plugin-transform-ucode-fix-numbers.ts'
+import { pluginTransformUcodeFixPowOrder } from './plugins/plugin-transform-ucode-fix-pow-order.ts'
 import { pluginTransformUcodeFixThrowToDie } from './plugins/plugin-transform-ucode-fix-throw-to-die.ts'
 import { pluginTransformUcodeFixTryFinally } from './plugins/plugin-transform-ucode-fix-try-finally.ts'
+import { pluginTransformUcodeFixTypeofToType } from './plugins/plugin-transform-ucode-fix-typeof-to-type.ts'
 import { pluginTransformUcodeFixUndefinedToNull } from './plugins/plugin-transform-ucode-fix-undefined-to-null.ts'
 import { pluginTransformUcodeFixUsageBeforeDeclaration } from './plugins/plugin-transform-ucode-fix-usage-before-declaration.ts'
 import {
@@ -44,7 +45,6 @@ import {
   pluginTransformUcodeOptimizationInliningOnelinerFunctions,
 } from './plugins/plugin-transform-ucode-optimization-inlining-oneliner-functions.ts'
 import { pluginTransformUcodeOptimizationReduceFunctionsCalling } from './plugins/plugin-transform-ucode-optimization-reduce-functions-calling.ts'
-import { pluginTransformUcodeFixTypeofToType } from './plugins/plugin-transform-ucode-fix-typeof-to-type.ts'
 
 // import { pluginTransformUcodeOptimizationRemoveUnused } from './plugins/plugin-transform-ucode-optimization-remove-unused.ts'
 
@@ -67,6 +67,7 @@ export {
   pluginTransformUcodeAdvancedRequirePathToModuleName,
   pluginTransformUcodeAdvancedStripImportAwait,
   pluginTransformUcodeFixDollarInVariableName,
+  pluginTransformUcodeFixPowOrder,
   pluginTransformUcodeFixExportFrom,
   pluginTransformUcodeFixExportFunction,
   transformImportMemberNewReplacementsDefaults,
@@ -231,6 +232,7 @@ export function getBabelUcPlugins(opts?: BabelUcPluginsOptions | null): NonNulla
     pluginTransformUcodeFixInOperator,
     pluginTransformUcodeFixLetConst,
     pluginTransformUcodeFixDollarInVariableName,
+    pluginTransformUcodeFixPowOrder,
     pluginTransformUcodeFixThrowToDie,
     pluginTransformUcodeFixTypeofToType,
     optimization.inliningOnelinerFunctions ? null : pluginTransformUcodeFixUsageBeforeDeclaration,
