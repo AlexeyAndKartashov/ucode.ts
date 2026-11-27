@@ -15,81 +15,91 @@ type WrapsFn = t.FunctionExpression | t.ArrowFunctionExpression | t.ObjectMethod
 export const pluginTransformUcodeFixForInitScope: ReturnType<typeof declare> = declare((api) => {
   api.assertVersion(7)
 
+  function getLoopVarNames(loopPath: NodePath<t.Node>): string[] {
+    const initPath =
+      loopPath.isForStatement() ? loopPath.get('init')
+      : loopPath.isForXStatement() ? loopPath.get('left')
+      : null
+
+    if (!initPath || !initPath.isVariableDeclaration() /* || initPath.node.kind !== 'let' */) {
+      return []
+    }
+
+    return Object.keys(initPath.getBindingIdentifiers())
+  }
+
   return ucodePlugin<PluginState>({
     name: 'transform-ucode-fix-for-init-scope',
     pre() {
       this.wrappedFns = new WeakSet()
     },
     visitor: {
-      Loop(loopPath) {
-        const initPath =
-          loopPath.isForStatement() ? loopPath.get('init')
-          : loopPath.isForXStatement() ? loopPath.get('left')
-          : null
+      'FunctionExpression|ArrowFunctionExpression|ObjectMethod'(p) {
+        const path = p as NodePath<t.FunctionExpression | t.ArrowFunctionExpression | t.ObjectMethod>
+        if (this.wrappedFns.has(path.node)) return
+        if (path.isObjectMethod() && path.node.kind !== 'method') return
 
-        if (!initPath || !initPath.isVariableDeclaration({ kind: 'let' })) {
+        const parentFn = path.getFunctionParent()
+        if (parentFn && parentFn.findParent((p) => p.isLoop())) {
           return
         }
 
-        const varNames = Object.keys(initPath.getBindingIdentifiers())
-        if (varNames.length === 0) return
+        const enclosingLoops: Array<NodePath<t.Node>> = []
+        let curr: NodePath<t.Node> | null = path.parentPath
+        let prev: NodePath<t.Node> = path
 
-        const bodyPath = loopPath.get('body')
-        const capturedFnPaths = new Set<NodePath<WrapsFn>>()
+        while (curr) {
+          if (curr.isLoop() && prev.key === 'body') {
+            enclosingLoops.push(curr)
+          }
+          prev = curr
+          curr = curr.parentPath
+        }
 
-        for (const varName of varNames) {
-          const binding = loopPath.scope.getBinding(varName)
-          if (!binding) continue
+        if (enclosingLoops.length === 0) return
 
-          const allRefs = [...binding.referencePaths, ...binding.constantViolations]
+        enclosingLoops.reverse()
 
-          for (const refPath of allRefs) {
-            if (!refPath.isDescendant(bodyPath)) continue
+        const varsToPass = new Set<string>()
 
-            let fnParent = refPath.getFunctionParent()
-            let topFnInLoop: NodePath<t.FunctionExpression> | NodePath<t.ArrowFunctionExpression> | NodePath<t.ObjectMethod> | null = null
+        for (const loopPath of enclosingLoops) {
+          const loopVars = getLoopVarNames(loopPath)
 
-            while (fnParent && fnParent.isDescendant(bodyPath)) {
-              if (
-                fnParent.isFunctionExpression() ||
-                fnParent.isArrowFunctionExpression() ||
-                (fnParent.isObjectMethod() && fnParent.node.kind === 'method')
-              ) {
-                topFnInLoop = fnParent
-              }
-              fnParent = fnParent.getFunctionParent()
-            }
+          for (const varName of loopVars) {
+            if (path.scope.hasOwnBinding(varName)) continue
 
-            if (topFnInLoop && !this.wrappedFns.has(topFnInLoop.node)) {
-              capturedFnPaths.add(topFnInLoop)
+            const binding = loopPath.scope.getBinding(varName)
+            if (!binding) continue
+
+            const allRefs = [...binding.referencePaths, ...binding.constantViolations]
+
+            const isUsedInFn = allRefs.some((refPath) => refPath === path || refPath.isDescendant(path))
+
+            if (isUsedInFn) {
+              varsToPass.add(varName)
             }
           }
         }
 
-        for (const fnPath of capturedFnPaths) {
-          const fnNode = fnPath.node
-          this.wrappedFns.add(fnNode)
+        if (varsToPass.size === 0) return
 
-          const namesToPass = varNames.filter((name) => !fnPath.scope.hasOwnBinding(name))
+        const names = [...varsToPass]
+        const params = names.map((name) => t.identifier(name))
+        const args = [...params]
 
-          if (namesToPass.length === 0) continue
+        this.wrappedFns.add(path.node)
 
-          const params = namesToPass.map((name) => t.identifier(name))
-          const args = namesToPass.map((name) => t.identifier(name))
+        if (path.node.type === 'ObjectMethod') {
+          const funcExpr = t.functionExpression(null, path.node.params, path.node.body, path.node.generator, path.node.async)
+          this.wrappedFns.add(funcExpr)
 
-          if (fnNode.type === 'ObjectMethod') {
-            // Конвертируем ObjectMethod в FunctionExpression и оборачиваем в IIFE
-            const funcExpr = t.functionExpression(null, fnNode.params, fnNode.body, fnNode.generator, fnNode.async)
-            this.wrappedFns.add(funcExpr)
+          const iife = t.callExpression(t.arrowFunctionExpression(params, funcExpr), args)
 
-            const iife = t.callExpression(t.arrowFunctionExpression(params, funcExpr), args)
+          path.replaceWith(t.objectProperty(path.node.key, iife, path.node.computed))
+        } else {
+          const iife = t.callExpression(t.arrowFunctionExpression(params, path.node), args)
 
-            fnPath.replaceWith(t.objectProperty(fnNode.key, iife, fnNode.computed))
-          } else {
-            const iife = t.callExpression(t.arrowFunctionExpression(params, fnNode), args)
-
-            fnPath.replaceWith(iife)
-          }
+          path.replaceWith(iife)
         }
       },
     },
