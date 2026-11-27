@@ -126,7 +126,7 @@ declare module 'ubus' {
   export function error<ErrAsNum extends ErrorAsNumArg>(numeric?: ErrAsNum): ErrorAsNumReturnType<ErrAsNum>
 
   interface IWithError {
-    erro: typeof error
+    error: typeof error
   }
 
   /**
