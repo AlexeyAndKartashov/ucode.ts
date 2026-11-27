@@ -2,7 +2,6 @@
  * SPDX-License-Identifier: Apache-2.0
  * Copyright (c) 2026 AlexeyAndKartashov <alexey.and.kartashov@gmail.com>
  */
-
 import { guardNever, isNonNullable } from '@aak-core/_'
 import { type NodePath, types as t, traverse } from '@babel/core'
 import { type GeneratorOptions, generate } from '@babel/generator'
@@ -48,6 +47,18 @@ export const pluginTransformUcodeOptimizationInliningOnelinerFunctions = (
 
                       let callee = path.get('callee')
                       callee = callee.isParenthesizedExpression() ? callee.get('expression') : callee
+
+                      if (callee.isArrowFunctionExpression() || callee.isFunctionExpression()) {
+                        const isBoundedIife =
+                          callee.node.params.length &&
+                          callee.node.params.every((param, idx) => {
+                            const arg = path.node.arguments[idx]
+                            return param.type === 'Identifier' && arg?.type === 'Identifier' && param.name === arg.name
+                          })
+
+                        // skip bounded iife, such as `((idx, len) => () => print(idx, ' ', len))(idx, len)`
+                        if (isBoundedIife) return
+                      }
 
                       const inliningFn = getInliningFunction(callee, maxLength)
                       if (!inliningFn) return

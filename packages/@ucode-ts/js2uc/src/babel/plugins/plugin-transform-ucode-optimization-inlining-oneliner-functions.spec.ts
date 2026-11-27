@@ -273,6 +273,23 @@ print(iifeArrRes);
 "const iifeArrRes = null;
 print(iifeArrRes);"
       `)
+
+    await expect.soft(
+      transform(`
+const arr = [];
+for (let idx = 0, len = 3; idx < len; idx++) {
+  push(
+    arr,
+    ((idx, len) => () => print(idx, ' ', len))(idx, len)
+  );
+}
+      `),
+    ).resolves.toMatchInlineSnapshot(`
+"const arr = [];
+for (let idx = 0, len = 3; idx < len; idx++) {
+  push(arr, ((idx, len) => () => print(idx, ' ', len))(idx, len));
+}"
+      `)
   })
 
   it('should inline oneliners functions with returned value', async () => {
