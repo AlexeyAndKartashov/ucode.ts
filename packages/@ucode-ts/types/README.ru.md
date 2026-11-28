@@ -53,3 +53,9 @@ import type { ObjectPaths } from '@ucode-ts/types/object'
 ## Использование с ucode
 
 В исходниках ucode используйте этот пакет вместе с конфигурацией TypeScript для ucode и объявлениями его рантайма, прежде всего `@types-ucode/ucode`. Эти объявления описывают реальные глобальные объекты ucode; данный пакет не добавляет в проект библиотеки JavaScript или браузера.
+
+Если приложение для ucode уже использует [`loudash.ucode`](https://github.com/alexeyandkartashov/ucode.ts/tree/master/packages/ucode/loudash.ucode), отдельно устанавливать `@ucode-ts/types` не обязательно: `loudash.ucode` ре-экспортирует все утилиты этого пакета через `loudash.ucode/types`. Достаточно установить только `loudash.ucode` и импортировать типы из этого подмодуля:
+
+```ts
+import type { Brand, Json, Maybe, Prettify } from 'loudash.ucode/types'
+```

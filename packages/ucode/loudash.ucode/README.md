@@ -25,6 +25,14 @@ npm i loudash.ucode
 import { isJson, isNonNullable, newMap } from 'loudash.ucode'
 ```
 
+This package also re-exports all utility types from
+[`@ucode-ts/types`](https://github.com/alexeyandkartashov/ucode.ts/tree/master/packages/@ucode-ts/types)
+through `loudash.ucode/types`:
+
+```ts
+import type { Brand, Json, Maybe, Prettify } from 'loudash.ucode/types'
+```
+
 The root entry also loads the package's ucode compatibility globals.
 `loudash.ucode/globals` is available as a separate subpath when only those
 globals are needed.

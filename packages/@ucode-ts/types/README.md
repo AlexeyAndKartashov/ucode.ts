@@ -98,3 +98,12 @@ For ucode source, use this package with the ucode TypeScript configuration
 and declarations for the runtime, especially `@types-ucode/ucode`. Those
 declarations describe ucode's actual globals; this package does not add
 JavaScript or browser libraries to the project.
+
+You do not need to install `@ucode-ts/types` separately if your ucode
+application already uses [`loudash.ucode`](https://github.com/alexeyandkartashov/ucode.ts/tree/master/packages/ucode/loudash.ucode):
+it re-exports all utilities from this package through `loudash.ucode/types`.
+Install only `loudash.ucode` and import types from that subpath:
+
+```ts
+import type { Brand, Json, Maybe, Prettify } from 'loudash.ucode/types'
+```

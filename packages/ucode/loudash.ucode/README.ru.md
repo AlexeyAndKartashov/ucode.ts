@@ -18,4 +18,12 @@ npm i loudash.ucode
 import { isJson, isNonNullable, newMap } from 'loudash.ucode'
 ```
 
+Пакет также ре-экспортирует все вспомогательные типы из
+[`@ucode-ts/types`](https://github.com/alexeyandkartashov/ucode.ts/tree/master/packages/@ucode-ts/types)
+через `loudash.ucode/types`:
+
+```ts
+import type { Brand, Json, Maybe, Prettify } from 'loudash.ucode/types'
+```
+
 Корневая точка входа также подключает глобальные объекты совместимости с ucode. Если нужны только они, используйте отдельный подмодуль `loudash.ucode/globals`.
