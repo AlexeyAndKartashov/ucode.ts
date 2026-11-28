@@ -181,7 +181,7 @@ For detailed configuration and options, see the READMEs for
 - Preserves JavaScript number behavior: `5 / 2` stays fractional, and
   `0.1 - 0.1 === 0` evaluates to `true` across ucode's integer and double types.
 - Makes `in` and `for...in` include inherited properties.
-- Add support for `trye {} finally {}`.
+- Add support for `try {} finally {}`.
 - Maps `throw value` to ucode's `die(value)` and `undefined` to `null`.
 - Inlines eligible short functions at their call sites, which can also expose
   repeated calls for optimization.
