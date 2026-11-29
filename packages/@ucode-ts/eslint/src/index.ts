@@ -91,6 +91,7 @@ const compatibility: Linter.Config = {
     '@typescript-eslint/no-this-alias': ['error', { allowedNames: ['self', '_self'] }],
     'no-shadow-restricted-names': 'off',
     'no-var': 'error',
+    'no-debugger': 'error',
     'ucode-ts/no-implicit-undefined-arguments': 'error',
     'no-restricted-syntax': [
       'error',
