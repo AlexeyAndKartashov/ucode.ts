@@ -2,7 +2,7 @@
  * SPDX-License-Identifier: Apache-2.0
  * Copyright (c) 2026 AlexeyAndKartashov <alexey.and.kartashov@gmail.com>
  */
-import { preallocArray, reallocArray, setPrototypeOf, toString } from '../loudash.uc.ts'
+import { allocArray, reallocArray, setPrototypeOf, toString } from '../loudash.uc.ts'
 
 const _entries: unique symbol = Symbol('entries')
 const _keys: unique symbol = Symbol('keys')
@@ -151,7 +151,7 @@ const MapProto = getProto({
 
   entries() {
     const len = this.size
-    const pairs = preallocArray<MapEntries>(len)
+    const pairs = allocArray<MapEntries>(len)
 
     for (let idx = 0; idx < len; idx++) {
       const pair = this[_entries][idx]!
@@ -166,7 +166,7 @@ const MapProto = getProto({
   keys() {
     if (!this[_keys]) {
       const len = length(this[_entries])
-      this[_keys] = preallocArray(len)
+      this[_keys] = allocArray(len)
 
       for (let idx = 0; idx < len; idx++) {
         this[_keys][idx] = this[_entries][idx]![0]
@@ -179,7 +179,7 @@ const MapProto = getProto({
   values() {
     if (!this[_values]) {
       const len = length(this[_entries])
-      this[_values] = preallocArray(len)
+      this[_values] = allocArray(len)
 
       for (let idx = 0; idx < len; idx++) {
         this[_values][idx] = this[_entries][idx]![1]

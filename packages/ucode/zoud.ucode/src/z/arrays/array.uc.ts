@@ -3,7 +3,7 @@
  * Copyright (c) 2026 AlexeyAndKartashov <alexey.and.kartashov@gmail.com>
  */
 import type { RequiredAtLeastOneProperty } from 'loudash.ucode/types'
-import { isArray, partialPrototypeOf, preallocArray, setPrototypeOf } from 'loudash.ucode'
+import { allocArray, isArray, partialPrototypeOf, setPrototypeOf } from 'loudash.ucode'
 import {
   type InferIn,
   type InferOut,
@@ -56,7 +56,7 @@ function getArrayProto() {
         ctx.addIssue(createIssue('ARRAY_INVALID', { input: value }))
       } else {
         const schema = this.element
-        const newValue = failFast ? null : preallocArray(length(value))
+        const newValue = failFast ? null : allocArray(length(value))
         let idx = -1
         for (const item of value) {
           idx++

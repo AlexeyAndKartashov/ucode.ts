@@ -2,7 +2,7 @@
  * SPDX-License-Identifier: Apache-2.0
  * Copyright (c) 2026 AlexeyAndKartashov <alexey.and.kartashov@gmail.com>
  */
-import { assertIs, partialPrototypeOf, preallocArray, setPrototypeOf } from 'loudash.ucode'
+import { allocArray, assertIs, partialPrototypeOf, setPrototypeOf } from 'loudash.ucode'
 import { type MaybeGetter, getterGet } from '../utils/getter.uc.ts'
 import {
   type InferIn,
@@ -142,7 +142,7 @@ export function getUnionProto() {
     [_check](ctx, failFast, depth) {
       const { value } = ctx
 
-      const errors = preallocArray<Issue[]>(length(this.options))
+      const errors = allocArray<Issue[]>(length(this.options))
 
       let idx = -1
       for (const schema of this.options) {

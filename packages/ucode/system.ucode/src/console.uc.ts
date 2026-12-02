@@ -2,7 +2,7 @@
  * SPDX-License-Identifier: Apache-2.0
  * Copyright (c) 2026 AlexeyAndKartashov <alexey.and.kartashov@gmail.com>
  */
-import { includes, isString, preallocArray } from 'loudash.ucode'
+import { allocArray, includes, isString } from 'loudash.ucode'
 
 function consoleArgs(args: unknown[]): unknown[] {
   if (!length(args)) return ['\n']
@@ -18,7 +18,7 @@ function consoleArgs(args: unknown[]): unknown[] {
 
   const len = length(args)
   const newLen = len * 2
-  const newArgs = preallocArray(newLen)
+  const newArgs = allocArray(newLen)
 
   let idx = 0
   for (const arg of args) {

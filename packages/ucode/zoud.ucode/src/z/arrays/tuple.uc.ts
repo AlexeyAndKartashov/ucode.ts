@@ -2,7 +2,7 @@
  * SPDX-License-Identifier: Apache-2.0
  * Copyright (c) 2026 AlexeyAndKartashov <alexey.and.kartashov@gmail.com>
  */
-import { isArray, partialPrototypeOf, preallocArray, setPrototypeOf } from 'loudash.ucode'
+import { allocArray, isArray, partialPrototypeOf, setPrototypeOf } from 'loudash.ucode'
 import { getterGet } from 'zoud.ucode'
 import {
   type InferIn,
@@ -129,7 +129,7 @@ function getTupleProto() {
         }
 
         const optoutStart = getTupleOptStart(items, true)
-        const newValue = failFast ? null : preallocArray(valLen)
+        const newValue = failFast ? null : allocArray(valLen)
 
         for (let idx = 0; idx < itemsLen; idx++) {
           const schema = items[idx]!

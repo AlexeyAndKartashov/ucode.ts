@@ -3,7 +3,7 @@
  * Copyright (c) 2026 AlexeyAndKartashov <alexey.and.kartashov@gmail.com>
  */
 import type { TUnknownObject } from 'loudash.ucode/types'
-import { assertIs, every, includes, isArray, isPlainObject, partialPrototypeOf, preallocArray, setPrototypeOf } from 'loudash.ucode'
+import { allocArray, assertIs, every, includes, isArray, isPlainObject, partialPrototypeOf, setPrototypeOf } from 'loudash.ucode'
 import { type MaybeGetter, getterGet } from '../utils/getter.uc.ts'
 import {
   type Ctx,
@@ -123,7 +123,7 @@ function mergeValues(a: unknown, b: unknown): { valid: true; data: unknown } | {
       return { valid: false, path: [] }
     }
 
-    const newArr = preallocArray(len)
+    const newArr = allocArray(len)
     for (let i = 0; i < len; i++) {
       const res = mergeValues(a[i], b[i])
       if (!res.valid) {

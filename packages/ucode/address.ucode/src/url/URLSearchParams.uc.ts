@@ -3,7 +3,7 @@
  * Copyright (c) 2026 AlexeyAndKartashov <alexey.and.kartashov@gmail.com>
  */
 import type { Writeable } from 'loudash.ucode/types'
-import { includes, isArray, isNonNullable, isPlainObject, isString, preallocArray, toString } from 'loudash.ucode'
+import { allocArray, includes, isArray, isNonNullable, isPlainObject, isString, toString } from 'loudash.ucode'
 import { decodeSearchParam, encodeSearchParam } from './encode-decode.uc.ts'
 
 export const _entries: unique symbol = Symbol('entries')
@@ -172,7 +172,7 @@ const URLSearchParamsProto = {
   },
 
   keys() {
-    const keys: string[] = preallocArray(this.size)
+    const keys: string[] = allocArray(this.size)
 
     let idx = -1
     for (const k in this[_entries]) {
@@ -186,7 +186,7 @@ const URLSearchParamsProto = {
   },
 
   values() {
-    const vals: string[] = preallocArray(this.size)
+    const vals: string[] = allocArray(this.size)
 
     let idx = -1
     for (const k in this[_entries]) {
@@ -200,7 +200,7 @@ const URLSearchParamsProto = {
   },
 
   entries() {
-    const entries: Array<[key: string, value: string]> = preallocArray(this.size)
+    const entries: Array<[key: string, value: string]> = allocArray(this.size)
 
     let idx = -1
     for (const k in this[_entries]) {

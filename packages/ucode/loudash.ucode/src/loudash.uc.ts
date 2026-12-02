@@ -380,21 +380,14 @@ export function toArray(arg: MaybeArray<unknown>): unknown[] {
   // return isArray(arg) ? [...arg] : [arg]
 }
 
-export function preallocArray<T>(count: number): T[] {
-  assert(isUInt64(count))
-
-  const result = [] as T[]
-  if (count) {
-    // @ts-expect-error `null` is not part of `T`
-    result[count - 1] ??= null
-  }
-
-  return result
-}
-
-export function reallocArray(arr: Array<unknown>, count: number): void {
+export function reallocArray<T extends Array<unknown>>(arr: T, count: number): T {
   assert(isUInt64(count))
   if (count) arr[count - 1] ??= null
+  return arr
+}
+
+export function allocArray<T>(count: number): T[] {
+  return reallocArray([] as T[], count)
 }
 
 /**
@@ -530,7 +523,7 @@ export function flatten<T>(array: ReadonlyArray<MaybeArray<T>>, depth?: number):
     }
   }
 
-  const result = preallocArray(preallocLen)
+  const result = allocArray(preallocLen)
   let resultIdx = 0
 
   for (const item of array) {
@@ -621,7 +614,7 @@ export function without<T>(array: T[], ...items: T[]): T[] {
 export function chunk<T>(array: T[], size: number): T[][] {
   if (size <= 0) return []
 
-  const result: T[][] = preallocArray(ceil(length(array) / size))
+  const result: T[][] = allocArray(ceil(length(array) / size))
 
   let resultIdx = 0
   for (let idx = 0, len = length(array); idx < len; idx += size) {
@@ -669,7 +662,7 @@ export function concat<T>(...args: ReadonlyArray<MaybeArray<T> | string | number
   }
 
   if (isConcatArrays) {
-    const result = preallocArray(preallocLen)
+    const result = allocArray(preallocLen)
     let resultIdx = 0
 
     for (let idx = 0, len = length(args); idx < len; idx++) {
@@ -791,7 +784,7 @@ export function entries<const T extends object>(object: T): ObjectEntries<T> {
   const objKeys = keys(object)
   const len = length(objKeys)
 
-  const result = preallocArray(len) as ObjectEntries<T>
+  const result = allocArray(len) as ObjectEntries<T>
 
   for (let idx = 0; idx < len; idx++) {
     const key = objKeys[idx]
@@ -998,7 +991,7 @@ export function clone<const T>(arg: T): T {
     pr && proto(clone, pr)
   } else if (isArray(arg)) {
     const len = length(arg)
-    clone = preallocArray(len)
+    clone = allocArray(len)
 
     for (let idx = 0; idx < len; idx++) {
       clone[idx] = arg[idx]
@@ -1027,7 +1020,7 @@ export function cloneDeep<const T>(arg: T): T {
     pr && proto(clone, pr)
   } else if (isArray(arg)) {
     const len = length(arg)
-    clone = preallocArray(len)
+    clone = allocArray(len)
 
     for (let idx = 0; idx < len; idx++) {
       clone[idx] = cloneDeep(arg[idx])

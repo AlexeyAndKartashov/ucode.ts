@@ -4,7 +4,7 @@
  */
 import type { Brand, Maybe } from 'loudash.ucode/types'
 import { sha256_file } from 'digest'
-import { find, includes, isNonEmpty, isNonNullable, isNullable, isString, mapJoin, preallocArray } from 'loudash.ucode'
+import { allocArray, find, includes, isNonEmpty, isNonNullable, isNullable, isString, mapJoin } from 'loudash.ucode'
 import { console, exec, isExecutable } from 'system.ucode'
 import { fs } from 'ucode-mod/fs'
 import { getBoard } from './board.uc.ts'
@@ -31,7 +31,7 @@ export function getMacBinary(path: Maybe<undefined | string>, offset = 0): Maybe
 
   if (!buf || length(buf) < 6) return null
 
-  return mapJoin(preallocArray(6), (_, idx) => sprintf('%02x', ord(buf, idx)), ':') as MacAddr
+  return mapJoin(allocArray(6), (_, idx) => sprintf('%02x', ord(buf, idx)), ':') as MacAddr
 }
 
 /**
@@ -82,7 +82,7 @@ export function macAddrCanonicalize(mac: Maybe<undefined | string>): Maybe<MacAd
 
   if (length(str) !== 12 || match(str, macInvalidCharsRe)) return null
 
-  return mapJoin(preallocArray(6), (_, idx) => lc(substr(str, idx * 2, 2)), ':') as MacAddr
+  return mapJoin(allocArray(6), (_, idx) => lc(substr(str, idx * 2, 2)), ':') as MacAddr
 }
 
 /**

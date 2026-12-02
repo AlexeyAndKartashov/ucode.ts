@@ -3,7 +3,7 @@
  * Copyright (c) 2026 AlexeyAndKartashov <alexey.and.kartashov@gmail.com>
  */
 import type { Writeable } from 'loudash.ucode/types'
-import { preallocArray } from 'loudash.ucode'
+import { allocArray } from 'loudash.ucode'
 import type * as z from '../../z.uc.ts'
 import { array } from '../arrays/array.uc.ts'
 import { _items, _rest, tuple } from '../arrays/tuple.uc.ts'
@@ -70,7 +70,7 @@ export function deepPartial(schema: ZoudCore): DeepPartial<ZoudCore> {
     case 'discriminatedUnion':
     case 'xor': {
       const len = length(s.options)
-      const opts: Writeable<typeof s.options> = preallocArray(len)
+      const opts: Writeable<typeof s.options> = allocArray(len)
 
       for (let idx = 0; idx < len; idx++) {
         opts[idx] = deepPartial(s.options[idx]!)

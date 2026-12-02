@@ -3,7 +3,7 @@
  * Copyright (c) 2026 AlexeyAndKartashov <alexey.and.kartashov@gmail.com>
  */
 import type { Maybe } from 'loudash.ucode/types'
-import { isArray, isString, preallocArray } from 'loudash.ucode'
+import { allocArray, isArray, isString } from 'loudash.ucode'
 import { type Hostname, IP6_ARR_LENGTH, isIp4Arr } from '../index.uc.ts'
 
 type SortResult = -1 | 0 | 1
@@ -47,7 +47,7 @@ export function getIpPtr(ip: Maybe<undefined | Ip | IpArr>): Maybe<Hostname> {
     return (join('.', reverse([...arr])) + '.in-addr.arpa') as Hostname
   }
 
-  const nibbles = preallocArray<number>(IP6_ARR_LENGTH * 2)
+  const nibbles = allocArray<number>(IP6_ARR_LENGTH * 2)
   for (let i = 15; i >= 0; i--) {
     const byte = arr[i]!
     push(nibbles, sprintf('%x', byte & 0xf))

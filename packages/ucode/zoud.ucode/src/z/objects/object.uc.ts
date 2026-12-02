@@ -3,16 +3,7 @@
  * Copyright (c) 2026 AlexeyAndKartashov <alexey.and.kartashov@gmail.com>
  */
 import type { Assign, IsAny, Pretty, TUnknownObject, Writeable } from 'loudash.ucode/types'
-import {
-  assertIs,
-  isPlainObject,
-  isString,
-  objectHasKeys,
-  partialPrototypeOf,
-  preallocArray,
-  setPrototypeOf,
-  toString,
-} from 'loudash.ucode'
+import { allocArray, assertIs, isPlainObject, isString, objectHasKeys, partialPrototypeOf, setPrototypeOf, toString } from 'loudash.ucode'
 import {
   type InferIn,
   type InferOut,
@@ -379,7 +370,7 @@ function getObjectProto() {
             propValues ??= {}
 
             const len = length(values)
-            propValues[key] = preallocArray(len)
+            propValues[key] = allocArray(len)
 
             for (let idx = 0; idx < len; idx++) {
               propValues[key][idx] = values[idx]

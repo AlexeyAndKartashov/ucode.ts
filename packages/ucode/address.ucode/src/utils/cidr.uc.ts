@@ -3,7 +3,7 @@
  * Copyright (c) 2026 AlexeyAndKartashov <alexey.and.kartashov@gmail.com>
  */
 import type { Maybe } from 'loudash.ucode/types'
-import { UINT32_MAX, UINT64_MAX, fill, forEachObject, isArray, isInteger, preallocArray } from 'loudash.ucode'
+import { UINT32_MAX, UINT64_MAX, allocArray, fill, forEachObject, isArray, isInteger } from 'loudash.ucode'
 import {
   type Cidr4,
   type Cidr4Arr,
@@ -32,7 +32,7 @@ import {
 import { compareIps } from './ip.uc.ts'
 
 function getSolicitedNodeMulticast(ipArr: Ip6Arr): Ip6Arr {
-  const a = preallocArray<number>(IP6_ARR_LENGTH)
+  const a = allocArray<number>(IP6_ARR_LENGTH)
   fill(a, 0)
 
   // ff02::1:ff prefix
@@ -50,7 +50,7 @@ function getSolicitedNodeMulticast(ipArr: Ip6Arr): Ip6Arr {
 }
 
 function getAllNodesMulticast(): Ip6Arr {
-  const a = preallocArray<number>(IP6_ARR_LENGTH)
+  const a = allocArray<number>(IP6_ARR_LENGTH)
   fill(a, 0)
 
   // Префикс ff02::1
