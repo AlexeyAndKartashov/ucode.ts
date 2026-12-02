@@ -12,9 +12,9 @@ export const pluginTransformUcodeFixLetConst: ReturnType<typeof declare> = decla
     name: 'transform-ucode-fix-let-const',
     visitor: {
       VariableDeclaration(path) {
-        // if (path.node.kind === 'var') {
-        //   path.node.kind = 'let'
-        // }
+        if (path.node.kind === 'var') {
+          path.node.kind = 'let'
+        }
 
         const parent = path.parent
         const parentType = parent.type
@@ -24,11 +24,7 @@ export const pluginTransformUcodeFixLetConst: ReturnType<typeof declare> = decla
           (parentType === 'ForInStatement' && path.key === 'left') ||
           (parentType === 'ForOfStatement' && path.key === 'left')
 
-        if (path.node.kind === 'var') {
-          if (isLoopHeader) {
-            path.node.kind = 'let'
-          }
-        } else if (path.node.kind === 'const') {
+        if (path.node.kind === 'const') {
           if (isLoopHeader) {
             path.node.kind = 'let'
           }

@@ -4,7 +4,7 @@
  */
 import type { Pretty } from '@aak-core/types'
 import { arrayItemsGuard, isNonNullable, isNullable, objectKeysGuard } from '@aak-core/_'
-import { type BabelFileResult, type TransformOptions, parse, types as t, transformAsync } from '@babel/core'
+import { type BabelFileResult, type TransformOptions, types as t, transformAsync } from '@babel/core'
 import pluginTransformDestructing from '@babel/plugin-transform-destructuring'
 import pluginTransformForOf from '@babel/plugin-transform-for-of'
 import pluginTransformLiterals from '@babel/plugin-transform-literals'
@@ -97,7 +97,7 @@ const defaults: Omit<TransformOptions, 'plugins'> = {
     edge: '16',
   },
   code: true,
-  ast: false,
+  ast: true,
   cloneInputAst: true,
   comments: true,
   // shouldPrintComment: () => false,
@@ -254,7 +254,7 @@ export type BabelUcOptions = BabelUcPluginsOptions &
 // prettier-ignore
 type TransformResult = Pretty<
   & { code: NonNullable<BabelFileResult['code']> }
-  & Pick<BabelFileResult, 'map'>
+  & Pick<BabelFileResult, 'map' | 'ast'>
 >
 
 export async function babelUc(source: string, options?: Partial<BabelUcOptions> | null | undefined): Promise<TransformResult | null> {
@@ -263,9 +263,9 @@ export async function babelUc(source: string, options?: Partial<BabelUcOptions> 
     plugins: (options?.plugins ?? []).filter(isNonNullable),
   }
 
-  const { code, map } = (await transformAsync(source, opts)) ?? {}
+  const { code, map, ast } = (await transformAsync(source, opts)) ?? {}
 
-  return isNullable(code) ? null : { code, map }
+  return isNullable(code) ? null : { code, map, ast }
 }
 
 export type Js2UcOptions = BabelUcPluginsOptions &
@@ -297,21 +297,18 @@ export async function js2uc(source: string, options?: Partial<Js2UcOptions> | nu
     ].filter(isNonNullable),
   }
 
-  const { code, map } = (await babelUc(source, babelOpts)) ?? {}
+  const res = await babelUc(source, babelOpts)
+  if (!res || isNullable(res.code)) return null
 
-  if (isNullable(code)) return null
+  const { code, ast } = res
+  if (code && ast) {
+    res.code = spacesToTabs(code, ast)
+  }
 
-  const formatted = spacesToTabs(code)
-
-  if (isNullable(formatted)) return null
-
-  return { code: formatted, map }
+  return isNullable(res.code) ? null : res
 }
 
-function spacesToTabs(code: string, spacesPerIndent = 2): string | null {
-  const ast = parse(code, { sourceType: 'unambiguous' })
-  if (!ast) return null
-
+function spacesToTabs(code: string, ast: t.File, spacesPerIndent = 2): string {
   const ignoreRanges: Array<[number, number]> = (ast.comments ?? []).filter((c) => c.type === 'CommentBlock').map((c) => [c.start!, c.end!])
 
   const walk = (node: t.Node) => {
