@@ -32,6 +32,7 @@ export function defineConfigUcodeProgramRequirable(
       output: getOutputAsNonEmptyArray(opts.output).map((output) => ({
         ...output,
         format: 'cjs',
+        exports: 'default',
       })),
     })
   })

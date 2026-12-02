@@ -25,9 +25,10 @@
   "main": "./dist/index.js",
   "types": "./dist/index.d.ts",
   "files": [
+    "src",
     "dist",
     "assets/ucode-modules.drawio.png",
-    "!**/*.map"
+    "!dist/**/*.js.map"
   ],
   "scripts": {
     "build": "tsc --build",

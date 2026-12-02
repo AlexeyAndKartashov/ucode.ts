@@ -2,7 +2,6 @@
  * SPDX-License-Identifier: Apache-2.0
  * Copyright (c) 2026 AlexeyAndKartashov <alexey.and.kartashov@gmail.com>
  */
-
 import type { Plugin } from 'rolldown'
 import { renameFileWithSourcemap } from '@aak-utils/rolldown'
 import babelPluginSyntaxTypescript from '@babel/plugin-syntax-typescript'
@@ -35,16 +34,20 @@ export function js2ucPlugin(options?: Js2UcPluginOptions): Plugin {
     }),
 
     async load(id) {
-      const source = await fsp.readFile(id, 'utf8')
-      if (!source) return null
+      try {
+        const source = await fsp.readFile(id, 'utf8')
+        if (!source) return null
 
-      return (
-        await babelUc(js2UcIgnoreToCommentsBlocks(source), {
-          filename: id,
-          shouldPrintComment: () => true,
-          plugins: [babelPluginSyntaxTypescript, babelPluginTransformRolldownPreventEvaluateAndInliningNumberLiteral.prevent],
-        })
-      )?.code
+        return (
+          await babelUc(js2UcIgnoreToCommentsBlocks(source), {
+            filename: id,
+            shouldPrintComment: () => true,
+            plugins: [babelPluginSyntaxTypescript, babelPluginTransformRolldownPreventEvaluateAndInliningNumberLiteral.prevent],
+          })
+        )?.code
+      } catch {
+        return null
+      }
     },
 
     async renderChunk(code, chunk, outputOptions) {
