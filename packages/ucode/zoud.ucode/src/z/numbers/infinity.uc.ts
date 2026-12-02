@@ -16,7 +16,7 @@ declare module 'zoud.ucode' {
   }
 }
 
-export interface ZoudInfinity extends ZoudCore<Float, Float> {
+export interface ZoudInfinity extends ZoudCore<Double, Double> {
   readonly name: typeof infinityName
 }
 

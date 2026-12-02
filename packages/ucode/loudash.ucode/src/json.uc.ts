@@ -4,7 +4,7 @@
  */
 import type { Json, TUnknownObject } from '../types'
 import { UNDEFINED, every, isArray, isFunction, isNullable, isPlainObject, isString, isSymbol, isUndefined } from './loudash.uc.ts'
-import { isInfinite, isNaN, isNumber, toIeee754Number } from './numbers.uc.ts'
+import { isInfinite, isNaN, isNumber, toIeee754 } from './numbers.uc.ts'
 
 const literalTypes = [null, 'bool', 'object', 'int', 'string'] as const satisfies TType[]
 
@@ -83,7 +83,7 @@ function serialize(
       return null
     }
 
-    const ieee754Num = toIeee754Number(arg)
+    const ieee754Num = toIeee754(arg)
 
     if (isNullable(ieee754Num)) {
       die('TypeError: Do not know how to serialize a big number')

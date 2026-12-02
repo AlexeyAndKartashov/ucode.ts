@@ -3,17 +3,17 @@
  * Copyright (c) 2026 AlexeyAndKartashov <alexey.and.kartashov@gmail.com>
  */
 import type { Brand } from '../types'
-import { isArray, isNonNullable, isNullable, toString } from './loudash.uc.ts'
+import { isArray, isNonNullable, isNullable, isString, toString } from './loudash.uc.ts'
 
 export function isInteger(arg: unknown): arg is Int {
   return type(arg) === 'int'
 }
 
-export function isFloat(arg: unknown): arg is Float {
+export function isDouble(arg: unknown): arg is Double {
   return type(arg) === 'double'
 }
 
-export function isFloatInt(arg: unknown): arg is Float {
+export function isFloatInt(arg: unknown): arg is Double {
   // js2uc-ignore
   return type(arg) === 'double' && (arg as number) % 1 === 0.0
 }
@@ -24,10 +24,10 @@ export function isNaN(arg: unknown): arg is NaN {
 }
 
 export function isNumber(arg: unknown): arg is number {
-  return isInteger(arg) || isFloat(arg)
+  return isInteger(arg) || isDouble(arg)
 }
 
-export function isInfinite(arg: unknown): arg is Float {
+export function isInfinite(arg: unknown): arg is Double {
   // js2uc-ignore
   return arg === Infinity || arg === -Infinity
 }
@@ -59,20 +59,20 @@ export function isUInt64(arg: unknown): arg is UInt64 {
 }
 
 export function isInt64(arg: unknown): arg is Int64 {
-  return isInteger(arg) && arg >= INT64_MIN && arg <= INT64_MAX
+  return isInteger(arg) && arg <= INT64_MAX
 }
 
 export const JS_MAX_SAFE_INT: number = 2 ** 53 - 1
 export const JS_MIN_SAFE_INT: number = -JS_MAX_SAFE_INT
 
-export function isIeee754Number(arg: unknown): arg is Ieee754Number {
-  return isFloat(arg) || (isInteger(arg) && arg >= JS_MIN_SAFE_INT && arg <= JS_MAX_SAFE_INT)
+export function isIeee754(arg: unknown): arg is Ieee754 {
+  return isDouble(arg) || (isInteger(arg) && arg >= JS_MIN_SAFE_INT && arg <= JS_MAX_SAFE_INT)
 }
 
-export function toIeee754Number(arg: number): Ieee754Number | null {
+export function toIeee754(arg: number): Ieee754 | null {
   return (
-    (isInteger(arg) || isFloatInt(arg)) && arg >= JS_MIN_SAFE_INT && arg <= JS_MAX_SAFE_INT ? (int(arg, 10) as Ieee754Int)
-    : isFloat(arg) ? arg
+    (isInteger(arg) || isFloatInt(arg)) && arg >= JS_MIN_SAFE_INT && arg <= JS_MAX_SAFE_INT ? (int(arg) as Ieee754Int)
+    : isDouble(arg) ? arg
     : null
   )
 }
@@ -85,30 +85,70 @@ export function isNumberLike(arg: string): arg is StrLikeNum {
   return !!match(arg, numRe)
 }
 
-// export function isNumberLike(arg: unknown): arg is number | StrLikeNum {
-//   return (
-//     isNumber(arg) ? true
-//     : isString(arg) ? !!match(arg, numRe)
-//     : false
-//   )
-// }
-
 const digitsRe = /^[0-9]+$/
 
 export function isDigitsOnly(arg: string): boolean {
   return !!match(arg, digitsRe)
 }
 
+// export function parseInt(arg: unknown, base?: number | null): Int | NaN {
+//   // prettier-ignore
+//   return isNumber(arg) ? int(arg, base) as Int
+//     : type(arg) === 'string' ? int(trim(arg as string), base) as Int
+//     : NaN as NaN
+// }
+
 export function parseInt(arg: unknown, base?: number | null): Int | NaN {
-  // prettier-ignore
-  return isNumber(arg) ? int(arg, base) as Int
-    : type(arg) === 'string' ? int(trim(arg as string), base) as Int
-    : NaN as NaN
+  if (arg === null || (!isNumber(arg) && !isString(arg))) {
+    return NaN as NaN
+  }
+
+  let radix = base === null ? 0 : int(base)
+  if (radix !== 0 && (radix < 2 || radix > 36)) {
+    return NaN as NaN
+  }
+
+  // Per ECMA-262, non-string values (including numbers like 0.0000005 -> '5e-7') are converted to string first
+  let str = trim(isNumber(arg) ? `${arg}` : (arg as string))
+  if (!str) return NaN as NaN
+
+  let sign = ''
+  if (index(str, '+') === 0) {
+    str = substr(str, 1)
+  } else if (index(str, '-') === 0) {
+    sign = '-'
+    str = substr(str, 1)
+  }
+
+  // Handle '0x'/'0X' hex prefix when radix is 0 (unspecified) or 16
+  if ((radix === 0 || radix === 16) && (index(str, '0x') === 0 || index(str, '0X') === 0)) {
+    radix = 16
+    str = substr(str, 2)
+  } else if (radix === 0) {
+    // Prevent ucode's underlying strtoll() from treating leading '0' as octal
+    radix = 10
+  }
+
+  // Validate that the first character is a valid digit in the target radix;
+  // otherwise ucode's int() returns 0 or null instead of NaN
+  const first = ord(str, 0)
+  if (first === null) return NaN as NaN
+
+  const digit =
+    first >= 48 && first <= 57 ? first - 48
+    : first >= 65 && first <= 90 ? first - 55
+    : first >= 97 && first <= 122 ? first - 87
+    : 36
+
+  if (digit >= radix) return NaN as NaN
+
+  const res = int(`${sign}${str}`, radix)
+  return (res === null ? NaN : res) as Int | NaN
 }
 
-export function parseFloat(arg: unknown): Float {
-  if (isInteger(arg)) return (arg + 0.0) as Float
-  if (isFloat(arg)) return arg
+export function parseFloat(arg: unknown): Double {
+  if (isInteger(arg)) return (arg + 0.0) as Double
+  if (isDouble(arg)) return arg
   if (arg === null || type(arg) !== 'string') return NaN as NaN
 
   let str = trim(arg as string)
@@ -124,40 +164,47 @@ export function parseFloat(arg: unknown): Float {
   }
 
   if (index(str, 'Infinity') === 0) {
-    return (isNegative ? -Infinity : Infinity) as Float
+    return (isNegative ? -Infinity : Infinity) as Double
   }
 
-  if (index(str, '.') !== -1) {
-    str = trim(str, '0')
-  } else if (index(str, '0') === 0) {
-    str = ltrim(str, '0')
-    str = !str ? '0' : str
-  }
-
-  if (index(str, '.') === 0) {
-    str = `0${str}`
-  }
-
-  if (index(str, '.') === length(str) - 1) {
-    str = substr(str, 0, -1)
-  }
-
+  let hasDigits = false
+  let hasDot = false
+  let expIdx: number | null = null
+  let hasExpDigits = false
   let stripIdx: number | null = null
-  let firstDotIdx: number | null = null
 
   for (let idx = 0, len = length(str); idx < len; idx++) {
-    const charOrd = ord(str, idx)
+    const ch = ord(str, idx)
+    if (ch === null) {
+      stripIdx = idx
+      break
+    }
 
-    if (charOrd !== null) {
-      // dot
-      if (charOrd === 46) {
-        firstDotIdx ??= idx
+    // 0-9
+    if (ch >= 48 && ch <= 57) {
+      if (expIdx === null) {
+        hasDigits = true
+      } else {
+        hasExpDigits = true
       }
+      continue
+    }
 
-      // dot and 0-9
-      if ((charOrd === 46 && firstDotIdx === idx) || (charOrd >= 48 && charOrd <= 57)) {
-        continue
-      }
+    // '.' (allowed only once and only before 'e'/'E')
+    if (ch === 46 && !hasDot && expIdx === null) {
+      hasDot = true
+      continue
+    }
+
+    // 'e' (101) or 'E' (69) — allowed only if preceded by at least one digit (e.g., '1e5' or '.5e5')
+    if ((ch === 101 || ch === 69) && hasDigits && expIdx === null) {
+      expIdx = idx
+      continue
+    }
+
+    // '+' (43) or '-' (45) — allowed only immediately after 'e'/'E'
+    if ((ch === 43 || ch === 45) && expIdx !== null && idx === expIdx + 1) {
+      continue
     }
 
     stripIdx = idx
@@ -168,12 +215,66 @@ export function parseFloat(arg: unknown): Float {
     str = substr(str, 0, stripIdx)
   }
 
-  if (!str) return NaN as NaN
+  // No digits found at all (e.g., ".", "+.", "e10") -> NaN
+  if (!hasDigits) return NaN as Double
 
-  str = index(str, '.') === -1 ? `${str}.0` : str
-  str = isNegative && str !== '0.0' ? `-${str}` : str
+  // Backtrack to 'e'/'E' if exponent has no digits (e.g., "12e" or "12e+abc" -> "12")
+  if (expIdx !== null && !hasExpDigits) {
+    str = substr(str, 0, expIdx)
+  }
 
-  return +str as Float
+  // Unary '+' in ucode may return UC_INTEGER for plain integer strings (e.g., +'42' -> 42).
+  // Adding 0.0 ensures the runtime type is always 'double' while preserving -0.0.
+  const num = +str
+  return (isNegative && num === 0 ? -0.0 : num + 0.0) as Double
+
+  // if (index(str, '.') !== -1) {
+  //   str = trim(str, '0')
+  // } else if (index(str, '0') === 0) {
+  //   str = ltrim(str, '0')
+  //   str = !str ? '0' : str
+  // }
+
+  // if (index(str, '.') === 0) {
+  //   str = `0${str}`
+  // }
+
+  // if (index(str, '.') === length(str) - 1) {
+  //   str = substr(str, 0, -1)
+  // }
+
+  // let stripIdx: number | null = null
+  // let firstDotIdx: number | null = null
+
+  // for (let idx = 0, len = length(str); idx < len; idx++) {
+  //   const charOrd = ord(str, idx)
+
+  //   if (charOrd !== null) {
+  //     // dot
+  //     if (charOrd === 46) {
+  //       firstDotIdx ??= idx
+  //     }
+
+  //     // dot and 0-9
+  //     if ((charOrd === 46 && firstDotIdx === idx) || (charOrd >= 48 && charOrd <= 57)) {
+  //       continue
+  //     }
+  //   }
+
+  //   stripIdx = idx
+  //   break
+  // }
+
+  // if (stripIdx !== null) {
+  //   str = substr(str, 0, stripIdx)
+  // }
+
+  // if (!str) return NaN as NaN
+
+  // str = index(str, '.') === -1 ? `${str}.0` : str
+  // str = isNegative && str !== '0.0' ? `-${str}` : str
+
+  // return +str as Double
 }
 
 export function round(arg: number): Int {
