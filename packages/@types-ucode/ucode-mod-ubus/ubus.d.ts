@@ -37,6 +37,9 @@ declare module 'ubus' {
     StringWithWildcardVariants,
     MatchStringByWildcard,
     Pretty,
+    ReportError,
+    JoinArray,
+    UnionToTuple,
   } from '@ucode-ts/types'
   import type { ErrorAsNumArg, ErrorAsNumReturnType } from '@types-owrt/owrt/types'
   import type {
@@ -60,7 +63,7 @@ declare module 'ubus' {
   export type TUbusMethods = IUbusMethods & Record<Exclude<TUbusObjects, keyof IUbusMethods>, {}>
   export type TUbusNotifications = IUbusNotifications & Record<Exclude<TUbusObjects, keyof IUbusNotifications>, {}>
 
-  export const EStatus: {
+  const EStatus: {
     STATUS_OK: 0
     STATUS_INVALID_COMMAND: 1
     STATUS_INVALID_ARGUMENT: 2
@@ -673,7 +676,11 @@ declare module 'ubus' {
   }
 
   /** Implementation object's method */
-  export type UbusMethodImpl<
+  export type UbusMethodImpl<ObjectName extends keyof TUbusMethods, MethodName extends keyof TUbusMethods[ObjectName]> = _UbusMethodImpl<
+    ObjectName,
+    MethodName
+  >
+  type _UbusMethodImpl<
     ObjectName extends keyof TUbusMethods,
     MethodName extends keyof TUbusMethods[ObjectName],
     Handler extends UbusHandler<TUbusMethods, ObjectName, MethodName> = UbusHandler<TUbusMethods, ObjectName, MethodName>,
@@ -706,14 +713,11 @@ declare module 'ubus' {
   type UbusMethodArgsImpl<Handler extends TUbusHandler> = MergeAllProps<
     // filter `null | unknown` from HandlerArgs
     Handler extends any
-      ? IsUnknown<Handler['args']> extends true
-        ? never
-        : Handler['args'] extends null
-          ? never
-          : Handler['args'] extends object
-            ? FilterImplicitKeys<Handler['args']>
-            : never
+      ? IsUnknown<Handler['args']> extends true ? never
+      : Handler['args'] extends null ? never
+      : Handler['args'] extends object ? FilterImplicitKeys<Handler['args']>
       : never
+    : never
   > extends infer Result
     // normalize result
     ? Result extends object
@@ -728,18 +732,14 @@ declare module 'ubus' {
   // prettier-ignore
   type MergeAllProps<T extends object> = Pretty<{
     // iterate over all keys of objects union
-    [K in (T extends infer U ? keyof U : never)]: Required<Exclude<UnionOfValues<T, K>, null | undefined>> extends infer V
-      ? [V] extends [string]
-        ? UbusMethodArgsImplValue<string>
-        : [V] extends [number]
-          ? UbusMethodArgsImplValue<number>
-          : [V] extends [boolean]
-            ? UbusMethodArgsImplValue<boolean>
-              : [V] extends [ReadonlyArray<unknown>]
-              ? UbusMethodArgsImplValue<[]>
-                : [V] extends [object]
-                  ? UbusMethodArgsImplValue<object>
-                  : never
+    [K in (T extends infer U ? keyof U : never)]:
+      Exclude<UnionOfValues<T, K>, null | undefined> extends infer V
+        ? [V] extends [string] ? UbusMethodArgsImplValue<string>
+        : [V] extends [number] ? UbusMethodArgsImplValue<V>
+        : [V] extends [boolean] ? UbusMethodArgsImplValue<boolean>
+        : [V] extends [ReadonlyArray<unknown>] ? UbusMethodArgsImplValue<[]>
+        : [V] extends [object] ? UbusMethodArgsImplValue<object>
+        : never
       : never
     }>
 
@@ -753,26 +753,53 @@ declare module 'ubus' {
 
   // prettier-ignore
   type UbusMethodArgsImplValue<T> =
-    T extends number
-      ? TArgImplValueNumber
-      : T extends string
-        ? TArgImplValueString
-        : T extends boolean
-          ? TArgImplValueBoolean
-          : T extends ReadonlyArray<unknown>
-            ? TArgImplValueArray
-            : T extends object
-              ? TArgImplValueObject
-              : never
+    [T] extends [number] ? UbusMethodArgsImplValueNum<T>
+    : T extends string ? TArgImplValueString
+    : T extends boolean ? TArgImplValueBoolean
+    : T extends ReadonlyArray<unknown> ? TArgImplValueArray
+    : T extends object ? TArgImplValueObject
+    : never
 
-  type TArgImplValueNumber = 0.1 | 8 | 16 | 32 | 64
+  type UbusMethodArgsImplValueNum<T extends number> =
+    [T] extends [NaN] ? ValueNumErrMsg<T>
+    : [T] extends [Int32] ? 32
+    : [T] extends [Int64] ? 64
+    : [T] extends [Double] ? 0.1
+    : [T] extends [{ readonly [__number]: string }] ? ValueNumErrMsg<T>
+    : 0.1 | 8 | 16 | 32 | 64
+
+  type ValueNumErrMsg<
+    T extends { [__number]: string },
+    S = UnionToTuple<PrimaryNumName<T>>,
+  > = ReportError<`${JoinArray<S extends string[] ? S : never, ' | '>} is no overlapped with \`0.1\` (double), \`8\` (int8), \`16\` (int16), \`32\` (int32) or \`64\` (int64)`>
+
+  type PrimaryNumName<T> =
+    [T] extends [Int32] ? 'Int32'
+    : [T] extends [UInt32] ? 'UInt32'
+    : [T] extends [NaN] ? 'NaN'
+    : [T] extends [Ieee754Int] ? 'Ieee754Int'
+    : [T] extends [Int64] ? 'Int64'
+    : [T] extends [UInt64] ? 'UInt64'
+    : [T] extends [Double] ? 'Double'
+    : [T] extends [Int] ? 'Int'
+    : [T] extends [Ieee754] ? 'Ieee754'
+    : T extends { readonly [__number]: infer Tag extends string } ? Tag
+    : never
+
   type TArgImplValueString = '' | 'string'
   type TArgImplValueBoolean = true
   type TArgImplValueArray = []
   type TArgImplValueObject = TStrictEmptyObject
 
   type UbusMethodArgsImplValueTest = Expects<
-    IsEqual<UbusMethodArgsImplValue<number>, TArgImplValueNumber>,
+    IsEqual<UbusMethodArgsImplValue<number>, 0.1 | 8 | 16 | 32 | 64>,
+    IsEqual<UbusMethodArgsImplValue<Double>, 0.1>,
+    IsEqual<UbusMethodArgsImplValue<Ieee754>, ValueNumErrMsg<Ieee754>>,
+    IsEqual<UbusMethodArgsImplValue<Ieee754Int>, 64>,
+    IsEqual<UbusMethodArgsImplValue<Int32>, 32>,
+    IsEqual<UbusMethodArgsImplValue<UInt32>, 64>,
+    IsEqual<UbusMethodArgsImplValue<Int64>, 64>,
+    IsEqual<UbusMethodArgsImplValue<UInt64>, ValueNumErrMsg<UInt64>>,
     IsEqual<UbusMethodArgsImplValue<string>, TArgImplValueString>,
     IsEqual<UbusMethodArgsImplValue<boolean>, TArgImplValueBoolean>,
     IsEqual<UbusMethodArgsImplValue<[]>, TArgImplValueArray>,

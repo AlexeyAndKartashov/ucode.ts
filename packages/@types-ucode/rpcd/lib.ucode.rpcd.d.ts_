@@ -19,12 +19,9 @@ import type {
   STATUS_SYSTEM_ERROR,
   STATUS_TIMEOUT,
   STATUS_UNKNOWN_ERROR,
-  UbusObjectImpl,
 } from 'ubus'
 
-export type RPCD = {
-  [ObjectName in keyof IUbusMethods]?: UbusObjectImpl<ObjectName>
-}
+export type { RPCD } from 'ubus'
 
 declare global {
   /** "Success" */

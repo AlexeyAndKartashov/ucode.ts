@@ -3,7 +3,9 @@
  * Copyright (c) 2026 AlexeyAndKartashov <alexey.and.kartashov@gmail.com>
  */
 
-interface IUbusMethods {
+interface IRpcd {}
+
+interface IUbusMethods extends IRpcd {
   // [objectName: string]: {
   //   [methodName: string]: UbusHandler
   // }
