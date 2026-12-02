@@ -2,7 +2,7 @@
  * SPDX-License-Identifier: Apache-2.0
  * Copyright (c) 2026 AlexeyAndKartashov <alexey.and.kartashov@gmail.com>
  */
-import { type NodePath, types as t } from '@babel/core'
+import { types as t } from '@babel/core'
 import { declare } from '@babel/helper-plugin-utils'
 import { ucodePlugin } from './utils/ucodePlugin.ts'
 
@@ -14,68 +14,31 @@ export const pluginTransformUcodeFixModuleExportsToReturn = declare((api) => {
     visitor: {
       Program: {
         exit(path) {
-          const body = path.get('body')
-          const exportsMap = new Map<string, t.Expression>()
-          const toRemove: NodePath[] = []
-
-          body.forEach((stmt) => {
-            if (stmt.isExpressionStatement() && t.isAssignmentExpression(stmt.node.expression)) {
-              const { left, right } = stmt.node.expression
-
-              // `module.exports = { ... }`
-              if (
-                t.isMemberExpression(left) &&
-                t.isIdentifier(left.object, { name: 'module' }) &&
-                t.isIdentifier(left.property, { name: 'exports' }) &&
-                !stmt.scope.hasBinding('module')
-              ) {
-                if (t.isObjectExpression(right)) {
-                  right.properties.forEach((prop) => {
-                    if (t.isObjectProperty(prop) && t.isIdentifier(prop.key)) {
-                      exportsMap.set(prop.key.name, t.cloneNode(prop.value as t.Expression, true))
-                    }
-                  })
-                } else {
-                  // `module.exports = ...` => `export default ...`
-                  exportsMap.set('default', t.cloneNode(right, true))
-                }
-                toRemove.push(stmt)
-              }
-
-              // `exports.asd = 123`
-              else if (
-                t.isMemberExpression(left) &&
-                t.isIdentifier(left.object, { name: 'exports' }) &&
-                t.isIdentifier(left.property) &&
-                !stmt.scope.hasBinding('exports')
-              ) {
-                exportsMap.set(left.property.name, t.cloneNode(right, true))
-                toRemove.push(stmt)
-              }
-
-              // `exports = { ... }`
-              else if (t.isIdentifier(left, { name: 'exports' }) && !stmt.scope.hasBinding('exports')) {
-                if (t.isObjectExpression(right)) {
-                  right.properties.forEach((prop) => {
-                    if (t.isObjectProperty(prop) && t.isIdentifier(prop.key)) {
-                      exportsMap.set(prop.key.name, t.cloneNode(prop.value as t.Expression, true))
-                    }
-                  })
-                }
-                toRemove.push(stmt)
-              }
+          for (const name of ['module', 'exports'] as const) {
+            const binding = path.scope.getBinding(name)
+            if (binding) {
+              throw binding.path.buildCodeFrameError(`Top-level variable '${name}' is reserved and cannot be declared here`)
             }
-          })
-
-          toRemove.forEach((p) => p.remove())
-
-          if (exportsMap.size > 0) {
-            const properties = [...exportsMap.entries()].map(([key, value]) => {
-              return t.objectProperty(t.identifier(key), value)
-            })
-
-            path.pushContainer('body', t.returnStatement(t.objectExpression(properties)))
           }
+
+          const initModule = t.variableDeclaration('const', [
+            t.variableDeclarator(
+              t.identifier('module'),
+              t.objectExpression([t.objectProperty(t.identifier('exports'), t.objectExpression([]))]),
+            ),
+          ])
+
+          const initExports = t.variableDeclaration('let', [
+            t.variableDeclarator(
+              t.objectPattern([t.objectProperty(t.identifier('exports'), t.identifier('exports'), false, true)]),
+              t.identifier('module'),
+            ),
+          ])
+
+          const returnStmt = t.returnStatement(t.memberExpression(t.identifier('module'), t.identifier('exports')))
+
+          path.unshiftContainer('body', [initModule, initExports])
+          path.pushContainer('body', returnStmt)
         },
       },
     },

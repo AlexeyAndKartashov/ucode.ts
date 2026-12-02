@@ -13,32 +13,101 @@ describe('plugin-transform-ucode-fix-module-exports-to-return', () => {
   it(`should transform 'exports'/'module.exports' to 'return'`, async () => {
     await expect.soft(
       transform(`
-      module.exports = { asd: 123 }
-      exports.qwe = []
-      function fn() {
-        const module = { exports: {} }
-        modules.exports = { asd: 123 }
-      }
-
-      module.exports = { zxc: 321 }
-
-      const qwe = 321
-    `),
+module.exports = { asd: 123 }
+exports.qwe = []
+function fn() {
+  const module = { exports: {} }
+  modules.exports = { asd: 123 }
+}
+      `),
     ).resolves.toMatchInlineSnapshot(`
-      "function fn() {
-        const module = {
-          exports: {}
-        };
-        modules.exports = {
-          asd: 123
-        };
-      }
-      const qwe = 321;
-      return {
-        asd: 123,
-        qwe: [],
-        zxc: 321
-      };"
-    `)
+"const module = {
+  exports: {}
+};
+let {
+  exports
+} = module;
+module.exports = {
+  asd: 123
+};
+exports.qwe = [];
+function fn() {
+  const module = {
+    exports: {}
+  };
+  modules.exports = {
+    asd: 123
+  };
+}
+return module.exports;"
+      `)
+
+    await expect.soft(
+      transform(`
+module.exports = { asd: 123 }
+exports.qwe = []
+module.exports = { zxc: 321 }
+      `),
+    ).resolves.toMatchInlineSnapshot(`
+"const module = {
+  exports: {}
+};
+let {
+  exports
+} = module;
+module.exports = {
+  asd: 123
+};
+exports.qwe = [];
+module.exports = {
+  zxc: 321
+};
+return module.exports;"
+      `)
+
+    await expect.soft(
+      transform(`
+const data = { asd: 123 }
+module.exports = data
+      `),
+    ).resolves.toMatchInlineSnapshot(`
+"const module = {
+  exports: {}
+};
+let {
+  exports
+} = module;
+const data = {
+  asd: 123
+};
+module.exports = data;
+return module.exports;"
+      `)
+
+    await expect.soft(
+      transform(`
+const data = { asd: 123 }
+module.exports = data
+      `),
+    ).resolves.toMatchInlineSnapshot(`
+"const module = {
+  exports: {}
+};
+let {
+  exports
+} = module;
+const data = {
+  asd: 123
+};
+module.exports = data;
+return module.exports;"
+      `)
+
+    await expect(
+      transform(`
+const module = { exports: {} }
+module.exports = { asd: 123 }
+      `),
+    ).rejects.toThrow()
   })
 })
