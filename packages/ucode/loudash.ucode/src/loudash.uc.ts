@@ -1063,7 +1063,7 @@ export function isEqual(a: unknown, b: unknown): boolean {
       }
     }
 
-    return true
+    return proto(a) === proto(b)
   } else if (isPlainObject(a) && isPlainObject(b)) {
     const keys1 = keys(a)
     const keys2 = keys(b)
@@ -1084,7 +1084,7 @@ export function isEqual(a: unknown, b: unknown): boolean {
       }
     }
 
-    return true
+    return proto(a) === proto(b)
   }
 
   return false
