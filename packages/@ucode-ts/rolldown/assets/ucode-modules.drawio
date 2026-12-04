@@ -174,7 +174,7 @@
         <mxCell id="yjlAoN77EvreNemKYixr-70" parent="1" style="strokeWidth=2;html=1;shape=mxgraph.flowchart.decision;whiteSpace=wrap;" value="`&lt;i&gt;export&lt;/i&gt;`" vertex="1">
           <mxGeometry height="40" width="120" x="1000" y="360" as="geometry" />
         </mxCell>
-        <mxCell id="yjlAoN77EvreNemKYixr-71" parent="1" style="strokeWidth=2;html=1;shape=mxgraph.flowchart.terminator;whiteSpace=wrap;rounded=1;strokeColor=#82b366;align=center;verticalAlign=middle;arcSize=14;absoluteArcSize=1;fontFamily=Helvetica;fontSize=12;fontColor=default;fillColor=#d5e8d4;" value="return exported to parent&lt;br&gt;&lt;b&gt;program&lt;/b&gt;&amp;nbsp;or &lt;b&gt;module&lt;/b&gt;" vertex="1">
+        <mxCell id="yjlAoN77EvreNemKYixr-71" parent="1" style="strokeWidth=2;html=1;shape=mxgraph.flowchart.terminator;whiteSpace=wrap;rounded=1;strokeColor=#82b366;align=center;verticalAlign=middle;arcSize=14;absoluteArcSize=1;fontFamily=Helvetica;fontSize=12;fontColor=default;fillColor=#d5e8d4;" value="export data to parent&lt;br&gt;&lt;b&gt;program&lt;/b&gt;&amp;nbsp;or &lt;b&gt;module&lt;/b&gt;" vertex="1">
           <mxGeometry height="60" width="150" x="1160" y="350" as="geometry" />
         </mxCell>
         <mxCell id="yjlAoN77EvreNemKYixr-73" edge="1" parent="1" source="71vcyjihd9zOWthgUWRD-3" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;entryPerimeter=0;" target="71vcyjihd9zOWthgUWRD-14">
