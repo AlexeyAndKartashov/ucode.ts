@@ -23,6 +23,14 @@ export const transformImportMemberNewReplacementsDefaults: PluginTransformUcodeF
     _new: 'new',
     create: 'new',
   },
+  io: {
+    _new: 'new',
+    create: 'new',
+  },
+  netaddr: {
+    _new: 'new',
+    create: 'new',
+  },
 }
 
 interface PluginState {
