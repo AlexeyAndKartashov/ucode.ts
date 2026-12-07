@@ -17,7 +17,7 @@ module.exports = { asd: 123 }
 exports.qwe = []
 function fn() {
   const module = { exports: {} }
-  modules.exports = { asd: 123 }
+  module.exports = { asd: 123 }
 }
       `),
     ).resolves.toMatchInlineSnapshot(`
@@ -35,7 +35,7 @@ function fn() {
   const module = {
     exports: {}
   };
-  modules.exports = {
+  module.exports = {
     asd: 123
   };
 }

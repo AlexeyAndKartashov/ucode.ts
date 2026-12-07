@@ -14,6 +14,29 @@ export const pluginTransformUcodeFixModuleExportsToReturn = declare((api) => {
     visitor: {
       Program: {
         exit(path) {
+          const hasModuleExports = path.get('body').some((stmt) => {
+            if (stmt.isExpressionStatement()) {
+              const expr = stmt.get('expression')
+              if (expr.isAssignmentExpression() && expr.node.operator === '=') {
+                const left = expr.get('left')
+                if (
+                  left.isMemberExpression() &&
+                  left.node.object.type === 'Identifier' &&
+                  left.node.object.name === 'module' &&
+                  left.node.property.type === 'Identifier' &&
+                  left.node.property.name === 'exports'
+                ) {
+                  const binding = left.scope.getBinding(left.node.object.name)
+                  if (!binding) return true
+                }
+              }
+            }
+
+            return false
+          })
+
+          if (!hasModuleExports) return
+
           for (const name of ['module', 'exports'] as const) {
             const binding = path.scope.getBinding(name)
             if (binding) {
