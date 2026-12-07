@@ -108,6 +108,13 @@ return module.exports;"
 const module = { exports: {} }
 module.exports = { asd: 123 }
       `),
-    ).rejects.toThrow()
+    ).resolves.toMatchInlineSnapshot(`
+      "const module = {
+        exports: {}
+      };
+      module.exports = {
+        asd: 123
+      };"
+    `)
   })
 })

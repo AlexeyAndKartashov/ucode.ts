@@ -37,12 +37,12 @@ export const pluginTransformUcodeFixModuleExportsToReturn = declare((api) => {
 
           if (!hasModuleExports) return
 
-          for (const name of ['module', 'exports'] as const) {
-            const binding = path.scope.getBinding(name)
-            if (binding) {
-              throw binding.path.buildCodeFrameError(`Top-level variable '${name}' is reserved and cannot be declared here`)
-            }
-          }
+          // for (const name of ['module', 'exports'] as const) {
+          //   const binding = path.scope.getBinding(name)
+          //   if (binding) {
+          //     throw binding.path.buildCodeFrameError(`Top-level variable '${name}' is reserved and cannot be declared here`)
+          //   }
+          // }
 
           const initModule = t.variableDeclaration('const', [
             t.variableDeclarator(

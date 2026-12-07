@@ -51,7 +51,9 @@ export function defineConfigUcode(options: MaybeArray<RolldownOptionsUcode>): Ma
       ...omit(opts, objectKeysGuard<RolldownOptionsUcodeBase>()(['js2uc' /* , 'stripRegionComments' */, 'analyzer'])),
 
       platform: 'node',
-      checks: { pluginTimings: false },
+      checks: {
+        pluginTimings: false,
+      },
 
       experimental: {
         attachDebugInfo: 'none',
