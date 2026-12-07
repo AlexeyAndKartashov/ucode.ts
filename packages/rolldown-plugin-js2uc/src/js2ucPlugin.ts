@@ -96,7 +96,7 @@ export function js2ucPlugin(options?: Js2UcPluginOptions): Plugin {
           })) ?? {}
 
         file.code = code ?? file.code
-        // @ts-expect-error
+        // @ts-expect-error sourcemap's structures do not match
         file.map = map ?? file.map
 
         if (babelUcPluginsOpts.stripSourceScriptExtensions) {
