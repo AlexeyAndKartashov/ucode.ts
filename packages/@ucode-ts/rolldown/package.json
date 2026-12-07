@@ -42,10 +42,7 @@
     "@aak-core/_": "workspace:*",
     "@aak-core/types": "workspace:*",
     "es-toolkit": "catalog:",
-    "rolldown-plugin-dts": "catalog:",
-    "rolldown-plugin-dts4ucm": "workspace:*",
     "rolldown-plugin-js2uc": "workspace:*",
-    "rolldown-plugin-strip-region-comments": "workspace:*",
     "rollup-plugin-shebang-bin": "catalog:",
     "vite-bundle-analyzer": "catalog:"
   },

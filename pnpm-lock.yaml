@@ -2330,18 +2330,9 @@ importers:
       rolldown:
         specifier: 'catalog:'
         version: 1.2.7
-      rolldown-plugin-dts:
-        specifier: 'catalog:'
-        version: 0.22.5(rolldown@1.2.7)(typescript@5.9.3)
-      rolldown-plugin-dts4ucm:
-        specifier: workspace:*
-        version: link:../../rolldown-plugin-dts4ucm
       rolldown-plugin-js2uc:
         specifier: workspace:*
         version: link:../../rolldown-plugin-js2uc
-      rolldown-plugin-strip-region-comments:
-        specifier: workspace:*
-        version: link:../../rolldown-plugin-strip-region-comments
       rollup-plugin-shebang-bin:
         specifier: 'catalog:'
         version: 0.1.0(patch_hash=cbff76803c2ead748ccffa5535bb92b54a0e8b184f3fde534eb524e83c516ea5)(rollup@4.57.1)
@@ -2791,37 +2782,6 @@ importers:
       rolldown:
         specifier: 'catalog:'
         version: 1.2.7
-    devDependencies:
-      '@aak-core/eslint':
-        specifier: workspace:*
-        version: link:../@aak-core/eslint
-      eslint:
-        specifier: 'catalog:'
-        version: 10.15.0(@types/eslint@9.6.1)(jiti@2.7.0)
-      npm-run-all2:
-        specifier: 'catalog:'
-        version: 9.1.0
-      tsconfig.node:
-        specifier: workspace:*
-        version: link:../../tsconfig.node
-      typescript:
-        specifier: 'catalog:'
-        version: 5.9.3
-
-  packages/rolldown-plugin-strip-region-comments:
-    dependencies:
-      magic-string:
-        specifier: 'catalog:'
-        version: 0.30.21
-      node:
-        specifier: runtime:~24.16.0
-        version: runtime:24.16.0
-      rolldown:
-        specifier: 'catalog:'
-        version: 1.2.7
-      unplugin-utils:
-        specifier: 'catalog:'
-        version: 0.3.1
     devDependencies:
       '@aak-core/eslint':
         specifier: workspace:*

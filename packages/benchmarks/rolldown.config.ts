@@ -1,11 +1,11 @@
-import { defineConfigUcodeProgram } from '@ucode-ts/rolldown'
+import { defineConfigUcodeApp } from '@ucode-ts/rolldown'
 // import { basename, extname, join } from 'node:path'
 import { defineConfig } from 'rolldown'
 import shebang from 'rollup-plugin-shebang-bin'
 
 export default [
   ...['./src/hi.uc.ts', './src/z.uc.ts'].map((input) =>
-    defineConfigUcodeProgram({
+    defineConfigUcodeApp({
       input,
       output: {
         dir: 'dist',

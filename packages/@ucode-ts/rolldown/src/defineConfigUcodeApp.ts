@@ -24,11 +24,11 @@ export type RolldownOptionsUcodeProgram = RolldownOptionsUcodeBase &
   Omit<RolldownOptions, KeyofUnion<RolldownOptionsUcodeBase | RolldownOptionsUcodeProgramBase>>
 
 /**
- * Program - esm without dts
+ * App - esm
  */
-export function defineConfigUcodeProgram(options: RolldownOptionsUcodeProgram): RolldownOptions
-export function defineConfigUcodeProgram(options: RolldownOptionsUcodeProgram[]): RolldownOptions[]
-export function defineConfigUcodeProgram(options: MaybeArray<RolldownOptionsUcodeProgram>): MaybeArray<RolldownOptions> {
+export function defineConfigUcodeApp(options: RolldownOptionsUcodeProgram): RolldownOptions
+export function defineConfigUcodeApp(options: RolldownOptionsUcodeProgram[]): RolldownOptions[]
+export function defineConfigUcodeApp(options: MaybeArray<RolldownOptionsUcodeProgram>): MaybeArray<RolldownOptions> {
   const configs = [options].flat().map((opts) => {
     return defineConfigUcode({
       ...omit(opts, objectKeysGuard<RolldownOptionsUcodeProgramBase>()(['output', 'shebang'])),

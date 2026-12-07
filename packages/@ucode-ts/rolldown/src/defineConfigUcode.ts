@@ -7,24 +7,24 @@ import { isNullable, objectKeysGuard } from '@aak-core/_'
 import { omit } from 'es-toolkit'
 import { type RolldownOptions, defineConfig } from 'rolldown'
 import { type Js2UcOptions, js2uc } from 'rolldown-plugin-js2uc'
-import { type StripRegionCommentsPluginOptions, stripRegionComments } from 'rolldown-plugin-strip-region-comments'
+// import { type StripRegionCommentsPluginOptions, stripRegionComments } from 'rolldown-plugin-strip-region-comments'
 import { type AnalyzerPluginOptions, analyzer, unstableRolldownAdapter } from 'vite-bundle-analyzer'
 import { AMBIENT_UCODE_MODULES_RE } from './consts.ts'
 import { getOutputAsNonEmptyArray } from './utils.ts'
 
 /**
- * Program - esm without dts
- * ProgramRequirable - cjs without dts
- * LibRequirable - cjs with dts
- * LibModule - esm with dts
+ * App - esm
+ * AppRequirable - cjs
+ * LibModule - esm
+ * LibRequirable - cjs
  */
 
 const DEFAULT_OUTPUT_DIR = 'dist'
 
 export type RolldownOptionsUcodeBase = {
   js2uc?: Js2UcOptions
-  /** @default true */
-  stripRegionComments?: boolean | StripRegionCommentsPluginOptions
+  // /** @default true */
+  // stripRegionComments?: boolean | StripRegionCommentsPluginOptions
   /**
    * @see https://github.com/nonzzz/vite-bundle-analyzer
    */
@@ -48,10 +48,14 @@ export function defineConfigUcode(options: MaybeArray<RolldownOptionsUcode>): Ma
         '.uc': 'js',
         '.ucode': 'js',
       },
-      ...omit(opts, objectKeysGuard<RolldownOptionsUcodeBase>()(['js2uc', 'stripRegionComments', 'analyzer'])),
+      ...omit(opts, objectKeysGuard<RolldownOptionsUcodeBase>()(['js2uc' /* , 'stripRegionComments' */, 'analyzer'])),
 
       platform: 'node',
       checks: { pluginTimings: false },
+
+      experimental: {
+        attachDebugInfo: 'none',
+      },
 
       treeshake: (() => {
         if (opts.treeshake === false) {
@@ -109,8 +113,8 @@ export function defineConfigUcode(options: MaybeArray<RolldownOptionsUcode>): Ma
 
         ...[opts.plugins].flat(),
 
-        (opts.stripRegionComments ?? true) &&
-          stripRegionComments(typeof opts.stripRegionComments === 'boolean' ? {} : opts.stripRegionComments),
+        // (opts.stripRegionComments ?? true) &&
+        //   stripRegionComments(typeof opts.stripRegionComments === 'boolean' ? {} : opts.stripRegionComments),
       ],
     })
   })

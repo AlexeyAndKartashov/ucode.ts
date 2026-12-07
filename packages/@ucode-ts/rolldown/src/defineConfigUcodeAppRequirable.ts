@@ -18,13 +18,11 @@ export type RolldownOptionsUcodeProgramRequirable = RolldownOptionsUcodeBase &
   Omit<RolldownOptions, KeyofUnion<RolldownOptionsUcodeBase | RolldownOptionsUcodeProgramRequirableBase>>
 
 /**
- * ProgramRequirable - cjs without dts
+ * AppRequirable - cjs
  */
-export function defineConfigUcodeProgramRequirable(options: RolldownOptionsUcodeProgramRequirable): RolldownOptions
-export function defineConfigUcodeProgramRequirable(options: RolldownOptionsUcodeProgramRequirable[]): RolldownOptions[]
-export function defineConfigUcodeProgramRequirable(
-  options: MaybeArray<RolldownOptionsUcodeProgramRequirable>,
-): MaybeArray<RolldownOptions> {
+export function defineConfigUcodeAppRequirable(options: RolldownOptionsUcodeProgramRequirable): RolldownOptions
+export function defineConfigUcodeAppRequirable(options: RolldownOptionsUcodeProgramRequirable[]): RolldownOptions[]
+export function defineConfigUcodeAppRequirable(options: MaybeArray<RolldownOptionsUcodeProgramRequirable>): MaybeArray<RolldownOptions> {
   const configs = [options].flat().map((opts) => {
     return defineConfigUcode({
       ...omit(opts, objectKeysGuard<RolldownOptionsUcodeProgramRequirableBase>()(['output'])),

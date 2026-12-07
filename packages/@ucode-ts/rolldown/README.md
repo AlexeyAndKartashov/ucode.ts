@@ -4,15 +4,19 @@
 
 This package is part of the [ucode.ts](https://github.com/alexeyandkartashov/ucode.ts#readme) ecosystem; for a quick start, see the [Quick start](https://github.com/alexeyandkartashov/ucode.ts/tree/master/#quick-start) section.
 
-Rolldown configuration helpers for building ucode programs and libraries from
-TypeScript sources. Choose a helper based on the artifact you need:
+Node.js build-time Rolldown configuration helpers for building ucode programs
+and libraries from TypeScript sources. Choose a helper based on the artifact
+you need:
 
-| Helper                               | Output                                             | Use for                                   |
-| ------------------------------------ | -------------------------------------------------- | ----------------------------------------- |
-| `defineConfigUcodeProgram`           | ESM, no declarations, ucode shebang and `chmod +x` | Executable ucode program                  |
-| `defineConfigUcodeProgramRequirable` | CommonJS, no declarations                          | Program/module loaded through `require()` |
-| `defineConfigUcodeLibModule`         | ESM plus declarations                              | Importable ucode library                  |
-| `defineConfigUcodeLibRequirable`     | CommonJS library plus declarations                 | Library loaded through `require()`        |
+| Helper                           | Output                                             | Use for                                   |
+| -------------------------------- | -------------------------------------------------- | ----------------------------------------- |
+| `defineConfigUcodeApp`           | ESM, no declarations, ucode shebang and `chmod +x` | Executable ucode program                  |
+| `defineConfigUcodeAppRequirable` | CommonJS, no declarations                          | Program/module loaded through `require()` |
+| `defineConfigUcodeLibModule`     | ESM, no declarations                               | Importable ucode library                  |
+| `defineConfigUcodeLibRequirable` | CommonJS, no declarations                          | Library loaded through `require()`        |
+
+The library helpers bundle runtime code only; they do not generate TypeScript
+or UCM declarations.
 
 The four helpers share `defineConfigUcode` for common ucode build settings.
 
@@ -66,87 +70,77 @@ It enables TypeScript config discovery, treats `.uc` and `.ucode` files as
 JavaScript input, and configures the build for ucode output. By default it
 uses the `dist` directory, `dce-only` minification, and no source maps. It
 installs the [`js2uc`](https://github.com/alexeyandkartashov/ucode.ts/tree/master/packages/@ucode-ts/js2uc)
-transform and [strips region comments](https://github.com/alexeyandkartashov/ucode.ts/tree/master/packages/rolldown-plugin-strip-region-comments)
-by default. Tree-shaking treats known ambient ucode modules as side-effect-free.
+transform by default. Tree-shaking treats known ambient ucode modules as side-effect-free.
 
 Base options include:
 
 - `js2uc` — options passed to the [`js2uc`](https://github.com/alexeyandkartashov/ucode.ts/tree/master/packages/@ucode-ts/js2uc)
   transform.
-- `stripRegionComments` — enables comment stripping (default `true`) or
-  configures its include/exclude filters.
 - `analyzer` — enables the bundle analyzer or passes its options.
 
 The helper accepts either one Rolldown config or an array and returns a
 matching config shape.
 
-### `defineConfigUcodeProgram`
+### `defineConfigUcodeApp`
 
 Builds an executable ucode program as ESM, without declaration generation. It
 adds the `#!/usr/bin/env ucode` shebang by default and make file executable `chmod +x`.
 Set `shebang: false` to disable it or pass the shebang plugin's options.
 
 ```ts
-import { defineConfigUcodeProgram } from '@ucode-ts/rolldown'
+import { defineConfigUcodeApp } from '@ucode-ts/rolldown'
 
-export default defineConfigUcodeProgram({ input: 'src/main.ts' })
+export default defineConfigUcodeApp({ input: 'src/main.ts' })
 ```
 
 Passing multiple entry files in one config, for example
 `input: ['./src/entry1.uc.ts', './src/entry2.uc.ts']`, builds both entry points
 as one application build; Rolldown can put code shared by the entries into a
 common chunk. To build two or more independent script applications or modules,
-export an array of separate configs instead. `defineConfigUcodeLibRequirable`
-returns an array (the runtime and declaration builds), so spread its result to
-keep the exported config array flat:
+export an array of separate configs instead. Each helper returns one config
+for a single options object and an array for an array of options:
 
 ```ts
-import { defineConfigUcodeLibRequirable, defineConfigUcodeProgram } from '@ucode-ts/rolldown'
+import { defineConfigUcodeApp, defineConfigUcodeLibRequirable } from '@ucode-ts/rolldown'
 
 export default [
-  defineConfigUcodeProgram({ input: './src/entry1.uc.ts' }),
-  defineConfigUcodeProgram({ input: './src/entry2.uc.ts' }),
-  ...defineConfigUcodeLibRequirable({ input: './src/module.uc.ts' }),
+  defineConfigUcodeApp({ input: './src/entry1.uc.ts' }),
+  defineConfigUcodeApp({ input: './src/entry2.uc.ts' }),
+  defineConfigUcodeLibRequirable({ input: './src/module.uc.ts' }),
 ]
 ```
 
-### `defineConfigUcodeProgramRequirable`
+### `defineConfigUcodeAppRequirable`
 
 Builds a CommonJS-format ucode artifact without declarations or a program
 shebang. Use it when the output is intended to be loaded with ucode's
 `require()` rather than launched as a standalone program.
 
 ```ts
-import { defineConfigUcodeProgramRequirable } from '@ucode-ts/rolldown'
+import { defineConfigUcodeAppRequirable } from '@ucode-ts/rolldown'
 
-export default defineConfigUcodeProgramRequirable({ input: 'src/main.ts' })
+export default defineConfigUcodeAppRequirable({ input: 'src/main.ts' })
 ```
 
 ### `defineConfigUcodeLibModule`
 
-Builds an importable ESM ucode library and generates TypeScript declaration
-files. `dts4ucm` can additionally convert the declarations to ucode module
-declarations; it is disabled by default.
+Builds an importable ESM ucode library. It emits the runtime bundle only; use a
+separate declaration-generation step if your package also needs TypeScript or
+UCM declarations.
 
 ```ts
 import { defineConfigUcodeLibModule } from '@ucode-ts/rolldown'
 
 export default defineConfigUcodeLibModule({
   input: 'src/index.ts',
-  dts4ucm: true,
 })
 ```
 
-Use `dts` to configure declaration generation and `dts4ucm` to configure the
-optional UCM conversion.
-
 ### `defineConfigUcodeLibRequirable`
 
-Builds a require()-loadable CommonJS ucode library and its declarations. It
-returns **two Rolldown configs**: one emits the CommonJS runtime bundle, and
-the other emits ESM declaration files only. This split lets the runtime
-artifact use `require()` while keeping declarations in the format expected by
-TypeScript tooling.
+Builds a require()-loadable CommonJS ucode library. It emits the runtime bundle
+only and returns one Rolldown config, or an array of configs when given an
+array of options.
 
 ```ts
 import { defineConfigUcodeLibRequirable } from '@ucode-ts/rolldown'
@@ -154,13 +148,8 @@ import { defineConfigUcodeLibRequirable } from '@ucode-ts/rolldown'
 export default defineConfigUcodeLibRequirable({ input: 'src/index.ts' })
 ```
 
-As with `defineConfigUcodeLibModule`, `dts4ucm` optionally converts the
-generated declarations to UCM files.
-
-`defineConfigUcode`, both program helpers, and `defineConfigUcodeLibModule`
-accept one config or an array and return the corresponding shape.
-`defineConfigUcodeLibRequirable` always returns an array because it creates the
-runtime and declaration builds.
+All four helpers accept one options object or an array and return the
+corresponding config shape.
 
 ## ucode module loading
 

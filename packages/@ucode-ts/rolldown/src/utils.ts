@@ -5,7 +5,8 @@
 import type { MaybeArray } from '@aak-core/types'
 import type { OutputOptions } from 'rolldown'
 import { isNonNullable } from '@aak-core/_'
-import { type Options as DtsOptions } from 'rolldown-plugin-dts'
+
+// import type { Options as DtsOptions } from 'rolldown-plugin-dts'
 
 export function getOutputAsNonEmptyArray(output?: MaybeArray<OutputOptions>): OutputOptions[] {
   const outputs = Array.isArray(output) ? output : [output].filter(isNonNullable)
@@ -15,11 +16,11 @@ export function getOutputAsNonEmptyArray(output?: MaybeArray<OutputOptions>): Ou
   return outputs
 }
 
-export function getDtsOptions(options?: DtsOptions | boolean): DtsOptions {
-  return {
-    sourcemap: true,
-    parallel: true,
-    oxc: true,
-    ...(typeof options === 'boolean' ? {} : options),
-  }
-}
+// export function getDtsOptions(options?: DtsOptions | boolean): DtsOptions {
+//   return {
+//     sourcemap: false,
+//     parallel: true,
+//     oxc: true,
+//     ...(typeof options === 'boolean' ? {} : options),
+//   }
+// }
