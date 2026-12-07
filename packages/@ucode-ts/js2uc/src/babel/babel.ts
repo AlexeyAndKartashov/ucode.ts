@@ -4,7 +4,7 @@
  */
 import type { Pretty } from '@aak-core/types'
 import { arrayItemsGuard, isNonNullable, isNullable, objectKeysGuard } from '@aak-core/_'
-import { type BabelFileResult, type TransformOptions, types as t, transformAsync } from '@babel/core'
+import { type BabelFileResult, type TransformOptions, types as t, transformAsync, transformFromAstAsync } from '@babel/core'
 import pluginTransformDestructing from '@babel/plugin-transform-destructuring'
 import pluginTransformForOf from '@babel/plugin-transform-for-of'
 import pluginTransformLiterals from '@babel/plugin-transform-literals'
@@ -89,6 +89,7 @@ const defaults: Omit<TransformOptions, 'plugins'> = {
   babelrc: false,
   configFile: false,
   sourceType: 'module',
+  sourceMaps: false,
   // targets: 'fully supports es6',
   targets: {
     chrome: '61',
@@ -257,13 +258,16 @@ type TransformResult = Pretty<
   & Pick<BabelFileResult, 'map' | 'ast'>
 >
 
-export async function babelUc(source: string, options?: Partial<BabelUcOptions> | null | undefined): Promise<TransformResult | null> {
+export async function babelUc(
+  source: string | t.File,
+  options?: Partial<BabelUcOptions> | null | undefined,
+): Promise<TransformResult | null> {
   const opts = {
     ...getBabelUcOptions(options),
     plugins: (options?.plugins ?? []).filter(isNonNullable),
   }
 
-  const { code, map, ast } = (await transformAsync(source, opts)) ?? {}
+  const { code, map, ast } = (typeof source === 'string' ? await transformAsync(source, opts) : await transformFromAstAsync(source)) ?? {}
 
   return isNullable(code) ? null : { code, map, ast }
 }
@@ -274,7 +278,7 @@ export type Js2UcOptions = BabelUcPluginsOptions &
     postPlugins?: Plugins
   }
 
-export async function js2uc(source: string, options?: Partial<Js2UcOptions> | null | undefined): Promise<TransformResult | null> {
+export async function js2uc(source: string | t.File, options?: Partial<Js2UcOptions> | null | undefined): Promise<TransformResult | null> {
   const { prePlugins, postPlugins, ...opts } = options ?? {}
 
   const { optimization, inliningOnelinerFunctionsMaxLength } = getBabelUcPluginsOptions(opts)
