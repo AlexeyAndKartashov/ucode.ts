@@ -2,8 +2,8 @@
  * SPDX-License-Identifier: Apache-2.0
  * Copyright (c) 2026 AlexeyAndKartashov <alexey.and.kartashov@gmail.com>
  */
-import type { Maybe, MaybeArray } from 'loudash.ucode/types'
 import type { IFsFile } from 'fs'
+import type { Maybe, MaybeArray } from 'loudash.ucode/types'
 import * as fs from 'fs'
 import { isArray, isNumber } from 'loudash.ucode'
 import { shellquote } from './shellquote.uc.ts'
@@ -67,8 +67,8 @@ export function exec<const Cb extends Maybe<ExecCallback | undefined>, const CbR
 
   // prettier-ignore
   const cmd = isArray(command)
-  ? join(' ', map(command, shellquote))
-  : command
+    ? join(' ', map(command, shellquote))
+    : command
 
   const code = system(`${cmd} >&${stdout.fileno()} 2>&${stderr.fileno()}`, timeout)
   const res: ExecReturnType<string> = {
