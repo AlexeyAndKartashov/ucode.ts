@@ -47,6 +47,7 @@ embedded systems like OpenWrt.
 ### JSON Schema and issues
 
 - There is no JSON Schema generation/export API.
+- `z.compile()` is not implemented: it is unnecessary because Zoud is already fast without compilation (see [benchmarks](#benchmarks)).
 - Issues use a structured, code-based format rather than localized message
   strings. Each issue carries its `code`, input value, optional `path`,
   and code-specific details. This keeps validation results useful for custom
