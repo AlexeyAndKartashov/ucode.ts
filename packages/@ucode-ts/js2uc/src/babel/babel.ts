@@ -4,7 +4,7 @@
  */
 import type { Pretty } from '@aak-core/types'
 import { arrayItemsGuard, isNonNullable, isNullable, objectKeysGuard } from '@aak-core/_'
-import { type BabelFileResult, type TransformOptions, types as t, transformAsync, transformFromAstAsync } from '@babel/core'
+import { type BabelFileResult, type TransformOptions, parse, types as t, transformAsync, transformFromAstAsync } from '@babel/core'
 import pluginTransformDestructing from '@babel/plugin-transform-destructuring'
 import pluginTransformForOf from '@babel/plugin-transform-for-of'
 import pluginTransformLiterals from '@babel/plugin-transform-literals'
@@ -205,7 +205,7 @@ export function getBabelUcPluginsOptions(opts?: BabelUcPluginsOptions | null) /*
 }
 
 export function getBabelUcPlugins(opts?: BabelUcPluginsOptions | null): NonNullable<TransformOptions['plugins']> {
-  const { useStrict, stripSourceScriptExtensions, importMemberNewReplacements, optimization } = getBabelUcPluginsOptions(opts ?? {})
+  const { useStrict, stripSourceScriptExtensions, importMemberNewReplacements } = getBabelUcPluginsOptions(opts ?? {})
 
   return [
     useStrict ? pluginTransformStrictMode : null,
@@ -239,7 +239,6 @@ export function getBabelUcPlugins(opts?: BabelUcPluginsOptions | null): NonNulla
     pluginTransformUcodeFixForInitScope,
     pluginTransformUcodeFixThrowToDie,
     pluginTransformUcodeFixTypeofToType,
-    optimization.inliningOnelinerFunctions ? null : pluginTransformUcodeFixUsageBeforeDeclaration,
     // pluginTransformUcodeAdvancedConsoleToPrintWarn,
   ].filter(isNonNullable)
 }
@@ -295,7 +294,7 @@ export async function js2uc(source: string | t.File, options?: Partial<Js2UcOpti
             pluginTransformUcodeOptimizationInliningOnelinerFunctions({ maxLength: inliningOnelinerFunctionsMaxLength }),
             pluginTransformUcodeFixUsageBeforeDeclaration
           ]
-        : []),
+        : [pluginTransformUcodeFixUsageBeforeDeclaration]),
       optimization.reduceFunctionsCalling ? pluginTransformUcodeOptimizationReduceFunctionsCalling : null,
       // optimization.removeUnused ? pluginTransformUcodeOptimizationRemoveUnused : null,
     ].filter(isNonNullable),
@@ -304,15 +303,23 @@ export async function js2uc(source: string | t.File, options?: Partial<Js2UcOpti
   const res = await babelUc(source, babelOpts)
   if (!res || isNullable(res.code)) return null
 
-  const { code, ast } = res
-  if (code && ast) {
-    res.code = spacesToTabs(code, ast)
+  const { code } = res
+  if (code) {
+    res.code = spacesToTabs(code, babelOpts) ?? res.code
   }
 
   return isNullable(res.code) ? null : res
 }
 
-function spacesToTabs(code: string, ast: t.File, spacesPerIndent = 2): string {
+function spacesToTabs(code: string, options: Partial<BabelUcOptions>, spacesPerIndent = 2): string | null {
+  const opts = {
+    ...getBabelUcOptions(options),
+    plugins: (options?.plugins ?? []).filter(isNonNullable),
+  }
+
+  const ast = parse(code, opts)
+  if (!ast) return null
+
   const ignoreRanges: Array<[number, number]> = (ast.comments ?? []).filter((c) => c.type === 'CommentBlock').map((c) => [c.start!, c.end!])
 
   const walk = (node: t.Node) => {
@@ -322,7 +329,7 @@ function spacesToTabs(code: string, ast: t.File, spacesPerIndent = 2): string {
       return
     }
     for (const key of Object.keys(node)) {
-      // @ts-expect-error walk throgh any
+      // @ts-expect-error walk through any
       // eslint-disable-next-line @typescript-eslint/no-explicit-any
       const val = node[key] as any
       if (Array.isArray(val)) val.forEach(walk)

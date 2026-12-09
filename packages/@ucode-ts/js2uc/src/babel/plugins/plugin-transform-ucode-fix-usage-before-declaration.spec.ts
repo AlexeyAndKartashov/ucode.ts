@@ -203,8 +203,7 @@ function hoistedFn() {
 }
         `),
       ).resolves.toMatchInlineSnapshot(`
-"let anotherVar;
-anotherVar = 321;
+"const anotherVar = 321;
 function hoistedFn() {
   const someVar = 321;
   return someVar + anotherVar;
@@ -235,8 +234,7 @@ function otherFn() {
 }
         `),
       ).resolves.toMatchInlineSnapshot(`
-"let anotherVar;
-anotherVar = 321;
+"const anotherVar = 321;
 function fn() {
   function hoistedFn() {
     const someVar = 321;
@@ -245,8 +243,7 @@ function fn() {
   hoistedFn();
 }
 function otherFn() {
-  let anotherVar;
-  anotherVar = 321;
+  const anotherVar = 321;
   function fn() {
     function hoistedFn() {
       const someVar = 321;
@@ -291,8 +288,7 @@ function hoistedFn() {
 }
         `),
       ).resolves.toMatchInlineSnapshot(`
-"let someTopVar;
-someTopVar = 123;
+"const someTopVar = 123;
 function hoistedFn() {
   const someVar = 321;
   return someVar + someTopVar;
@@ -317,8 +313,7 @@ function fn() {
 }
         `),
       ).resolves.toMatchInlineSnapshot(`
-"let someTopVar;
-someTopVar = 123;
+"const someTopVar = 123;
 function fn() {
   function hoistedFn() {
     const someVar = 321;
@@ -345,8 +340,7 @@ if (true) {
 }
         `),
       ).resolves.toMatchInlineSnapshot(`
-"let someTopVar;
-someTopVar = 123;
+"const someTopVar = 123;
 if (true) {
   function hoistedFn() {
     const someVar = 321;

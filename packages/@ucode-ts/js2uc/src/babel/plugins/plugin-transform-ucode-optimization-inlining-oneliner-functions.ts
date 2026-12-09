@@ -114,8 +114,8 @@ export const pluginTransformUcodeOptimizationInliningOnelinerFunctions = (
                       if (restArgs.length) {
                         // prettier-ignore
                         newNode = inliningFn.body.isSequenceExpression()
-                        ? t.sequenceExpression([...inliningFn.body.node.expressions.slice(0, -1), ...restArgs, ...inliningFn.body.node.expressions.slice(-1)])
-                        : t.sequenceExpression([inliningFn.body.node, ...restArgs])
+                          ? t.sequenceExpression([...inliningFn.body.node.expressions.slice(0, -1), ...restArgs, ...inliningFn.body.node.expressions.slice(-1)])
+                          : t.sequenceExpression([inliningFn.body.node, ...restArgs])
                       } else {
                         newNode = inliningFn.body.node
                       }
@@ -441,7 +441,7 @@ function getInliningFunction(path: NodePath<t.Node | null | undefined>, maxLengt
       inlinePath.scope.crawl()
 
       const code = generate(inlineBody.node, getBabelUcOptions() as GeneratorOptions)
-      if (code.code.length > maxLength) {
+      if (maxLength && code.code.length > maxLength) {
         return null
       }
 
