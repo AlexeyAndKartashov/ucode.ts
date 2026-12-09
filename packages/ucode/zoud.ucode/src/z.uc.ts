@@ -16,7 +16,7 @@ export {
   NEVER,
   UNDEFINED,
 } from './z/core/core.uc.ts'
-export { catchSchema as catch, type ZoudCatch } from './z/core/catch.uc.ts'
+export { _catch as catch, type ZoudCatch } from './z/core/catch.uc.ts'
 export { check, type ZoudCheck, type ZoudCheckCtx, type ZoudCheckFn, type ZoudCheckWhen } from './z/core/check.uc.ts'
 export { defaultSchema as default, type ZoudDefault } from './z/core/default.uc.ts'
 export { exactOptional, type ZoudExactOptional } from './z/core/exactOptional.uc.ts'
@@ -120,12 +120,12 @@ export {
   type DiscriminatedUnionArg,
   type DiscriminatedUnionArgDisc,
 } from './z/discriminatedUnion.uc.ts'
-export { enumSchema as enum, type ZoudEnum, type EnumArg } from './z/enum.uc.ts'
-export { functionSchema as function, type ZoudFunction, type ZoudFunctionArgInput, type ZoudFunctionArgOutput } from './z/function.uc.ts'
+export { _enum as enum, type ZoudEnum, type EnumArg } from './z/enum.uc.ts'
+export { _function as function, type ZoudFunction, type ZoudFunctionArgInput, type ZoudFunctionArgOutput } from './z/function.uc.ts'
 export { lazy, type ZoudLazy } from './z/lazy.uc.ts'
 export { literal, type ZoudLiteral, type LiteralArg } from './z/literal.uc.ts'
 export { never, type ZoudNever } from './z/never.uc.ts'
-export { nullSchema as null, type ZoudNull } from './z/null.uc.ts'
+export { _null as null, type ZoudNull } from './z/null.uc.ts'
 export { parse } from './z/parse.uc.ts'
 export { preprocess, type ZoudPreprocess } from './z/preprocess.uc.ts'
 export { property } from './z/property.uc.ts'
@@ -135,6 +135,6 @@ export { safeParse } from './z/safeParse.uc.ts'
 export { success, type ZoudSuccess } from './z/success.uc.ts'
 export { symbol, type ZoudSymbol } from './z/symbol.uc.ts'
 export { toZoud } from './z/toZoud.uc.ts'
-export { undefinedSchema as undefined, type ZoudUndefined } from './z/undefined.uc.ts'
+export { _undefined as undefined, type ZoudUndefined } from './z/undefined.uc.ts'
 export { unknown, type ZoudUnknown } from './z/unknown.uc.ts'
 export { validate } from './z/validate.uc.ts'

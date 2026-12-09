@@ -78,7 +78,7 @@ function getEnumProto() {
       }
 
       // eslint-disable-next-line @typescript-eslint/no-explicit-any
-      return enumSchema(newEnum) as any
+      return _enum(newEnum) as any
     },
 
     exclude(vals) {
@@ -91,14 +91,14 @@ function getEnumProto() {
       }
 
       // eslint-disable-next-line @typescript-eslint/no-explicit-any
-      return enumSchema(newEnum) as any
+      return _enum(newEnum) as any
     },
   })
 }
 
-export function enumSchema<const T extends readonly string[]>(values: T): ZoudEnum<ToEnum<T[number]>>
-export function enumSchema<const T extends EnumLike>(entries: T): ZoudEnum<T>
-export function enumSchema(arg: EnumLike | string[]): ZoudEnum {
+export function _enum<const T extends readonly string[]>(values: T): ZoudEnum<ToEnum<T[number]>>
+export function _enum<const T extends EnumLike>(entries: T): ZoudEnum<T>
+export function _enum(arg: EnumLike | string[]): ZoudEnum {
   prototype ??= getEnumProto()
 
   const argIsArr = isArray(arg)

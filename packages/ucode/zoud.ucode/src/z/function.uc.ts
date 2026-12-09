@@ -88,7 +88,7 @@ function getFunctionProto() {
     input: input,
 
     output(output) {
-      return functionSchema({ input: this[_input], output })
+      return _function({ input: this[_input], output })
     },
 
     implement(fn) {
@@ -107,25 +107,25 @@ function getFunctionProto() {
   })
 }
 
-export function functionSchema(): ZoudFunction
-export function functionSchema<const In extends ReadonlyArray<ZoudCore>>(params: {
+export function _function(): ZoudFunction
+export function _function<const In extends ReadonlyArray<ZoudCore>>(params: {
   input: In
 }): ZoudFunction<ZoudTuple<In, null>, ZoudFunctionArgOutput>
-export function functionSchema<
+export function _function<
   const In extends ReadonlyArray<ZoudCore>,
   const Out extends ZoudFunctionArgOutput = ZoudFunctionArgOutput,
 >(params: { input: In; output: Out }): ZoudFunction<ZoudTuple<In, null>, Out>
-export function functionSchema<const In extends ZoudFunctionArgInput = ZoudFunctionArgInput>(params: {
+export function _function<const In extends ZoudFunctionArgInput = ZoudFunctionArgInput>(params: {
   input: In
 }): ZoudFunction<In, ZoudFunctionArgOutput>
-export function functionSchema<const Out extends ZoudFunctionArgOutput = ZoudFunctionArgOutput>(params: {
+export function _function<const Out extends ZoudFunctionArgOutput = ZoudFunctionArgOutput>(params: {
   output: Out
 }): ZoudFunction<ZoudFunctionArgInput, Out>
-export function functionSchema<In extends ZoudFunctionArgInput = ZoudFunctionArgInput, Out extends ZoudCore = ZoudCore>(params?: {
+export function _function<In extends ZoudFunctionArgInput = ZoudFunctionArgInput, Out extends ZoudCore = ZoudCore>(params?: {
   input: In
   output: Out
 }): ZoudFunction<In, Out>
-export function functionSchema(params?: { input?: ZoudFunctionArgInput | ReadonlyArray<ZoudCore>; output?: ZoudCore }): ZoudFunction {
+export function _function(params?: { input?: ZoudFunctionArgInput | ReadonlyArray<ZoudCore>; output?: ZoudCore }): ZoudFunction {
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   const inputSchema = isArray(params?.input) ? tuple(params?.input as any) : (params?.input ?? array(unknown()))
   const outputSchema = params?.output ?? unknown()
@@ -157,10 +157,10 @@ function inputMethod<Self extends ZoudFunction>(this: Self, ...args: any[]): Zou
 function inputMethod<Self extends ZoudFunction>(this: Self, ...args: any[]): ZoudFunction {
   if (isArray(args[0])) {
     // eslint-disable-next-line @typescript-eslint/no-explicit-any
-    return functionSchema({ input: tuple(args[0] as any, args[1]), output: this[_output] })
+    return _function({ input: tuple(args[0] as any, args[1]), output: this[_output] })
   }
 
-  return functionSchema({ input: args[0], output: this[_output] })
+  return _function({ input: args[0], output: this[_output] })
 }
 
 const input: typeof inputMethod = inputMethod

@@ -39,8 +39,8 @@ function getCatchProto() {
   })
 }
 
-function _catchSchema<S extends ZoudCore>(schema: S, val: MaybeGetter<InferOut<S>>): ZoudCatch<S>
-function _catchSchema(schema: ZoudCore, val: unknown): ZoudCatch {
+function catchSchema<S extends ZoudCore>(schema: S, val: MaybeGetter<InferOut<S>>): ZoudCatch<S>
+function catchSchema(schema: ZoudCore, val: unknown): ZoudCatch {
   assert(isZoudType(schema), invalidZoudTypeMsg(catchName))
 
   prototype ??= getCatchProto()
@@ -63,4 +63,4 @@ function _catchSchema(schema: ZoudCore, val: unknown): ZoudCatch {
   )
 }
 
-export const catchSchema: typeof _catchSchema = _catchSchema
+export const _catch: typeof catchSchema = catchSchema

@@ -36,7 +36,7 @@ function getNullProto() {
   })
 }
 
-export function nullSchema(): ZoudNull {
+export function _null(): ZoudNull {
   prototype ??= getNullProto()
 
   return setPrototypeOf<ZoudNull>()(prototype)({ name: nullName })

@@ -35,8 +35,6 @@ export interface ZoudXor<T extends XorArg = XorArg> extends Omit<ZoudUnion<T>, '
   readonly name: typeof xorName
 }
 
-let prototype: ReturnType<typeof getXorProto>
-
 function getXorProto() {
   return partialPrototypeOf<ZoudXor>()(getUnionProto())({
     [_values]() {
@@ -93,6 +91,8 @@ function getXorProto() {
     },
   })
 }
+
+let prototype: ReturnType<typeof getXorProto>
 
 export function xor<const O extends XorArg>(options: O): ZoudXor<O>
 export function xor(options: XorArg): ZoudXor {

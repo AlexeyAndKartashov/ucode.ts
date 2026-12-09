@@ -62,8 +62,6 @@ export interface ZoudUnion<T extends UnionArg = UnionArg> extends ZoudCore<Infer
   [_optinExact]: MaybeGetter<IsAnyOptIn<T[number]> extends true ? false : IsAnyOptInExact<T[number]>>
 }
 
-let prototype: ReturnType<typeof getUnionProto>
-
 export function getUnionProto() {
   return partialPrototypeOf<ZoudUnion>()(ZoudCoreProto as Omit<typeof ZoudCoreProto, typeof _optin | typeof _optout | typeof _optinExact>)({
     [_values]() {
@@ -161,6 +159,8 @@ export function getUnionProto() {
     },
   })
 }
+
+let prototype: ReturnType<typeof getUnionProto>
 
 export function union<const O extends UnionArg>(options: O): ZoudUnion<O>
 export function union(options: UnionArg): ZoudUnion {

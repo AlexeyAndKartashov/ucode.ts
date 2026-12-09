@@ -38,7 +38,7 @@ function getUndefinedProto() {
   })
 }
 
-export function undefinedSchema(): ZoudUndefined {
+export function _undefined(): ZoudUndefined {
   prototype ??= getUndefinedProto()
 
   return setPrototypeOf<ZoudUndefined>()(prototype)({ name: undefinedName })

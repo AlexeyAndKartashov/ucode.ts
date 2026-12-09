@@ -3,10 +3,10 @@
  * Copyright (c) 2026 AlexeyAndKartashov <alexey.and.kartashov@gmail.com>
  */
 import type { MaybeArray, TUnknownObject } from 'loudash.ucode/types'
-import { assertIs, clone, isArray, isPlainObject } from 'loudash.ucode'
+import { JSON_MAX_DEPTH, assertIs, clone, isArray, isPlainObject } from 'loudash.ucode'
 import { buildExpected } from '../utils/buildExpectedString.ts'
 import { type GetterGet, type MaybeGetter, getterGet } from '../utils/getter.uc.ts'
-import { type ZoudCatch, catchSchema } from './catch.uc.ts'
+import { type ZoudCatch, _catch } from './catch.uc.ts'
 import { type ZoudCheck, type ZoudCheckFn, addChecksToSchema, handleChecks } from './check.uc.ts'
 import { type ZoudDefault, defaultSchema } from './default.uc.ts'
 import { type ZoudExactOptional, exactOptional } from './exactOptional.uc.ts'
@@ -174,7 +174,7 @@ export type ZoudBrand<T extends ZoudCore, B extends PropertyKey = PropertyKey, D
   : D extends 'in' ? { [_in]: InferIn<T> & Brand<B> }
   : { [_out]: InferOut<T> & Brand<B> })
 
-export const MAX_DEPTH = 128
+export const MAX_DEPTH = JSON_MAX_DEPTH
 
 export const ZoudCoreProto = {
   // name: 'core',
@@ -357,7 +357,7 @@ export const ZoudCoreProto = {
   },
 
   catch(val) {
-    return catchSchema(this, val)
+    return _catch(this, val)
   },
 
   apply(cb, ...args) {

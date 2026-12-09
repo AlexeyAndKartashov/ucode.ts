@@ -8,7 +8,7 @@ import type * as z from '../../z.uc.ts'
 import { array } from '../arrays/array.uc.ts'
 import { _items, _rest, tuple } from '../arrays/tuple.uc.ts'
 import { _value } from '../core/catch.uc.ts'
-import { catchSchema } from '../core/catch.uc.ts'
+import { _catch } from '../core/catch.uc.ts'
 import { type ZoudCore, _default, _prefault } from '../core/core.uc.ts'
 import { defaultSchema } from '../core/default.uc.ts'
 import { _options, intersection } from '../core/intersection.uc.ts'
@@ -99,7 +99,7 @@ export function deepPartial(schema: ZoudCore): DeepPartial<ZoudCore> {
       return success(deepPartial(s.unwrap()))
 
     case 'catch':
-      return catchSchema(deepPartial(s.unwrap()), s[_value])
+      return _catch(deepPartial(s.unwrap()), s[_value])
     case 'default':
       return defaultSchema(deepPartial(s.unwrap()), s[_default])
     case 'prefault':

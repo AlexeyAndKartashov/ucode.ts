@@ -34,7 +34,7 @@ import { type ZoudExactOptional, exactOptional } from '../core/exactOptional.uc.
 import { type ZoudNonOptional, nonoptional } from '../core/nonoptional.uc.ts'
 import { type ZoudOptional, optional } from '../core/optional.uc.ts'
 import { invalidZoudTypeMsg, isZoudType } from '../core/type.uc.ts'
-import { type ToEnum, type ZoudEnum, enumSchema } from '../enum.uc.ts'
+import { type ToEnum, type ZoudEnum, _enum } from '../enum.uc.ts'
 import { never } from '../never.uc.ts'
 import { unknown } from '../unknown.uc.ts'
 import { getterGet } from '../utils/getter.uc.ts'
@@ -193,7 +193,7 @@ function partial(this: ZoudObject, mask?: Mask | null | undefined): ZoudObject {
     for (const key of keys(mask)) {
       assert(exists(this.shape, key), unrecognizedKeyMsg(key))
 
-      if (mask[key]) {
+      if (mask[key as keyof typeof mask]) {
         shape[key] = optional(this.shape[key]!)
       }
     }
@@ -229,7 +229,7 @@ function exactPartial(this: ZoudObject, mask?: Mask | null | undefined): ZoudObj
     for (const key of keys(mask)) {
       assert(exists(this.shape, key), unrecognizedKeyMsg(key))
 
-      if (mask[key]) {
+      if (mask[key as keyof typeof mask]) {
         shape[key] = exactOptional(this.shape[key]!)
       }
     }
@@ -263,7 +263,7 @@ function required(this: ZoudObject, mask?: Mask | null | undefined): ZoudObject 
     for (const key of keys(mask)) {
       assert(exists(this.shape, key), unrecognizedKeyMsg(key))
 
-      if (mask[key]) {
+      if (mask[key as keyof typeof mask]) {
         shape[key] = nonoptional(this.shape[key]!)
       }
     }
@@ -424,7 +424,7 @@ function getObjectProto() {
 
     keyof() {
       // eslint-disable-next-line @typescript-eslint/no-explicit-any
-      return enumSchema(filter(keys(this.shape), isString)) as any
+      return _enum(filter(keys(this.shape), isString)) as any
     },
 
     extend(shape) {
