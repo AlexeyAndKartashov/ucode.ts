@@ -21,9 +21,11 @@ export type RolldownOptionsUcodeLibRequirableBase = {
   // dts4ucm?: boolean | Dts4UcmPluginOptions
 }
 
-export type RolldownOptionsUcodeLibRequirable = RolldownOptionsUcodeBase &
-  RolldownOptionsUcodeLibRequirableBase &
-  Omit<RolldownOptions, KeyofUnion<RolldownOptionsUcodeBase | RolldownOptionsUcodeLibRequirableBase>>
+// prettier-ignore
+export type RolldownOptionsUcodeLibRequirable =
+  & RolldownOptionsUcodeBase
+  & RolldownOptionsUcodeLibRequirableBase
+  & Omit<RolldownOptions, KeyofUnion<RolldownOptionsUcodeBase | RolldownOptionsUcodeLibRequirableBase>>
 
 // /**
 //  * LibRequirable - cjs with dts
@@ -42,6 +44,7 @@ export function defineConfigUcodeLibRequirable(options: MaybeArray<RolldownOptio
       output: getOutputAsNonEmptyArray(opts.output).map((output) => ({
         ...output,
         format: 'cjs',
+        exports: 'named',
       })),
     })
 

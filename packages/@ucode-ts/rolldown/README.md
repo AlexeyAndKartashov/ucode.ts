@@ -8,12 +8,12 @@ Node.js build-time Rolldown configuration helpers for building ucode programs
 and libraries from TypeScript sources. Choose a helper based on the artifact
 you need:
 
-| Helper                           | Output                                             | Use for                                   |
-| -------------------------------- | -------------------------------------------------- | ----------------------------------------- |
-| `defineConfigUcodeApp`           | ESM, no declarations, ucode shebang and `chmod +x` | Executable ucode program                  |
-| `defineConfigUcodeAppRequirable` | CommonJS, no declarations                          | Program/module loaded through `require()` |
-| `defineConfigUcodeLibModule`     | ESM, no declarations                               | Importable ucode library                  |
-| `defineConfigUcodeLibRequirable` | CommonJS, no declarations                          | Library loaded through `require()`        |
+| Helper                           | Source                         | Output                              | Use for                                   |
+| -------------------------------- | ------------------------------ | ----------------------------------- | ----------------------------------------- |
+| `defineConfigUcodeApp`           | ESM                            | ESM, `ucode` shebang and `chmod +x` | Executable ucode program                  |
+| `defineConfigUcodeAppRequirable` | ESM with `export default` only | CommonJS                            | Program/module loaded through `require()` |
+| `defineConfigUcodeLibModule`     | ESM                            | ESM                                 | Importable ucode library                  |
+| `defineConfigUcodeLibRequirable` | ESM with named exports only    | CommonJS                            | Library loaded through `require()`        |
 
 The library helpers bundle runtime code only; they do not generate TypeScript
 or UCM declarations.
