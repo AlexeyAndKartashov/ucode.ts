@@ -8,17 +8,17 @@ import { isInfinite, isNaN, isNumber, toIeee754 } from './numbers.uc.ts'
 
 const literalTypes = [null, 'bool', 'object', 'int', 'string'] as const satisfies TType[]
 
-export function isLiteralType(arg: unknown): arg is Exclude<Json, object> {
-  return index(literalTypes, type(arg)) >= 0
-}
+// function isLiteralType(arg: unknown): arg is Exclude<Json, object> {
+//   return index(literalTypes, type(arg)) >= 0
+// }
 
 const jsonTypes = [...literalTypes, 'array', 'object'] as const satisfies TType[]
 
-export function isJsonType(arg: unknown): arg is Exclude<Json, object> | TUnknownObject | ReadonlyArray<unknown> {
+function isJsonType(arg: unknown): arg is Exclude<Json, object> | TUnknownObject | ReadonlyArray<unknown> {
   return index(jsonTypes, type(arg)) >= 0
 }
 
-export const JSON_MAX_DEPTH = 32
+export const JSON_MAX_DEPTH = 128
 
 export function isJson(arg: unknown, depth = 0): arg is Json {
   if (depth > JSON_MAX_DEPTH || !isJsonType(arg)) return false
@@ -180,74 +180,72 @@ function deserialize(arg: unknown, reviver: (this: any, key: string, value: unkn
   return arg
 }
 
-export type JSON = {
-  /**
-   * Converts a JavaScript Object Notation (JSON) string into an object.
-   * @param text A valid JSON string.
-   * @param reviver A function that transforms the results. This function is called for each member of the object.
-   * If a member contains nested objects, the nested objects are transformed before the parent object is.
-   * @throws {Error} If `text` is not valid JSON.
-   */
-  // eslint-disable-next-line @typescript-eslint/no-explicit-any
-  parse(arg: string, reviver?: (this: any, key: string, value: unknown) => any): Json
-
-  /**
-   * Converts a JavaScript value to a JavaScript Object Notation (JSON) string.
-   * @param value A JavaScript value, usually an object or array, to be converted.
-   * @param replacer A function that transforms the results.
-   * @param space Adds indentation, white space, and line break characters to the return-value JSON text to make it easier to read.
-   * @throws {TypeError} If a circular reference or a BigInt value is found.
-   */
-  // eslint-disable-next-line @typescript-eslint/no-explicit-any
-  stringify(value: any, replacer?: (this: any, key: string, value: unknown) => any, space?: number | null): string | null
-  /**
-   * Converts a JavaScript value to a JavaScript Object Notation (JSON) string.
-   * @param value A JavaScript value, usually an object or array, to be converted.
-   * @param replacer An array of strings and numbers that acts as an approved list for selecting the object properties that will be stringified.
-   * @param space Adds indentation, white space, and line break characters to the return-value JSON text to make it easier to read.
-   * @throws {TypeError} If a circular reference or a BigInt value is found.
-   */
-  stringify(value: unknown, replacer?: ReadonlyArray<number | string> | null, space?: number | null): string | null
-}
-
 const ROOT_KEY = ''
 
-export const JSON: JSON = {
-  parse(arg, reviver): Json {
-    let result = json(arg)
+/**
+ * Converts a JavaScript Object Notation (JSON) string into an object.
+ * @param text A valid JSON string.
+ * @param reviver A function that transforms the results. This function is called for each member of the object.
+ * If a member contains nested objects, the nested objects are transformed before the parent object is.
+ * @throws {Error} If `text` is not valid JSON.
+ */
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
+export function parse(arg: string, reviver?: (this: any, key: string, value: unknown) => any): Json {
+  let result = json(arg)
 
-    if (!isFunction(reviver)) {
-      return result
-    }
+  if (!isFunction(reviver)) {
+    return result
+  }
 
-    const ctx = { [ROOT_KEY]: result }
+  const ctx = { [ROOT_KEY]: result }
 
-    // prettier-ignore
-    result = call(
-      reviver,
-      ctx,
-      null,
-      ROOT_KEY,
-      isPlainObject(result) || isArray(result) ? deserialize(result, reviver) : result,
-    )
+  // prettier-ignore
+  result = call(
+    reviver,
+    ctx,
+    null,
+    ROOT_KEY,
+    isPlainObject(result) || isArray(result) ? deserialize(result, reviver) : result,
+  )
 
-    return isUndefined(result) ? null : result
-  },
+  return isUndefined(result) ? null : result
+}
 
-  stringify(value, replacer, space): string | null {
-    let result
+/**
+ * Converts a JavaScript value to a JavaScript Object Notation (JSON) string.
+ * @param value A JavaScript value, usually an object or array, to be converted.
+ * @param replacer A function that transforms the results.
+ * @param space Adds indentation, white space, and line break characters to the return-value JSON text to make it easier to read.
+ * @throws {TypeError} If a circular reference or a BigInt value is found.
+ */
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
+export function stringify(value: any, replacer?: (this: any, key: string, value: unknown) => any, space?: number | null): string | null
+/**
+ * Converts a JavaScript value to a JavaScript Object Notation (JSON) string.
+ * @param value A JavaScript value, usually an object or array, to be converted.
+ * @param replacer An array of strings and numbers that acts as an approved list for selecting the object properties that will be stringified.
+ * @param space Adds indentation, white space, and line break characters to the return-value JSON text to make it easier to read.
+ * @throws {TypeError} If a circular reference or a BigInt value is found.
+ */
+export function stringify(value: unknown, replacer?: ReadonlyArray<number | string> | null, space?: number | null): string | null
+export function stringify(
+  value: unknown,
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  replacer?: ReadonlyArray<number | string> | ((this: any, key: string, value: unknown) => any) | null,
+  space?: number | null,
+): string | null {
+  let result
 
-    if (isFunction(replacer)) {
-      result = serialize({ [ROOT_KEY]: value }, replacer)
-      result = isPlainObject(result) ? (result[ROOT_KEY] ?? null) : result
-    } else {
-      result = serialize(value, replacer)
-    }
+  if (isFunction(replacer)) {
+    result = serialize({ [ROOT_KEY]: value }, replacer)
+    result = isPlainObject(result) ? (result[ROOT_KEY] ?? null) : result
+  } else {
+    result = serialize(value, replacer)
+  }
 
-    if (isUndefined(result)) return null
+  if (isUndefined(result)) return null
 
-    const spaceSuffix = isNumber(space) && space >= 0 ? `.${space}` : ''
+  const spaceSuffix = isNumber(space) && space >= 0 ? `.${space}` : ''
 
-    return sprintf(`%${spaceSuffix}J`, result)
-  },
+  return sprintf(`%${spaceSuffix}J`, result)
 }
