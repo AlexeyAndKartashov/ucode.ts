@@ -1,31 +1,27 @@
-/*
- * Copyright (c) 2026 AlexeyAndKartashov
- * SPDX-License-Identifier: Apache-2.0
- */
 import { z } from 'zod'
 
 const args = process.argv.slice(2)
 const argsLen = args.length
 
-let runs: number = 10
-let method: 'all' | 'strip' | 'loose' | 'strict' = 'all'
-let type: 'all' | 'parse' | 'validate' = 'all'
+let runs: number = 1
+let only: null | 'parse' | 'validate' = null
+let type: null | 'strip' | 'loose' | 'strict' = null
 let compile = false
 
 if (argsLen) {
-  const printHelp = () => {
-    console.warn(`
-Invalid arguments, supported:
-
+  const printHelp = (isError?: boolean) => {
+    console.warn(
+      // prettier-ignore
+      `${isError ? `Invalid arguments, supported:\n` : ''}
   --runs      <number>
               default: 1
+  --only      parse|validate
   --method    all|strip|loose|strict
-              default: all
-  --type      all|parse|validate
               default: all
   --compile   0|1
               default: 0
-`)
+`,
+    )
     process.exit(1)
   }
 
@@ -36,31 +32,29 @@ Invalid arguments, supported:
     switch (k) {
       case '--runs':
         runs = v ? parseInt(v) : NaN
-        if (isNaN(runs) || runs < 1) printHelp()
+        if (isNaN(runs) || runs < 1) printHelp(true)
         break
 
-      case '--method':
+      case '--only':
         switch (v) {
-          case 'all':
-          case 'strip':
-          case 'loose':
-          case 'strict':
-            method = v
+          case 'parse':
+          case 'validate':
+            only = v
             break
           default:
-            printHelp()
+            printHelp(true)
         }
         break
 
       case '--type':
         switch (v) {
-          case 'all':
-          case 'parse':
-          case 'validate':
+          case 'strip':
+          case 'loose':
+          case 'strict':
             type = v
             break
           default:
-            printHelp()
+            printHelp(true)
         }
         break
 
@@ -76,12 +70,17 @@ Invalid arguments, supported:
             compile = true
             break
           default:
-            printHelp()
+            printHelp(true)
         }
         break
 
-      default:
+      case '-h':
+      case '--help':
         printHelp()
+        break
+
+      default:
+        printHelp(true)
     }
   }
 }
@@ -186,17 +185,17 @@ while (runs--) {
   for (const data of items) {
     data.number = runs
 
-    if (method == 'all' || method === 'strip') {
-      if (type === 'all' || type === 'parse') dataType.safeParse(data)
-      if (type === 'all' || type === 'validate') dataType.validate(data)
+    if (!type || type === 'strip') {
+      if (!only || only === 'parse') dataType.safeParse(data)
+      if (!only || only === 'validate') dataType.validate(data)
     }
-    if (method == 'all' || method === 'loose') {
-      if (type === 'all' || type === 'parse') dataTypeLoose.safeParse(data)
-      if (type === 'all' || type === 'validate') dataTypeLoose.validate(data)
+    if (!type || type === 'loose') {
+      if (!only || only === 'parse') dataTypeLoose.safeParse(data)
+      if (!only || only === 'validate') dataTypeLoose.validate(data)
     }
-    if (method == 'all' || method === 'strict') {
-      if (type === 'all' || type === 'parse') dataTypeStrict.safeParse(data)
-      if (type === 'all' || type === 'validate') dataTypeStrict.validate(data)
+    if (!type || type === 'strict') {
+      if (!only || only === 'parse') dataTypeStrict.safeParse(data)
+      if (!only || only === 'validate') dataTypeStrict.validate(data)
     }
   }
 }

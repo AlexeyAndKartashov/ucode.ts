@@ -13,6 +13,7 @@
   },
   "dependencies": {
     "loudash.ucode": "workspace:*",
+    "system.ucode": "workspace:*",
     "zod": "catalog:",
     "zoud.ucode": "workspace:*"
   },
