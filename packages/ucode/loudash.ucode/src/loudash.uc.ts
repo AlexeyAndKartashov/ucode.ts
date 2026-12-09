@@ -31,7 +31,7 @@ import type {
   UnwrapArray,
 } from '../types'
 import { isStringSymbolPrefixed } from './globals.uc.ts'
-import { ceil, floor, isInfinite, isInteger, isNumber, isUInt64, parseInt } from './numbers.uc.ts'
+import { ceil, floor, isInfinite, isInteger, isNaN, isNumber, isUInt64, parseInt } from './numbers.uc.ts'
 
 /**
  * ==========
@@ -1037,21 +1037,30 @@ export function cloneDeep<const T>(arg: T): T {
 
 export function isEqual(a: unknown, b: unknown): boolean {
   // js2uc-ignore
-  if (a === b) return true
+  if (a === b) {
+    return true
+  }
+
+  if (isNaN(a) && isNaN(b)) {
+    return true
+  }
 
   if (isNumber(a) && isNumber(b)) {
-    // prettier-ignore
     // js2uc-ignore
-    return a !== a && b !== b // NaN && NaN
-      ? true
-      : a == b
+    return a == b
   }
 
   if (type(a) !== type(b)) {
     return false
   }
 
-  if (isArray(a) && isArray(b)) {
+  if (isArray(a)) {
+    assertIs<unknown[]>(b)
+
+    if (proto(a) !== proto(b)) {
+      return false
+    }
+
     const lenA = length(a)
     if (lenA != length(b)) {
       return false
@@ -1063,8 +1072,14 @@ export function isEqual(a: unknown, b: unknown): boolean {
       }
     }
 
-    return proto(a) === proto(b)
-  } else if (isPlainObject(a) && isPlainObject(b)) {
+    return true
+  } else if (isObject(a)) {
+    assertIs<object>(b)
+
+    if (proto(a) !== proto(b)) {
+      return false
+    }
+
     const keys1 = keys(a)
     const keys2 = keys(b)
 
@@ -1078,13 +1093,7 @@ export function isEqual(a: unknown, b: unknown): boolean {
       }
     }
 
-    for (const key of keys2) {
-      if (!exists(a, key)) {
-        return false
-      }
-    }
-
-    return proto(a) === proto(b)
+    return true
   }
 
   return false
