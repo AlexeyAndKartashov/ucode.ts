@@ -28,23 +28,24 @@ export const pluginTransformUcodeFixLetConst: ReturnType<typeof declare> = decla
           if (isLoopHeader) {
             path.node.kind = 'let'
           }
-        } else if (path.node.kind === 'let') {
-          if (isLoopHeader) return
+          // } else if (path.node.kind === 'let') {
+          //   if (isLoopHeader) return
 
-          const declarations = path.get('declarations')
-          const canBeConst = declarations.every((decl) => {
-            const id = decl.get('id')
-            if (id.isIdentifier()) {
-              const binding = path.parentPath.scope.getBinding(id.node.name)
-              return !!binding?.constant
-            }
+          //   const declarations = path.get('declarations')
+          //   const canBeConst = declarations.every((decl) => {
+          //     const id = decl.get('id')
 
-            return false
-          })
+          //     if (id.isIdentifier() && decl.get('init')) {
+          //       const binding = path.parentPath.scope.getBinding(id.node.name)
+          //       return !!binding?.constant
+          //     }
 
-          if (canBeConst) {
-            path.node.kind = 'const'
-          }
+          //     return false
+          //   })
+
+          //   if (canBeConst) {
+          //     path.node.kind = 'const'
+          //   }
         }
       },
     },

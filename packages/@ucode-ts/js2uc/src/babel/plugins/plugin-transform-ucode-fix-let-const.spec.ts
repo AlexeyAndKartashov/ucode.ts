@@ -22,11 +22,11 @@ let q = 123
 q += 321
     `),
     ).resolves.toMatchInlineSnapshot(`
-"const v = 123;
+"let v = 123;
 let v2 = 123;
 v2 = 321;
 const c = 123;
-const l = 123;
+let l = 123;
 let q = 123;
 q += 321;"
     `)

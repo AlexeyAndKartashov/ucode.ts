@@ -33,6 +33,7 @@ import { pluginTransformUcodeFixInOperator } from './plugins/plugin-transform-uc
 import { pluginTransformUcodeFixLetConst } from './plugins/plugin-transform-ucode-fix-let-const.ts'
 import { pluginTransformUcodeFixMemberExpressionNumber } from './plugins/plugin-transform-ucode-fix-member-expression-number.ts'
 import { pluginTransformUcodeFixModuleExportsToReturn } from './plugins/plugin-transform-ucode-fix-module-exports-to-return.ts'
+import { pluginTransformUcodeFixNamedFunctionAssignment } from './plugins/plugin-transform-ucode-fix-named-function-assignment.ts'
 import { pluginTransformUcodeFixNumbersOperations } from './plugins/plugin-transform-ucode-fix-numbers-ops.ts'
 import { pluginTransformUcodeFixNumbers } from './plugins/plugin-transform-ucode-fix-numbers.ts'
 import { pluginTransformUcodeFixPowOrder } from './plugins/plugin-transform-ucode-fix-pow-order.ts'
@@ -234,6 +235,7 @@ export function getBabelUcPlugins(opts?: BabelUcPluginsOptions | null): NonNulla
     pluginTransformUcodeFixUndefinedToNull,
     pluginTransformUcodeFixInOperator,
     pluginTransformUcodeFixLetConst,
+    pluginTransformUcodeFixNamedFunctionAssignment,
     pluginTransformUcodeFixDollarInVariableName,
     pluginTransformUcodeFixPowOrder,
     pluginTransformUcodeFixForInitScope,
