@@ -232,7 +232,9 @@ apk -U add ucode ucode-mod-fs
 
 ## Бенчмарки
 
-Результаты сравнения с Zod в Node.js приведены в разделе [«Бенчмарки» README пакета `zoud.ucode`](https://github.com/alexeyandkartashov/ucode.ts/tree/master/packages/ucode/zoud.ucode/README.ru.md#бенчмарки).
+Результаты сравнения с Zod в Node.js приведены в [README пакета `benchmarks`](https://github.com/alexeyandkartashov/ucode.ts/blob/master/packages/benchmarks/README.ru.md).
+
+![Результаты бенчмарков zoud.ucode и Zod](https://raw.githubusercontent.com/alexeyandkartashov/ucode.ts/master/packages/benchmarks/assets/benchmark.png)
 
 ## Разработка
 

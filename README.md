@@ -358,9 +358,9 @@ provide the ubus services themselves.
 
 ## Benchmarks
 
-See the [`zoud.ucode` benchmarks](https://github.com/alexeyandkartashov/ucode.ts/tree/master/packages/ucode/zoud.ucode/README.md#benchmarks) for the comparison with Zod on Node.js.
+See the [`benchmarks` README](https://github.com/alexeyandkartashov/ucode.ts/blob/master/packages/benchmarks/README.md) for the comparison with Zod on Node.js.
 
-![Benchmark results comparing zoud.ucode and Zod](https://raw.githubusercontent.com/alexeyandkartashov/ucode.ts/master/packages/ucode/zoud.ucode/assets/all.png)
+![Benchmark results comparing zoud.ucode and Zod](https://raw.githubusercontent.com/alexeyandkartashov/ucode.ts/master/packages/benchmarks/assets/benchmark.png)
 
 ## Development
 
