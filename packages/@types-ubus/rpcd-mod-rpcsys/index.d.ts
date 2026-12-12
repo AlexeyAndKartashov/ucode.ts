@@ -16,5 +16,5 @@ interface ISystemPackages {
   'rpcd-mod-rpcsys': never
 }
 
-type __IUbusMethodsRpcSys = import('./rpc-sys').IUbusMethodsRpcSys
-interface IUbusMethods extends __IUbusMethodsRpcSys {}
+type __IUbusRpcSys = import('./rpc-sys').IUbusRpcSys
+interface IUbus extends __IUbusRpcSys {}

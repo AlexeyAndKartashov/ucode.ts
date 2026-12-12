@@ -5,7 +5,7 @@
 import type { TUnknownObject } from '@aak-core/types'
 import type { DeclareHandler } from '@types-ubus/ubus/types'
 
-export interface IUbusMethodsUdebug {
+export interface IUbusUdebug {
   /** https://git.openwrt.org/?p=project/udebug.git;a=blob;f=ubus.c;h=95eb5802853a5a8d5c8691b710efc71ce5c821f2;hb=HEAD#l214 */
   udebug: {
     list: DeclareHandler<

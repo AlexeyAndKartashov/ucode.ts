@@ -16,5 +16,5 @@ interface ISystemPackages {
   'rpcd-mod-luci': never
 }
 
-type __IUbusMethodsLuciRpc = import('./luci-rpc').IUbusMethodsLuciRpc
-interface IUbusMethods extends __IUbusMethodsLuciRpc {}
+type __IUbusLuciRpc = import('./luci-rpc').IUbusLuciRpc
+interface IUbus extends __IUbusLuciRpc {}

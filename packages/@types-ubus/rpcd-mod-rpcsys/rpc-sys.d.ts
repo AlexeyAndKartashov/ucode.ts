@@ -9,7 +9,7 @@ import type { DeclareHandler } from '@types-ubus/ubus/types'
  * https://git.openwrt.org/?p=project/rpcd.git;a=blob;f=sys.c;h=fd7ad3be9f7dc4b5b966ca0a673cc1a4e82c8202;hb=HEAD
  */
 
-export interface IUbusMethodsRpcSys {
+export interface IUbusRpcSys {
   'rpc-sys': {
     packagelist: DeclareHandler<
       {

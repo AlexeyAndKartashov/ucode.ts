@@ -16,8 +16,8 @@ interface ISystemPackages {
   udebugd: never
 }
 
-type __IUbusMethodsUdebug = import('./udebug').IUbusMethodsUdebug
-interface IUbusMethods extends __IUbusMethodsUdebug {}
+type __IUbusUdebug = import('./udebug').IUbusUdebug
+interface IUbus extends __IUbusUdebug {}
 
 type __IUbusNotificationsUdebug = import('./udebug').IUbusNotificationsUdebug
 interface IUbusNotifications extends __IUbusNotificationsUdebug {}

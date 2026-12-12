@@ -16,5 +16,5 @@ interface ISystemPackages {
   'rpcd-mod-iwinfo': never
 }
 
-type __IUbusMethodsIwinfo = import('./iwinfo').IUbusMethodsIwinfo
-interface IUbusMethods extends __IUbusMethodsIwinfo {}
+type __IUbusIwinfo = import('./iwinfo').IUbusIwinfo
+interface IUbus extends __IUbusIwinfo {}

@@ -20,20 +20,20 @@ interface ISystemPackages {
   netifd: never
 }
 
-type __IUbusMethodsNetwork = import('./network').IUbusMethodsNetwork
-interface IUbusMethods extends __IUbusMethodsNetwork {}
+type __IUbusNetwork = import('./network').IUbusNetwork
+interface IUbus extends __IUbusNetwork {}
 
-type __IUbusMethodsNetworkDevice = import('./network.device').IUbusMethodsNetworkDevice
-interface IUbusMethods extends __IUbusMethodsNetworkDevice {}
+type __IUbusNetworkDevice = import('./network.device').IUbusNetworkDevice
+interface IUbus extends __IUbusNetworkDevice {}
 type __IUbusNotificationsNetworkDevice = import('./network.device').IUbusNotificationsNetworkDevice
 interface IUbusNotifications extends __IUbusNotificationsNetworkDevice {}
 
-type __IUbusMethodsNetworkInterface = import('./network.interface').IUbusMethodsNetworkInterface
-interface IUbusMethods extends __IUbusMethodsNetworkInterface {}
+type __IUbusNetworkInterface = import('./network.interface').IUbusNetworkInterface
+interface IUbus extends __IUbusNetworkInterface {}
 type __IUbusNotificationsNetworkInterface = import('./network.interface').IUbusNotificationsNetworkInterface
 interface IUbusNotifications extends __IUbusNotificationsNetworkInterface {}
 type __IUbusEventsNetworkInterface = import('./network.interface').IUbusEventsNetworkInterface
 interface IUbusEvents extends __IUbusEventsNetworkInterface {}
 
-type __IUbusMethodsNetworkWireless = import('./network.wireless').IUbusMethodsNetworkWireless
-interface IUbusMethods extends __IUbusMethodsNetworkWireless {}
+type __IUbusNetworkWireless = import('./network.wireless').IUbusNetworkWireless
+interface IUbus extends __IUbusNetworkWireless {}

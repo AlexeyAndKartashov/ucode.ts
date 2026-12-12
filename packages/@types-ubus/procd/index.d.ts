@@ -26,29 +26,29 @@ interface ISystemPackages {
 
 // container
 
-type __IUbusMethodsContaner = import('./container').IUbusMethodsContaner
-interface IUbusMethods extends __IUbusMethodsContaner {}
+type __IUbusContaner = import('./container').IUbusContaner
+interface IUbus extends __IUbusContaner {}
 
 // hotplug
 
-type __IUbusMethodsHotplug = import('./hotplug').IUbusMethodsHotplug
-interface IUbusMethods extends __IUbusMethodsHotplug {}
+type __IUbusHotplug = import('./hotplug').IUbusHotplug
+interface IUbus extends __IUbusHotplug {}
 
 type __IUbusNotificationsHotplug = import('./hotplug').IUbusNotificationsHotplug
 interface IUbusNotifications extends __IUbusNotificationsHotplug {}
 
 // service
 
-type __IUbusMethodsService = import('./service').IUbusMethodsService
-interface IUbusMethods extends __IUbusMethodsService {}
+type __IUbusService = import('./service').IUbusService
+interface IUbus extends __IUbusService {}
 
 type __IUbusNotificationsService = import('./service').IUbusNotificationsService
 interface IUbusNotifications extends __IUbusNotificationsService {}
 
 // system
 
-type __IUbusMethodsSystem = import('./system').IUbusMethodsSystem
-interface IUbusMethods extends __IUbusMethodsSystem {}
+type __IUbusSystem = import('./system').IUbusSystem
+interface IUbus extends __IUbusSystem {}
 
 type __IUbusNotificationsSystem = import('./system').IUbusNotificationsSystem
 interface IUbusNotifications extends __IUbusNotificationsSystem {}

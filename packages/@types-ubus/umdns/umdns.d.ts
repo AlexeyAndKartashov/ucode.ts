@@ -5,7 +5,7 @@
 import type { TUnknownObject } from '@aak-core/types'
 import type { DeclareHandler } from '@types-ubus/ubus/types'
 
-export interface IUbusMethodsUmdns {
+export interface IUbusUmdns {
   /** https://git.openwrt.org/?p=project/mdnsd.git;a=blob;f=ubus.c;h=031955455a9db4bfef494fb3f62d29ffc821d10e;hb=c5ca22a71b2ecb83a2a28b46391dac443be315c2#l366 */
   umdns: {
     set_config: DeclareHandler<

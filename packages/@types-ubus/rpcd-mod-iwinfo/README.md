@@ -16,5 +16,5 @@ npm i -D @types-ubus/rpcd-mod-iwinfo
 package supplies types only.
 See [installation instructions](https://github.com/alexeyandkartashov/ucode.ts/tree/master/README.md#installing-runtime-packages-on-openwrt).
 
-The declarations augment shared `IUbusMethods`. This package is for
+The declarations augment shared `IUbus`. This package is for
 **type checking only** and does not provide wireless inspection functionality.

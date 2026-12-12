@@ -8,7 +8,7 @@ import type { DeclareHandler } from '@types-ubus/ubus/types'
 /**
  * https://git.openwrt.org/?p=project/luci.git;a=blob;f=modules/luci-base/root/usr/share/rpcd/ucode/luci;h=056db549c47a856f7dd170d098f7ce273130e653;hb=HEAD#l48
  */
-export interface IUbusMethodsLuci {
+export interface IUbusLuci {
   // todo some methods unexists in 24.10
   luci: {
     getVersion: DeclareHandler<

@@ -16,5 +16,5 @@ npm i -D @types-ubus/luci-base
 supplies types only.
 See [installation instructions](https://github.com/alexeyandkartashov/ucode.ts/tree/master/README.md#installing-runtime-packages-on-openwrt).
 
-The package augments the shared `IUbusMethods` declarations. Its
-`@types-ubus/luci-base/luci` export contains the `IUbusMethodsLuci` interface.
+The package augments the shared `IUbus` declarations. Its
+`@types-ubus/luci-base/luci` export contains the `IUbusLuci` interface.

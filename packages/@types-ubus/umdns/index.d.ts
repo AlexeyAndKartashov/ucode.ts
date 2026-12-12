@@ -17,8 +17,8 @@ interface ISystemPackages {
   umdns: never
 }
 
-type __IUbusMethodsUmdns = import('./umdns').IUbusMethodsUmdns
-interface IUbusMethods extends __IUbusMethodsUmdns {}
+type __IUbusUmdns = import('./umdns').IUbusUmdns
+interface IUbus extends __IUbusUmdns {}
 
 type __IUbusNotificationsUmdns = import('./umdns').IUbusNotificationsUmdns
 interface IUbusNotifications extends __IUbusNotificationsUmdns {}

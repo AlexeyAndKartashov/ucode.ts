@@ -12,4 +12,4 @@ npm i -D @types-ubus/umdns
 
 **Рантайм OpenWrt:** службу и API, описанные здесь, предоставляет `umdns`. Этот пакет содержит только типы. См. [инструкции по установке](https://github.com/alexeyandkartashov/ucode.ts/tree/master/README.md#installing-runtime-packages-on-openwrt).
 
-Объявления дополняют общий `IUbusMethods`; рантайм mDNS пакет не предоставляет.
+Объявления дополняют общий `IUbus`; рантайм mDNS пакет не предоставляет.

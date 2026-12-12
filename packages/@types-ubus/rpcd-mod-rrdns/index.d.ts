@@ -16,5 +16,5 @@ interface ISystemPackages {
   'rpcd-mod-rrdns': never
 }
 
-type __IUbusMethodsNetworkRrdns = import('./network.rrdns').IUbusMethodsNetworkRrdns
-interface IUbusMethods extends __IUbusMethodsNetworkRrdns {}
+type __IUbusNetworkRrdns = import('./network.rrdns').IUbusNetworkRrdns
+interface IUbus extends __IUbusNetworkRrdns {}

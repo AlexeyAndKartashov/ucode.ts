@@ -18,8 +18,8 @@ interface ISystemPackages {
   blockd: never
 }
 
-type __IUbusMethodsBlock = import('./block').IUbusMethodsBlock
-interface IUbusMethods extends __IUbusMethodsBlock {}
+type __IUbusBlock = import('./block').IUbusBlock
+interface IUbus extends __IUbusBlock {}
 
 type __IUbusNotificationsBlock = import('./block').IUbusNotificationsBlock
 interface IUbusNotifications extends __IUbusNotificationsBlock {}

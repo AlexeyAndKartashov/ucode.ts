@@ -15,5 +15,5 @@ npm i -D @types-ubus/rpcd-mod-wireguard
 package supplies types only.
 See [installation instructions](https://github.com/alexeyandkartashov/ucode.ts/tree/master/README.md#installing-runtime-packages-on-openwrt).
 
-The package augments shared `IUbusMethods` and contains declarations only; it
+The package augments shared `IUbus` and contains declarations only; it
 does not configure or query WireGuard at runtime.

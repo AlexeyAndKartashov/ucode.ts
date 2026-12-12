@@ -16,5 +16,5 @@ interface ISystemPackages {
   'rpcd-mod-lxc': never
 }
 
-type __IUbusMethodsLxc = import('./lxc').IUbusMethodsLxc
-interface IUbusMethods extends __IUbusMethodsLxc {}
+type __IUbusLxc = import('./lxc').IUbusLxc
+interface IUbus extends __IUbusLxc {}

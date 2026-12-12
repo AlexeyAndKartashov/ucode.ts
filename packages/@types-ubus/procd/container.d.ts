@@ -3,7 +3,7 @@
  * Copyright (c) 2026 AlexeyAndKartashov <alexey.and.kartashov@gmail.com>
  */
 import type { DeclareHandler } from '@types-ubus/ubus/types'
-import type { IUbusMethodsService } from './service'
+import type { IUbusService } from './service'
 
 /**
  * https://git.openwrt.org/?p=project/procd.git;a=blob;f=service/service.c;hb=3b3501abb63d9aa59ccc20acf5f2c2be48190b25#l1158
@@ -12,23 +12,23 @@ import type { IUbusMethodsService } from './service'
  * https://git.openwrt.org/?p=project/procd.git;a=blob;f=jail/jail.c;hb=3b3501abb63d9aa59ccc20acf5f2c2be48190b25#l2568
  */
 
-export interface IUbusMethodsContaner {
+export interface IUbusContaner {
   container: {
     // // from jail
     // start: UbusMethod<null, unknown>
     // state: UbusMethod<null, unknown>
     // kill: UbusMethod<unknown, unknown>
 
-    set: IUbusMethodsService['service']['set']
+    set: IUbusService['service']['set']
 
-    add: IUbusMethodsService['service']['add']
+    add: IUbusService['service']['add']
 
-    list: IUbusMethodsService['service']['list']
+    list: IUbusService['service']['list']
 
-    delete: IUbusMethodsService['service']['delete']
+    delete: IUbusService['service']['delete']
 
     /** start or stop container */
-    state: IUbusMethodsService['service']['state']
+    state: IUbusService['service']['state']
 
     get_features: DeclareHandler<
       null,

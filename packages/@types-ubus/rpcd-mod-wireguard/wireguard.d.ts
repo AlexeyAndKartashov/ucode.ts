@@ -8,7 +8,7 @@ import type { DeclareHandler } from '@types-ubus/ubus/types'
  * https://github.com/openwrt/packages/blob/openwrt-24.10/utils/rpcd-mod-wireguard/src/api.c#L234
  */
 
-export interface IUbusMethodsWireguard {
+export interface IUbusWireguard {
   wireguard: {
     status: DeclareHandler<
       null,

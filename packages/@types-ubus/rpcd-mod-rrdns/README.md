@@ -15,5 +15,5 @@ npm i -D @types-ubus/rpcd-mod-rrdns
 package supplies types only.
 See [installation instructions](https://github.com/alexeyandkartashov/ucode.ts/tree/master/README.md#installing-runtime-packages-on-openwrt).
 
-This is a types-only package that augments shared `IUbusMethods`; it does not
+This is a types-only package that augments shared `IUbus`; it does not
 perform DNS lookups at runtime.

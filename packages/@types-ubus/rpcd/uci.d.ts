@@ -10,7 +10,7 @@ import type { TUciChangesRecord } from '@types-ucode/ucode-mod-uci/types'
  * https://git.openwrt.org/?p=project/rpcd.git;a=blob;f=uci.c;h=3cd2b829efd055e3096da1499fbf2e70f5f1850b;hb=HEAD
  */
 
-export interface IUbusMethodsUci {
+export interface IUbusUci {
   uci: {
     get: IUbusMethodUciGetCommon
 

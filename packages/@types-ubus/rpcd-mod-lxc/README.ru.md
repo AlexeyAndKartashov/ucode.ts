@@ -12,4 +12,4 @@ npm i -D @types-ubus/rpcd-mod-lxc
 
 **Рантайм OpenWrt:** службу и API, описанные здесь, предоставляет `rpcd-mod-lxc`. Этот пакет содержит только типы. См. [инструкции по установке](https://github.com/alexeyandkartashov/ucode.ts/tree/master/README.md#installing-runtime-packages-on-openwrt).
 
-Пакет дополняет общий `IUbusMethods` и содержит только объявления; он не запускает контейнеры и не управляет ими.
+Пакет дополняет общий `IUbus` и содержит только объявления; он не запускает контейнеры и не управляет ими.

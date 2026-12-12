@@ -16,5 +16,5 @@ npm i -D @types-ubus/rpcd-mod-file
 supplies types only.
 See [installation instructions](https://github.com/alexeyandkartashov/ucode.ts/tree/master/README.md#installing-runtime-packages-on-openwrt).
 
-This package augments `IUbusMethods` and contains declarations only; it does
+This package augments `IUbus` and contains declarations only; it does
 not perform filesystem or RPC operations.

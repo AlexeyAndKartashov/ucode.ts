@@ -6,7 +6,7 @@
 import type { Prettify, TUnknownObject } from '@aak-core/types'
 import type { DeclareHandler } from '@types-ubus/ubus/types'
 
-export interface IUbusMethodsNetworkInterface {
+export interface IUbusNetworkInterface {
   /** https://git.openwrt.org/?p=project/netifd.git;a=blob;f=ubus.c;h=64bd87465dd71c7428ad410e2a37a660dd6d45fc;hb=HEAD#l1116 */
   'network.interface': TUbusNetworkInterface<true>
 

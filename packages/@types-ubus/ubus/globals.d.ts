@@ -5,7 +5,7 @@
 
 interface IRpcd {}
 
-interface IUbusMethods extends IRpcd {
+interface IUbus extends IRpcd {
   // [objectName: string]: {
   //   [methodName: string]: UbusHandler
   // }

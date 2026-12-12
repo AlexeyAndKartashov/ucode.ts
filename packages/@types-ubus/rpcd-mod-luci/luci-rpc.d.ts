@@ -10,7 +10,7 @@ import type { DeclareHandler } from '@types-ubus/ubus/types'
  * https://git.openwrt.org/?p=project/luci.git;a=blob;f=libs/rpcd-mod-luci/src/luci.c;h=7cb56ae2afa56965dbc5d1728e616842dd1c4ddb;hb=HEAD#l2016
  */
 
-export interface IUbusMethodsLuciRpc {
+export interface IUbusLuciRpc {
   'luci-rpc': {
     getNetworkDevices: DeclareHandler<
       null,

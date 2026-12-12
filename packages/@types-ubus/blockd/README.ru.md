@@ -12,4 +12,4 @@ npm i -D @types-ubus/blockd
 
 **Рантайм OpenWrt:** службу и API, описанные здесь, предоставляет пакет `block-mount`. Этот пакет содержит только типы. См. [инструкции по установке](https://github.com/alexeyandkartashov/ucode.ts/tree/master/README.md#installing-runtime-packages-on-openwrt).
 
-Пакет дополняет общие объявления `IUbusMethods` и предназначен **только для проверки типов**; саму службу `blockd` он не предоставляет.
+Пакет дополняет общие объявления `IUbus` и предназначен **только для проверки типов**; саму службу `blockd` он не предоставляет.

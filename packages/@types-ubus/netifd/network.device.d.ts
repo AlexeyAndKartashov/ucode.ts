@@ -6,7 +6,7 @@
 import type { Prettify } from '@aak-core/types'
 import type { DeclareHandler } from '@types-ubus/ubus/types'
 
-export interface IUbusMethodsNetworkDevice {
+export interface IUbusNetworkDevice {
   /** https://git.openwrt.org/?p=project/netifd.git;a=blob;f=ubus.c;h=64bd87465dd71c7428ad410e2a37a660dd6d45fc;hb=HEAD#l409 */
   'network.device': {
     status:

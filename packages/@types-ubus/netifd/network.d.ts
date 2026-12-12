@@ -8,7 +8,7 @@ import type { DeclareHandler } from '@types-ubus/ubus/types'
  * https://git.openwrt.org/?p=project/netifd.git;a=blob;f=ubus.c;h=64bd87465dd71c7428ad410e2a37a660dd6d45fc;hb=HEAD#l218
  */
 
-export interface IUbusMethodsNetwork {
+export interface IUbusNetwork {
   network: {
     restart: DeclareHandler<null, null>
 

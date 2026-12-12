@@ -16,5 +16,5 @@ interface ISystemPackages {
   'rpcd-mod-file': never
 }
 
-type __IUbusMethodsFile = import('./file').IUbusMethodsFile
-interface IUbusMethods extends __IUbusMethodsFile {}
+type __IUbusFile = import('./file').IUbusFile
+interface IUbus extends __IUbusFile {}

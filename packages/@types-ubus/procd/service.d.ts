@@ -21,7 +21,7 @@ import type { TJsonScript } from '@types-owrt/libubox20240329/json-script'
 import type { TSignalCode } from '@types-owrt/owrt/types'
 import type { DeclareHandler, NormalizeHandlerArgs, TUnknownArgs } from '@types-ubus/ubus/types'
 
-export interface IUbusMethodsService {
+export interface IUbusService {
   /**
    * https://git.openwrt.org/?p=project/procd.git;a=blob;f=service/service.c;h=831f075a33f0f3387cde258ad6e36b8125bafcaf;hb=HEAD#l1065
    *

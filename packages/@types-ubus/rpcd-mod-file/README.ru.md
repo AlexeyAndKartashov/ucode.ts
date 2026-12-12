@@ -12,4 +12,4 @@ npm i -D @types-ubus/rpcd-mod-file
 
 **Рантайм OpenWrt:** службу и API, описанные здесь, предоставляет `rpcd-mod-file`. Этот пакет содержит только типы. См. [инструкции по установке](https://github.com/alexeyandkartashov/ucode.ts/tree/master/README.md#installing-runtime-packages-on-openwrt).
 
-Пакет дополняет `IUbusMethods` и содержит только объявления: он не выполняет файловые операции или RPC-вызовы.
+Пакет дополняет `IUbus` и содержит только объявления: он не выполняет файловые операции или RPC-вызовы.

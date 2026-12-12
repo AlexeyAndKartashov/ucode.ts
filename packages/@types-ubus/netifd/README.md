@@ -17,6 +17,6 @@ npm i -D @types-ubus/netifd
 supplies types only.
 See [installation instructions](https://github.com/alexeyandkartashov/ucode.ts/tree/master/README.md#installing-runtime-packages-on-openwrt).
 
-The package augments shared `IUbusMethods` and notification declarations. Its
+The package augments shared `IUbus` and notification declarations. Its
 subpath exports are `network`, `network.device`, `network.interface`, and
 `network.wireless`.

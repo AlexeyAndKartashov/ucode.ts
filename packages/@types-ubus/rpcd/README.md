@@ -15,5 +15,5 @@ npm i -D @types-ubus/rpcd
 types only.
 See [installation instructions](https://github.com/alexeyandkartashov/ucode.ts/tree/master/README.md#installing-runtime-packages-on-openwrt).
 
-The package augments shared `IUbusMethods` declarations and is for
+The package augments shared `IUbus` declarations and is for
 **type checking only**. Its subpath exports are `rc`, `session`, and `uci`.

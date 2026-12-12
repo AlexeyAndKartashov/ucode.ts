@@ -14,7 +14,7 @@ type IUbusSchema<T> = {
 }
 type TestIUbusSchema<T extends IUbusSchema<T>> = T
 
-type TestUbusMethods = TestIUbusSchema<IUbusMethods>
+type TestUbusMethods = TestIUbusSchema<IUbus>
 type TestUbusNotifications = TestIUbusSchema<IUbusNotifications>
 
 // validation events declarations

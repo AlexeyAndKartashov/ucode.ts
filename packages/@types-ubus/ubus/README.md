@@ -19,5 +19,5 @@ See [installation instructions](https://github.com/alexeyandkartashov/ucode.ts/t
 
 The `@types-ubus/ubus/types` subpath exports helpers such as `DeclareHandler`,
 `DeclareHandlerWithAuth`, `UbusHandler`, and `UbusEventData`. The root entry
-declares the shared `IUbusMethods` and related global interfaces; it does not
+declares the shared `IUbus` and related global interfaces; it does not
 implement the ubus protocol.

@@ -16,5 +16,5 @@ npm i -D @types-ubus/rpcd-mod-luci
 supplies types only.
 See [installation instructions](https://github.com/alexeyandkartashov/ucode.ts/tree/master/README.md#installing-runtime-packages-on-openwrt).
 
-This types-only package augments shared `IUbusMethods`. The `luci-rpc`
-subpath exports the `IUbusMethodsLuciRpc` interface.
+This types-only package augments shared `IUbus`. The `luci-rpc`
+subpath exports the `IUbusLuciRpc` interface.

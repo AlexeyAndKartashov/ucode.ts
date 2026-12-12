@@ -28,7 +28,7 @@ export interface IUbusHandlerDecl {
   res?: TUnknownRes
 }
 
-/** Define Ubus method (use it on global `IUbusMethods` interface) */
+/** Define Ubus method (use it on global `IUbus` interface) */
 export type DeclareHandler<
   Args extends TUnknownArgs, // = TUnknownArgs,
   Res extends TUnknownRes, // = TUnknownRes,
@@ -41,7 +41,7 @@ export type TUbusRpcSessionKey = 'ubus_rpc_session'
 // prettier-ignore
 export type TUbusRpcSessionArgs = { [k in TUbusRpcSessionKey]: string }
 
-/** Define Ubus method with required `ubus_rpc_session` argument (use it on global `IUbusMethods` interface) */
+/** Define Ubus method with required `ubus_rpc_session` argument (use it on global `IUbus` interface) */
 // prettier-ignore
 export type DeclareHandlerWithAuth<
   Args extends TUnknownArgs, // = TUnknownArgs,

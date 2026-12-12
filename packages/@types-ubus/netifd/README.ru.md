@@ -12,4 +12,4 @@ npm i -D @types-ubus/netifd
 
 **Рантайм OpenWrt:** службу и API, описанные здесь, предоставляет `netifd`. Этот пакет содержит только типы. См. [инструкции по установке](https://github.com/alexeyandkartashov/ucode.ts/tree/master/README.md#installing-runtime-packages-on-openwrt).
 
-Пакет дополняет общие объявления методов `IUbusMethods` и уведомлений. Он экспортирует подмодули `network`, `network.device`, `network.interface` и `network.wireless`.
+Пакет дополняет общие объявления методов `IUbus` и уведомлений. Он экспортирует подмодули `network`, `network.device`, `network.interface` и `network.wireless`.

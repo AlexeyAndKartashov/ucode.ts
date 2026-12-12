@@ -7,7 +7,7 @@ import type { DeclareHandler, TUnknownArgs, TUnknownRes } from '@types-ubus/ubus
 
 export type THotplugObjectNames = `hotplug.${ISystem['hotplugSubsystems']}`
 
-export interface IUbusMethodsHotplug {
+export interface IUbusHotplug {
   /** https://git.openwrt.org/?p=project/procd.git;a=blob;f=hotplug-dispatch.c;hb=3b3501abb63d9aa59ccc20acf5f2c2be48190b25#l332 */
   [k: THotplugObjectNames]: {
     call: DeclareHandler<

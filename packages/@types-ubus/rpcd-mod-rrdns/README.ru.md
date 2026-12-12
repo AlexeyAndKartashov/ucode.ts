@@ -12,4 +12,4 @@ npm i -D @types-ubus/rpcd-mod-rrdns
 
 **Рантайм OpenWrt:** службу и API, описанные здесь, предоставляет `rpcd-mod-rrdns`. Этот пакет содержит только типы. См. [инструкции по установке](https://github.com/alexeyandkartashov/ucode.ts/tree/master/README.md#installing-runtime-packages-on-openwrt).
 
-Пакет содержит только типы и дополняет общий `IUbusMethods`; во время выполнения он не выполняет DNS-запросы.
+Пакет содержит только типы и дополняет общий `IUbus`; во время выполнения он не выполняет DNS-запросы.

@@ -15,4 +15,4 @@ npm i -D @types-ubus/udebugd
 supplies types only.
 See [installation instructions](https://github.com/alexeyandkartashov/ucode.ts/tree/master/README.md#installing-runtime-packages-on-openwrt).
 
-This package augments shared `IUbusMethods` and is for **type checking only**.
+This package augments shared `IUbus` and is for **type checking only**.

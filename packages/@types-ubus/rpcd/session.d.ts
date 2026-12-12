@@ -9,7 +9,7 @@ import type { DeclareHandler, DeclareHandlerWithAuth, TUbusRpcSessionArgs } from
  * https://git.openwrt.org/?p=project/rpcd.git;a=blob;f=session.c;h=195d07dd3780a7e2e93c9254b1af7a137bf864d4;hb=HEAD
  */
 
-export interface IUbusMethodsSession {
+export interface IUbusSession {
   session: {
     create: DeclareHandler<{ timeout?: number }, ISessionDump>
 

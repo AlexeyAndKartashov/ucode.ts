@@ -16,5 +16,5 @@ interface ISystemPackages {
   'rpcd-mod-wireguard': never
 }
 
-type __IUbusMethodsWireguard = import('./wireguard').IUbusMethodsWireguard
-interface IUbusMethods extends __IUbusMethodsWireguard {}
+type __IUbusWireguard = import('./wireguard').IUbusWireguard
+interface IUbus extends __IUbusWireguard {}

@@ -8,7 +8,7 @@ import type { DeclareHandlerWithAuth } from '@types-ubus/ubus/types'
 /**
  * https://git.openwrt.org/?p=project/rpcd.git;a=blob;f=file.c;h=f14b274f0adb3cc60f81ccf2fc169e3f40d749fc;hb=HEAD#l1036
  */
-export interface IUbusMethodsFile {
+export interface IUbusFile {
   file: {
     read: DeclareHandlerWithAuth<
       {

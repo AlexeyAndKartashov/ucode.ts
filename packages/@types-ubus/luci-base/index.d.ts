@@ -16,5 +16,5 @@ interface ISystemPackages {
   'luci-base': never
 }
 
-type __IUbusMethodsLuci = import('./luci').IUbusMethodsLuci
-interface IUbusMethods extends __IUbusMethodsLuci {}
+type __IUbusLuci = import('./luci').IUbusLuci
+interface IUbus extends __IUbusLuci {}

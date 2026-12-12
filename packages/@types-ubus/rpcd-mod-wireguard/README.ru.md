@@ -12,4 +12,4 @@ npm i -D @types-ubus/rpcd-mod-wireguard
 
 **Рантайм OpenWrt:** службу и API, описанные здесь, предоставляет `rpcd-mod-wireguard`. Этот пакет содержит только типы. См. [инструкции по установке](https://github.com/alexeyandkartashov/ucode.ts/tree/master/README.md#installing-runtime-packages-on-openwrt).
 
-Пакет дополняет общий `IUbusMethods` и содержит только объявления; он не настраивает WireGuard и не отправляет запросы к нему во время выполнения.
+Пакет дополняет общий `IUbus` и содержит только объявления; он не настраивает WireGuard и не отправляет запросы к нему во время выполнения.

@@ -6,7 +6,7 @@
 import type { TSignalCode } from '@types-owrt/owrt/types'
 import type { DeclareHandler } from '@types-ubus/ubus/types'
 
-export interface IUbusMethodsSystem {
+export interface IUbusSystem {
   /** https://git.openwrt.org/?p=project/procd.git;a=blob;f=system.c;hb=3b3501abb63d9aa59ccc20acf5f2c2be48190b25#l855 */
   system: {
     board: DeclareHandler<

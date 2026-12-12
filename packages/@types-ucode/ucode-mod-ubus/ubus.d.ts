@@ -58,9 +58,9 @@ declare module 'ubus' {
   type NullOnError<T> = T | null
 
   // get all objects names
-  export type TUbusObjects = keyof IUbusMethods | keyof IUbusNotifications
+  export type TUbusObjects = keyof IUbus | keyof IUbusNotifications
   // fill missing objects names
-  export type TUbusMethods = IUbusMethods & Record<Exclude<TUbusObjects, keyof IUbusMethods>, {}>
+  export type TUbusMethods = IUbus & Record<Exclude<TUbusObjects, keyof IUbus>, {}>
   export type TUbusNotifications = IUbusNotifications & Record<Exclude<TUbusObjects, keyof IUbusNotifications>, {}>
 
   const EStatus: {

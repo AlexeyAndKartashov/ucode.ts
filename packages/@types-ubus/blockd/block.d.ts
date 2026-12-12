@@ -5,7 +5,7 @@
 import type { Prettify } from '@aak-core/types'
 import type { DeclareHandler } from '@types-ubus/ubus/types'
 
-export interface IUbusMethodsBlock {
+export interface IUbusBlock {
   /**
    * @see https://git.openwrt.org/?p=project/fstools.git;a=blob;f=blockd.c;h=9572fd0087d5c98d385e2fac492c7a6876970710;hb=HEAD#l515
    */

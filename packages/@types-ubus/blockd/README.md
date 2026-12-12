@@ -16,5 +16,5 @@ npm i -D @types-ubus/blockd
 supplies types only.
 See [installation instructions](https://github.com/alexeyandkartashov/ucode.ts/tree/master/README.md#installing-runtime-packages-on-openwrt).
 
-This package augments the shared `IUbusMethods` declarations and is for
+This package augments the shared `IUbus` declarations and is for
 **type checking only**; it does not provide the `blockd` service.

@@ -15,5 +15,5 @@ npm i -D @types-ubus/umdns
 supplies types only.
 See [installation instructions](https://github.com/alexeyandkartashov/ucode.ts/tree/master/README.md#installing-runtime-packages-on-openwrt).
 
-The declarations augment shared `IUbusMethods`; they do not provide an mDNS
+The declarations augment shared `IUbus`; they do not provide an mDNS
 runtime.

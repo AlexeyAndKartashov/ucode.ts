@@ -12,4 +12,4 @@ npm i -D @types-ubus/luci-base
 
 **Рантайм OpenWrt:** службу и API, описанные здесь, предоставляет пакет `luci-base`. Этот пакет содержит только типы. См. [инструкции по установке](https://github.com/alexeyandkartashov/ucode.ts/tree/master/README.md#installing-runtime-packages-on-openwrt).
 
-Пакет дополняет общие объявления `IUbusMethods`. Экспорт `@types-ubus/luci-base/luci` содержит интерфейс `IUbusMethodsLuci`.
+Пакет дополняет общие объявления `IUbus`. Экспорт `@types-ubus/luci-base/luci` содержит интерфейс `IUbusLuci`.

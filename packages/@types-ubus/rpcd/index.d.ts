@@ -18,14 +18,14 @@ interface ISystemPackages {
   rpcd: never
 }
 
-type __IUbusMethodsRc = import('./rc').IUbusMethodsRc
-interface IUbusMethods extends __IUbusMethodsRc {}
+type __IUbusRc = import('./rc').IUbusRc
+interface IUbus extends __IUbusRc {}
 
-type __IUbusMethodsSession = import('./session').IUbusMethodsSession
-interface IUbusMethods extends __IUbusMethodsSession {}
+type __IUbusSession = import('./session').IUbusSession
+interface IUbus extends __IUbusSession {}
 
-type __IUbusMethodsUci = import('./uci').IUbusMethodsUci
-interface IUbusMethods extends __IUbusMethodsUci {}
+type __IUbusUci = import('./uci').IUbusUci
+interface IUbus extends __IUbusUci {}
 
 type __IUbusProcdServiceEventsUci = import('./uci').IUbusProcdServiceEventsUci
 interface IUbusProcdServiceEvents extends __IUbusProcdServiceEventsUci {}

@@ -7,7 +7,7 @@
  */
 import type { DeclareHandler } from '@types-ubus/ubus/types'
 
-export interface IUbusMethodsLxc {
+export interface IUbusLxc {
   lxc: {
     start: DeclareHandler<TUbusLxcBaseArgs, null>
 

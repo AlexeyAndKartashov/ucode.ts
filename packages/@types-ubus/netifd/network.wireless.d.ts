@@ -6,7 +6,7 @@ import type { TStrictEmptyObject, TUnknownObject } from '@aak-core/types'
 import type { DeclareHandler } from '@types-ubus/ubus/types'
 import type { TUbusNetifdValidate } from './network'
 
-export interface IUbusMethodsNetworkWireless {
+export interface IUbusNetworkWireless {
   /** https://git.openwrt.org/?p=project/netifd.git;a=blob;f=ubus.c;h=e2aa3f80b7e1493ffe7eafda6808604fdb5c243c;hb=refs/heads/openwrt-23.05#l1355  */
   'network.wireless': {
     up: DeclareHandler<{ device?: string }, null>
