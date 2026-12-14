@@ -3,7 +3,7 @@
  * Copyright (c) 2026 AlexeyAndKartashov <alexey.and.kartashov@gmail.com>
  */
 import type { ParametersTail, RequiredAtLeastOneProperty } from 'loudash.ucode/types'
-import { endsWith, includes, isString, partialPrototypeOf, setPrototypeOf, startsWith } from 'loudash.ucode'
+import { assertIs, endsWith, includes, isString, partialPrototypeOf, setPrototypeOf, startsWith } from 'loudash.ucode'
 import { type ZoudCore, ZoudCoreProto, _check, createIssue } from '../core/core.uc.ts'
 import type {
   _checks,
@@ -66,22 +66,22 @@ export interface ZoudString extends ZoudCore<string, string> {
   readonly minLength: number | null
   readonly maxLength: number | null
 
-  min<Self extends ZoudString>(this: Self, minLen: number): Self
-  max<Self extends ZoudString>(this: Self, maxLen: number): Self
-  length<Self extends ZoudString>(this: Self, len: number): Self
-  nonempty<Self extends ZoudString>(this: Self): Self
-  regex<Self extends ZoudString>(this: Self, re: RegExp): Self
-  startsWith<Self extends ZoudString>(this: Self, search: string): Self
-  endsWith<Self extends ZoudString>(this: Self, search: string): Self
-  includes<Self extends ZoudString>(this: Self, search: string): Self
-  uppercase<Self extends ZoudString>(this: Self): Self
-  lowercase<Self extends ZoudString>(this: Self): Self
+  min<Self>(this: Self, minLen: number): Self
+  max<Self>(this: Self, maxLen: number): Self
+  length<Self>(this: Self, len: number): Self
+  nonempty<Self>(this: Self): Self
+  regex<Self>(this: Self, re: RegExp): Self
+  startsWith<Self>(this: Self, search: string): Self
+  endsWith<Self>(this: Self, search: string): Self
+  includes<Self>(this: Self, search: string): Self
+  uppercase<Self>(this: Self): Self
+  lowercase<Self>(this: Self): Self
 
-  toUpperCase<Self extends ZoudString>(this: Self, ...args: ParametersTail<typeof trim>): Self
-  toLowerCase<Self extends ZoudString>(this: Self, ...args: ParametersTail<typeof trim>): Self
-  trim<Self extends ZoudString>(this: Self, ...args: ParametersTail<typeof trim>): Self
-  ltrim<Self extends ZoudString>(this: Self, ...args: ParametersTail<typeof ltrim>): Self
-  rtrim<Self extends ZoudString>(this: Self, ...args: ParametersTail<typeof rtrim>): Self
+  toUpperCase<Self>(this: Self, ...args: ParametersTail<typeof trim>): Self
+  toLowerCase<Self>(this: Self, ...args: ParametersTail<typeof trim>): Self
+  trim<Self>(this: Self, ...args: ParametersTail<typeof trim>): Self
+  ltrim<Self>(this: Self, ...args: ParametersTail<typeof ltrim>): Self
+  rtrim<Self>(this: Self, ...args: ParametersTail<typeof rtrim>): Self
 }
 
 let prototype: ReturnType<typeof getStringProto>
@@ -94,6 +94,8 @@ export function getStringProto() {
     },
 
     min(min) {
+      assertIs<ZoudString>(this)
+
       min = min < 0 ? 0 : min
 
       const s = this.superRefine(
@@ -110,6 +112,8 @@ export function getStringProto() {
     },
 
     max(max) {
+      assertIs<ZoudString>(this)
+
       max = max < 0 ? 0 : max
 
       const s = this.superRefine(
@@ -126,6 +130,8 @@ export function getStringProto() {
     },
 
     length(len) {
+      assertIs<ZoudString>(this)
+
       len = len < 0 ? 0 : len
 
       const s = this.superRefine(
@@ -144,10 +150,14 @@ export function getStringProto() {
     },
 
     nonempty() {
+      assertIs<ZoudString>(this)
+
       return this.min(1)
     },
 
     regex(re) {
+      assertIs<ZoudString>(this)
+
       return this.superRefine(
         (value, ctx) => {
           match(value, re) || ctx.addIssue(createIssue('STRING_INVALID_REGEX', { input: value, regex: re }))
@@ -157,6 +167,8 @@ export function getStringProto() {
     },
 
     startsWith(search) {
+      assertIs<ZoudString>(this)
+
       return this.superRefine(
         (value, ctx) => {
           startsWith(value, search) || ctx.addIssue(createIssue('STRING_INVALID_STARTS_WITH', { input: value, search }))
@@ -166,6 +178,8 @@ export function getStringProto() {
     },
 
     endsWith(search) {
+      assertIs<ZoudString>(this)
+
       return this.superRefine(
         (value, ctx) => {
           endsWith(value, search) || ctx.addIssue(createIssue('STRING_INVALID_ENDS_WITH', { input: value, search }))
@@ -175,6 +189,8 @@ export function getStringProto() {
     },
 
     includes(search) {
+      assertIs<ZoudString>(this)
+
       return this.superRefine(
         (value, ctx) => {
           includes(value, search) || ctx.addIssue(createIssue('STRING_INVALID_INCLUDES', { input: value, search }))
@@ -184,6 +200,8 @@ export function getStringProto() {
     },
 
     uppercase() {
+      assertIs<ZoudString>(this)
+
       return this.superRefine(
         (value, ctx) => {
           match(value, regexes.uppercase) || ctx.addIssue(createIssue('STRING_INVALID_CASE', { input: value, case: 'upper' }))
@@ -192,6 +210,8 @@ export function getStringProto() {
       )
     },
     lowercase() {
+      assertIs<ZoudString>(this)
+
       return this.superRefine(
         (value, ctx) => {
           match(value, regexes.lowercase) || ctx.addIssue(createIssue('STRING_INVALID_CASE', { input: value, case: 'lower' }))
@@ -201,22 +221,32 @@ export function getStringProto() {
     },
 
     toUpperCase() {
+      assertIs<ZoudString>(this)
+
       // @ts-expect-error realization and signature types mismatch
       return this.overwrite(uc)
     },
     toLowerCase() {
+      assertIs<ZoudString>(this)
+
       // @ts-expect-error realization and signature types mismatch
       return this.overwrite(lc)
     },
     trim(...args) {
+      assertIs<ZoudString>(this)
+
       // @ts-expect-error realization and signature types mismatch
       return this.overwrite((arg) => trim(arg, ...args))
     },
     ltrim(...args) {
+      assertIs<ZoudString>(this)
+
       // @ts-expect-error realization and signature types mismatch
       return this.overwrite((arg) => ltrim(arg, ...args))
     },
     rtrim(...args) {
+      assertIs<ZoudString>(this)
+
       // @ts-expect-error realization and signature types mismatch
       return this.overwrite((arg) => rtrim(arg, ...args))
     },

@@ -24,7 +24,7 @@ export interface ZoudInt extends Omit<ZoudNumber<Int>, 'name'> {
 let prototype: ReturnType<typeof getIntProto>
 
 function getIntProto() {
-  return partialPrototypeOf<ZoudInt>()(getNumberProto() as Omit<ReturnType<typeof getNumberProto>, typeof _in | typeof _out>)({
+  return partialPrototypeOf<ZoudInt>()(getNumberProto() as Omit<ReturnType<typeof getNumberProto>, 'name' | typeof _in | typeof _out>)({
     [_in]: null as unknown as Int,
     [_out]: null as unknown as Int,
 
