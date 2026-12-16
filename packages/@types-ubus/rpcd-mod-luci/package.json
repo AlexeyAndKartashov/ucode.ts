@@ -32,6 +32,7 @@
   "dependencies": {
     "@aak-core/types": "workspace:*",
     "@types-owrt/owrt": "workspace:*",
+    "@types-ubus/rpcd": "workspace:*",
     "@types-ubus/rpcd-mod-iwinfo": "workspace:*",
     "@types-ubus/ubus": "workspace:*"
   },

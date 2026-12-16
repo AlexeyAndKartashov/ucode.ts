@@ -4,6 +4,7 @@
  */
 
 /// <reference types="@types-owrt/owrt" />
+/// <reference types="@types-ubus/ubusd" />
 /// <reference path="globals.d.ts" />
 
 interface ISystemPackages {

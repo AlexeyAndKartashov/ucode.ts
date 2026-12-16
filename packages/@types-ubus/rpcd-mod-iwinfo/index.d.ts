@@ -11,6 +11,7 @@
 
 /// <reference types="@types-owrt/owrt" />
 /// <reference types="@types-ubus/ubus" />
+/// <reference types="@types-ubus/rpcd" />
 
 interface ISystemPackages {
   'rpcd-mod-iwinfo': never

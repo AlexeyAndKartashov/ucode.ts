@@ -5,6 +5,7 @@
 
 /// <reference types="@types-owrt/owrt" />
 /// <reference types="@types-ubus/ubus" />
+/// <reference types="@types-ubus/rpcd" />
 
 ///// <reference path="lib.ucode.rpcd.d.ts" />
 

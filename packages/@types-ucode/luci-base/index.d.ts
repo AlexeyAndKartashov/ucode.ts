@@ -8,6 +8,7 @@
  */
 
 /// <reference types="@types-owrt/owrt" />
+/// <reference types="@types-ubus/luci-base" />
 /// <reference path="luci.core.d.ts" />
 /// <reference path="luci.dispatcher.d.ts" />
 /// <reference path="luci.http.d.ts" />

@@ -29,8 +29,7 @@
     "prepublishOnly": "node --run cleanup && node --run check"
   },
   "dependencies": {
-    "@types-owrt/owrt": "workspace:*",
-    "@types-ubus/ubus": "workspace:*"
+    "@types-owrt/owrt": "workspace:*"
   },
   "devDependencies": {
     "tsconfig.node": "workspace:*",

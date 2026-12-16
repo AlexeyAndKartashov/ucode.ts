@@ -11,7 +11,6 @@
  */
 
 /// <reference types="@types-owrt/owrt" />
-/// <reference types="@types-ubus/ubus" />
 
 interface ISystemPackages {
   ubusd: never

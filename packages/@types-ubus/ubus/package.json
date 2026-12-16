@@ -31,7 +31,8 @@
   },
   "dependencies": {
     "@aak-core/types": "workspace:*",
-    "@types-owrt/owrt": "workspace:*"
+    "@types-owrt/owrt": "workspace:*",
+    "@types-ubus/ubusd": "workspace:*"
   },
   "devDependencies": {
     "tsconfig.node": "workspace:*",
