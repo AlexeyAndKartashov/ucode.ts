@@ -480,7 +480,7 @@ patchedDependencies:
   '@babel/plugin-transform-for-of@7.29.7': 9559ce9420fda5cef276fc9af5dc134f008d02a00d09db3b2ae67ae86c2030c9
   '@babel/plugin-transform-parameters@7.29.7': 5bed44e512fb668ef16dc519d098c80e68eb0174f838d7ba0719b94f4eeb4187
   '@babel/traverse@7.29.8': 51f10d01099b35d108396e9172356d3dce609f9f71c969ba9e1149278f48c54f
-  rollup-plugin-shebang-bin: cbff76803c2ead748ccffa5535bb92b54a0e8b184f3fde534eb524e83c516ea5
+  rollup-plugin-shebang-bin@0.1.0: 61e6993b65101b98663d32a94f10ca23a0caa8b0b11a33ad6084de29b3e18222
 
 importers:
 
@@ -690,7 +690,7 @@ importers:
         version: 0.22.5(rolldown@1.2.7)(typescript@5.9.3)
       rollup-plugin-shebang-bin:
         specifier: 'catalog:'
-        version: 0.1.0(patch_hash=cbff76803c2ead748ccffa5535bb92b54a0e8b184f3fde534eb524e83c516ea5)(rollup@4.57.1)
+        version: 0.1.0(patch_hash=61e6993b65101b98663d32a94f10ca23a0caa8b0b11a33ad6084de29b3e18222)(rollup@4.57.1)
       vite-bundle-analyzer:
         specifier: 'catalog:'
         version: 1.3.6
@@ -2335,7 +2335,7 @@ importers:
         version: link:../../rolldown-plugin-js2uc
       rollup-plugin-shebang-bin:
         specifier: 'catalog:'
-        version: 0.1.0(patch_hash=cbff76803c2ead748ccffa5535bb92b54a0e8b184f3fde534eb524e83c516ea5)(rollup@4.57.1)
+        version: 0.1.0(patch_hash=61e6993b65101b98663d32a94f10ca23a0caa8b0b11a33ad6084de29b3e18222)(rollup@4.57.1)
       vite-bundle-analyzer:
         specifier: 'catalog:'
         version: 1.3.6
@@ -2428,7 +2428,7 @@ importers:
         version: link:../rolldown-clean-dir
       rollup-plugin-shebang-bin:
         specifier: 'catalog:'
-        version: 0.1.0(patch_hash=cbff76803c2ead748ccffa5535bb92b54a0e8b184f3fde534eb524e83c516ea5)(rollup@4.57.1)
+        version: 0.1.0(patch_hash=61e6993b65101b98663d32a94f10ca23a0caa8b0b11a33ad6084de29b3e18222)(rollup@4.57.1)
       tsconfig.node:
         specifier: workspace:*
         version: link:../../tsconfig.node
@@ -5926,6 +5926,7 @@ packages:
   dts-resolver@2.1.3:
     resolution: {integrity: sha512-bihc7jPC90VrosXNzK0LTE2cuLP6jr0Ro8jk+kMugHReJVLIpHz/xadeq3MhuwyO4TD4OA3L1Q8pBBFRc08Tsw==}
     engines: {node: '>=20.19.0'}
+    deprecated: 'Deprecated: oxc-resolver now has a built-in .d.ts resolver. Use ResolverFactory#resolveDtsSync from oxc-resolver >= 11.25.0 instead. See https://github.com/sxzz/dts-resolver#migration'
     peerDependencies:
       oxc-resolver: '>=11.0.0'
     peerDependenciesMeta:
@@ -14305,7 +14306,7 @@ snapshots:
       '@rolldown/binding-win32-arm64-msvc': 1.2.7
       '@rolldown/binding-win32-x64-msvc': 1.2.7
 
-  rollup-plugin-shebang-bin@0.1.0(patch_hash=cbff76803c2ead748ccffa5535bb92b54a0e8b184f3fde534eb524e83c516ea5)(rollup@4.57.1):
+  rollup-plugin-shebang-bin@0.1.0(patch_hash=61e6993b65101b98663d32a94f10ca23a0caa8b0b11a33ad6084de29b3e18222)(rollup@4.57.1):
     dependencies:
       '@rollup/pluginutils': 5.3.0(rollup@4.57.1)
       magic-string: 0.30.21

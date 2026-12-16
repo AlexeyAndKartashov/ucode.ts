@@ -136,7 +136,7 @@ patchedDependencies:
   '@babel/plugin-transform-for-of@7.29.7': patches/@babel__plugin-transform-for-of@7.29.7.patch
   '@babel/plugin-transform-parameters@7.29.7': patches/@babel__plugin-transform-parameters@7.29.7.patch
   '@babel/traverse@7.29.8': patches/@babel__traverse@7.29.8.patch
-  rollup-plugin-shebang-bin: patches/rollup-plugin-shebang-bin.patch
+  rollup-plugin-shebang-bin@0.1.0: patches/rollup-plugin-shebang-bin@0.1.0.patch
 
 preferWorkspacePackages: true
 
