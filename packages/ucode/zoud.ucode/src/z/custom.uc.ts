@@ -37,8 +37,8 @@ function getCustomProto() {
     [_check](ctx, failFast) {
       const res = this[_fn] ? this[_fn](ctx.value, ctx, failFast) : true
 
-      // add issue only if fn returns `false` or ctx has no issues yet
-      if ((isBoolean(res) && !res) || ctx.success) {
+      // add issue only if fn returns `false` and ctx has no issues yet
+      if (isBoolean(res) && !res && ctx.success) {
         ctx.addIssue(createIssue(this[_code] || 'CUSTOM', { input: ctx.value }))
       }
     },
