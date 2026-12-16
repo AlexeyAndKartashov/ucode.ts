@@ -7,7 +7,7 @@
   "scripts": {
     "build": "rolldown -c rolldown.config.ts",
     "check": "run-p --continue-on-error check:types check:lint",
-    "check:lint": "eslint --flag unstable_native_nodejs_ts_config src",
+    "check:lint": "eslint --flag unstable_native_nodejs_ts_config",
     "check:types": "tsc --build",
     "cleanup": "rolldown-clean-dir && tsc --build --clean"
   },

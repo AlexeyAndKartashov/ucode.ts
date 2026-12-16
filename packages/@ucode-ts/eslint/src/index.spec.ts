@@ -2,13 +2,11 @@
  * SPDX-License-Identifier: Apache-2.0
  * Copyright (c) 2026 AlexeyAndKartashov <alexey.and.kartashov@gmail.com>
  */
-import base from '@aak-core/eslint'
 import { ESLint } from 'eslint'
-import { defineConfig } from 'eslint/config'
 import { describe, expect, it } from 'vitest'
-import config, { compatibility } from './index.ts'
+import { base } from './index.ts'
 
-const eslint = new ESLint({ overrideConfigFile: true, overrideConfig: config })
+const eslint = new ESLint({ overrideConfigFile: true, overrideConfig: base })
 
 describe('@ucode-ts/eslint', () => {
   it.each([
@@ -101,12 +99,10 @@ describe('@ucode-ts/eslint', () => {
     expect(result?.messages).toEqual([])
   })
 
-  it('does not apply runtime compatibility restrictions to declaration files', async () => {
-    const [result] = await eslint.lintText('export class Example { get value(): number }', {
-      filePath: 'example.d.ts',
-    })
+  it('includes recommended TypeScript lint rules in the base config', async () => {
+    const [result] = await eslint.lintText('const value: any = 1', { filePath: 'example.ts' })
 
-    expect(result?.messages).toEqual([])
+    expect(result?.messages).toContainEqual(expect.objectContaining({ ruleId: '@typescript-eslint/no-explicit-any' }))
   })
 
   it('allows the ucode module import form and self as a receiver alias', async () => {
@@ -125,19 +121,5 @@ describe('@ucode-ts/eslint', () => {
     )
 
     expect(result?.messages).toEqual([])
-  })
-
-  it('can scope compatibility rules to ucode sources in a mixed project', async () => {
-    const eslint = new ESLint({
-      overrideConfigFile: true,
-      overrideConfig: defineConfig(base, { files: ['src/**/*.ts'], extends: [compatibility] }),
-    })
-    const code = 'export const kind = (value: unknown) => typeof value'
-
-    const [tooling] = await eslint.lintText(code, { filePath: 'tools/example.ts' })
-    const [source] = await eslint.lintText(code, { filePath: 'src/example.ts' })
-
-    expect(tooling?.messages).toEqual([])
-    expect(source?.messages).toMatchObject([{ ruleId: 'no-restricted-syntax', severity: 2 }])
   })
 })

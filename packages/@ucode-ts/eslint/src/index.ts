@@ -3,8 +3,9 @@
  * Copyright (c) 2026 AlexeyAndKartashov <alexey.and.kartashov@gmail.com>
  */
 import type { Linter, Rule } from 'eslint'
-import config from '@aak-core/eslint'
+import js from '@eslint/js'
 import { defineConfig } from 'eslint/config'
+import tseslint from 'typescript-eslint'
 
 const noImplicitUndefinedArguments: Rule.RuleModule = {
   meta: {
@@ -75,10 +76,9 @@ const wellKnownSymbols = [
   'unscopables',
 ]
 
-const compatibility: Linter.Config = {
-  name: '@ucode-ts/eslint/compatibility',
-  files: ['**/*.{ts,cts,mts,tsx}'],
-  ignores: ['**/*.d.{ts,cts,mts}'],
+const base: Linter.Config[] = defineConfig({
+  name: '@ucode-ts/eslint/base',
+  extends: [js.configs.recommended, tseslint.configs.recommended],
   plugins: {
     'ucode-ts': {
       rules: {
@@ -87,6 +87,9 @@ const compatibility: Linter.Config = {
     },
   },
   rules: {
+    '@typescript-eslint/no-explicit-any': 'warn',
+    '@typescript-eslint/no-unused-expressions': ['error', { allowShortCircuit: true }],
+    '@typescript-eslint/no-unused-vars': ['error', { args: 'all', argsIgnorePattern: '^_', varsIgnorePattern: '^_' }],
     '@typescript-eslint/no-require-imports': ['error', { allowAsImport: true }],
     '@typescript-eslint/no-this-alias': ['error', { allowedNames: ['self', '_self'] }],
     'no-shadow-restricted-names': 'off',
@@ -143,9 +146,21 @@ const compatibility: Linter.Config = {
       { property: '__defineSetter__', message: 'JavaScript accessor properties are not supported in ucode.' },
     ],
   },
-}
-
-const ucode: Linter.Config[] = defineConfig(config, compatibility)
+})
+const lib: Linter.Config[] = defineConfig(
+  { ignores: ['dist/**'] },
+  {
+    files: ['src/**/*.{ts,cts,mts,tsx}'],
+    extends: base,
+  },
+)
+const ucode: Linter.Config[] = defineConfig(
+  { ignores: ['dist/**'] },
+  {
+    files: ['ts/**/*.{ts,cts,mts,tsx}'],
+    extends: base,
+  },
+)
 
 export default ucode
-export { compatibility }
+export { base, lib }

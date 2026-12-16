@@ -1,18 +1,18 @@
-import base from '@aak-core/eslint'
-import { compatibility } from '@ucode-ts/eslint'
+import tsConfig from '@aak-core/eslint'
+import { base as ucodeConfig } from '@ucode-ts/eslint'
 import { defineConfig } from 'eslint/config'
 
 export default defineConfig(
   {
     name: 'benchmarks/typescript',
-    files: ['**/*.ts'],
+    extends: tsConfig,
+    files: ['src/**/*.ts'],
     ignores: ['**/*.uc.ts'],
-    extends: base,
   },
   {
     name: 'benchmarks/ucode',
-    files: ['**/*.uc.ts'],
-    extends: [base, compatibility],
+    extends: ucodeConfig,
+    files: ['src/**/*.uc.ts'],
   },
   {
     languageOptions: {

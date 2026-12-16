@@ -38,9 +38,11 @@
     "prepublishOnly": "node --run cleanup && node --run check && node --run build"
   },
   "dependencies": {
-    "@aak-core/eslint": "workspace:*"
+    "@eslint/js": "catalog:",
+    "typescript-eslint": "catalog:"
   },
   "devDependencies": {
+    "@aak-core/eslint": "workspace:*",
     "@types/node": "catalog:",
     "eslint": "catalog:",
     "npm-run-all2": "catalog:",

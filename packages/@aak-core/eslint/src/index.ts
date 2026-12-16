@@ -9,9 +9,11 @@ import { defineConfig } from 'eslint/config'
 import tseslint from 'typescript-eslint'
 
 const config: Linter.Config[] = defineConfig(
+  { ignores: ['dist/**'] },
   {
     name: '@aak-core/eslint/javascript',
     files: ['**/*.{js,cjs,mjs}'],
+
     extends: [js.configs.recommended],
     rules: {
       'no-unused-expressions': ['error', { allowShortCircuit: true }],

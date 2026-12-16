@@ -1,7 +1,7 @@
-import base from '@ucode-ts/eslint'
+import { lib } from '@ucode-ts/eslint'
 import { defineConfig } from 'eslint/config'
 
-export default defineConfig(...base, {
+export default defineConfig(...lib, {
   languageOptions: {
     parserOptions: {
       tsconfigRootDir: import.meta.dirname,

@@ -2211,9 +2211,9 @@ importers:
 
   packages/@ucode-ts/eslint:
     dependencies:
-      '@aak-core/eslint':
-        specifier: workspace:*
-        version: link:../../@aak-core/eslint
+      '@eslint/js':
+        specifier: 'catalog:'
+        version: 10.0.1(eslint@10.15.0(@types/eslint@9.6.1)(jiti@2.7.0))
       '@types/node':
         specifier: 'catalog:'
         version: 25.9.4
@@ -2223,7 +2223,13 @@ importers:
       typescript:
         specifier: 'catalog:'
         version: 5.9.3
+      typescript-eslint:
+        specifier: 'catalog:'
+        version: 8.73.0(@types/eslint@9.6.1)(eslint@10.15.0(@types/eslint@9.6.1)(jiti@2.7.0))(typescript@5.9.3)
     devDependencies:
+      '@aak-core/eslint':
+        specifier: workspace:*
+        version: link:../../@aak-core/eslint
       eslint:
         specifier: 'catalog:'
         version: 10.15.0(@types/eslint@9.6.1)(jiti@2.7.0)
