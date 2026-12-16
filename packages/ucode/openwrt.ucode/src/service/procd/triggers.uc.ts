@@ -73,29 +73,29 @@ export function procdReloadTriggerByData(
 }
 
 export function procdTriggerByConfig(
-  serviceName: ISystem['services'],
+  configFileName: string,
   command: MaybeArray<string>,
   timeout?: number,
 ): TProcdTrigger<'config.change'> {
-  return procdTrigger('config.change', ['if', ['eq', 'package', serviceName], ['run_script', ...toArray(command)]], timeout)
+  return procdTrigger('config.change', ['if', ['eq', 'package', configFileName], ['run_script', ...toArray(command)]], timeout)
 }
 
 export function procdReloadTriggerByConfig(
-  reloadServiceName: ISystem['services'],
+  configFileName: string,
   serviceName: ISystem['services'],
   reloadCmdArgv?: MaybeArray<string>,
 ): TProcdTrigger<'config.change'>
 export function procdReloadTriggerByConfig(
-  reloadServiceName: ISystem['services'],
-  serviceName: ISystem['services'][],
+  configFileName: string[],
+  serviceName: ISystem['services'],
   reloadCmdArgv?: MaybeArray<string>,
 ): TProcdTrigger<'config.change'>[]
 export function procdReloadTriggerByConfig(
-  reloadServiceName: ISystem['services'],
-  serviceName: MaybeArray<ISystem['services']>,
+  configFileName: MaybeArray<string>,
+  serviceName: ISystem['services'],
   reloadCmdArgv?: MaybeArray<string>,
 ): MaybeArray<TProcdTrigger<'config.change'>> {
-  const triggers = map(toArray(serviceName), (name) => procdTriggerByConfig(name, procdReloadCmd(reloadServiceName, reloadCmdArgv)))
+  const triggers = map(toArray(configFileName), (fileName) => procdTriggerByConfig(fileName, procdReloadCmd(serviceName, reloadCmdArgv)))
 
   return isArray(serviceName) ? triggers : triggers[0]!
 }

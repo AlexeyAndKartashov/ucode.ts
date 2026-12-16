@@ -3,7 +3,7 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 import { filterObject } from 'loudash.ucode'
-import { type TSignalArg, sigCode } from 'system.ucode'
+import { SIG, type TSignalArg, sigCode } from 'system.ucode'
 import { ubus } from 'ucode-mod/ubus'
 
 export function procdSetConfigChanged(packageName: ISystem['packages']): void {
@@ -19,7 +19,7 @@ export function procdSetConfigChanged(packageName: ISystem['packages']): void {
 
 export function procdGetStatus(
   serviceName: ISystem['services'],
-  instanceName?: ISystem['serviceInstances'],
+  instanceName?: ISystem['serviceInstances'] | null,
 ): { status: string; exitCode: number } {
   const [err, res] = ubus.flatry(() =>
     ubus.connect()?.call('service', 'list', {
@@ -82,7 +82,7 @@ export function procdGetStatus(
   return { status, exitCode }
 }
 
-export function procdGetRunning(serviceName: ISystem['services'], instanceName?: ISystem['serviceInstances']): boolean {
+export function procdGetRunning(serviceName: ISystem['services'], instanceName?: ISystem['serviceInstances'] | null): boolean {
   const [err, res] = ubus.flatry(() =>
     ubus.connect()?.call('service', 'list', {
       name: serviceName,
@@ -99,7 +99,11 @@ export function procdGetRunning(serviceName: ISystem['services'], instanceName?:
   return !!instanceName && !!instances[instanceName]?.running
 }
 
-export function procdSendSignal(service: ISystem['services'], instance?: ISystem['serviceInstances'], signal: TSignalArg = 'SIGHUP'): void {
+export function procdSendSignal(
+  service: ISystem['services'],
+  instance?: ISystem['serviceInstances'] | null,
+  signal: TSignalArg = SIG.HUP,
+): void {
   const [err] = ubus.flatry(() =>
     ubus.connect()?.call('service', 'signal', {
       name: service,
@@ -111,7 +115,7 @@ export function procdSendSignal(service: ISystem['services'], instance?: ISystem
   if (err) die(err)
 }
 
-export function procdSendKill(service: ISystem['services'], instance?: ISystem['serviceInstances']): void {
+export function procdSendKill(service: ISystem['services'], instance?: ISystem['serviceInstances'] | null): void {
   const [err] = ubus.flatry(() =>
     ubus.connect()?.call('service', 'delete', {
       name: service,
