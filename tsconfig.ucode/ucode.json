@@ -1,0 +1,3 @@
+{
+  "extends": ["./_base.json", "@ucode-ts/tsconfig/ucode.json"]
+}

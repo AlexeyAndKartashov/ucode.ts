@@ -1,5 +1,5 @@
 {
-  "extends": "tsconfig.ucode/program.json",
+  "extends": "tsconfig.ucode/ucode.json",
   "compilerOptions": {
     // "composite": true,
     "rootDir": "${configDir}/src",

@@ -27,8 +27,8 @@
     "libReplacement": false,
     "typeRoots": [
       // "${configDir}/node_modules/@types",
-      "${configDir}/node_modules/@types-ubus",
-      "${configDir}/node_modules/@types-ucode"
+      "${configDir}/node_modules/@types-ucode",
+      "${configDir}/node_modules/@types-ubus"
     ]
   }
 }

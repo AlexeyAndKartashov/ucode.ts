@@ -1,0 +1,8 @@
+{
+  "extends": ["./base/ucode.json", "./base/pkg.json"],
+  "compilerOptions": {
+    "rootDir": "${configDir}/ts",
+    "outDir": "${configDir}/dist"
+  },
+  "include": ["${configDir}/ts"]
+}
