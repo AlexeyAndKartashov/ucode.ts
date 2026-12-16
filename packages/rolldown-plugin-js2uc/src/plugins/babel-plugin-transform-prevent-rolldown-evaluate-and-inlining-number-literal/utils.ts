@@ -135,6 +135,7 @@ const doubleAssertionStmtRe = /\.0*$/
  * `-0.9` -> `-.9`
  * `1.0` -> `1`
  * `0.0` -> `0`
+ * `1000` -> `1e3`
  * `let num = 12.34; print(num);` -> `print(12.34);`
  * `const num = 12.34; print(num);` -> `print(12.34);`
  * `print(0.1 + 0.2);` -> `print(0.30000000000000004);`
@@ -155,8 +156,9 @@ export function isNumNeedsToBeHidden(path: NodePath<t.NumericLiteral>): boolean 
 
   if (value === 0) return false
 
-  const bigInt = BigInt(value)
+  if (value % 10 === 0) return true
 
+  const bigInt = BigInt(value)
   return bigInt < Number.MIN_SAFE_INTEGER || bigInt > Number.MAX_SAFE_INTEGER
 }
 

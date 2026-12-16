@@ -52,7 +52,7 @@ export function js2ucPlugin(options?: Js2UcPluginOptions): Plugin {
     },
 
     async renderChunk(code, chunk, outputOptions) {
-      if (!filter(chunk.fileName)) return { code }
+      if (chunk.facadeModuleId && !filter(chunk.facadeModuleId)) return { code }
 
       let parsedCode = code
       if (outputOptions.format === 'es' && chunk.isEntry) {
@@ -76,7 +76,7 @@ export function js2ucPlugin(options?: Js2UcPluginOptions): Plugin {
 
     async generateBundle(outputOptions, bundle) {
       for (const file of Object.values(bundle)) {
-        if (!filter(file.fileName) || file.type === 'asset') continue
+        if (/* !filter(file.fileName) || */ file.type === 'asset') continue
 
         const res = await babelUc(file.code, {
           filename: file.fileName,
