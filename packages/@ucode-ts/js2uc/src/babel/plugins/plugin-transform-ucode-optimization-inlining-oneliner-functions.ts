@@ -207,6 +207,8 @@ export const pluginTransformUcodeOptimizationInliningOnelinerFunctions = (
                       const name = path.node.id?.name
                       if (!name) return
 
+                      if (path.findParent((p) => p.isExportNamedDeclaration())) return
+
                       const binding = path.scope.getBinding(name)
                       if (!binding?.constant || binding.references > 1) return
 
@@ -239,6 +241,8 @@ export const pluginTransformUcodeOptimizationInliningOnelinerFunctions = (
                       wasChanged = true
                     },
                     exit(path) {
+                      if (path.findParent((p) => p.isExportNamedDeclaration())) return
+
                       const { name } = path.node.id ?? {}
                       const binding = name ? path.scope.parent?.getBinding(name) : null
 
@@ -252,6 +256,8 @@ export const pluginTransformUcodeOptimizationInliningOnelinerFunctions = (
                   'FunctionExpression|ArrowFunctionExpression': {
                     exit(p) {
                       const path = p as NodePath<t.FunctionExpression | t.ArrowFunctionExpression>
+
+                      if (path.findParent((p) => p.isExportNamedDeclaration())) return
 
                       const decl = path.findParent((p) => p.isVariableDeclarator())
                       if (!decl?.isVariableDeclarator() || !t.isIdentifier(decl.node.id)) return

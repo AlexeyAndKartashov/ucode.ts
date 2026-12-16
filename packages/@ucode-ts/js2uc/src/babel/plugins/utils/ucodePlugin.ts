@@ -54,7 +54,7 @@ const ignoreCommentMatchRe = /[\s*]*(js2uc-ignore)[\s*]*/
 
 export function isIgnored(path: NodePath): boolean {
   return !!path.find((p) => {
-    const comments = p.node.leadingComments ?? []
+    const comments = p.node?.leadingComments ?? []
     return comments.some((comment) => {
       return comment.value.match(ignoreCommentMatchRe)?.[1] === JS2UC_IGNORE_COMMENT
       // const text = comment.value.replace(smartCommentPrefixRe, '').trim()
