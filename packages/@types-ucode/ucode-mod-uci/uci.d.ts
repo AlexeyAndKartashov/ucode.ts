@@ -41,7 +41,7 @@
 declare module 'uci' {
   import type { Maybe, MaybeArray } from '@ucode-ts/types'
   import type { ErrorReturnType } from '@types-owrt/owrt/types'
-  import type { TSectionObject, TUciChangesRecord } from '@types-ucode/ucode-mod-uci/types'
+  import type { TSectionObject, TSectionType, TUciChangesRecord } from '@types-ucode/ucode-mod-uci/types'
 
   /**
    * Query error information.
@@ -898,7 +898,11 @@ declare module 'uci' {
      * ctx.foreach('network', 'interface',
      * 	   section => print(`Have interface ${section[".name"]}\n`));
      */
-    foreach(config: string, type: Maybe<string>, callback: (section: TSectionObject) => void): NullOnError<boolean>
+    foreach<T extends TSectionType>(
+      config: string,
+      type: Maybe<string>,
+      callback: (section: TSectionObject<T>) => void,
+    ): NullOnError<boolean>
 
     /**
      * Enumerate existing configurations.

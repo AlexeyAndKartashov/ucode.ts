@@ -82,11 +82,13 @@ export type TUciChangesRecord =
  * is an UCI list.
  */
 // prettier-ignore
-export type TSectionObject =
+export type TSectionObject<T extends TSectionType = TSectionType> =
   & {
     '.anonymous': boolean
     '.index': number
     '.name': string
     '.type': string
   }
-  & { [property: string]: string | ReadonlyArray<string> }
+  & T
+
+export type TSectionType = { [property: string]: string | ReadonlyArray<string> }
