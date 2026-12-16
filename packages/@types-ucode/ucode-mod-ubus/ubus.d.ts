@@ -25,7 +25,6 @@ declare module 'ubus' {
     IsUnknown,
     IsRealObject,
     IsStrictEmptyObject,
-    HasRequiredKeys,
     Expects,
     IsEqual,
     IsExtends,
@@ -715,17 +714,16 @@ declare module 'ubus' {
     Handler extends any
       ? IsUnknown<Handler['args']> extends true ? never
       : Handler['args'] extends null ? never
-      : Handler['args'] extends object ? FilterImplicitKeys<Handler['args']>
-      : never
+      : FilterImplicitKeys<Handler['args']>
     : never
   > extends infer Result
     // normalize result
     ? Result extends object
       ? IsStrictEmptyObject<Result> extends true
-        ? HasRequiredKeys<Result> extends false
+        // ? HasRequiredKeys<Result> extends false
           ? TEmptyArgs
-          : Result
-        : Result
+          : Required<Result>
+        // : Result
       : never
     : never
 

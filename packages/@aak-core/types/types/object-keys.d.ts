@@ -65,9 +65,7 @@ type ExplicitKeysTest = Expects<
   IsEqual<ExplicitKeys<() => unknown>, never>
 >
 
-export type FilterImplicitKeys<T extends object> = {
-  [K in ExplicitKeys<T>]: T[K]
-}
+export type FilterImplicitKeys<T> = T extends object ? { [K in ExplicitKeys<T>]: T[K] } : never
 
 type FilterImplicitKeysTest = Expects<
   IsEqual<FilterImplicitKeys<{ [k: string]: unknown }>, {}>,
