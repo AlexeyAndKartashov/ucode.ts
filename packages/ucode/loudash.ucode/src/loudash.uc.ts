@@ -74,6 +74,10 @@ export function isSymbol(arg: unknown): arg is symbol {
   return type(arg) === 'string' && isStringSymbolPrefixed(arg)
 }
 
+export function isPropertyKey(arg: unknown): arg is PropertyKey {
+  return isString(arg) || isNumber(arg) || isSymbol(arg)
+}
+
 export function isBoolean(arg: unknown): arg is boolean {
   return type(arg) === 'bool'
 }
@@ -196,7 +200,11 @@ export function parseBoolean(arg: Maybe<undefined | boolean | number | LiteralUn
 /***/
 
 export function toString(arg: unknown): string {
-  return isIStringable(arg) ? arg.tostring() : sprintf('%s', arg)
+  return (
+    isString(arg) ? arg
+    : isIStringable(arg) ? arg.tostring()
+    : sprintf('%s', arg)
+  )
 }
 
 export function startsWith(str: string, searchString: string): boolean {
@@ -542,14 +550,6 @@ export function flatten<T>(array: ReadonlyArray<MaybeArray<T>>, depth?: number):
     }
   }
 
-  // forEach(array, (item) => {
-  //   if (isArray(item) && depth > 0) {
-  //     push(result, ...flatten(item, depth - 1))
-  //   } else {
-  //     push(result, item)
-  //   }
-  // })
-
   return result as T[]
 }
 
@@ -596,7 +596,6 @@ export function difference<T>(array: ReadonlyArray<T>, ...others: ReadonlyArray<
       }
     }
     return true
-    // return !some(others, (other) => includes(other, item))
   })
 }
 
@@ -683,44 +682,66 @@ export function concat<T>(...args: ReadonlyArray<MaybeArray<T> | string | number
   }
 
   return join('', args)
-
-  // if (some(args, (arg) => isArray(arg))) {
-
-  //   let result: T[] = []
-
-  //   forEach(args, (arg) => {
-  //     isArray(arg) ? push(result, ...arg) : push(result, arg)
-  //   })
-
-  //   return result
-  // }
-
-  // return reduce(args, (result, arg) => `${result}${arg}`, '')
 }
 
-export function groupBy<T extends object>(array: T[], iteratee: (item: T, idx: number, array: T[]) => keyof T): Record<keyof T, T[]> {
-  const result = {} as Record<keyof T, T[]>
+export function groupBy<T extends object, K extends keyof T>(array: ReadonlyArray<T>, prop: K): Record<K, T>
+export function groupBy<T, K extends PropertyKey>(
+  array: ReadonlyArray<T>,
+  iteratee: (item: T, idx: number, array: ReadonlyArray<T>) => K,
+): Record<K, T>
+export function groupBy(
+  array: ReadonlyArray<TUnknownObject>,
+  propOrIteratee: PropertyKey | ((item: object, idx: number, array: ReadonlyArray<object>) => PropertyKey),
+): Record<PropertyKey, object[]> {
+  const result = {} as Record<PropertyKey, object[]>
 
-  for (let idx = 0, len = length(array); idx < len; idx++) {
-    const item = array[idx]!
-    const key = iteratee(item, idx, array)
+  if (isPropertyKey(propOrIteratee)) {
+    for (let idx = 0, len = length(array); idx < len; idx++) {
+      const item = array[idx]!
+      const key = toString(item[propOrIteratee] ?? null)
 
-    if (isArray(result[key])) {
+      result[key] ??= []
       push(result[key], item)
-    } else {
-      result[key] = [item]
+    }
+  } else {
+    for (let idx = 0, len = length(array); idx < len; idx++) {
+      const item = array[idx]!
+      const key = toString(propOrIteratee(item, idx, array) ?? null)
+
+      result[key] ??= []
+      push(result[key], item)
     }
   }
 
-  // forEach(array, (item, idx, arr) => {
-  //   const key = iteratee(item, idx, arr)
+  return result
+}
 
-  //   if (isArray(result[key])) {
-  //     push(result[key], item)
-  //   } else {
-  //     result[key] = [item]
-  //   }
-  // })
+export function keyBy<T extends object, K extends keyof T>(array: ReadonlyArray<T>, prop: K): Record<K, T>
+export function keyBy<T, K extends PropertyKey>(
+  array: ReadonlyArray<T>,
+  iteratee: (item: T, idx: number, array: ReadonlyArray<T>) => K,
+): Record<K, T>
+export function keyBy(
+  array: ReadonlyArray<TUnknownObject>,
+  propOrIteratee: PropertyKey | ((item: object, idx: number, array: ReadonlyArray<object>) => PropertyKey),
+): Record<PropertyKey, object> {
+  const result = {} as Record<PropertyKey, object>
+
+  if (isPropertyKey(propOrIteratee)) {
+    for (let idx = 0, len = length(array); idx < len; idx++) {
+      const item = array[idx]!
+      const key = toString(item[propOrIteratee] ?? null)
+
+      result[key] = item
+    }
+  } else {
+    for (let idx = 0, len = length(array); idx < len; idx++) {
+      const item = array[idx]!
+      const key = toString(propOrIteratee(item, idx, array) ?? null)
+
+      result[key] = item
+    }
+  }
 
   return result
 }
