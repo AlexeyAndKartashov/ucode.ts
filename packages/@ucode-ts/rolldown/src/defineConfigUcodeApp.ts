@@ -4,8 +4,8 @@
  */
 import type { KeyofUnion, MaybeArray } from '@aak-core/types'
 import type { OutputOptions, RolldownOptions } from 'rolldown'
-import { isNonNullable, objectKeysGuard } from '@aak-core/_'
-import { isPlainObject, omit } from 'es-toolkit'
+import { objectKeysGuard } from '@aak-core/_'
+import { omit } from 'es-toolkit'
 import shebang, { type ShebangOptions } from 'rollup-plugin-shebang-bin'
 import { type RolldownOptionsUcodeBase, defineConfigUcode } from './defineConfigUcode.ts'
 import { getOutputAsNonEmptyArray } from './utils.ts'
@@ -43,10 +43,11 @@ export function defineConfigUcodeApp(options: MaybeArray<RolldownOptionsUcodePro
           shebang({
             shebang: '#!/usr/bin/env ucode',
             preserve: false,
-            include: [opts.input]
-              .flat()
-              .filter(isNonNullable)
-              .flatMap((input) => (isPlainObject(input) ? Object.values(input) : input)),
+            include: ['**/*'],
+            // include: [opts.input]
+            //   .flat()
+            //   .filter(isNonNullable)
+            //   .flatMap((input) => (isPlainObject(input) ? Object.values(input) : input)),
 
             ...(typeof opts.shebang === 'boolean' ? {} : opts.shebang),
           }),

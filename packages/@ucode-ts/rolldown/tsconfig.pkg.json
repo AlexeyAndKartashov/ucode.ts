@@ -1,6 +1,7 @@
 {
-  "extends": "tsconfig.node/pkg.json",
+  "extends": "tsconfig.node/pkg-dts.json",
   "compilerOptions": {
-    "composite": true
+    "composite": true,
+    "isolatedDeclarations": false
   }
 }
