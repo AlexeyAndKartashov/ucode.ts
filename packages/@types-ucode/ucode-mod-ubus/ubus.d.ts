@@ -709,7 +709,7 @@ declare module 'ubus' {
 
   /** Implementation args definition */
   // prettier-ignore
-  type UbusMethodArgsImpl<Handler extends TUbusHandler> = MergeAllProps<
+  export type UbusMethodArgsImpl<Handler extends TUbusHandler> = MergeAllProps<
     // filter `null | unknown` from HandlerArgs
     Handler extends any
       ? IsUnknown<Handler['args']> extends true ? never

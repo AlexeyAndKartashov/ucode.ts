@@ -14,7 +14,15 @@ interface ISystemPackages {
 }
 
 declare module 'rpcd' {
-  import type { UbusObjectImpl } from 'ubus'
+  import type { Pretty } from '@aak-core/types'
+  import type { UbusHandler, UbusHandlerArgs, UbusHandlerRes } from '@types-ubus/ubus/types'
+  import type {
+    IsOptionalUbusMethodArgsImpl,
+    NormalizeUbusHandlerArgsInfo,
+    TUbusMethods,
+    UbusMethodArgsImpl,
+    UbusMethodRequestInfo,
+  } from 'ubus'
 
   export type {
     STATUS_OK,
@@ -33,11 +41,49 @@ declare module 'rpcd' {
     STATUS_SYSTEM_ERROR,
   } from 'ubus'
 
+  export type { DeclareHandler } from '@types-ubus/ubus/types'
+
   export type RPCD = {
     [ObjectName in keyof IRpcd]: UbusObjectImpl<ObjectName>
   }
 
-  export type { DeclareHandler } from '@types-ubus/ubus/types'
+  export type UbusObjectImpl<ObjectName extends keyof TUbusMethods> = {
+    [MethodName in keyof TUbusMethods[ObjectName]]: UbusMethodImpl<ObjectName, MethodName>
+  }
+
+  export type UbusMethodImpl<ObjectName extends keyof TUbusMethods, MethodName extends keyof TUbusMethods[ObjectName]> = _UbusMethodImpl<
+    ObjectName,
+    MethodName
+  >
+  type _UbusMethodImpl<
+    ObjectName extends keyof TUbusMethods,
+    MethodName extends keyof TUbusMethods[ObjectName],
+    Handler extends UbusHandler<TUbusMethods, ObjectName, MethodName> = UbusHandler<TUbusMethods, ObjectName, MethodName>,
+    HandlerArgs extends UbusHandlerArgs<Handler> = UbusHandlerArgs<Handler>,
+    HandlerRes extends UbusHandlerRes<Handler, HandlerArgs> = UbusHandlerRes<Handler, HandlerArgs>,
+    ArgsImpl extends UbusMethodArgsImpl<Handler> = UbusMethodArgsImpl<Handler>,
+  > = Pretty<
+    // prettier-ignore
+    (IsOptionalUbusMethodArgsImpl<ArgsImpl> extends true
+      ? { args?: ArgsImpl | null }
+      : { args: ArgsImpl }
+    ) & {
+      call: (
+        request: Pretty<
+          {
+            info: UbusMethodRequestInfo<ObjectName, MethodName>
+            args: NormalizeUbusHandlerArgsInfo<HandlerArgs>
+          } & IRpcdRequest<HandlerRes> // IUbusRequest<ObjectName, HandlerRes>
+        >,
+      ) => HandlerRes | void
+    }
+  >
+
+  export interface IRpcdRequest<Res> {
+    reply(res: Res, rcode?: number | null): null
+
+    error(rcode: number): null
+  }
 
   // global {
   //   /** "Success" */
