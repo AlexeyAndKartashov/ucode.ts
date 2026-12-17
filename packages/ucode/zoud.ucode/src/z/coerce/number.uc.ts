@@ -29,6 +29,7 @@ function getCoercedNumberProto() {
   })
 }
 
+/* @__NO_SIDE_EFFECTS__ */
 export function number(): ZoudCoercedNumber {
   prototype ??= getCoercedNumberProto()
 

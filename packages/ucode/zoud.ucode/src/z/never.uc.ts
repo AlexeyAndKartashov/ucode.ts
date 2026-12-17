@@ -32,6 +32,7 @@ function getNeverProto() {
   })
 }
 
+/* @__NO_SIDE_EFFECTS__ */
 export function never(): ZoudNever {
   prototype ??= getNeverProto()
 

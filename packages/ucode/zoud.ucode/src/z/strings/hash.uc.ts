@@ -43,6 +43,7 @@ const hashes = {
   sha512_base64url,
 } as const
 
+/* @__NO_SIDE_EFFECTS__ */
 export function hash<Alg extends HashAlgorithm, Enc extends HashEncoding>(
   alg: Alg,
   params?: {

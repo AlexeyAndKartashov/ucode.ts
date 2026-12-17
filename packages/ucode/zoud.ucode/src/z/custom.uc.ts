@@ -50,6 +50,7 @@ export function custom<const F extends CustomFn>(
   code?: keyof ZoudIssues | null | undefined,
 ): ZoudCustom<GuardedType<F, unknown>, GuardedType<F, unknown>>
 export function custom<const T = unknown>(fn?: CustomFn, code?: keyof ZoudIssues | null | undefined): ZoudCustom<T, T>
+/* @__NO_SIDE_EFFECTS__ */
 export function custom(fn?: CustomFn | null | undefined, code?: keyof ZoudIssues | null | undefined): ZoudCustom {
   prototype ??= getCustomProto()
 

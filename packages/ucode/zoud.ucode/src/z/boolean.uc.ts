@@ -31,6 +31,7 @@ function getBooleanProto() {
   })
 }
 
+/* @__NO_SIDE_EFFECTS__ */
 export function boolean(): ZoudBoolean {
   prototype ??= getBooleanProto()
 

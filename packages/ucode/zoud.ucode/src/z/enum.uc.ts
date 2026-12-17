@@ -98,6 +98,7 @@ function getEnumProto() {
 
 export function _enum<const T extends readonly string[]>(values: T): ZoudEnum<ToEnum<T[number]>>
 export function _enum<const T extends EnumLike>(entries: T): ZoudEnum<T>
+/* @__NO_SIDE_EFFECTS__ */
 export function _enum(arg: EnumLike | string[]): ZoudEnum {
   prototype ??= getEnumProto()
 

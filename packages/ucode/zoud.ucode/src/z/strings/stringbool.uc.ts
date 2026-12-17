@@ -20,6 +20,7 @@ declare module 'zoud.ucode' {
   }
 }
 
+/* @__NO_SIDE_EFFECTS__ */
 export function stringbool(
   opts?:
     | {

@@ -35,6 +35,7 @@ function getInt64Proto() {
   })
 }
 
+/* @__NO_SIDE_EFFECTS__ */
 export function int64(): ZoudInt64 {
   prototype ??= getInt64Proto()
 

@@ -63,6 +63,7 @@ function getLiteralProto() {
 }
 
 export function literal<const S extends LiteralArg>(values: S): ZoudLiteral<Writeable<S>>
+/* @__NO_SIDE_EFFECTS__ */
 export function literal(arg: MaybeArray<TLiteral>): ZoudLiteral {
   prototype ??= getLiteralProto()
 

@@ -29,6 +29,7 @@ function getCoercedStringProto() {
   })
 }
 
+/* @__NO_SIDE_EFFECTS__ */
 export function string(): ZoudCoercedString {
   prototype ??= getCoercedStringProto()
 

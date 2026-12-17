@@ -35,6 +35,7 @@ function getIntProto() {
   })
 }
 
+/* @__NO_SIDE_EFFECTS__ */
 export function int(): ZoudInt {
   prototype ??= getIntProto()
 

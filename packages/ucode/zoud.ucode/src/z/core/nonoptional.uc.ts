@@ -79,6 +79,7 @@ function getNonOptionalProto() {
 }
 
 export function nonoptional<const S extends ZoudCore>(schema: S): ZoudNonOptional<S>
+/* @__NO_SIDE_EFFECTS__ */
 export function nonoptional(schema: ZoudCore): ZoudNonOptional {
   assert(isZoudType(schema), invalidZoudTypeMsg(nonOptionalName))
 

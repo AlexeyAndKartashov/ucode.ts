@@ -56,6 +56,7 @@ function getNullableProto() {
 }
 
 export function nullable<const S extends ZoudCore>(schema: S): ZoudNullable<S>
+/* @__NO_SIDE_EFFECTS__ */
 export function nullable(schema: ZoudCore): ZoudNullable {
   assert(isZoudType(schema), invalidZoudTypeMsg(nullableName))
 

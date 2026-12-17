@@ -31,6 +31,7 @@ function getSymbolProto() {
   })
 }
 
+/* @__NO_SIDE_EFFECTS__ */
 export function symbol(): ZoudSymbol {
   prototype ??= getSymbolProto()
 

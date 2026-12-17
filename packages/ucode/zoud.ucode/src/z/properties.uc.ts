@@ -9,6 +9,7 @@ import { superRefine } from './core/superRefine.uc.ts'
 import { type ObjectShape, object } from './objects/object.uc.ts'
 import { whenIsArray, whenIsPlainObject } from './utils/whens.uc.ts'
 
+/* @__NO_SIDE_EFFECTS__ */
 export function properties<S extends ObjectShape>(shape: S): ZoudCheck<InferOut<S>> {
   const schema = object(shape)
 

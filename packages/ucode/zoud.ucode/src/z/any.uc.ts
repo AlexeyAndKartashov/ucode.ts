@@ -29,6 +29,7 @@ function getAnyProto() {
   })
 }
 
+/* @__NO_SIDE_EFFECTS__ */
 export function any(): ZoudAny {
   prototype ??= getAnyProto()
 

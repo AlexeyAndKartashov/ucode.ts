@@ -9,6 +9,7 @@ export type ZoudSuperRefineParams = {
   when?: ZoudCheckWhen
 }
 
+/* @__NO_SIDE_EFFECTS__ */
 export function superRefine<T>(fn: ZoudSuperRefineFn<T>, params?: ZoudSuperRefineParams | null | undefined): ZoudCheck<T> {
   return createCheck((ctx) => {
     fn(ctx.value, ctx)

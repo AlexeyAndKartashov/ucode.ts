@@ -25,6 +25,7 @@ function isValidCreditCard(input: string): boolean {
   return isLuhnAlgo(replace(input, CC_SANITIZE, ''))
 }
 
+/* @__NO_SIDE_EFFECTS__ */
 export function creditCard() {
   return stringFormat('credit_card', isValidCreditCard)
 }

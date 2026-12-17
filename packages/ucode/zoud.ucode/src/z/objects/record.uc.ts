@@ -195,6 +195,7 @@ export function _record<const K extends RecordArgKey, const V extends RecordArgV
   value: V,
   mode: M,
 ): ZoudRecord<K, V, M>
+/* @__NO_SIDE_EFFECTS__ */
 export function _record(keyType: RecordArgKey, valueType: RecordArgValue, mode: RecordKeysMode): ZoudRecord {
   assert(isZoudType(keyType), invalidZoudTypeMsg(recordName, 'keyType'))
   assert(isZoudType(valueType), invalidZoudTypeMsg(recordName, 'valueType'))
@@ -209,10 +210,12 @@ export function _record(keyType: RecordArgKey, valueType: RecordArgValue, mode: 
   })
 }
 
+/* @__NO_SIDE_EFFECTS__ */
 export function record<const K extends RecordArgKey, const V extends RecordArgValue>(keyType: K, valueType: V): ZoudRecord<K, V, null> {
   return _record(keyType, valueType, null)
 }
 
+/* @__NO_SIDE_EFFECTS__ */
 export function looseRecord<const K extends RecordArgKey, const V extends RecordArgValue>(
   keyType: K,
   valueType: V,
@@ -220,6 +223,7 @@ export function looseRecord<const K extends RecordArgKey, const V extends Record
   return _record(keyType, valueType, 'loose')
 }
 
+/* @__NO_SIDE_EFFECTS__ */
 export function partialRecord<const K extends RecordArgKey, const V extends RecordArgValue>(
   keyType: K,
   valueType: V,

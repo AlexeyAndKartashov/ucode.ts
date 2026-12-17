@@ -111,6 +111,7 @@ function getArrayProto() {
 }
 
 export function array<const S extends ZoudCore>(schema: S): ZoudArray<S>
+/* @__NO_SIDE_EFFECTS__ */
 export function array(schema: ZoudCore): ZoudArray {
   assert(isZoudType(schema), invalidZoudTypeMsg(arrayName))
 

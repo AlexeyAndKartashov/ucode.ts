@@ -28,6 +28,7 @@ function getUnknownProto() {
   })
 }
 
+/* @__NO_SIDE_EFFECTS__ */
 export function unknown(): ZoudUnknown {
   prototype ??= getUnknownProto()
 

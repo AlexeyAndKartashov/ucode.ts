@@ -68,6 +68,7 @@ function getReadonlyProto() {
 }
 
 export function readonly<const S extends ZoudCore>(schema: S): ZoudReadonly<S>
+/* @__NO_SIDE_EFFECTS__ */
 export function readonly(schema: ZoudCore): ZoudReadonly {
   assert(isZoudType(schema), invalidZoudTypeMsg(readonlyName))
 

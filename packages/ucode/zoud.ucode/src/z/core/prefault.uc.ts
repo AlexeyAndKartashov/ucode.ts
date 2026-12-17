@@ -54,6 +54,7 @@ function getPrefaultProto() {
 }
 
 export function prefault<S extends ZoudCore>(schema: S, val: MaybeGetter<InferIn<S>>): ZoudPrefault<S>
+/* @__NO_SIDE_EFFECTS__ */
 export function prefault(schema: ZoudCore, val: unknown): ZoudCore {
   assert(isZoudType(schema), invalidZoudTypeMsg(prefaultName))
 

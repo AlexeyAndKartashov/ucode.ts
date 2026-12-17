@@ -253,6 +253,7 @@ export function getStringProto() {
   })
 }
 
+/* @__NO_SIDE_EFFECTS__ */
 export function string(): ZoudString {
   prototype ??= getStringProto()
 

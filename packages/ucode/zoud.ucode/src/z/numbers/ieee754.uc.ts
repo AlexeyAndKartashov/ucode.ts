@@ -35,6 +35,7 @@ function getIeee754Proto() {
   })
 }
 
+/* @__NO_SIDE_EFFECTS__ */
 export function ieee754(): ZoudIeee754 {
   prototype ??= getIeee754Proto()
 

@@ -21,6 +21,7 @@ type SchemaTest<T extends { [K in keyof T]: { name: K } }> = T
 
 export type ZoudType = ZoudTypes[keyof ZoudTypes]
 
+/* @__NO_SIDE_EFFECTS__ */
 export function isZoudType(schema: unknown): schema is ZoudType {
   return isPlainObject(schema) && _check in schema
 }

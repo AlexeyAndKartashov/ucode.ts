@@ -18,6 +18,7 @@ const versionMap: { [k in UuidVersion as `v${k}`]: k } = {
   v8: 8,
 }
 
+/* @__NO_SIDE_EFFECTS__ */
 export function uuid(opts?: { version?: keyof typeof versionMap | null | undefined } | null | undefined) {
   const version = opts?.version
 
@@ -31,14 +32,17 @@ export function uuid(opts?: { version?: keyof typeof versionMap | null | undefin
   return stringFormat('uuid', pattern)
 }
 
+/* @__NO_SIDE_EFFECTS__ */
 export function uuid4() {
   return uuid({ version: 'v4' })
 }
 
+/* @__NO_SIDE_EFFECTS__ */
 export function uuid6() {
   return uuid({ version: 'v6' })
 }
 
+/* @__NO_SIDE_EFFECTS__ */
 export function uuid7() {
   return uuid({ version: 'v7' })
 }

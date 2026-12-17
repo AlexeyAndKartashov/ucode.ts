@@ -66,6 +66,7 @@ function getLazyProto() {
 }
 
 export function lazy<S extends ZoudCore>(getter: () => S): ZoudLazy<S>
+/* @__NO_SIDE_EFFECTS__ */
 export function lazy(getter: () => ZoudCore): ZoudLazy {
   assert(isFunction(getter), 'Expected function in "lazy" argument')
 

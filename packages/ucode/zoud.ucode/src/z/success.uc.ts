@@ -77,6 +77,7 @@ function getSuccessProto() {
 }
 
 export function success<const S extends ZoudCore>(schema: S): ZoudSuccess<S>
+/* @__NO_SIDE_EFFECTS__ */
 export function success(schema: ZoudCore): ZoudSuccess {
   assert(isZoudType(schema), invalidZoudTypeMsg(successName))
 

@@ -13,6 +13,7 @@ export type ZoudRefineParams = {
   when?: ZoudCheckWhen
 }
 
+/* @__NO_SIDE_EFFECTS__ */
 export function refine<T>(fn: ZoudRefineFn<T>, params?: ZoudRefineParams | null | undefined): ZoudCheck<T> {
   const code = params?.code ?? 'CUSTOM'
   const { abort, path, when } = params ?? {}

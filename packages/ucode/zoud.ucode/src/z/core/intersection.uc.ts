@@ -222,6 +222,7 @@ function getIntersectionProto() {
 }
 
 export function intersection<const L extends ZoudCore, const R extends ZoudCore>(left: L, right: R): ZoudIntersection<L, R>
+/* @__NO_SIDE_EFFECTS__ */
 export function intersection(left: ZoudCore, right: ZoudCore): ZoudIntersection {
   assert(isZoudType(left), invalidZoudTypeMsg(intersectionName, 'left'))
   assert(isZoudType(right), invalidZoudTypeMsg(intersectionName, 'right'))

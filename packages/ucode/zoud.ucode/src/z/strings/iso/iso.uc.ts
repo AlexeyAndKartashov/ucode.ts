@@ -5,10 +5,12 @@
 import { regexes } from '../../regexes/index.uc.ts'
 import { stringFormat } from '../stringFormat.ts'
 
+/* @__NO_SIDE_EFFECTS__ */
 export function datetime(opts?: { precision?: number | null; offset?: boolean; local?: boolean } | null | undefined) {
   return stringFormat('datetime', regexes.datetime(opts))
 }
 
+/* @__NO_SIDE_EFFECTS__ */
 export function time(
   opts?:
     | {
@@ -21,10 +23,12 @@ export function time(
   return stringFormat('time', regexes.time(opts))
 }
 
+/* @__NO_SIDE_EFFECTS__ */
 export function date() {
   return stringFormat('date', regexes.date)
 }
 
+/* @__NO_SIDE_EFFECTS__ */
 export function duration(opts?: { pattern?: RegExp | null | undefined } | null | undefined) {
   return stringFormat('duration', opts?.pattern ?? regexes.duration)
 }

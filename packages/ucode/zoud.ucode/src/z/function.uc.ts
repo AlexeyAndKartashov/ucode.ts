@@ -125,6 +125,7 @@ export function _function<In extends ZoudFunctionArgInput = ZoudFunctionArgInput
   input: In
   output: Out
 }): ZoudFunction<In, Out>
+/* @__NO_SIDE_EFFECTS__ */
 export function _function(params?: { input?: ZoudFunctionArgInput | ReadonlyArray<ZoudCore>; output?: ZoudCore }): ZoudFunction {
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   const inputSchema = isArray(params?.input) ? tuple(params?.input as any) : (params?.input ?? array(unknown()))

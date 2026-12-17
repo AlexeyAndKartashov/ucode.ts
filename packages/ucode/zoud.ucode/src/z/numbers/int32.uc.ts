@@ -35,6 +35,7 @@ function getInt32Proto() {
   })
 }
 
+/* @__NO_SIDE_EFFECTS__ */
 export function int32(): ZoudInt32 {
   prototype ??= getInt32Proto()
 

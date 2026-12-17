@@ -31,6 +31,7 @@ function getNanProto() {
   })
 }
 
+/* @__NO_SIDE_EFFECTS__ */
 export function nan(): ZoudNaN {
   prototype ??= getNanProto()
 

@@ -163,6 +163,7 @@ export function getUnionProto() {
 let prototype: ReturnType<typeof getUnionProto>
 
 export function union<const O extends UnionArg>(options: O): ZoudUnion<O>
+/* @__NO_SIDE_EFFECTS__ */
 export function union(options: UnionArg): ZoudUnion {
   let idx = -1
   for (const schema of options) {

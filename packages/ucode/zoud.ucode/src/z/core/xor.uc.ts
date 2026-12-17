@@ -95,6 +95,7 @@ function getXorProto() {
 let prototype: ReturnType<typeof getXorProto>
 
 export function xor<const O extends XorArg>(options: O): ZoudXor<O>
+/* @__NO_SIDE_EFFECTS__ */
 export function xor(options: XorArg): ZoudXor {
   let idx = -1
   for (const schema of options) {

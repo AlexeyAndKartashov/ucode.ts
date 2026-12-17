@@ -122,6 +122,7 @@ function getStringFormatProto() {
   })
 }
 
+/* @__NO_SIDE_EFFECTS__ */
 export function url(opts?: UrlOpts | null | undefined): ZoudUrl {
   prototype ??= getStringFormatProto()
 
@@ -133,6 +134,7 @@ export function url(opts?: UrlOpts | null | undefined): ZoudUrl {
   })
 }
 
+/* @__NO_SIDE_EFFECTS__ */
 export const httpUrl = (opts?: Omit<UrlOpts, 'hostname' | 'protocol'> | null | undefined) => {
   return url({ ...opts, hostname: regexes.domain, protocol: regexes.httpProtocol })
 }

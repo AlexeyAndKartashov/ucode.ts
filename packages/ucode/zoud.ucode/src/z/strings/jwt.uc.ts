@@ -38,6 +38,7 @@ function isValidJWT(token: string, algorithm: JWTAlgorithm | null = null): boole
   }
 }
 
+/* @__NO_SIDE_EFFECTS__ */
 export function jwt(opts?: { alg?: JWTAlgorithm | null | undefined }) {
   return stringFormat('jwt', (arg) => isValidJWT(arg, opts?.alg ?? null))
 }

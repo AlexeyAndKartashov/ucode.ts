@@ -5,6 +5,7 @@
 import { regexes } from '../regexes/index.uc.ts'
 import { stringFormat } from './stringFormat.ts'
 
+/* @__NO_SIDE_EFFECTS__ */
 export function hex() {
   return stringFormat('hex', regexes.hex)
 }

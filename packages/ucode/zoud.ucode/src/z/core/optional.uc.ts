@@ -80,6 +80,7 @@ function getOptionalProto() {
 }
 
 export function optional<const S extends ZoudCore>(schema: S): ZoudOptional<S>
+/* @__NO_SIDE_EFFECTS__ */
 export function optional(schema: ZoudCore): ZoudOptional {
   assert(isZoudType(schema), invalidZoudTypeMsg(optionalName))
 

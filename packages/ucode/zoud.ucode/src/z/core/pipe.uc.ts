@@ -38,6 +38,7 @@ function getPipeProto() {
   })
 }
 
+/* @__NO_SIDE_EFFECTS__ */
 export function pipe<const A extends ZoudCore, B extends ZoudCore<unknown, InferOut<A>>>(
   input: A,
   output: B | ZoudCore<unknown, InferOut<A>>,

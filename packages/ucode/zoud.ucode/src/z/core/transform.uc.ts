@@ -31,6 +31,7 @@ function getTransformProto() {
 }
 
 export function transform<I = unknown, O = I>(transformFn: TransformFn<I, O>): ZoudTransform<O, I>
+/* @__NO_SIDE_EFFECTS__ */
 export function transform(transformFn: TransformFn): ZoudTransform {
   prototype ??= getTransformProto()
 

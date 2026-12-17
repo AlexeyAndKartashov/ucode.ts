@@ -47,6 +47,7 @@ function getStringFormatProto() {
   })
 }
 
+/* @__NO_SIDE_EFFECTS__ */
 export function stringFormat<const N extends string>(name: N, regExpOrFn: RegExp | ZoudStringFormatFn): ZoudStringFormat<N>
 export function stringFormat(name: string, regExpOrFn: RegExp | ZoudStringFormatFn): ZoudStringFormat {
   prototype ??= getStringFormatProto()

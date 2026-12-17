@@ -25,6 +25,7 @@ export function isValidIBAN(input: string): boolean {
   return isIso7064Mod97(input)
 }
 
+/* @__NO_SIDE_EFFECTS__ */
 export function iban() {
   return stringFormat('iban', isValidIBAN)
 }

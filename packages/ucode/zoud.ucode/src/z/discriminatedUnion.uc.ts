@@ -168,6 +168,7 @@ export function discriminatedUnion<const Disc extends DiscriminatedUnionArgDisc,
   options: V,
   opts?: { unionFallback?: boolean; inclusive?: boolean } | null | undefined,
 ): ZoudDiscriminatedUnion<V, Disc>
+/* @__NO_SIDE_EFFECTS__ */
 export function discriminatedUnion(
   disc: DiscriminatedUnionArgDisc,
   options: DiscriminatedUnionArg,

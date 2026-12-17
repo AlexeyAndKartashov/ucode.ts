@@ -54,6 +54,7 @@ function getExactOptionalProto() {
   })
 }
 export function exactOptional<const S extends ZoudCore>(schema: S): ZoudExactOptional<S>
+/* @__NO_SIDE_EFFECTS__ */
 export function exactOptional(schema: ZoudCore): ZoudExactOptional {
   assert(isZoudType(schema), invalidZoudTypeMsg(exactOptionalName))
 

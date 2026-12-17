@@ -31,6 +31,7 @@ function getInfinityProto() {
   })
 }
 
+/* @__NO_SIDE_EFFECTS__ */
 export function infinity(): ZoudInfinity {
   prototype ??= getInfinityProto()
 

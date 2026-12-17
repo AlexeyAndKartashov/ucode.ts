@@ -61,6 +61,7 @@ type ToZoudTarget<S extends ZoudCore, T> =
       : S & ToZoudMismatch<T, S>
     : S & ToZoudMismatch<T, S>
 
+/* @__NO_SIDE_EFFECTS__ */
 export function toZoud<T>() {
   return <S extends ZoudCore<T>>(s: ToZoudEqual<Infer<S>, T> extends true ? S : ToZoudTarget<S, T>): S => s as S
 }

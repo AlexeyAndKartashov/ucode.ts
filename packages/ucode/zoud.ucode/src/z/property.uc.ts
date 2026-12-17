@@ -11,6 +11,7 @@ import { invalidZoudTypeMsg, isZoudType } from './core/type.uc.ts'
 import { object } from './objects/object.uc.ts'
 import { whenIsArray, whenIsPlainObject } from './utils/whens.uc.ts'
 
+/* @__NO_SIDE_EFFECTS__ */
 export function property<P extends PropertyKey, S extends ZoudCore>(prop: P, schema: S): ZoudCheck<{ [K in P]: InferOut<S> }> {
   assert(isZoudType(schema), invalidZoudTypeMsg('property', prop))
 

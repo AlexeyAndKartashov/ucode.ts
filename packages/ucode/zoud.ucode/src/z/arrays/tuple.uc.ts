@@ -205,6 +205,7 @@ function getTupleProto() {
 function tupleSchema<T extends readonly [ZoudCore, ...ZoudCore[]]>(items: T, rest?: null | undefined): ZoudTuple<T, null>
 function tupleSchema<T extends readonly [ZoudCore, ...ZoudCore[]], Rest extends ZoudCore>(items: T, rest: Rest): ZoudTuple<T, Rest>
 function tupleSchema(items: []): ZoudTuple<[], null>
+/* @__NO_SIDE_EFFECTS__ */
 function tupleSchema(items: TupleArg, rest?: ZoudCore | null | undefined): ZoudTuple {
   for (const schema of items) {
     assert(isZoudType(schema), invalidZoudTypeMsg(tupleName, 'tuple'))

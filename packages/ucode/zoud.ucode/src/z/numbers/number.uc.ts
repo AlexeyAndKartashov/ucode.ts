@@ -165,6 +165,7 @@ export function getNumberProto(): ReturnType<typeof _getNumberProto> {
   return (prototype ??= _getNumberProto())
 }
 
+/* @__NO_SIDE_EFFECTS__ */
 export function number(): ZoudNumber {
   return setPrototypeOf<ZoudNumber>()(getNumberProto())({ name: numberName })
 }

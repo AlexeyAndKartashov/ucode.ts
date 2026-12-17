@@ -19,6 +19,7 @@ function isValidBase64(data: string): data is Base64 {
   }
 }
 
+/* @__NO_SIDE_EFFECTS__ */
 export function base64() {
   return stringFormat('base64', isValidBase64)
 }
@@ -34,6 +35,7 @@ function isValidBase64URL(data: string): boolean {
   return isValidBase64(padded)
 }
 
+/* @__NO_SIDE_EFFECTS__ */
 export function base64url() {
   return stringFormat('base64url', isValidBase64URL)
 }

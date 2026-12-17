@@ -36,6 +36,7 @@ function getNullProto() {
   })
 }
 
+/* @__NO_SIDE_EFFECTS__ */
 export function _null(): ZoudNull {
   prototype ??= getNullProto()
 

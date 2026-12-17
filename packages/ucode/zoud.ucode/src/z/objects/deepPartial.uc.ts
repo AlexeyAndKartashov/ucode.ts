@@ -28,6 +28,7 @@ import { _catchall, _object } from './object.uc.ts'
 import { _mode, _record } from './record.uc.ts'
 
 export function deepPartial<V extends ZoudCore>(schema: V): DeepPartial<V>
+/* @__NO_SIDE_EFFECTS__ */
 export function deepPartial(schema: ZoudCore): DeepPartial<ZoudCore> {
   assert(isZoudType(schema), invalidZoudTypeMsg())
 

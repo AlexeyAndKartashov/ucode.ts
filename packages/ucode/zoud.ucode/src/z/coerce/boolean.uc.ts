@@ -27,6 +27,7 @@ function getCoercedBooleanProto() {
   })
 }
 
+/* @__NO_SIDE_EFFECTS__ */
 export function boolean(): ZoudCoercedBoolean {
   prototype ??= getCoercedBooleanProto()
 

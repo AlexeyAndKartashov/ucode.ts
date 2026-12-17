@@ -206,7 +206,7 @@ function partial(this: ZoudObject, mask?: Mask | null | undefined): ZoudObject {
   }
 
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
-  return _object(shape as any, this[_catchall] as any)
+  return /* @__PURE__ */ _object(shape as any, this[_catchall] as any)
 }
 
 function exactPartial<
@@ -242,7 +242,7 @@ function exactPartial(this: ZoudObject, mask?: Mask | null | undefined): ZoudObj
   }
 
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
-  return _object(shape as any, this[_catchall] as any)
+  return /* @__PURE__ */ _object(shape as any, this[_catchall] as any)
 }
 
 function required<
@@ -276,7 +276,7 @@ function required(this: ZoudObject, mask?: Mask | null | undefined): ZoudObject 
   }
 
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
-  return _object(shape as any, this[_catchall] as any)
+  return /* @__PURE__ */ _object(shape as any, this[_catchall] as any)
 }
 
 let prototype: ReturnType<typeof getObjectProto>
@@ -397,15 +397,15 @@ function getObjectProto() {
       assert(isZoudType(arg), invalidZoudTypeMsg(objectName, 'catchall'))
 
       // eslint-disable-next-line @typescript-eslint/no-explicit-any
-      return _object(this.shape, arg as any)
+      return /* @__PURE__ */ _object(this.shape, arg as any)
     },
 
     strip() {
-      return _object(this.shape, null as unknown as ConfigStrip)
+      return /* @__PURE__ */ _object(this.shape, null as unknown as ConfigStrip)
     },
 
     loose() {
-      return _object(this.shape, unknown() as unknown as ConfigLoose)
+      return /* @__PURE__ */ _object(this.shape, unknown() as unknown as ConfigLoose)
     },
 
     passthrough() {
@@ -413,7 +413,7 @@ function getObjectProto() {
     },
 
     strict() {
-      return _object(this.shape, never() as unknown as ConfigLoose)
+      return /* @__PURE__ */ _object(this.shape, never() as unknown as ConfigLoose)
     },
 
     partial,
@@ -437,13 +437,13 @@ function getObjectProto() {
       }
 
       // eslint-disable-next-line @typescript-eslint/no-explicit-any
-      return _object({ ...this.shape, ...shape } as any, this[_catchall] as any)
+      return /* @__PURE__ */ _object({ ...this.shape, ...shape } as any, this[_catchall] as any)
     },
 
     // safeExtend_typeLevel(shape) {
     //   assert(isPlainObject(shape), 'Invalid input to safeExtend_typeLevel: expected a plain object')
 
-    //   return objectFactory({ ...this.shape, ...shape } as any, this[_catchall])
+    //   return _object({ ...this.shape, ...shape } as any, this[_catchall])
     // },
 
     pick(mask) {
@@ -460,7 +460,7 @@ function getObjectProto() {
       }
 
       // eslint-disable-next-line @typescript-eslint/no-explicit-any
-      return _object(shape as any, this[_catchall] as any)
+      return /* @__PURE__ */ _object(shape as any, this[_catchall] as any)
     },
 
     omit(mask) {
@@ -477,7 +477,7 @@ function getObjectProto() {
       }
 
       // eslint-disable-next-line @typescript-eslint/no-explicit-any
-      return _object(shape as any, this[_catchall] as any)
+      return /* @__PURE__ */ _object(shape as any, this[_catchall] as any)
     },
   })
 }
@@ -485,12 +485,13 @@ function getObjectProto() {
 export const _object = objectFactory
 
 function objectFactory<const A extends ObjectShapeLoose, const E extends ZoudObjectConfig>(shape: A, catchall: E | null): ZoudObject<A, E>
+/* @__NO_SIDE_EFFECTS__ */
 function objectFactory(shape: ObjectShapeLoose, catchall: ZoudObjectConfig | null): ZoudObject {
   for (const key in shape) {
     assert(isZoudType(shape[key]), invalidZoudTypeMsg(objectName, key))
   }
 
-  prototype ??= getObjectProto()
+  prototype ??= /* @__PURE__ */ getObjectProto()
 
   return setPrototypeOf<ZoudObject>()(prototype)({
     name: objectName,
@@ -502,18 +503,21 @@ function objectFactory(shape: ObjectShapeLoose, catchall: ZoudObjectConfig | nul
 export function object<const A extends ObjectShapeLoose = Partial<Record<never, ZoudCore>>>(
   shape?: A,
 ): ZoudObject<Writeable<A>, ConfigStrip>
+/* @__NO_SIDE_EFFECTS__ */
 export function object(shape?: ObjectShapeLoose): ZoudObject {
-  return _object(shape ?? {}, null as unknown as ConfigStrip)
+  return /* @__PURE__ */ _object(shape ?? {}, null as unknown as ConfigStrip)
 }
 
 export function looseObject<const A extends ObjectShapeLoose>(shape: A): ZoudObject<Writeable<A>, ConfigLoose>
+/* @__NO_SIDE_EFFECTS__ */
 export function looseObject(shape: ObjectShapeLoose): ZoudObject {
-  return _object(shape, unknown() as unknown as ConfigLoose)
+  return /* @__PURE__ */ _object(shape, unknown() as unknown as ConfigLoose)
 }
 
 export function strictObject<const A extends ObjectShapeLoose>(shape: A): ZoudObject<Writeable<A>, ConfigStrict>
+/* @__NO_SIDE_EFFECTS__ */
 export function strictObject(shape: ObjectShapeLoose): ZoudObject {
-  return _object(shape, never() as unknown as ConfigStrict)
+  return /* @__PURE__ */ _object(shape, never() as unknown as ConfigStrict)
 }
 
 function unrecognizedKeyMsg(key: PropertyKey): string {

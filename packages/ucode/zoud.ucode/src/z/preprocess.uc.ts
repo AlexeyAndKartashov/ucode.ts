@@ -39,6 +39,7 @@ function getPreprocessProto() {
 }
 
 export function preprocess<T extends ZoudCore, O, I = unknown>(fn: TransformFn<I, O>, schema: T): ZoudPreprocess<T, I>
+/* @__NO_SIDE_EFFECTS__ */
 export function preprocess(fn: TransformFn, schema: ZoudCore): ZoudPreprocess {
   assert(isZoudType(schema), invalidZoudTypeMsg(preprocessName, 'schema'))
 

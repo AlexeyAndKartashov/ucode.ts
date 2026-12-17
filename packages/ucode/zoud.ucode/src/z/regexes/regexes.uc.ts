@@ -16,6 +16,7 @@ export const ulid: RegExp = /^[0-7][0-9A-HJKMNP-TV-Za-hjkmnp-tv-z]{25}$/
 export const xid: RegExp = /^[0-9a-vA-V]{20}$/
 export const ksuid: RegExp = /^[A-Za-z0-9]{27}$/
 export const nanoid: RegExp = /^[a-zA-Z0-9_-]{21}$/
+/* @__NO_SIDE_EFFECTS__ */
 export function nanoidOfLength(length: number): RegExp {
   return regexp(`^[a-zA-Z0-9_-]{${length}}$`)
 }
@@ -71,6 +72,7 @@ export const sha512_base64url: RegExp = /*@__PURE__*/ fixedBase64url(86)
 //   return regexp(`^(?:[0-9A-F]{2}${escapedDelim}){5}[0-9A-F]{2}$|^(?:[0-9a-f]{2}${escapedDelim}){5}[0-9a-f]{2}$`)
 //   return regexp(`^([0-9A-F]{2}${escapedDelim}){5}[0-9A-F]{2}$|^([0-9a-f]{2}${escapedDelim}){5}[0-9a-f]{2}$`)
 // }
+/* @__NO_SIDE_EFFECTS__ */
 export const mac = (delimiter?: string | null | undefined): RegExp => {
   const d = escapeRegex(delimiter ?? ':')
 
@@ -127,6 +129,7 @@ export const uuid =
   /^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$/
 
 /** Returns a regex for validating an RFC 9562/4122 UUID. */
+/* @__NO_SIDE_EFFECTS__ */
 export const getUuid = (version?: number | null | undefined): RegExp => {
   return version ? regexp(`^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-${version}[0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12})$`) : uuid
 }
@@ -193,6 +196,7 @@ function timeSource(args?: { precision?: number | null | undefined; seconds?: bo
 
   return regex
 }
+/* @__NO_SIDE_EFFECTS__ */
 export function time(
   args:
     | {
@@ -206,6 +210,7 @@ export function time(
 }
 
 // Adapted from https://stackoverflow.com/a/3143231
+/* @__NO_SIDE_EFFECTS__ */
 export function datetime(args?: { precision?: number | null; offset?: boolean; local?: boolean } | null | undefined): RegExp {
   const opts = ['Z']
   // if (args.offset) opts.push(`([+-]\\d{2}:\\d{2})`);

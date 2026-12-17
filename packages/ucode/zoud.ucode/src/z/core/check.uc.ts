@@ -9,6 +9,7 @@ import type { Ctx } from './utils/context.uc.ts'
 import type { Issue } from './utils/issue.uc.ts'
 import { _checks, _ctx, _hasWhenableChecks } from './utils/symbols.uc.ts'
 
+/* @__NO_SIDE_EFFECTS__ */
 export function check<T>(fn: ZoudCheckFn<T>): ZoudCheck<T> {
   return createCheck(fn)
 }
