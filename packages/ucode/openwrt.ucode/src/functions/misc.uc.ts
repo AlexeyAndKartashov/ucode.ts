@@ -5,7 +5,7 @@
 import type { Maybe } from 'loudash.ucode/types'
 import { type Cidr4, type Cidr4Pool, type Cidr4Raw, calculateCidr4Pool } from 'address.ucode'
 import { readfile } from 'fs'
-import { includes, isEmpty, isNaN, isNonEmpty, isString } from 'loudash.ucode'
+import { findMap, includes, isEmpty, isNaN, isNonEmpty } from 'loudash.ucode'
 import { forEach, joinNonEmpty, parseInt } from 'loudash.ucode'
 import { exec } from 'system.ucode'
 
@@ -99,7 +99,18 @@ export function getCmdlineVar(name: string): Maybe<string> {
   const cmdline = readfile('/proc/cmdline')
   if (isEmpty(cmdline)) return null
 
-  const matched = match(cmdline, regexp(`\\b${name}(?:=([^\\s]+))?\\b`))?.[1]
+  const val = findMap(split(trim(cmdline), /[[:space:]]+/), (item) => {
+    if (index(item, `${name}=`) === 0) {
+      const val = substr(item, length(name) + 1)
+      return val ? val : null
+    }
+    return null
+  })
 
-  return isString(matched) ? matched : null
+  return val
+
+  // const re = regexp(`(^|[[:space:]])${name}(=([^[:space:]]+))?($|[[:space:]])`)
+  // const matched = match(cmdline, re)?.[3]
+
+  // return isString(matched) ? matched : null
 }

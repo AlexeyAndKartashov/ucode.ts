@@ -77,7 +77,7 @@ export function toIeee754(arg: number): Ieee754 | null {
   )
 }
 
-const numRe = /^-?\d+(?:\.\d+)?$/
+const numRe = /^-?\d+(\.\d+)?$/
 
 export type StrLikeNum = Brand<string, 'StrLikeNum'>
 
@@ -85,7 +85,7 @@ export function isNumberLike(arg: string): arg is StrLikeNum {
   return !!match(arg, numRe)
 }
 
-const digitsRe = /^[0-9]+$/
+const digitsRe = /^\d+$/
 
 export function isDigitsOnly(arg: string): boolean {
   return !!match(arg, digitsRe)
