@@ -88,8 +88,9 @@ export const mac = (delimiter?: string | null | undefined): RegExp => {
 // URL
 //////////////
 
-// export const domain: RegExp = /^(?=.{1,253}$)([a-zA-Z0-9](?:[a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?\.)+[a-zA-Z]{2,63}$/
-export const domain: RegExp = /^(?=.{1,253}$)([a-zA-Z0-9]([a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?\.)+[a-zA-Z]{2,63}$/
+// Hostname parsing separately enforces the 253-character DNS wire-format limit;
+// ERE has no lookahead for expressing that whole-string constraint here.
+export const domain: RegExp = /^([a-zA-Z0-9]([a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?\.)+[a-zA-Z]{2,63}$/
 
 export const httpProtocol: RegExp = /^https?$/
 
@@ -109,7 +110,8 @@ export const html5Email: RegExp =
 
 /** The classic emailregex.com regex for RFC 5322-compliant emails */
 export const rfc5322Email =
-  /^(([^<>()[\]\\.,;:\s@"]+(\.[^<>()[\]\\.,;:\s@"]+)*)|(".+"))@((\[[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}])|(([a-zA-Z\-0-9]+\.)+[a-zA-Z]{2,}))$/
+  //  /^(([^<>()[\]\\.,;:\s@"]+(\.[^<>()[\]\\.,;:\s@"]+)*)|(".+"))@((\[[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}])|(([a-zA-Z\-0-9]+\.)+[a-zA-Z]{2,}))$/
+  /^(([^<>()[\]\\.,;[:space:]@"]+(\.[^<>()[\]\\.,;[:space:]@"]+)*)|(".+"))@((\[[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}])|(([a-zA-Z\-0-9]+\.)+[a-zA-Z]{2,}))$/
 
 // /** A loose regex that allows Unicode characters, enforces length limits, and that's about it. */
 // export const unicodeEmail = /^[^\s@"]{1,64}@[^\s@]{1,255}$/u
@@ -159,7 +161,7 @@ export const currencyCode: RegExp =
   /^(AED|AFN|ALL|AMD|AOA|ARS|AUD|AWG|AZN|BAM|BBD|BDT|BHD|BIF|BMD|BND|BOB|BOV|BRL|BSD|BTN|BWP|BYN|BZD|CAD|CDF|CHE|CHF|CHW|CLF|CLP|CNY|COP|COU|CRC|CUP|CVE|CZK|DJF|DKK|DOP|DZD|EGP|ERN|ETB|EUR|FJD|FKP|GBP|GEL|GHS|GIP|GMD|GNF|GTQ|GYD|HKD|HNL|HTG|HUF|IDR|ILS|INR|IQD|IRR|ISK|JMD|JOD|JPY|KES|KGS|KHR|KMF|KPW|KRW|KWD|KYD|KZT|LAK|LBP|LKR|LRD|LSL|LYD|MAD|MDL|MGA|MKD|MMK|MNT|MOP|MRU|MUR|MVR|MWK|MXN|MXV|MYR|MZN|NAD|NGN|NIO|NOK|NPR|NZD|OMR|PAB|PEN|PGK|PHP|PKR|PLN|PYG|QAR|RON|RSD|RUB|RWF|SAR|SBD|SCR|SDG|SEK|SGD|SHP|SLE|SOS|SRD|SSP|STN|SVC|SYP|SZL|THB|TJS|TMT|TND|TOP|TRY|TTD|TWD|TZS|UAH|UGX|USD|USN|UYI|UYU|UYW|UZS|VED|VES|VND|VUV|WST|XAD|XAF|XAG|XAU|XBA|XBB|XBC|XBD|XCD|XCG|XDR|XOF|XPD|XPF|XPT|XSU|XTS|XUA|XXX|YER|ZAR|ZMW|ZWG)$/
 
 // iban electronic format: 2-letter country, check digits 02-98 (the only values `98 - remainder` can produce), 11-30 bban characters
-export const iban: RegExp = /^[A-Z]{2}(?!00|01|99)\d{2}[A-Z0-9]{11,30}$/
+export const iban: RegExp = /^[A-Z]{2}(0[2-9]|[1-8][0-9]|9[0-8])[A-Z0-9]{11,30}$/
 
 //////////////
 // ISO
@@ -226,12 +228,22 @@ export function datetime(args?: { precision?: number | null; offset?: boolean; l
   return regexp(`^${dateSource}T(${timeRegex})$`)
 }
 
-/** ISO 8601-1 duration regex. Does not support the 8601-2 extensions like negative durations or fractional/negative components. */
-// export const duration: RegExp = /^P(?:(\d+W)|(?!.*W)(?=\d|T\d)(\d+Y)?(\d+M)?(\d+D)?(T(?=\d)(\d+H)?(\d+M)?(\d+([.,]\d+)?S)?)?)$/
-export const duration: RegExp = /^P((\d+W)|(?!.*W)(?=\d|T\d)(\d+Y)?(\d+M)?(\d+D)?(T(?=\d)(\d+H)?(\d+M)?(\d+([.,]\d+)?S)?)?)$/
-
-/** Implements ISO 8601-2 extensions like explicit +- prefixes, mixing weeks with other units, and fractional/negative components. */
 // export const extendedDuration: RegExp =
 //   /^[-+]?P(?!$)(?:(?:[-+]?\d+Y)|(?:[-+]?\d+[.,]\d+Y$))?(?:(?:[-+]?\d+M)|(?:[-+]?\d+[.,]\d+M$))?(?:(?:[-+]?\d+W)|(?:[-+]?\d+[.,]\d+W$))?(?:(?:[-+]?\d+D)|(?:[-+]?\d+[.,]\d+D$))?(?:T(?=[\d+-])(?:(?:[-+]?\d+H)|(?:[-+]?\d+[.,]\d+H$))?(?:(?:[-+]?\d+M)|(?:[-+]?\d+[.,]\d+M$))?(?:[-+]?\d+(?:[.,]\d+)?S)?)??$/
-export const extendedDuration: RegExp =
-  /^[-+]?P(?!$)(([-+]?\d+Y)|([-+]?\d+[.,]\d+Y$))?(([-+]?\d+M)|([-+]?\d+[.,]\d+M$))?(([-+]?\d+W)|([-+]?\d+[.,]\d+W$))?(([-+]?\d+D)|([-+]?\d+[.,]\d+D$))?(T(?=[\d+-])(([-+]?\d+H)|([-+]?\d+[.,]\d+H$))?(([-+]?\d+M)|([-+]?\d+[.,]\d+M$))?([-+]?\d+([.,]\d+)?S)?)??$/
+
+/** ISO 8601-1 duration regex. Does not support the 8601-2 extensions like negative durations or fractional/negative components. */
+const durationTime = '(\\d+H)(\\d+M)?(\\d+([.,]\\d+)?S)?|(\\d+M)(\\d+([.,]\\d+)?S)?|\\d+([.,]\\d+)?S'
+const durationDate = '(\\d+Y)(\\d+M)?(\\d+D)?|(\\d+M)(\\d+D)?|\\d+D'
+export const duration: RegExp = regexp(`^P(\\d+W|(${durationDate})(T(${durationTime}))?|T(${durationTime}))$`)
+
+/** Implements ISO 8601-2 extensions like explicit +- prefixes, mixing weeks with other units, and fractional/negative components. */
+const extendedYear = '([-+]?\\d+Y|[-+]?\\d+[.,]\\d+Y$)'
+const extendedMonth = '([-+]?\\d+M|[-+]?\\d+[.,]\\d+M$)'
+const extendedWeek = '([-+]?\\d+W|[-+]?\\d+[.,]\\d+W$)'
+const extendedDay = '([-+]?\\d+D|[-+]?\\d+[.,]\\d+D$)'
+const extendedHour = '([-+]?\\d+H|[-+]?\\d+[.,]\\d+H$)'
+const extendedMinute = '([-+]?\\d+M|[-+]?\\d+[.,]\\d+M$)'
+const extendedSecond = '([-+]?\\d+([.,]\\d+)?S)'
+const extendedDate = `(${extendedYear}${extendedMonth}?${extendedWeek}?${extendedDay}?|${extendedMonth}${extendedWeek}?${extendedDay}?|${extendedWeek}${extendedDay}?|${extendedDay})`
+const extendedTime = `(${extendedHour}${extendedMinute}?${extendedSecond}?|${extendedMinute}${extendedSecond}?|${extendedSecond})`
+export const extendedDuration: RegExp = regexp(`^[-+]?P((${extendedDate}(T${extendedTime})?)|T${extendedTime})$`)

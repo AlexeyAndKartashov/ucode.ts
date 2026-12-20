@@ -10,6 +10,15 @@ subset used by this toolchain: runtime `typeof`, `instanceof`, classes,
 accessors, async functions and `await`, generators, `using`, labels, and
 well-known symbols such as `Symbol.iterator`.
 
+The `ucode-ts/no-unsupported-regexp-syntax` rule checks statically known
+regular expressions for common constructs outside ucode's ERE-based engine,
+including lookarounds, non-capturing and named groups, inline modifiers, and
+lazy or possessive quantifiers. It also checks statically known string and
+template-literal arguments to `regexp()`. Dynamic patterns cannot be checked.
+Where possible, the diagnostic suggests an alternative, such as using a
+capturing group in place of a non-capturing group. This is a targeted check for
+known incompatibilities, not a complete ERE parser.
+
 Type-only queries such as `typeof value` in a type annotation, `.d.ts` files,
 ordinary `get()` and `set()` methods, and calls to a project-provided `Symbol()`
 are not subject to those restrictions. The config also allows the

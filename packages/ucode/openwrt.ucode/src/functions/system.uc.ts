@@ -67,7 +67,7 @@ export function getMacLabel(): Maybe<MacAddr> {
   return getMacLabelDt() ?? getMacLabelJson() ?? null
 }
 
-const macStripCharsRe = /["\s.:-]/g
+const macStripCharsRe = /["[:space:].:-]/g
 const macInvalidCharsRe = /[^a-fA-F0-9]/
 
 /**
@@ -114,7 +114,7 @@ export function findMtdCharDev(name: Maybe<undefined | string>): Maybe<string> {
   return isDir ? `${prefix}/${index}` : `${prefix}${index}`
 }
 
-const lineWhiteSpacesRe = /[\s\t\n]/g
+const lineWhiteSpacesRe = /[[:space:]]/g
 
 /**
  * `get_mac_ascii`
