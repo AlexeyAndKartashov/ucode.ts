@@ -9,6 +9,13 @@ When documenting or typing a runtime API, verify its behavior against the
 relevant upstream OpenWrt or ucode source, including the C implementation where
 applicable. Do not assume that ucode behaves like JavaScript.
 
+ucode supports ERE (Extended Regular Expressions), not PCRE. Do not use PCRE-only
+syntax in code or examples intended to run in ucode.
+
+ucode natively supports 64-bit integers, but does not support JavaScript `BigInt`
+or the `n` integer literal suffix. Do not use either in code or examples intended
+to run in ucode.
+
 - `packages/@ucode-ts/` contains the main tooling and configuration for ucode.
 - `packages/@aak-core/` and `packages/@aak-utils/` contain shared configuration
   and utilities.
