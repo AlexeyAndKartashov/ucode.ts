@@ -1,5 +1,5 @@
 {
-  "name": "searchfiles",
+  "name": "@aak-utils/searchfiles",
   "version": "1.0.0",
   "description": "Node.js CLI for searching files by glob patterns with gitignore-style ignore rules",
   "keywords": [
@@ -56,5 +56,8 @@
   },
   "engines": {
     "node": ">=24.16.0"
+  },
+  "publishConfig": {
+    "access": "public"
   }
 }

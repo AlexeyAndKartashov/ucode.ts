@@ -5,14 +5,14 @@
 CLI для Node.js, который ищет файлы по glob-шаблонам с правилами исключения в стиле gitignore и, при необходимости, удаляет найденное. Пакет построен на `fast-glob` и предназначен для замены разрозненных цепочек команд `find`/`rm` в скриптах.
 
 ```sh
-npm i -D searchfiles
+npm i -D @aak-utils/searchfiles
 pnpm exec searchfiles 'src/**/*.ts'
 ```
 
 Либо запустите без установки:
 
 ```sh
-pnpm dlx searchfiles 'src/**/*.ts'
+pnpm dlx --package @aak-utils/searchfiles searchfiles 'src/**/*.ts'
 ```
 
 Пакету требуется Node.js 24.

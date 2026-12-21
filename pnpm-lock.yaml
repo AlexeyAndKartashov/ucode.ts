@@ -546,7 +546,7 @@ importers:
       prettier:
         specifier: 'catalog:'
         version: 3.8.1
-      searchfiles:
+      '@aak-utils/searchfiles':
         specifier: workspace:*
         version: link:packages/searchfiles
       tsconfig.node:

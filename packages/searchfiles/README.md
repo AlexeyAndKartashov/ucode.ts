@@ -7,14 +7,14 @@ rules and optional deletion of matches. It is built on `fast-glob` and is meant
 to replace one-off `find`/`rm` chains in scripts.
 
 ```sh
-npm i -D searchfiles
+npm i -D @aak-utils/searchfiles
 pnpm exec searchfiles 'src/**/*.ts'
 ```
 
 Or run it without installing:
 
 ```sh
-pnpm dlx searchfiles 'src/**/*.ts'
+pnpm dlx --package @aak-utils/searchfiles searchfiles 'src/**/*.ts'
 ```
 
 The package requires Node.js 24.
