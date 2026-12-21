@@ -49,7 +49,7 @@ referenced by the root TypeScript config and build the ucode program:
 {
   "type": "module",
   "scripts": {
-    "check": "tsc --build && eslint --flag unstable_native_nodejs_ts_config src",
+    "check": "tsc --build && eslint --flag unstable_native_nodejs_ts_config .",
     "build": "rolldown -c rolldown.config.ts",
     "build:watch": "rolldown -c rolldown.config.ts -w"
   }
@@ -90,24 +90,33 @@ Create `tsconfig.tooling.json` for the Node.js tooling:
 }
 ```
 
-Create `eslint.config.ts` to apply the shared ESLint rules to the project and
-ucode compatibility rules only to application source files:
+Create `eslint.config.ts` to apply shared ESLint rules to Node.js tooling and
+ucode compatibility rules only to application source files.
+`@ucode-ts/eslint` exports `base` for custom file selectors, `lib` for sources
+in `src/`, and a default config for sources in `ts/`:
 
 ```ts
-import base from '@aak-core/eslint'
-import { compatibility } from '@ucode-ts/eslint'
+import core from '@aak-core/eslint'
+import { base } from '@ucode-ts/eslint'
 import { defineConfig } from 'eslint/config'
 
-export default defineConfig(base, {
-  files: ['src/**/*.ts'],
-  extends: [compatibility],
-})
+export default defineConfig(
+  {
+    files: ['*.config.ts', 'scripts/**/*.ts'], // Adjust to match Node.js tooling.
+    extends: core,
+  },
+  {
+    files: ['src/**/*.ts'], // Adjust to match all ucode sources.
+    extends: base,
+  },
+)
 ```
 
-This keeps the Rolldown config linted with the shared TypeScript rules without
-applying ucode restrictions to Node.js tooling. To lint manually, run
-`npx eslint --flag unstable_native_nodejs_ts_config .` (or `pnpm exec` instead of `npx`);
-the Node.js flag enables native loading of `eslint.config.ts`.
+This keeps ucode compatibility rules off Node.js tooling while applying the
+shared rules to tooling files. The `check` script lints the whole project. To
+lint manually, run `npx eslint --flag unstable_native_nodejs_ts_config .` (or
+`pnpm exec` instead of `npx`); the Node.js flag enables native loading of
+`eslint.config.ts`.
 
 Create `rolldown.config.ts` to bundle an executable ucode program:
 
@@ -341,10 +350,12 @@ provide the ubus services themselves.
   the transform to custom Rolldown builds; the
   [`@ucode-ts/rolldown`](https://github.com/alexeyandkartashov/ucode.ts/tree/master/packages/@ucode-ts/rolldown/README.md) helpers already
   include it.
-- [`@ucode-ts/eslint`](https://github.com/alexeyandkartashov/ucode.ts/tree/master/packages/@ucode-ts/eslint/README.md) — ESLint rules for
-  catching JavaScript syntax and APIs that are unsupported in ucode; combine
-  it with [`@aak-core/eslint`](https://github.com/alexeyandkartashov/ucode.ts/tree/master/packages/@aak-core/eslint/README.md) to lint
-  both the app and Node.js tooling with the appropriate rule sets.
+- [`@ucode-ts/eslint`](https://github.com/alexeyandkartashov/ucode.ts/tree/master/packages/@ucode-ts/eslint/README.md) — ESLint flat configs for
+  ucode-targeted TypeScript, including recommended TypeScript rules and checks
+  for unsupported syntax and APIs; exports `base`, a `lib` config for `src/`,
+  and a default config for `ts/`. Combine it with
+  [`@aak-core/eslint`](https://github.com/alexeyandkartashov/ucode.ts/tree/master/packages/@aak-core/eslint/README.md)
+  for Node.js tooling.
 - [`@ucode-ts/types`](https://github.com/alexeyandkartashov/ucode.ts/tree/master/packages/@ucode-ts/types/README.md) — reusable
   TypeScript utility types that work in both Node.js and ucode type
   environments; adds no runtime code.

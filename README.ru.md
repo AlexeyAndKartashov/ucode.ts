@@ -38,7 +38,7 @@ npm i -D typescript @types/node @types-ucode/ucode @aak-core/tsconfig @aak-core/
 {
   "type": "module",
   "scripts": {
-    "check": "tsc --build && eslint --flag unstable_native_nodejs_ts_config src",
+    "check": "tsc --build && eslint --flag unstable_native_nodejs_ts_config .",
     "build": "rolldown -c rolldown.config.ts",
     "build:watch": "rolldown -c rolldown.config.ts -w"
   }
@@ -75,20 +75,30 @@ npm i -D typescript @types/node @types-ucode/ucode @aak-core/tsconfig @aak-core/
 }
 ```
 
-Создайте `eslint.config.ts`, чтобы применять общие правила ESLint ко всему проекту, а правила совместимости с ucode — только к исходникам приложения:
+Создайте `eslint.config.ts`, чтобы применять общие правила ESLint к
+инструментам Node.js, а правила совместимости с ucode — только к исходникам
+приложения. `@ucode-ts/eslint` экспортирует `base` для собственного выбора
+файлов, `lib` для исходников в `src/` и конфигурацию по умолчанию для исходников
+в `ts/`:
 
 ```ts
-import base from '@aak-core/eslint'
-import { compatibility } from '@ucode-ts/eslint'
+import core from '@aak-core/eslint'
+import { base } from '@ucode-ts/eslint'
 import { defineConfig } from 'eslint/config'
 
-export default defineConfig(base, {
-  files: ['src/**/*.ts'],
-  extends: [compatibility],
-})
+export default defineConfig(
+  {
+    files: ['*.config.ts', 'scripts/**/*.ts'], // Укажите шаблоны файлов инструментов Node.js.
+    extends: core,
+  },
+  {
+    files: ['src/**/*.ts'], // Укажите шаблон, соответствующий всем исходникам ucode.
+    extends: base,
+  },
+)
 ```
 
-Так конфигурация Rolldown проверяется общими правилами TypeScript, но ограничения ucode не применяются к инструментам Node.js. Для ручного запуска ESLint используйте `npx eslint --flag unstable_native_nodejs_ts_config .` (или `pnpm exec` вместо `npx`); этот флаг позволяет Node.js нативно загружать `eslint.config.ts`.
+Так правила совместимости с ucode не применяются к инструментам Node.js, а к исходникам инструментов применяются общие правила. Скрипт `check` запускает ESLint для всего проекта. Для ручного запуска используйте `npx eslint --flag unstable_native_nodejs_ts_config .` (или `pnpm exec` вместо `npx`); этот флаг позволяет Node.js нативно загружать `eslint.config.ts`.
 
 Создайте `rolldown.config.ts`, чтобы собрать исполняемую программу ucode:
 
@@ -225,7 +235,7 @@ apk -U add ucode ucode-mod-fs
 - [`@ucode-ts/rolldown`](https://github.com/alexeyandkartashov/ucode.ts/tree/master/packages/@ucode-ts/rolldown/README.ru.md) — хэлперы Rolldown для сборки исполняемых программ ucode и импортируемых модулей; интегрирует преобразование ucode и может генерировать объявления типов.
 - [`@ucode-ts/js2uc`](https://github.com/alexeyandkartashov/ucode.ts/tree/master/packages/@ucode-ts/js2uc/README.ru.md) — преобразует поддерживаемое подмножество JavaScript/TypeScript в исходный код, совместимый с ucode. Обычно используется через интеграцию с Rolldown.
 - [`rolldown-plugin-js2uc`](https://github.com/alexeyandkartashov/ucode.ts/tree/master/packages/rolldown-plugin-js2uc/README.ru.md) — добавляет преобразование в пользовательские сборки Rolldown; хэлперы [`@ucode-ts/rolldown`](https://github.com/alexeyandkartashov/ucode.ts/tree/master/packages/@ucode-ts/rolldown/README.ru.md) уже включают его.
-- [`@ucode-ts/eslint`](https://github.com/alexeyandkartashov/ucode.ts/tree/master/packages/@ucode-ts/eslint/README.ru.md) — правила ESLint для поиска синтаксиса JavaScript и API, не поддерживаемых ucode. Чтобы проверять и приложение, и инструменты Node.js соответствующими наборами правил, используйте его вместе с [`@aak-core/eslint`](https://github.com/alexeyandkartashov/ucode.ts/tree/master/packages/@aak-core/eslint/README.ru.md).
+- [`@ucode-ts/eslint`](https://github.com/alexeyandkartashov/ucode.ts/tree/master/packages/@ucode-ts/eslint/README.ru.md) — плоские конфигурации ESLint для TypeScript, компилируемого в ucode, с рекомендуемыми правилами TypeScript и проверками неподдерживаемого синтаксиса и API; экспортирует `base`, конфигурацию `lib` для `src/` и конфигурацию по умолчанию для `ts/`. Для инструментов Node.js используйте вместе с [`@aak-core/eslint`](https://github.com/alexeyandkartashov/ucode.ts/tree/master/packages/@aak-core/eslint/README.ru.md).
 - [`@ucode-ts/types`](https://github.com/alexeyandkartashov/ucode.ts/tree/master/packages/@ucode-ts/types/README.ru.md) — переиспользуемые вспомогательные типы TypeScript для сред Node.js и ucode; исполняемого кода не добавляет.
 - [`@types-owrt/owrt`](https://github.com/alexeyandkartashov/ucode.ts/tree/master/packages/@types-owrt/owrt/README.ru.md) — общие объявления OpenWrt; пакет [`@types-owrt/libubox20240329`](https://github.com/alexeyandkartashov/ucode.ts/tree/master/packages/@types-owrt/libubox20240329/README.ru.md) содержит объявления некоторых API libubox. Эти пакеты также предназначены только для проверки типов.
 - [`@ucode-ts/dts4ucm`](https://github.com/alexeyandkartashov/ucode.ts/tree/master/packages/@ucode-ts/dts4ucm/README.ru.md) — необязательное преобразование объявлений TypeScript в файлы объявлений модулей ucode (UCM); [`rolldown-plugin-dts4ucm`](https://github.com/alexeyandkartashov/ucode.ts/tree/master/packages/rolldown-plugin-dts4ucm/README.ru.md) встраивает это преобразование в сборку Rolldown.
