@@ -1,6 +1,7 @@
 {
   "name": "@types-ubus/rpcd-mod-rpcsys",
   "version": "1.0.0",
+  "description": "Type declarations for the rpc-sys ubus object from OpenWrt rpcd-mod-rpcsys",
   "keywords": [
     "openwrt",
     "typescript",
@@ -47,11 +48,7 @@
     }
   },
   "engines": {
-    "runtime": {
-      "name": "node",
-      "version": "~24.16.0",
-      "onFail": "download"
-    }
+    "node": ">=24.16.0"
   },
   "publishConfig": {
     "access": "public"

@@ -1,7 +1,7 @@
 {
   "name": "@aak-core/tsconfig",
   "version": "1.0.0",
-  "description": "",
+  "description": "Shared TypeScript configuration presets for Node.js projects",
   "keywords": [
     "node",
     "typescript",
@@ -24,11 +24,7 @@
     "@tsconfig/node26": "catalog:"
   },
   "engines": {
-    "runtime": {
-      "name": "node",
-      "version": "~24.16.0",
-      "onFail": "download"
-    }
+    "node": ">=24.16.0"
   },
   "publishConfig": {
     "access": "public"

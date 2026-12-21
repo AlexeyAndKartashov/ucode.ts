@@ -6,8 +6,9 @@
 import type { MaybeArray } from '@aak-core/types'
 import { isEqual, isNonNullable } from '@aak-core/_'
 import { type Package, getPackages } from '@manypkg/get-packages'
+import { writeFile } from 'node:fs/promises'
 import path from 'pathe'
-import { type PackageJson, findWorkspaceDir, normalizePackage, writePackageJSON } from 'pkg-types'
+import { type PackageJson, findWorkspaceDir, normalizePackage } from 'pkg-types'
 
 const noErrorOnWarnings = process.argv.includes('--no-error-on-warnings')
 let hasWarnings = false
@@ -70,7 +71,9 @@ function setupPackage(data: PackageJson, relativePkgDir: string): PackageJson | 
       data.packageManager = undefined
     }
   } else {
-    data['engines'] = data['engines'] || PKG_DEFAULTS['engines']
+    data['engines'] = undefined
+    const node = PKG_DEFAULTS['engines']?.['node']
+    if (node) data['engines'] = { node }
 
     // Repo
     data.license = !data.license || data.license === 'MIT' ? PKG_DEFAULTS['license'] : data.license
@@ -194,7 +197,7 @@ async function savePkg(pkg: Package, updated?: PackageJson | null | void | undef
   const normalized = normalizePackage(updated ?? pkg.packageJson)
 
   if (!isEqual(pkg.packageJson, normalized)) {
-    await writePackageJSON(path.join(pkg.dir, 'package.json'), normalized)
+    await writeFile(path.join(pkg.dir, 'package.json'), `${JSON.stringify(normalized, null, 2)}\n`)
   }
 }
 

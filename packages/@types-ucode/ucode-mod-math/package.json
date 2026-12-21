@@ -1,6 +1,7 @@
 {
   "name": "@types-ucode/ucode-mod-math",
   "version": "1.0.0",
+  "description": "Type declarations for the ucode math module",
   "keywords": [
     "openwrt",
     "typescript",
@@ -41,11 +42,7 @@
     }
   },
   "engines": {
-    "runtime": {
-      "name": "node",
-      "version": "~24.16.0",
-      "onFail": "download"
-    }
+    "node": ">=24.16.0"
   },
   "publishConfig": {
     "access": "public"

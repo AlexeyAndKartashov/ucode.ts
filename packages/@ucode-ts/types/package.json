@@ -1,6 +1,7 @@
 {
   "name": "@ucode-ts/types",
   "version": "1.0.0",
+  "description": "TypeScript utility types designed for both JavaScript/TypeScript and the ucode runtime",
   "keywords": [
     "openwrt",
     "typescript",
@@ -23,8 +24,8 @@
     "./is": "./types/is.d.ts",
     "./json": "./types/json.d.ts",
     "./literals": "./types/literals.d.ts",
-    "./object-keys": "./types/object-keys.d.ts",
     "./object": "./types/object.d.ts",
+    "./object-keys": "./types/object-keys.d.ts",
     "./string": "./types/string.d.ts",
     "./tests": "./types/tests.d.ts",
     "./utils": "./types/utils.d.ts"
@@ -40,10 +41,10 @@
     "prepublishOnly": "node --run cleanup && node --run check"
   },
   "dependencies": {
-    "@aak-core/types": "workspace:*",
-    "@types-ucode/ucode": "workspace:*"
+    "@aak-core/types": "workspace:*"
   },
   "devDependencies": {
+    "@ucode-ts/tsconfig": "workspace:*",
     "tsconfig.ucode": "workspace:*",
     "typescript": "catalog:"
   },
@@ -56,11 +57,7 @@
     }
   },
   "engines": {
-    "runtime": {
-      "name": "node",
-      "version": "~24.16.0",
-      "onFail": "download"
-    }
+    "node": ">=24.16.0"
   },
   "publishConfig": {
     "access": "public"

@@ -1,6 +1,7 @@
 {
   "name": "@types-owrt/owrt",
   "version": "1.0.0",
+  "description": "Type declarations for shared OpenWrt and ucode-specific globals and types",
   "keywords": [
     "openwrt",
     "typescript"
@@ -20,7 +21,8 @@
   "main": "",
   "types": "index.d.ts",
   "files": [
-    "*.d.ts"
+    "*.d.ts",
+    "types"
   ],
   "scripts": {
     "check": "tsc --build",
@@ -28,7 +30,7 @@
     "prepublishOnly": "node --run cleanup && node --run check"
   },
   "dependencies": {
-    "@aak-core/types": "workspace:*"
+    "@aak-core/types": "workspace:^"
   },
   "devDependencies": {
     "tsconfig.node": "workspace:*",
@@ -43,11 +45,7 @@
     }
   },
   "engines": {
-    "runtime": {
-      "name": "node",
-      "version": "~24.16.0",
-      "onFail": "download"
-    }
+    "node": ">=24.16.0"
   },
   "publishConfig": {
     "access": "public"

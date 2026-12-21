@@ -1,6 +1,7 @@
 {
   "name": "openwrt.ucode",
   "version": "1.0.0",
+  "description": "OpenWrt-specific utility library for the ucode runtime",
   "keywords": [
     "openwrt",
     "typescript",
@@ -29,29 +30,29 @@
   ],
   "scripts": {
     "build": "tsc --build",
-    "check:types": "tsc --build",
-    "check:lint": "eslint --flag unstable_native_nodejs_ts_config",
     "check": "run-p --continue-on-error check:types check:lint",
+    "check:lint": "eslint --flag unstable_native_nodejs_ts_config",
+    "check:types": "tsc --build",
     "cleanup": "tsc --build --clean",
     "prepublishOnly": "node --run cleanup && node --run check && node --run build"
   },
   "dependencies": {
-    "@types-ubus/blockd": "workspace:*",
-    "@types-ubus/netifd": "workspace:*",
-    "@types-ubus/procd": "workspace:*",
-    "@types-ubus/rpcd": "workspace:*",
-    "@types-ubus/umdns": "workspace:*",
-    "@types-ucode/ucode": "workspace:*",
-    "@types-ucode/ucode-mod-digest": "workspace:*",
-    "@types-ucode/ucode-mod-fs": "workspace:*",
-    "@types-ucode/ucode-mod-ubus": "workspace:*",
-    "@types-ucode/ucode-mod-uci": "workspace:*",
-    "@ucode-ts/types": "workspace:*",
-    "address.ucode": "workspace:*",
-    "loudash.ucode": "workspace:*",
-    "path.ucode": "workspace:*",
-    "system.ucode": "workspace:*",
-    "ucode-mod": "workspace:*"
+    "@types-ubus/blockd": "workspace:^",
+    "@types-ubus/netifd": "workspace:^",
+    "@types-ubus/procd": "workspace:^",
+    "@types-ubus/rpcd": "workspace:^",
+    "@types-ubus/umdns": "workspace:^",
+    "@types-ucode/ucode": "workspace:^",
+    "@types-ucode/ucode-mod-digest": "workspace:^",
+    "@types-ucode/ucode-mod-fs": "workspace:^",
+    "@types-ucode/ucode-mod-ubus": "workspace:^",
+    "@types-ucode/ucode-mod-uci": "workspace:^",
+    "@ucode-ts/types": "workspace:^",
+    "address.ucode": "workspace:^",
+    "loudash.ucode": "workspace:^",
+    "path.ucode": "workspace:^",
+    "system.ucode": "workspace:^",
+    "ucode-mod": "workspace:^"
   },
   "devDependencies": {
     "@ucode-ts/eslint": "workspace:*",
@@ -62,11 +63,7 @@
     "typescript": "catalog:"
   },
   "engines": {
-    "runtime": {
-      "name": "node",
-      "version": "~24.16.0",
-      "onFail": "download"
-    }
+    "node": ">=24.16.0"
   },
   "publishConfig": {
     "access": "public"

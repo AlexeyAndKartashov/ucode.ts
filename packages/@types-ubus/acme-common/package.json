@@ -1,6 +1,7 @@
 {
   "name": "@types-ubus/acme-common",
   "version": "1.0.0",
+  "description": "Type declarations for OpenWrt acme-common ubus service events",
   "keywords": [
     "openwrt",
     "typescript",
@@ -46,11 +47,7 @@
     }
   },
   "engines": {
-    "runtime": {
-      "name": "node",
-      "version": "~24.16.0",
-      "onFail": "download"
-    }
+    "node": ">=24.16.0"
   },
   "publishConfig": {
     "access": "public"

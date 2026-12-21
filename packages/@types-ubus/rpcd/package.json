@@ -1,6 +1,7 @@
 {
   "name": "@types-ubus/rpcd",
   "version": "1.0.0",
+  "description": "Type declarations for ubus methods and events exposed by OpenWrt rpcd",
   "keywords": [
     "openwrt",
     "typescript",
@@ -32,7 +33,7 @@
     "prepublishOnly": "node --run cleanup && node --run check"
   },
   "dependencies": {
-    "@aak-core/types": "workspace:*",
+    "@aak-core/types": "workspace:^",
     "@types-owrt/owrt": "workspace:*",
     "@types-ubus/procd": "workspace:*",
     "@types-ubus/ubus": "workspace:*",
@@ -51,11 +52,7 @@
     }
   },
   "engines": {
-    "runtime": {
-      "name": "node",
-      "version": "~24.16.0",
-      "onFail": "download"
-    }
+    "node": ">=24.16.0"
   },
   "publishConfig": {
     "access": "public"

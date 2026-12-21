@@ -1,6 +1,7 @@
 {
   "name": "@types-ucode/ucode-mod-uline",
   "version": "1.0.0",
+  "description": "Type declarations for the ucode uline module",
   "keywords": [
     "openwrt",
     "typescript",
@@ -27,7 +28,7 @@
   "dependencies": {
     "@types-owrt/owrt": "workspace:*",
     "@types-ucode/ucode": "workspace:*",
-    "@ucode-ts/types": "workspace:*"
+    "@ucode-ts/types": "workspace:^"
   },
   "devDependencies": {
     "tsconfig.ucode": "workspace:*",
@@ -42,11 +43,7 @@
     }
   },
   "engines": {
-    "runtime": {
-      "name": "node",
-      "version": "~24.16.0",
-      "onFail": "download"
-    }
+    "node": ">=24.16.0"
   },
   "publishConfig": {
     "access": "public"

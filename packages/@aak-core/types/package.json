@@ -1,6 +1,7 @@
 {
   "name": "@aak-core/types",
   "version": "1.0.0",
+  "description": "Reusable TypeScript-only utility types",
   "keywords": [
     "typescript"
   ],
@@ -37,6 +38,7 @@
     "cleanup": "rm -rf ./dist && tsc --build --clean",
     "prepublishOnly": "node --run cleanup && node --run check"
   },
+  "dependencies": {},
   "devDependencies": {
     "tsconfig.node": "workspace:*",
     "typescript": "catalog:"
@@ -50,14 +52,9 @@
     }
   },
   "engines": {
-    "runtime": {
-      "name": "node",
-      "version": "~24.16.0",
-      "onFail": "download"
-    }
+    "node": ">=24.16.0"
   },
   "publishConfig": {
     "access": "public"
-  },
-  "dependencies": {}
+  }
 }

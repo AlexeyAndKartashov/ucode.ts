@@ -3,7 +3,7 @@
  * Copyright (c) 2026 AlexeyAndKartashov <alexey.and.kartashov@gmail.com>
  */
 /// <reference types="@types-ucode/ucode-mod-socket" preserve="true" />
-import type { Maybe } from '@aak-core/types'
+import type { Maybe } from 'loudash.ucode/types'
 import { type Result, fail, ok } from 'flatry.ucode'
 import { assign, isNonNullable } from 'loudash.ucode'
 import { Error } from 'system.ucode'

@@ -1,5 +1,7 @@
 [English](https://github.com/alexeyandkartashov/ucode.ts/blob/master/packages/tsc-clean/README.md) | **Russian**
 
+**Это приватный неопубликованный пакет.**
+
 # tsc-clean
 
 Удаляет артефакты сборки TypeScript, описанные в проекте `tsconfig`, включая файлы build-info и выходные файлы. Пакет предоставляет API для Node.js и CLI-команду `tsc-clean`.

@@ -31,7 +31,7 @@
     "packages:list": "node ./tools/monopackages.ts",
     "changeset": "changeset",
     "version-packages": "changeset version",
-    "release": "node --run check && node --run build && node --run sync-packages-json && changeset publish",
+    "release": "node --run check && node --run build && node --run sync-packages-json && pnpm_config_ignore_scripts=true changeset publish",
     "publish": "node --run release",
     "sync-packages-json": "node ./tools/sync-package-json.ts",
     "telemetry:off": "turbo telemetry disable",
@@ -40,7 +40,6 @@
     "wipe:artifacts": "searchfiles --delete '**/dist/' '**/dts/' '**/*.tsbuildinfo' '*/**/.turbo' '!node_modules'",
     "wipe:cache": "rm -rf node_modules/.cache && rm -rf .turbo"
   },
-  "dependencies": {},
   "devDependencies": {
     "@aak-core/_": "workspace:*",
     "@aak-core/eslint": "workspace:*",
@@ -70,16 +69,12 @@
     "zod": "catalog:"
   },
   "engines": {
-    "runtime": {
-      "name": "node",
-      "version": "~24.16.0",
-      "onFail": "download"
-    }
+    "node": ">=24.16.0"
   },
   "devEngines": {
     "runtime": {
       "name": "node",
-      "version": "~24.16.0",
+      "version": "^24.16.0",
       "onFail": "download"
     },
     "packageManager": {

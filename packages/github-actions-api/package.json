@@ -1,6 +1,7 @@
 {
   "name": "github-actions-api",
-  "version": "9.0.0",
+  "version": "1.0.0",
+  "description": "Node.js wrapper exposing GitHub Actions toolkit APIs through package subpaths",
   "keywords": [
     "github",
     "actions",
@@ -84,9 +85,9 @@
   ],
   "scripts": {
     "build": "tsc --build",
-    "check:types": "tsc --build",
-    "check:lint": "eslint --flag unstable_native_nodejs_ts_config src",
     "check": "run-p --continue-on-error check:types check:lint",
+    "check:lint": "eslint --flag unstable_native_nodejs_ts_config src",
+    "check:types": "tsc --build",
     "cleanup": "tsc --build --clean",
     "prepublishOnly": "node --run cleanup && node --run check && node --run build"
   },
@@ -116,10 +117,6 @@
     "typescript": "catalog:"
   },
   "engines": {
-    "runtime": {
-      "name": "node",
-      "version": ">=24.16.0",
-      "onFail": "download"
-    }
+    "node": ">=24.16.0"
   }
 }

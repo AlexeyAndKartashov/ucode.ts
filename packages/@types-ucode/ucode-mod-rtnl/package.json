@@ -1,6 +1,7 @@
 {
   "name": "@types-ucode/ucode-mod-rtnl",
   "version": "1.0.0",
+  "description": "Type declarations for the ucode rtnl module",
   "keywords": [
     "openwrt",
     "typescript",
@@ -16,7 +17,6 @@
   "type": "commonjs",
   "exports": {
     ".": "./index.d.ts",
-    "./shared": "./shared.d.ts",
     "./package.json": "./package.json"
   },
   "main": "",
@@ -32,7 +32,7 @@
   "dependencies": {
     "@types-owrt/owrt": "workspace:*",
     "@types-ucode/ucode": "workspace:*",
-    "@ucode-ts/types": "workspace:*"
+    "@ucode-ts/types": "workspace:^"
   },
   "devDependencies": {
     "tsconfig.ucode": "workspace:*",
@@ -47,11 +47,7 @@
     }
   },
   "engines": {
-    "runtime": {
-      "name": "node",
-      "version": "~24.16.0",
-      "onFail": "download"
-    }
+    "node": ">=24.16.0"
   },
   "publishConfig": {
     "access": "public"

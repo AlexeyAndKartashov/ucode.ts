@@ -1,6 +1,7 @@
 {
   "name": "@types-ubus/ubusd",
   "version": "1.0.0",
+  "description": "Type declarations for ubusd package metadata and emitted ubus events",
   "keywords": [
     "openwrt",
     "typescript",
@@ -44,11 +45,7 @@
     }
   },
   "engines": {
-    "runtime": {
-      "name": "node",
-      "version": "~24.16.0",
-      "onFail": "download"
-    }
+    "node": ">=24.16.0"
   },
   "publishConfig": {
     "access": "public"

@@ -29,9 +29,9 @@
   ],
   "scripts": {
     "build": "tsc --build",
-    "check:types": "tsc --build",
-    "check:lint": "eslint --flag unstable_native_nodejs_ts_config src",
     "check": "run-p --continue-on-error check:types check:lint && vitest run",
+    "check:lint": "eslint --flag unstable_native_nodejs_ts_config src",
+    "check:types": "tsc --build",
     "cleanup": "rm -rf ./dist && tsc --build --clean",
     "prepublishOnly": "node --run cleanup && node --run check && node --run build"
   },
@@ -60,11 +60,7 @@
     }
   },
   "engines": {
-    "runtime": {
-      "name": "node",
-      "version": "~24.16.0",
-      "onFail": "download"
-    }
+    "node": ">=24.16.0"
   },
   "publishConfig": {
     "access": "public"

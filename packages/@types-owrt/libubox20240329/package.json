@@ -1,6 +1,7 @@
 {
   "name": "@types-owrt/libubox20240329",
   "version": "1.0.0",
+  "description": "Type declarations for selected libubox APIs used by OpenWrt",
   "keywords": [
     "openwrt",
     "typescript"
@@ -29,7 +30,7 @@
     "prepublishOnly": "node --run cleanup && node --run check"
   },
   "dependencies": {
-    "@aak-core/types": "workspace:*",
+    "@aak-core/types": "workspace:^",
     "@types-owrt/owrt": "workspace:*"
   },
   "devDependencies": {
@@ -45,11 +46,7 @@
     }
   },
   "engines": {
-    "runtime": {
-      "name": "node",
-      "version": "~24.16.0",
-      "onFail": "download"
-    }
+    "node": ">=24.16.0"
   },
   "publishConfig": {
     "access": "public"

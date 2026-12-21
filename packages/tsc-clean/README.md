@@ -1,5 +1,7 @@
 **English** | [Russian](https://github.com/alexeyandkartashov/ucode.ts/blob/master/packages/tsc-clean/README.ru.md)
 
+**This is private unpublished package.**
+
 # tsc-clean
 
 Removes TypeScript build artifacts described by a `tsconfig` project,

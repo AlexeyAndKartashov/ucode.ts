@@ -1,6 +1,7 @@
 {
   "name": "@types-ucode/luci-base",
   "version": "1.0.0",
+  "description": "Type declarations for the base LuCI ucode modules",
   "keywords": [
     "openwrt",
     "typescript",
@@ -34,7 +35,7 @@
     "@types-ucode/ucode-mod-html": "workspace:*",
     "@types-ucode/ucode-mod-ubus": "workspace:*",
     "@types-ucode/ucode-mod-uci": "workspace:*",
-    "@ucode-ts/types": "workspace:*"
+    "@ucode-ts/types": "workspace:^"
   },
   "devDependencies": {
     "tsconfig.ucode": "workspace:*",
@@ -49,11 +50,7 @@
     }
   },
   "engines": {
-    "runtime": {
-      "name": "node",
-      "version": "~24.16.0",
-      "onFail": "download"
-    }
+    "node": ">=24.16.0"
   },
   "publishConfig": {
     "access": "public"

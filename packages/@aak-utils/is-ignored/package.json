@@ -1,7 +1,14 @@
 {
   "name": "@aak-utils/is-ignored",
   "version": "1.0.0",
-  "keywords": [],
+  "description": "Node.js helpers for evaluating .gitignore-style patterns against file paths",
+  "keywords": [
+    "node",
+    "typescript",
+    "gitignore",
+    "ignore",
+    "glob"
+  ],
   "repository": {
     "type": "git",
     "url": "git+https://github.com/alexeyandkartashov/ucode.ts.git",
@@ -25,9 +32,9 @@
   ],
   "scripts": {
     "build": "tsc --build",
-    "check:types": "tsc --build",
-    "check:lint": "eslint --flag unstable_native_nodejs_ts_config src",
     "check": "run-p --continue-on-error check:types check:lint",
+    "check:lint": "eslint --flag unstable_native_nodejs_ts_config src",
+    "check:types": "tsc --build",
     "cleanup": "rm -rf ./dist && tsc --build --clean",
     "prepublishOnly": "node --run cleanup && node --run check && node --run build"
   },
@@ -47,11 +54,7 @@
     "typescript": "catalog:"
   },
   "engines": {
-    "runtime": {
-      "name": "node",
-      "version": "~24.16.0",
-      "onFail": "download"
-    }
+    "node": ">=24.16.0"
   },
   "publishConfig": {
     "access": "public"

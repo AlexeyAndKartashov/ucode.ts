@@ -1,6 +1,7 @@
 {
   "name": "@types-ubus/firewall4",
   "version": "1.0.0",
+  "description": "Type declarations for OpenWrt firewall4 package metadata and procd service configuration",
   "keywords": [
     "openwrt",
     "typescript",
@@ -29,7 +30,7 @@
     "prepublishOnly": "node --run cleanup && node --run check"
   },
   "dependencies": {
-    "@aak-core/types": "workspace:*",
+    "@aak-core/types": "workspace:^",
     "@types-owrt/owrt": "workspace:*",
     "@types-ubus/ubus": "workspace:*"
   },
@@ -46,11 +47,7 @@
     }
   },
   "engines": {
-    "runtime": {
-      "name": "node",
-      "version": "~24.16.0",
-      "onFail": "download"
-    }
+    "node": ">=24.16.0"
   },
   "publishConfig": {
     "access": "public"

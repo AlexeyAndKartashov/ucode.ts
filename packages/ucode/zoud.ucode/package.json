@@ -1,6 +1,7 @@
 {
   "name": "zoud.ucode",
   "version": "1.0.0",
+  "description": "Zod-style schema validation for the ucode runtime",
   "keywords": [
     "openwrt",
     "typescript",
@@ -28,16 +29,16 @@
   ],
   "scripts": {
     "build": "tsc --build",
-    "check:types": "tsc --build",
-    "check:lint": "eslint --flag unstable_native_nodejs_ts_config",
     "check": "run-p --continue-on-error check:types check:lint",
+    "check:lint": "eslint --flag unstable_native_nodejs_ts_config",
+    "check:types": "tsc --build",
     "cleanup": "tsc --build --clean",
     "prepublishOnly": "node --run cleanup && node --run check && node --run build"
   },
   "dependencies": {
-    "@types-ucode/ucode": "workspace:*",
-    "address.ucode": "workspace:*",
-    "loudash.ucode": "workspace:*"
+    "@types-ucode/ucode": "workspace:^",
+    "address.ucode": "workspace:^",
+    "loudash.ucode": "workspace:^"
   },
   "devDependencies": {
     "@ucode-ts/eslint": "workspace:*",
@@ -48,11 +49,7 @@
     "typescript": "catalog:"
   },
   "engines": {
-    "runtime": {
-      "name": "node",
-      "version": "~24.16.0",
-      "onFail": "download"
-    }
+    "node": ">=24.16.0"
   },
   "publishConfig": {
     "access": "public"
