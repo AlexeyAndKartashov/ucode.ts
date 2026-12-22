@@ -9,6 +9,7 @@
     "isolatedModules": true,
     "noUnusedLocals": false,
     "exactOptionalPropertyTypes": true,
+    "types": [],
 
     "noEmit": true,
     "declaration": false,

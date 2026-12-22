@@ -2313,7 +2313,7 @@ declare module 'socket' {
           [SocketOption.SO_ATTACH_REUSEPORT_CBPF]: SV_STRING
           [SocketOption.SO_ATTACH_REUSEPORT_EBPF]: SV_INT
           [SocketOption.SO_BINDTODEVICE]: SV_STRING
-          [SocketOption.SO_DETACH_FILTER]: SV_VOID
+          // SO_DETACH_FILTER and SO_DETACH_BPF are aliases for value 27.
           [SocketOption.SO_DETACH_BPF]: SV_VOID
           [SocketOption.SO_DOMAIN]: SV_INT_RO
           [SocketOption.SO_INCOMING_CPU]: SV_INT

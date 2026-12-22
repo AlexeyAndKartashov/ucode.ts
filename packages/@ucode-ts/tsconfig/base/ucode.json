@@ -9,7 +9,6 @@
     // "moduleResolution": "bundler",
     "moduleDetection": "force",
     "noUncheckedSideEffectImports": true,
-    "allowSyntheticDefaultImports": false,
     "allowImportingTsExtensions": true,
 
     // emit

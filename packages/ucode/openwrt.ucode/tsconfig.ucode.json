@@ -1,3 +1,6 @@
 {
-  "extends": "tsconfig.ucode/lib.json"
+  "extends": "tsconfig.ucode/lib.json",
+  "compilerOptions": {
+    "types": ["ucode", "procd", "blockd", "netifd", "rpcd", "umdns", "ucode-mod-digest", "ucode-mod-fs", "ucode-mod-ubus", "ucode-mod-uci"]
+  }
 }

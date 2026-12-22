@@ -13,6 +13,7 @@
     // modules
     "isolatedModules": false,
     "erasableSyntaxOnly": true,
+    "types": ["node"],
 
     // "moduleDetection": "force",
     "noUncheckedSideEffectImports": true,

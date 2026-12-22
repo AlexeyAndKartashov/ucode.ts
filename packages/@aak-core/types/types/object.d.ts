@@ -983,7 +983,7 @@ export type PartialNullable<T> =
     ? IsRealObject<T> extends true
       ? Pretty<(
           & { [K in keyof T as IsNullableProp<T, K> extends true ? never : K]-?: T[K] }
-          & { [K in keyof T as IsNullableProp<T, K> extends true ? K : never]?: Exclude<T[K], null | undefined> | null | undefined }
+          & { [K in keyof T as IsNullableProp<T, K> extends true ? K : never]?: Exclude<T[K], null | undefined> | null }
         )>
       : T
     : T
@@ -994,7 +994,7 @@ export type PartialNullableDeep<T> =
     ? IsRealObject<T> extends true
       ? Pretty<(
           & { [K in keyof T as IsNullableProp<T, K> extends true ? never : K]-?: PartialNullableDeep<T[K]> }
-          & { [K in keyof T as IsNullableProp<T, K> extends true ? K : never]?: PartialNullableDeep<Exclude<T[K], null | undefined>> | null | undefined }
+          & { [K in keyof T as IsNullableProp<T, K> extends true ? K : never]?: PartialNullableDeep<Exclude<T[K], null | undefined>> | null }
         )>
       : T
     : T
@@ -1005,7 +1005,7 @@ export type PartialNullableDeepest<T> =
     ? IsRealObject<T> extends true
       ? Pretty<(
           & { [K in keyof T as IsNullableProp<T, K> extends true ? never : K]-?: PartialNullableDeepest<T[K]> }
-          & { [K in keyof T as IsNullableProp<T, K> extends true ? K : never]?: PartialNullableDeepest<Exclude<T[K], null | undefined>> | null | undefined }
+          & { [K in keyof T as IsNullableProp<T, K> extends true ? K : never]?: PartialNullableDeepest<Exclude<T[K], null | undefined>> | null }
         )>
       : T extends ReadonlyArray<unknown>
         ? { [K in keyof T]: PartialNullableDeepest<T[K]> }

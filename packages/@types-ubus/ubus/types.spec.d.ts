@@ -179,8 +179,8 @@ type UbusHandlerTest = Expects<
     {
       object: 'object'
       name: 'method8'
-      args: TEmptyArgs | { arg?: number | null | undefined; arg2: boolean }
-      res: TEmptyRes | { code?: number | null | undefined; res: boolean }
+       args: TEmptyArgs | { arg?: number | null; arg2: boolean }
+       res: TEmptyRes | { code?: number | null; res: boolean }
     }
   >,
   IsEqual<

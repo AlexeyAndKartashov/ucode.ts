@@ -1,6 +1,7 @@
 {
   "extends": "tsconfig.ucode/lib.json",
   "compilerOptions": {
+    "types": ["ucode"],
     "isolatedDeclarations": false
   }
 }
