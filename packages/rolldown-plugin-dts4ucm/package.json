@@ -1,6 +1,6 @@
 {
   "name": "rolldown-plugin-dts4ucm",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Rolldown plugin that converts generated TypeScript declaration files into ucode module declarations (UCM)",
   "keywords": [
     "rolldown",

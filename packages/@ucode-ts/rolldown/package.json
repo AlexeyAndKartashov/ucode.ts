@@ -1,6 +1,6 @@
 {
   "name": "@ucode-ts/rolldown",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Rolldown configuration helpers for building ucode programs and libraries",
   "keywords": [
     "openwrt",

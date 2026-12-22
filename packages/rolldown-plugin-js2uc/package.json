@@ -1,6 +1,6 @@
 {
   "name": "rolldown-plugin-js2uc",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Rolldown plugin that converts supported JavaScript/TypeScript bundle output into ucode-compatible source",
   "keywords": [
     "rolldown",
