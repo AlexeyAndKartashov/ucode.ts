@@ -23,6 +23,8 @@
 
 ## Быстрый старт
 
+Полный пример проекта см. в [репозитории `ucode-ts-example`](https://github.com/alexeyandkartashov/ucode-ts-example).
+
 Установите [Node.js 24.16.x](https://nodejs.org/), затем создайте проект и добавьте в его зависимости typescript, объявления типов ucode и инструменты сборки:
 
 ```sh

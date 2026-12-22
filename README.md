@@ -31,6 +31,8 @@ Each package directory contains its own README with package-specific setup, expo
 
 ## Quick start
 
+For a complete project example, see the [`ucode-ts-example` repository](https://github.com/alexeyandkartashov/ucode-ts-example).
+
 Install [Node.js 24.16.x](https://nodejs.org/) and pnpm
 11.11.x (for example, with `npm install --global pnpm@11.11.0`), then create a
 project and add the compiler, ucode declarations, and build tools:
