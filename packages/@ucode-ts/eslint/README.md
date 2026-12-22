@@ -87,6 +87,14 @@ export default defineConfig(
 )
 ```
 
-On Node.js 24, run
+This package requires Node.js 24.16 or newer. On Node.js 24.16 or newer, run
 `pnpm exec eslint --flag unstable_native_nodejs_ts_config .` to load the
-TypeScript config natively.
+TypeScript config natively. This also works on newer Node.js releases, including
+Node.js 26.
+
+If an editor integration (for example, the ESLint extension for
+VS Code) reports that `jiti` is required to load `eslint.config.ts`, install
+`jiti` as a dev dependency in the consuming project: `npm i -D jiti`. This
+editor error is about how the extension loads the config, not a Node.js 24
+requirement; the extension may not use the native TypeScript config-loading
+flag used by the CLI.
