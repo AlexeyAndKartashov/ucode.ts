@@ -88,7 +88,7 @@ catalog:
   proper-lockfile: ^4.1.2
   read-pkg: ^10.1.0
   remeda: ^2.33.6
-  rolldown: ^1.2.7
+  rolldown: ^1.5.1
   rolldown-plugin-dts: ^0.22.5
   rollup-plugin-shebang-bin: ^0.1.0
   safe-stable-stringify: ^2.5.0

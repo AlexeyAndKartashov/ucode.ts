@@ -3,6 +3,7 @@
  * Copyright (c) 2026 AlexeyAndKartashov <alexey.and.kartashov@gmail.com>
  */
 import type { Plugin } from 'rolldown'
+import { isNonNullable } from '@aak-core/_'
 import { renameFileWithSourcemap } from '@aak-utils/rolldown'
 import babelPluginSyntaxTypescript from '@babel/plugin-syntax-typescript'
 import { type Js2UcOptions, babelUc, getBabelUcPluginsOptions, js2uc, stripSourceScriptExtensions } from '@ucode-ts/js2uc'
@@ -78,13 +79,17 @@ export function js2ucPlugin(options?: Js2UcPluginOptions): Plugin {
       for (const file of Object.values(bundle)) {
         if (/* !filter(file.fileName) || */ file.type === 'asset') continue
 
+        const fileMap = file.map ? { ...file.map, sources: file.map.sources.filter(isNonNullable) } : undefined
+
         const res = await babelUc(file.code, {
           filename: file.fileName,
           sourceMaps: !!outputOptions.sourcemap,
-          inputSourceMap: file.map ?? undefined,
+          inputSourceMap: fileMap,
           shouldPrintComment: () => true,
           plugins: [babelPluginTransformRolldownPreventEvaluateAndInliningNumberLiteral.rollback],
         })
+
+        const resMap = res?.map ? { ...res.map, sources: res.map.sources.filter(isNonNullable) } : undefined
 
         const { code, map } =
           (await js2uc(/* res?.ast ?? */ res?.code ?? file.code, {
@@ -92,7 +97,7 @@ export function js2ucPlugin(options?: Js2UcPluginOptions): Plugin {
             ...options,
             filename: file.fileName,
             sourceMaps: !!outputOptions.sourcemap,
-            inputSourceMap: res?.map ?? file.map ?? undefined,
+            inputSourceMap: resMap ?? fileMap ?? undefined,
           })) ?? {}
 
         file.code = code ?? file.code

@@ -16,6 +16,18 @@ describe('transform-rolldown-prevent-evaluate-and-inlining-number-literal', () =
     ['const x = 0;', 'const x = 0;'],
     [
       `
+function isInfinite(arg) {
+  return arg === 1e400 || arg === -1e400;
+}
+      `,
+      `
+function isInfinite(arg) {
+  return arg === 1e400 || arg === -1e400;
+}
+      `,
+    ],
+    [
+      `
 const x = -1;
       `,
       `

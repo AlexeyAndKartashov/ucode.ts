@@ -63,10 +63,10 @@ export function defineConfigUcode(options: MaybeArray<RolldownOptionsUcode>): Ma
         if (opts.treeshake === false) {
           return false
         } else {
-          const ambientModulesSideEffectsOff: ModuleSideEffectsRule = {
+          const ambientModulesSideEffectsOff = {
             test: AMBIENT_UCODE_MODULES_RE,
             sideEffects: false,
-          }
+          } satisfies ModuleSideEffectsRule
 
           const optsTreeshake = typeof opts.treeshake === 'boolean' ? {} : (opts.treeshake ?? {})
 

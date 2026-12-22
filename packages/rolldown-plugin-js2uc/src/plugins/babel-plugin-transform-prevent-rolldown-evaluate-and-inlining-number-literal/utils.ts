@@ -156,6 +156,8 @@ export function isNumNeedsToBeHidden(path: NodePath<t.NumericLiteral>): boolean 
 
   if (value === 0) return false
 
+  if (!Number.isFinite(value)) return false
+
   if (value % 10 === 0) return true
 
   const bigInt = BigInt(value)

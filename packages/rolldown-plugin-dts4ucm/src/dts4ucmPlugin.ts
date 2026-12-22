@@ -4,6 +4,7 @@
  */
 import type { SourceMap } from 'magic-string'
 import type { Plugin } from 'rolldown'
+import { isNonNullable } from '@aak-core/_'
 import { joinContentAndSourcemap, mergeSourceMaps, splitContentAndSourcemap } from '@aak-utils/sourcemap'
 import { dts4ucm, getIndexDtsContent } from '@ucode-ts/dts4ucm'
 import { createFilter } from 'unplugin-utils'
@@ -35,7 +36,8 @@ export function dts4ucmPlugin(options?: Dts4UcmPluginOptions): Plugin {
         dtsFileNames.push(dtsFile.fileName)
 
         let code = dtsFile.code
-        let sourceMap: null | SourceMap | ReturnType<typeof mergeSourceMaps> = dtsFile.map
+        let sourceMap: null | SourceMap | ReturnType<typeof mergeSourceMaps> =
+          dtsFile.map ? { ...dtsFile.map, sources: dtsFile.map.sources.filter(isNonNullable) } : null
 
         const result = dts4ucm(
           dtsFile.fileName,

@@ -40,6 +40,7 @@
     "prepublishOnly": "node --run cleanup && node --run check && node --run build"
   },
   "dependencies": {
+    "@aak-core/_": "workspace:*",
     "@aak-utils/sourcemap": "workspace:*",
     "@ucode-ts/dts4ucm": "workspace:*",
     "magic-string": "catalog:",
