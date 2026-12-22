@@ -1,6 +1,6 @@
 {
   "name": "@aak-core/eslint",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Shared ESLint flat config for JavaScript and TypeScript",
   "keywords": [
     "eslint",
